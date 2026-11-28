@@ -1,4 +1,16 @@
 id	esito	data	tipo	via	tipo_giusto	sottotipo_giusto
+205c2c00288b	ok	2024-11-30	vandalismo	Via Marco Minghetti		nessuno
+8dca0d03c0d5	ok	2024-12-02	furto	Busto Arsizio Nord		nessuno
+f4cbf4271cee	ok	2024-12-02	vandalismo	Busto Arsizio Nord		nessuno
+d0111a8b32b1	ok	2024-12-11	furto	Parco Campone		negozio
+53fa5f044fc9	ok	2024-12-12	furto	Via cavalier Carlo Azimonti		casa
+d01de7f8b9de	ok	2024-12-12	aggressione	Viale Luigi Pirandello		
+93c6704b502b	ok	2024-12-20	furto	Via cavalier Carlo Azimonti		casa
+57cae1a91b53	ok	2024-12-21	aggressione	ASST Valle Olona		
+5a8f040591ee	ok	2024-12-24	vandalismo	Viale Vittorio Alfieri		nessuno
+b29ee6357df3	ok	2024-12-24	altro	Via Milano	molestia	
+6d708f081561	ok	2025-01-01	aggressione	Piazza Garibaldi		
+984f74e53e55	ok	2025-01-01	vandalismo	Via cavalier Carlo Azimonti		rifiuti
 409680a9da7d	ok	2025-01-03	vandalismo	Via delle Allodole		rifiuti
 f7dc2fc27e90	ok	2025-01-03	insicurezza	Via delle Allodole	vandalismo	rifiuti
 69a0de9e4aa9	ok	2025-01-06	vandalismo	Via Baraggioli		rifiuti
@@ -41,7 +53,7 @@ a85026777863	ok	2025-04-11	vandalismo	Via Cascina dei Poveri		nessuno
 82211f7d57ec	ok	2025-04-13	aggressione	Via Vercelli		
 bda338f55201	ok	2025-04-17	vandalismo	Piazza Santa Maria		nessuno
 2da4bb17394c	ok	2025-04-19	aggressione	Viale Giovanni Boccaccio		
-79ccd3df9535	ok	2025-04-22	aggressione	Via dei Mille		
+79ccd3df9535	ok	2025-04-22	aggressione	Via dei Mille		nessuno
 7195e9dd91b9	ok	2025-04-23	vandalismo	Via Piombina		rifiuti
 9f17a154d0f6	ok	2025-04-25	furto	Viale Rimembranze		nessuno
 f3e4af5226e8	ok	2025-04-25	vandalismo	Via dei Mille		nessuno
@@ -105,9 +117,9 @@ dbf1333a4faf	ok	2025-11-27	vandalismo	Busto Arsizio Nord	furto	nessuno
 71be24b77657	ok	2025-12-12	furto	Via Stefano Ferrario		nessuno
 85c9bbc6f258	ok	2025-12-12	furto	Via Favana		pubblico
 e68eae43d15e	ok	2025-12-12	vandalismo	Via Favana	furto	nessuno
-5de4f541cd09	ok	2025-12-15	aggressione	Via Roberto Culin		
+5de4f541cd09	ok	2025-12-15	aggressione	Via Roberto Culin		politica
 b94bfb70d9cd	ok	2025-12-15	vandalismo	Via Roberto Culin	aggressione	
-773688ca9200	ok	2025-12-16	aggressione	Viale della Repubblica		
+773688ca9200	ok	2025-12-16	aggressione	Viale della Repubblica		politica
 97ae035f6673	ok	2025-12-17	vandalismo	Viale della Repubblica		politica
 6937f40a88f2	ok	2025-12-24	vandalismo	Piazza San Giovanni		nessuno
 71a7ecc5b43c	ok	2025-12-24	furto	Piazza Santa Maria	vandalismo	nessuno
@@ -147,13 +159,13 @@ c49454654736	ok	2026-04-11	vandalismo	Via Bienate		rifiuti
 d05dd911ff02	ok	2026-04-20	vandalismo	Via Arnaldo da Brescia		rifiuti
 d3ea868d1c0c	ok	2026-04-20	vandalismo	Viale Sardegna		rifiuti
 760d312dc978	ok	2026-04-22	altro	Piazza Volontari della Libertà		
-f7079792f7ff	ok	2026-04-23	furto	Viale Duca d'Aosta		
+f7079792f7ff	ok	2026-04-23	furto	Viale Duca d'Aosta		negozio
 4e7d551594ac	ok	2026-05-06	allagamento	Via Torquato Tasso		
 7699b1cda711	ok	2026-05-06	allagamento	Viale Armando Diaz		
 a11b1c0a2a01	ok	2026-05-06	allagamento	Corso Venti Settembre		
 cd8c08ad2441	ok	2026-05-06	allagamento	Busto Arsizio Nord		
 e83ee84da239	ok	2026-05-11	aggressione	Piazza San Giovanni		
-e12865a5a900	ok	2026-05-19	furto	Via Don Giovanni Minzoni		
+e12865a5a900	ok	2026-05-19	furto	Via Don Giovanni Minzoni		negozio
 f87ef33855d8	ok	2026-05-21	vandalismo	Viale Sardegna		rifiuti
 b0b28cf80157	no	2026-05-23	vandalismo	Busto Arsizio FS		
 e5942da927aa	ok	2026-05-24	aggressione	Via G. Redaelli		
@@ -193,7 +205,7 @@ dc65394e1caf	ok	2026-07-27	vandalismo	Giardini del Museo del Tessile		rifiuti
 b7a15c846255	ok	2026-07-29	vandalismo	Via Monza		nessuno
 9acacab8f8b1	ok	2026-08-05	vandalismo	Piazza San Donato		rifiuti
 c117e980fede	ok	2026-08-05	furto	Via Felice Cavallotti		nessuno
-e47e6e535ef6	ok	2026-08-06	furto	Corso Sempione		
+e47e6e535ef6	ok	2026-08-06	furto	Corso Sempione		negozio
 931f83722855	ok	2026-08-10	furto	Piazza Volontari della Libertà		nessuno
 55c048c64ee4	ok	2026-08-14	vandalismo	Parco degli Alpini		nessuno
 14018e69c1c1	ok	2026-08-20	allagamento	Via Undici Settembre		
@@ -220,9 +232,9 @@ ec9c7fb77a76	ok	2026-09-30	vandalismo	Via delle Allodole		nessuno
 f723420ea199	ok	2026-10-03	vandalismo	Piazza Lucio Flauto		nessuno
 b80687f90498	ok	2026-10-13	furto	Via Bienate		pubblico
 ffac303c33ae	ok	2026-10-15	insicurezza	Parco Comerio	vandalismo	nessuno
-a973b4672593	ok	2026-10-17	furto	Largo Gaetano Giardino		
+a973b4672593	ok	2026-10-17	furto	Largo Gaetano Giardino		negozio
 ed94472a3b4b	ok	2026-10-17	spaccio	Via Quintino Sella		
-72784ba45e55	ok	2026-10-19	furto	Via Magenta		
+72784ba45e55	ok	2026-10-19	furto	Via Magenta		negozio
 f86198393e94	ok	2026-10-23	aggressione	Viale della Repubblica	molestia	
 fb46de654179	ok	2026-10-23	spaccio	Via Volturno		
 e8883b17582c	ok	2026-10-24	spaccio	Viale Duca d'Aosta		
@@ -241,10 +253,10 @@ edc36e330797	ok	2026-11-08	vandalismo	Via Veroncora	aggressione
 cef378bb19a9	ok	2026-11-10	aggressione	Piazza Garibaldi		
 d8324f2be223	ok	2026-11-11	vandalismo	Via Lonate Pozzolo		nessuno
 28eb49c6d2ae	ok	2026-11-12	spaccio	Via Quintino Sella		
-e11048b57c14	ok	2026-11-13	furto	Viale Duca d'Aosta		
-3c2bf3a0540f	ok	2026-11-18	furto	Viale della Repubblica		
+e11048b57c14	ok	2026-11-13	furto	Viale Duca d'Aosta		negozio
+3c2bf3a0540f	ok	2026-11-18	furto	Viale della Repubblica		negozio
 d26df6b5fd4c	ok	2026-11-18	furto	Via Magenta		casa
-f0151d6d5245	ok	2026-11-18	furto	Via Palestro		
+f0151d6d5245	ok	2026-11-18	furto	Via Palestro		negozio
 58d0f08b136e	ok	2026-11-19	furto	Viale Luigi Pirandello		casa
 5c1eb5002336	ok	2026-11-20	aggressione	Giardini del Museo del Tessile		
 f90e20e39777	ok	2026-11-20	vandalismo	Via Pontida		nessuno
