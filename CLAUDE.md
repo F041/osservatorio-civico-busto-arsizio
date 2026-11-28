@@ -26,6 +26,10 @@ Lingua del sito e dei commit: italiano.
   storico2024`, poi `python -I scripts/build_studi.py <export> <notizie.json pubblicato> revisione/notizie.tsv
   data/studi.json --aggiungi <tmp>/e2024.jsonl:2024-01-01:2024-11-27`, solo quando l'analisi del 2024 è finita
   (con dati a metà un mese sembrerebbe intero e non lo è). Il file `<tmp>` ha i link: mai nel repo.
+  Fatto il 28/11/2026 per Malpensa24, Prealpina e VareseNews (5246 articoli, 86 fatti da gennaio a novembre 2024);
+  ilBustese 2024 va aggiunto con un altro --aggiungi quando il suo recupero finisce (i mesi interi si ricalcolano).
+  I fatti aggiunti così non hanno segni, sottotipi, revisione e doppioni: `segni_da` in data/studi.json dice da quando
+  ci sono i segni, e la tendenza con un segno scelto lascia fuori i mesi prima.
 - Eventi sui grafici del tempo: `data/eventi.json` (gruppo `storia` = giunte, `interventi` = bandi, centrale operativa
   e altri; data vuota = non mostrato), disegnati da `js/eventi.js` sotto la mappa e nella tendenza. Date scelte
   dall'utente il 28/11/2026: centrale operativa 30/09/2024 (presentata il 5/5/2025), giunta Antonelli 2 dal 5/10/2021,

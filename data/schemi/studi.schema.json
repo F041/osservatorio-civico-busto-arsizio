@@ -4,11 +4,12 @@
   "title": "Fatti dalle notizie per gli studi statistici, conteggi",
   "description": "Struttura di data/studi.json, calcolato da scripts/build_studi.py a ogni pubblicazione del sito. Solo conteggi per mese: mai link, vie, giorni o id dei fatti.",
   "type": "object",
-  "required": ["generato", "nota", "copertura", "righe"],
+  "required": ["generato", "nota", "copertura", "segni_da", "righe"],
   "additionalProperties": false,
   "properties": {
     "generato": { "type": "string", "format": "date-time", "description": "Momento del calcolo, in UTC." },
     "nota": { "type": "string", "description": "Cosa contano le righe, in una frase." },
+    "segni_da": { "type": "string", "format": "date", "description": "Primo giorno da cui i fatti hanno segni e sottotipi. Prima (i fatti recuperati dall'archivio, per esempio il 2024) non ci sono: un fatto senza segni non vuol dire senza alcol o gelosia." },
     "copertura": {
       "type": "array",
       "description": "Periodi di cui ci sono tutti gli articoli analizzati, come coppie [primo giorno, ultimo giorno]. Un mese è intero se tutti i suoi giorni stanno in un periodo.",

@@ -78,6 +78,14 @@ Promise.all([caricaStudi(), caricaEventi()]).then(([dati, eventi]) => {
     const boxSegni = document.getElementById('segni');
     boxSegni.hidden = !segniVoci.length;
     const segni = caselle(boxSegni, segniVoci.map(([s, nome]) => [s, nome.toLowerCase()]), new Set(Object.keys(SEGNI)));
+    // Mese da cui i fatti hanno i segni: prima (il 2024 recuperato dall'archivio) non ci sono
+    // primo mese intero con i segni: se partono a metà mese, quello dopo
+    const inizioSegni = dati.segni_da ?? dati.copertura[0][0];
+    const segniDa = inizioSegni.endsWith('-01') ? inizioSegni.slice(0, 7)
+        : new Date(Date.UTC(+inizioSegni.slice(0, 4), +inizioSegni.slice(5, 7), 1)).toISOString().slice(0, 7);
+    if (segniVoci.length && segniDa > dati.copertura[0][0].slice(0, 7)) {
+        boxSegni.append(crea('p', 'studio-nota', `I segni ci sono da ${nomeMese(segniDa)}: con un segno scelto, i mesi prima restano fuori.`));
+    }
     document.getElementById('spiegazione-tipi').append(spiegazioneTipi(tipiVoci.map(([t]) => t)));
     const primo = dati.copertura[0][0];
     const ultimo = dati.copertura[dati.copertura.length - 1][1];
@@ -101,13 +109,16 @@ Promise.all([caricaStudi(), caricaEventi()]).then(([dati, eventi]) => {
             const conSegni = !segni.size || (r.segni ?? []).some(s => segni.has(s));
             if (tipi.has(r.tipo) && r.testate.some(t => testate.has(t)) && conSegni) conta.set(r.mese, (conta.get(r.mese) ?? 0) + r.fatti);
         }
+        // Con un segno scelto, i mesi senza segni (prima di segni_da) non contano: lì zero vorrebbe dire «non guardato»
+        const senzaSegni = m => segni.size > 0 && m.mese < segniDa;
         if (perMese()) {
-            return tuttiMesi.map(m => ({ chiave: m.mese, nome: nomeMese(m.mese), valore: conta.get(m.mese) ?? 0, intero: m.intero }));
+            return tuttiMesi.map(m => ({ chiave: m.mese, nome: nomeMese(m.mese), valore: senzaSegni(m) ? 0 : conta.get(m.mese) ?? 0,
+                intero: m.intero && !senzaSegni(m), senzaSegni: senzaSegni(m) }));
         }
         // Per anno: la media al mese dei soli mesi interi, così un anno a metà si confronta con uno intero
         const anni = [...new Set(tuttiMesi.map(m => m.mese.slice(0, 4)))];
         return anni.map(a => {
-            const interi = tuttiMesi.filter(m => m.intero && m.mese.startsWith(a));
+            const interi = tuttiMesi.filter(m => m.intero && !senzaSegni(m) && m.mese.startsWith(a));
             const somma = interi.reduce((s, m) => s + (conta.get(m.mese) ?? 0), 0);
             return { chiave: a, nome: interi.length < 12 ? `${a} (${interi.length} ${interi.length === 1 ? 'mese' : 'mesi'})` : a, mesi: interi.length,
                 valore: interi.length ? somma / interi.length : 0, intero: interi.length === 12 };
@@ -192,7 +203,8 @@ Promise.all([caricaStudi(), caricaEventi()]).then(([dati, eventi]) => {
             suggerimento.replaceChildren(crea('div', 'tt-title', p.nome),
                 crea('div', 'tt-row', mese ? `${integer.format(p.valore)} ${p.valore === 1 ? 'fatto' : 'fatti'}` : `${uno.format(p.valore)} fatti al mese, in media`));
             if (linea && p.intero) suggerimento.append(crea('div', 'tt-row', `Linea di tendenza: ${uno.format(linea.a + linea.b * i)}`));
-            if (!p.intero) suggerimento.append(crea('div', 'tt-row', mese ? 'Mese non intero: fuori dalla tendenza' : 'Anno non intero: fuori dalla tendenza'));
+            if (p.senzaSegni) suggerimento.append(crea('div', 'tt-row', 'Senza segni: fuori dal conto'));
+            else if (!p.intero) suggerimento.append(crea('div', 'tt-row', mese ? 'Mese non intero: fuori dalla tendenza' : 'Anno non intero: fuori dalla tendenza'));
             suggerimento.hidden = false;
             const sinistra = centro(i) + largo / 2 + 6;
             suggerimento.style.left = `${Math.max(0, sinistra + suggerimento.offsetWidth > W ? centro(i) - largo / 2 - 6 - suggerimento.offsetWidth : sinistra)}px`;
@@ -246,8 +258,8 @@ Promise.all([caricaStudi(), caricaEventi()]).then(([dati, eventi]) => {
         testa.replaceChildren(tr);
         corpo.replaceChildren(...serie.map(p => {
             const riga = crea('tr');
-            riga.append(crea('td', '', p.nome), crea('td', 'num', mese ? integer.format(p.valore) : uno.format(p.valore)),
-                crea('td', '', p.intero ? 'Sì' : `No, ${mese ? 'mese' : 'anno'} non intero`));
+            riga.append(crea('td', '', p.nome), crea('td', 'num', p.senzaSegni ? '–' : mese ? integer.format(p.valore) : uno.format(p.valore)),
+                crea('td', '', p.intero ? 'Sì' : p.senzaSegni ? 'No, senza segni' : `No, ${mese ? 'mese' : 'anno'} non intero`));
             return riga;
         }));
     }

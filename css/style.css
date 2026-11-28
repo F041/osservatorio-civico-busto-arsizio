@@ -772,6 +772,7 @@ td { color: #212529; }
 .studio-scelte legend { width: 100%; padding: 0; margin-bottom: 2px; font-weight: 600; }
 .studio-scelte label { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; cursor: pointer; }
 .studio-scelte input { width: 18px; height: 18px; margin: 0; }
+.studio-scelte .studio-nota { width: 100%; margin: 2px 0 0; font-size: .9em; color: #4a4945; }
 .studio-sintesi { font-weight: 600; font-size: 1.05em; margin: 16px 0 8px; }
 .studio-testate { max-width: 760px; }
 .bar-stack { display: flex; gap: 2px; height: 14px; }

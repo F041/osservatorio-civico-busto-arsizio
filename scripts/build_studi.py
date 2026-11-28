@@ -108,6 +108,9 @@ def main(argv):
         'nota': 'Fatti dalle notizie locali, contati una volta per mese, tipo, sottotipo, segni (alcol, gelosia) e insieme '
                 'di testate che li raccontano. Copertura: i giorni di cui ci sono tutti gli articoli analizzati.',
         'copertura': [[da.isoformat(), a.isoformat()] for da, a in copertura],
+        # Segni e sottotipi li dà Haiku solo ai fatti di Firestore: gli episodi aggiunti con --aggiungi non li hanno.
+        # Da qui in poi ci sono; i mesi tenuti dal file di prima li avevano già
+        'segni_da': min(prima.get('segni_da', primo.isoformat()), primo.isoformat()),
         'righe': righe_out,
     }
     with open(uscita, 'w', encoding='utf-8', newline='\n') as f:
