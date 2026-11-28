@@ -358,6 +358,13 @@ html { scroll-padding-bottom: max(90px, 5em); }
 .news-subfilter { margin: -4px 0 10px 64px; }
 .news-subfilter[hidden] { display: none; }
 @media (max-width: 480px) { .news-subfilter { margin-left: 0; flex-wrap: wrap; } }
+/* Solo i fatti con un segno (alcol, gelosia): caselle normali, sotto il filtro dei tipi */
+.news-signs-filter { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; margin: 0 0 10px; padding: 0; border: 0; min-width: 0; }
+.news-signs-filter[hidden] { display: none; }
+.news-signs-filter legend { float: left; margin-right: 8px; padding: 0; }
+.news-signs-filter label { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; cursor: pointer; }
+.news-signs-filter input { width: 18px; height: 18px; margin: 0; accent-color: #0d5bb8; }
+.news-types-help .news-types-signs dt { font-weight: 600; }
 /* Cosa vuol dire ogni tipo: chiusa, sotto i filtri */
 .news-types-help { margin: 0 0 12px; }
 .news-types-help summary { cursor: pointer; color: #0056b3; font-weight: 600; padding: 4px 0; width: fit-content; }
@@ -457,6 +464,7 @@ a.news-event-label { color: #0056b3; }
 .review-table li + li { margin-top: 4px; }
 .review-summary { min-width: 260px; max-width: 420px; line-height: 1.45; }
 .review-subtype { display: block; margin-top: 2px; font-size: .9em; color: #4a4945; }
+.review-signs { display: block; margin-top: 4px; font-size: .9em; color: #4a4945; }
 .review-missing { color: #5f5e5a; font-style: italic; }
 .review-wrong td { background: #fdecea; }
 .review-check { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; white-space: nowrap; }

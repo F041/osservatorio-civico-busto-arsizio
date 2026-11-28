@@ -12,8 +12,9 @@ Uso: python scripts/build_studi.py episodi.jsonl data/notizie.json revisione/not
 - data/studi.json si legge prima e si riscrive. I mesi coperti per intero dai dati di questo giro si ricalcolano; gli
   altri restano come erano, perché la finestra di Firestore va avanti e lascia indietro i mesi più vecchi.
 
-Ogni riga conta i fatti di un mese con lo stesso tipo, sottotipo e insieme di testate: così una pagina può contare i
-fatti una volta sola (andamento nel tempo) o una volta per testata (quale testata ne racconta di più).
+Ogni riga conta i fatti di un mese con lo stesso tipo, sottotipo, segni e insieme di testate: così una pagina può
+contare i fatti una volta sola (andamento nel tempo) o una volta per testata (quale testata ne racconta di più). I
+doppioni di revisione/doppioni.tsv si uniscono come in build_notizie.py.
 """
 import json
 import sys
@@ -22,7 +23,7 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-from build_notizie import FINESTRA_GIORNI, applica, costruisci, noti, revisione  # noqa: E402
+from build_notizie import FINESTRA_GIORNI, applica, costruisci, doppioni, noti, revisione, unisci_doppioni  # noqa: E402
 from conciliazione import carica_mappa  # noqa: E402
 
 
@@ -56,10 +57,10 @@ def mesi_interi(intervalli):
 
 
 def conta(fatti):
-    c = Counter((f['data'][:7], f['tipo'], f.get('sottotipo', ''), '+'.join(sorted({a['fonte'] for a in f['articoli']})))
-                for f in fatti)
-    return [{'mese': m, 'tipo': t, 'sottotipo': s or None, 'testate': ts.split('+'), 'fatti': n}
-            for (m, t, s, ts), n in sorted(c.items())]
+    c = Counter((f['data'][:7], f['tipo'], f.get('sottotipo', ''), '+'.join(f.get('segni', [])),
+                 '+'.join(sorted({a['fonte'] for a in f['articoli']}))) for f in fatti)
+    return [{'mese': m, 'tipo': t, 'sottotipo': s or None, 'segni': sg.split('+') if sg else [], 'testate': ts.split('+'),
+             'fatti': n} for (m, t, s, sg, ts), n in sorted(c.items())]
 
 
 def main(argv):
@@ -87,21 +88,25 @@ def main(argv):
 
     esiti = revisione(tsv)
     dati = costruisci(righe, carica_mappa(), adesso, noti(notizie, esiti), inizio=inizio)
-    fatti, _, _ = applica(dati['fatti'], esiti)
+    fatti, _ = unisci_doppioni(dati['fatti'], doppioni(Path(tsv).with_name('doppioni.tsv')))
+    fatti, _, _ = applica(fatti, esiti)
     nuove = conta(fatti)
 
     # Mesi: quelli coperti per intero adesso si rifanno; gli altri restano dal file di prima se là erano interi
     prima = json.load(open(uscita, encoding='utf-8')) if Path(uscita).exists() else {'copertura': [], 'righe': []}
+    # Le righe scritte prima dei segni non li hanno
+    prima['righe'] = [{'mese': r['mese'], 'tipo': r['tipo'], 'sottotipo': r['sottotipo'], 'segni': r.get('segni', []),
+                       'testate': r['testate'], 'fatti': r['fatti']} for r in prima['righe']]
     coperti_prima = [(date.fromisoformat(da), date.fromisoformat(a)) for da, a in prima['copertura']]
     interi_ora, interi_prima = mesi_interi(coperti), mesi_interi(coperti_prima)
     tenuti = {m for m in {r['mese'] for r in prima['righe']} if m in interi_prima and m not in interi_ora}
     righe_out = sorted([r for r in prima['righe'] if r['mese'] in tenuti] + [r for r in nuove if r['mese'] not in tenuti],
-                       key=lambda r: (r['mese'], r['tipo'], r['sottotipo'] or '', r['testate']))
+                       key=lambda r: (r['mese'], r['tipo'], r['sottotipo'] or '', r['segni'], r['testate']))
     copertura = unisci(coperti + coperti_prima)
     out = {
         'generato': adesso.strftime('%Y-%m-%dT%H:%M:%SZ'),
-        'nota': 'Fatti dalle notizie locali, contati una volta per mese, tipo, sottotipo e insieme di testate che li '
-                'raccontano. Copertura: i giorni di cui ci sono tutti gli articoli analizzati.',
+        'nota': 'Fatti dalle notizie locali, contati una volta per mese, tipo, sottotipo, segni (alcol, gelosia) e insieme '
+                'di testate che li raccontano. Copertura: i giorni di cui ci sono tutti gli articoli analizzati.',
         'copertura': [[da.isoformat(), a.isoformat()] for da, a in copertura],
         'righe': righe_out,
     }

@@ -1,7 +1,7 @@
 // La criminalità sta aumentando negli anni? (studio-tendenza.html): fatti dalle notizie per mese o per anno, con la
 // retta dei minimi quadrati sui soli periodi interi, R² e valore p. Dati: data/studi.json (scripts/build_studi.py);
 // linee degli eventi: data/eventi.json (js/eventi.js).
-import { caricaStudi, mesi, nomeMese, spiegazioneTipi, tendenza, TESTATE, TIPI } from './studi.js';
+import { caricaStudi, mesi, nomeMese, SEGNI, spiegazioneTipi, tendenza, TESTATE, TIPI } from './studi.js';
 import { caricaEventi, eventiGrafico } from './eventi.js';
 import { formatDate, integer } from './formato.js';
 
@@ -73,6 +73,11 @@ Promise.all([caricaStudi(), caricaEventi()]).then(([dati, eventi]) => {
     const tipiVoci = Object.entries(TIPI).filter(([t]) => presenti.has(t));
     const tipi = caselle(document.getElementById('tipi'), tipiVoci, TIPI_SPENTI);
     const testate = caselle(document.getElementById('testate'), Object.entries(TESTATE), TESTATE_SPENTE);
+    // Segni: spenti all'inizio; accesi, contano solo i fatti con almeno uno di quelli scelti
+    const segniVoci = Object.entries(SEGNI).filter(([s]) => dati.righe.some(r => (r.segni ?? []).includes(s)));
+    const boxSegni = document.getElementById('segni');
+    boxSegni.hidden = !segniVoci.length;
+    const segni = caselle(boxSegni, segniVoci.map(([s, nome]) => [s, nome.toLowerCase()]), new Set(Object.keys(SEGNI)));
     document.getElementById('spiegazione-tipi').append(spiegazioneTipi(tipiVoci.map(([t]) => t)));
     const primo = dati.copertura[0][0];
     const ultimo = dati.copertura[dati.copertura.length - 1][1];
@@ -93,7 +98,8 @@ Promise.all([caricaStudi(), caricaEventi()]).then(([dati, eventi]) => {
     function punti() {
         const conta = new Map();
         for (const r of dati.righe) {
-            if (tipi.has(r.tipo) && r.testate.some(t => testate.has(t))) conta.set(r.mese, (conta.get(r.mese) ?? 0) + r.fatti);
+            const conSegni = !segni.size || (r.segni ?? []).some(s => segni.has(s));
+            if (tipi.has(r.tipo) && r.testate.some(t => testate.has(t)) && conSegni) conta.set(r.mese, (conta.get(r.mese) ?? 0) + r.fatti);
         }
         if (perMese()) {
             return tuttiMesi.map(m => ({ chiave: m.mese, nome: nomeMese(m.mese), valore: conta.get(m.mese) ?? 0, intero: m.intero }));
@@ -246,7 +252,7 @@ Promise.all([caricaStudi(), caricaEventi()]).then(([dati, eventi]) => {
         }));
     }
 
-    for (const id of ['tipi', 'testate']) document.getElementById(id).addEventListener('cambia', disegna);
+    for (const id of ['tipi', 'testate', 'segni']) document.getElementById(id).addEventListener('cambia', disegna);
     for (const r of document.querySelectorAll('input[name="raggruppa"]')) r.addEventListener('change', disegna);
     let larghezza = 0;
     new ResizeObserver(() => {

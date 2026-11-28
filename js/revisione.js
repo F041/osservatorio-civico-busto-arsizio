@@ -6,7 +6,7 @@
 // browser finché non si inviano, anche a lotti: il pulsante apre una issue su GitHub già scritta, e
 // .github/workflows/revisione.yml aggiorna il file e ripubblica il sito.
 import { formatDate } from './formato.js';
-import { SENZA_SOTTOTIPO, SOTTOTIPI, TESTATE, TIPI, spiegazioneTipi } from './notizie.js';
+import { SEGNI, SENZA_SOTTOTIPO, SOTTOTIPI, TESTATE, TIPI, spiegazioneTipi } from './notizie.js';
 
 const REPO = 'https://github.com/F041/osservatorio-civico-busto-arsizio';
 // Una issue nuova si apre con un link: oltre gli 8.000 caratteri GitHub lo rifiuta. Un fatto giusto con il sottotipo
@@ -229,7 +229,12 @@ function disegna(posto) {
         if (SOTTOTIPI[f.tipo]) {
             cellaTipo.append(crea('span', 'review-subtype', nomeSottotipo(f.tipo, f.sottotipo ?? NESSUNO)));
         }
-        riassunto(cella(riga, 'Cosa è successo'), f);
+        const cellaTesto = cella(riga, 'Cosa è successo');
+        riassunto(cellaTesto, f);
+        // Segni (alcol, gelosia): solo da leggere, non si correggono
+        if (f.segni?.length) {
+            cellaTesto.append(crea('span', 'review-signs', `Segni: ${f.segni.map(s => SEGNI[s] ?? s).join(', ').toLowerCase()}`));
+        }
         cella(riga, 'Via o luogo', f.via);
         const lista = document.createElement('ul');
         for (const a of f.articoli) {

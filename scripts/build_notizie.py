@@ -29,11 +29,17 @@ FINESTRA_GIORNI = CONSERVAZIONE_GIORNI
 RIASSUNTI = ('prealpina.it/video/tg/',)
 # Sottotipi (decisione dell'utente del 28/11/2026): un campo in più accanto al tipo, non tipi nuovi, così l'id dei
 # fatti non cambia. casa: furti e tentati furti in case, appartamenti, box, cantine e parti comuni dei condomini;
-# rifiuti: abbandono di rifiuti, dentro vandalismo o degrado. `nessuno` dice che il fatto è stato guardato e non ne ha
-# negozio (decisione dell'utente del 28/11/2026): furti in negozi, supermercati, centri commerciali, bar e farmacie.
-# Un sottotipo nuovo: vedi CLAUDE.md, "Sottotipi", per i fatti già controllati con `nessuno`
-SOTTOTIPI = {'furto': ('casa', 'negozio'), 'vandalismo': ('rifiuti',)}
+# rifiuti: abbandono di rifiuti, dentro vandalismo o degrado. Lo stesso giorno: negozio (negozi, supermercati, centri
+# commerciali, bar e farmacie), pubblico (scuole, municipio, cimiteri, ospedali e altri edifici pubblici; non chiese e
+# stazioni) e politica (scritte, simboli o danni con un messaggio politico, sedi di partiti e sindacati). `nessuno` dice
+# che il fatto è stato guardato e non ne ha. Un sottotipo nuovo: vedi CLAUDE.md, "Sottotipi", per i fatti già
+# controllati con `nessuno`
+SOTTOTIPI = {'furto': ('casa', 'negozio', 'pubblico'), 'vandalismo': ('rifiuti', 'politica')}
 NESSUNO = 'nessuno'
+# Segni (decisione dell'utente del 28/11/2026): per tutti i fatti di qualsiasi tipo, uno o più o nessuno. alcol:
+# qualcuno coinvolto aveva bevuto o il fatto è nato dal bere; gelosia: il fatto è nato da gelosia o da una persona
+# contesa. Non servono la revisione a mano: sono un'informazione in più, non tolgono e non spostano fatti
+SEGNI = ('alcol', 'gelosia')
 
 
 def episodi_validi(righe, mappa, inizio, oggi):
@@ -135,12 +141,61 @@ def applica(fatti, esiti):
     return tenuti, tolti, corretti
 
 
+def doppioni(percorso):
+    """Coppie di fatti che raccontano la stessa cosa (revisione/doppioni.tsv, scripts/doppioni_notizie.py): colonne
+    tenuto, doppione, esito (`si` li unisce, `no` dice che sono fatti diversi) e tipo del fatto unito."""
+    if not percorso or not Path(percorso).exists():
+        return []
+    with open(percorso, encoding='utf-8', newline='') as f:
+        return list(csv.DictReader(f, delimiter='\t'))
+
+
+def unisci_doppioni(fatti, coppie):
+    """Unisce ogni doppione (esito `si`) nel fatto tenuto: articoli insieme, giorno il più vecchio, segni insieme,
+    tipo quello della coppia. L'id resta quello del tenuto, così vale la sua revisione. Va prima di applica()."""
+    dove = {}
+
+    def capo(i):
+        while i in dove:
+            i = dove[i]
+        return i
+
+    per_id = {f['id']: f for f in fatti}
+    uniti = 0
+    for c in coppie:
+        if (c.get('esito') or '').strip().lower() != 'si':
+            continue
+        tenuto, doppione = capo(c['tenuto'].strip()), capo(c['doppione'].strip())
+        if tenuto == doppione or tenuto not in per_id or doppione not in per_id:
+            continue
+        a, b = per_id[tenuto], per_id.pop(doppione)
+        dove[doppione] = tenuto
+        tipo = (c.get('tipo') or '').strip()
+        tipo = tipo if tipo in (a['tipo'], b['tipo']) else a['tipo']
+        sottotipo = (a if tipo == a['tipo'] else b).get('sottotipo') or (b if tipo == b['tipo'] else a).get('sottotipo')
+        articoli = {x['url']: x for x in b['articoli'] + a['articoli']}
+        segni = sorted(set(a.get('segni', [])) | set(b.get('segni', [])))
+        unito = {k: v for k, v in a.items() if k not in ('sottotipo', 'segni', 'riassunto')}
+        unito.update({
+            'data': min(a['data'], b['data']), 'tipo': tipo,
+            **({'sottotipo': sottotipo} if sottotipo in SOTTOTIPI.get(tipo, ()) else {}),
+            **({'segni': segni} if segni else {}),
+            **({'riassunto': a.get('riassunto') or b.get('riassunto')} if a.get('riassunto') or b.get('riassunto') else {}),
+            'articoli': sorted(articoli.values(), key=lambda x: (x['data'], x['fonte'], x['url']), reverse=True),
+        })
+        per_id[tenuto] = unito
+        uniti += 1
+    tenuti = sorted((per_id[f['id']] for f in fatti if f['id'] in per_id), key=lambda f: (f['data'], f['via'], f['id']))
+    return tenuti, uniti
+
+
 def costruisci(righe, mappa, adesso, noti=frozenset(), inizio=None):
     """`inizio`: primo giorno dei fatti; senza, quello della finestra della raccolta (build_studi.py va più indietro)."""
     oggi = adesso.date()
     inizio = inizio or oggi - timedelta(days=FINESTRA_GIORNI)
     riassunti = {r['url']: r.get('riassunti') or {} for r in righe}
     sottotipi = {r['url']: r.get('sottotipi') or {} for r in righe}
+    segni = {r['url']: r.get('segni') or {} for r in righe}
     fatti = []
     for gruppo in aggancia_seguiti(raggruppa(episodi_validi(righe, mappa, inizio, oggi), mappa)):
         # Il fatto va sulla via nominata da più articoli; a pari merito (due vie dello stesso incrocio) sulla più
@@ -154,13 +209,15 @@ def costruisci(righe, mappa, adesso, noti=frozenset(), inizio=None):
         chiave = chiave_riassunto(tipo, via_primo, giorno)
         riassunto = riassunti.get(primo, {}).get(chiave)
         sottotipo = sottotipi.get(primo, {}).get(chiave)
-        articoli = {e['articolo']: {'fonte': e['fonte'], 'data': e['data'], 'url': e['articolo']} for e in gruppo}
+        segni_fatto = [s for s in SEGNI if s in (segni.get(primo, {}).get(chiave) or ())]
+        articoli ={e['articolo']: {'fonte': e['fonte'], 'data': e['data'], 'url': e['articolo']} for e in gruppo}
         fatti.append({
             'id': i,
             'data': min(e['data'] for e in gruppo),
             'via': via,
             'tipo': tipo,
             **({'sottotipo': sottotipo} if sottotipo in SOTTOTIPI.get(tipo, ()) else {}),
+            **({'segni': segni_fatto} if segni_fatto else {}),
             **({'riassunto': riassunto} if riassunto else {}),
             'articoli': sorted(articoli.values(), key=lambda a: (a['data'], a['fonte'], a['url']), reverse=True),
         })
@@ -185,6 +242,11 @@ if __name__ == '__main__':
     esiti = revisione(sys.argv[3] if len(sys.argv) > 3 else None)
     dati = costruisci(righe, carica_mappa(), datetime.now(timezone.utc),
                       noti(sys.argv[4] if len(sys.argv) > 4 else None, esiti))
+    # I doppioni stanno accanto alla revisione, in revisione/doppioni.tsv
+    dati['fatti'], uniti = unisci_doppioni(dati['fatti'], doppioni(Path(sys.argv[3]).with_name('doppioni.tsv')
+                                                                   if len(sys.argv) > 3 and sys.argv[3] else None))
+    if uniti:
+        print(f'Doppioni: {uniti} fatti uniti a un altro')
     dati['fatti'], tolti, corretti = applica(dati['fatti'], esiti)
     if tolti or corretti:
         print(f'Revisione: {tolti} fatti tolti, {corretti} con il tipo o il sottotipo corretto')

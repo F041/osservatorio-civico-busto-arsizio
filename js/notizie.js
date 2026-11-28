@@ -28,13 +28,20 @@ export const TIPI = {
 // Sui pulsanti del filtro, per stare in una riga: la prima parte del nome intero, così si riconosce lo stesso tipo
 const TIPI_BREVI = { furto: 'Furto', aggressione: 'Aggressione', vandalismo: 'Vandalismo', insicurezza: 'Problemi ricorrenti' };
 // Sottotipi (decisione dell'utente del 28/11/2026): un filtro dentro il tipo, non tipi nuovi (scripts/build_notizie.py).
-// Nel furto in casa entrano anche box, cantine e parti comuni dei condomini
+// Nel furto in casa entrano anche box, cantine e parti comuni dei condomini. Lo stesso giorno: negozio, edificio
+// pubblico e politica
 export const SOTTOTIPI = {
-    furto: { casa: 'In casa o condominio', negozio: 'In un negozio o supermercato' },
-    vandalismo: { rifiuti: 'Abbandono di rifiuti' },
+    furto: { casa: 'In casa o condominio', negozio: 'In un negozio o supermercato', pubblico: 'In un edificio pubblico' },
+    vandalismo: { rifiuti: 'Abbandono di rifiuti', politica: 'Scritte o danni politici' },
 };
 // I fatti di quei tipi senza sottotipo, per la pagina di revisione
-export const SENZA_SOTTOTIPO = { furto: 'Né in casa né in negozio', vandalismo: 'Senza abbandono di rifiuti' };
+export const SENZA_SOTTOTIPO = { furto: 'Altri furti', vandalismo: 'Altri vandalismi' };
+// Segni (decisione dell'utente del 28/11/2026): su tutti i fatti, di qualsiasi tipo; un fatto può averne più d'uno
+export const SEGNI = { alcol: 'Alcol', gelosia: 'Gelosia' };
+export const SPIEGAZIONI_SEGNI = {
+    alcol: "Qualcuno coinvolto aveva bevuto, o il fatto è nato dal bere. Non conta se l'alcol è solo la merce rubata.",
+    gelosia: 'Il fatto è nato da gelosia o da una persona contesa.',
+};
 const TUTTI_DEL_TIPO = { furto: 'Tutti i furti', vandalismo: 'Tutti i vandalismi' };
 // Cosa vuol dire ogni tipo, in parole semplici (richiesta dell'utente del 28/11/2026: chiare anche a chi ha la quinta
 // elementare). Dicono la stessa cosa delle regole di valutazione/prompt_estrazione.md: se cambiano quelle, cambiano queste
@@ -56,8 +63,14 @@ export const SPIEGAZIONI_SOTTOTIPI = {
         casa: 'Nelle case e nei condomini: appartamenti, box, cantine, scale e cortili.',
         negozio: 'Nei posti aperti al pubblico: negozi, supermercati, centri commerciali, bar, ristoranti, farmacie, '
             + 'edicole e tabaccherie.',
+        pubblico: 'Negli edifici pubblici: scuole, asili, municipio, uffici pubblici, cimiteri, ospedali, biblioteche, '
+            + 'musei e impianti sportivi del Comune. Non le chiese e le stazioni.',
     },
-    vandalismo: { rifiuti: 'Rifiuti buttati per terra o lasciati dove non si può.' },
+    vandalismo: {
+        rifiuti: 'Rifiuti buttati per terra o lasciati dove non si può.',
+        politica: 'Scritte o simboli politici, insulti a politici, manifesti elettorali strappati, danni alle sedi di '
+            + 'partiti e sindacati.',
+    },
 };
 const FUORI_MAPPA = 'Non ci sono incidenti stradali, truffe, violenze in famiglia e fatti dentro le case, tranne i furti.';
 
@@ -78,7 +91,12 @@ export function spiegazioneTipi(tipi = Object.keys(TIPI)) {
             elenco.append(voce);
         }
     }
-    box.append(elenco, crea('p', 'news-types-out', FUORI_MAPPA));
+    const segni = crea('dl', 'news-types-signs');
+    for (const [segno, spiegazione] of Object.entries(SPIEGAZIONI_SEGNI)) {
+        segni.append(crea('dt', '', `Segno «${SEGNI[segno]}»`), crea('dd', '', spiegazione));
+    }
+    box.append(elenco, crea('p', 'news-types-out', 'I segni valgono per fatti di qualsiasi tipo:'), segni,
+        crea('p', 'news-types-out', FUORI_MAPPA));
     return box;
 }
 
@@ -157,8 +175,10 @@ function crea(tag, classe, testo) {
 // Gli allagamenti non sono reati: "Tutti" li lascia fuori, si vedono solo scegliendo il loro tipo (decisione
 // dell'utente del 26/11/2026)
 const A_PARTE = new Set(['allagamento']);
-const diTipo = (fatti, tipo, sottotipo) => fatti.filter(f => (tipo
-    ? f.tipo === tipo && (!sottotipo || f.sottotipo === sottotipo) : !A_PARTE.has(f.tipo)));
+// `conSegni`: insieme dei segni scelti; vuoto, tutti i fatti; altrimenti quelli con almeno uno dei segni
+const diTipo = (fatti, tipo, sottotipo, conSegni = new Set()) => fatti.filter(f => (tipo
+    ? f.tipo === tipo && (!sottotipo || f.sottotipo === sottotipo) : !A_PARTE.has(f.tipo))
+    && (!conSegni.size || (f.segni ?? []).some(s => conSegni.has(s))));
 
 // Vie e luoghi con almeno `soglia` fatti tra i giorni `da` e `a` compresi
 function vieNelPeriodo(fatti, da, a, soglia) {
@@ -173,7 +193,11 @@ function vieNelPeriodo(fatti, da, a, soglia) {
     for (const [n, lista] of perVia) {
         if (lista.length < soglia) continue;
         const conteggi = {};
-        for (const f of lista) conteggi[f.tipo] = (conteggi[f.tipo] ?? 0) + 1;
+        const perSegno = {};
+        for (const f of lista) {
+            conteggi[f.tipo] = (conteggi[f.tipo] ?? 0) + 1;
+            for (const s of f.segni ?? []) perSegno[s] = (perSegno[s] ?? 0) + 1;
+        }
         const articoli = new Map(lista.flatMap(f => f.articoli).map(x => [x.url, x]));
         const giorni = lista.map(f => f.data).sort();
         vie.push({
@@ -183,6 +207,7 @@ function vieNelPeriodo(fatti, da, a, soglia) {
             a: giorni[giorni.length - 1],
             // Tutti i tipi, anche con un fatto solo: i singoli fatti sono già nel file (decisione dell'utente del 26/11/2026)
             tipi: Object.entries(conteggi).sort((x, y) => y[1] - x[1]),
+            segni: Object.keys(SEGNI).filter(s => perSegno[s]).map(s => [s, perSegno[s]]),
             articoli: [...articoli.values()].sort((x, y) => (y.data + y.fonte).localeCompare(x.data + x.fonte)),
         });
     }
@@ -451,11 +476,29 @@ export function creaVistaNotizie(dati, mappa, leggiMappa, mapDiv) {
     sottoFiltro.setAttribute('role', 'radiogroup');
     sottoFiltro.setAttribute('aria-label', 'Quali');
     sottoFiltro.hidden = true;
+    // Sotto ancora, per tutti i tipi: solo i fatti con un segno (alcol, gelosia). Compare solo se qualche fatto ne ha
+    const segniScelti = new Set();
+    const segniPresenti = Object.keys(SEGNI).filter(s => dati.fatti.some(f => (f.segni ?? []).includes(s)));
+    const filtroSegni = crea('fieldset', 'news-signs-filter');
+    filtroSegni.hidden = !segniPresenti.length;
+    filtroSegni.append(crea('legend', 'map-source-label', 'Solo i fatti con'));
+    for (const s of segniPresenti) {
+        const label = crea('label');
+        const input = crea('input');
+        input.type = 'checkbox';
+        input.value = s;
+        input.addEventListener('change', () => {
+            if (input.checked) segniScelti.add(s); else segniScelti.delete(s);
+            aggiorna();
+        });
+        label.append(input, crea('span', '', SEGNI[s].toLowerCase()));
+        filtroSegni.append(label);
+    }
     const bloccoFiltro = crea('div', 'news-filter-block');
-    bloccoFiltro.append(filtro, sottoFiltro, spiegazioneTipi(tipiPresenti.map(([id]) => id)));
+    bloccoFiltro.append(filtro, sottoFiltro, filtroSegni, spiegazioneTipi(tipiPresenti.map(([id]) => id)));
     let tipoScelto = '';
     let sottotipoScelto = '';
-    const fattiScelti = () => diTipo(dati.fatti, tipoScelto, sottotipoScelto);
+    const fattiScelti = () => diTipo(dati.fatti, tipoScelto, sottotipoScelto, segniScelti);
     function aggiorna() {
         nav.serie(fattiScelti());
         disegna(...nav.periodo());
@@ -517,6 +560,10 @@ export function creaVistaNotizie(dati, mappa, leggiMappa, mapDiv) {
                 return riga;
             }));
             parti.push(tipi);
+        }
+        if (voce.segni.length) {
+            parti.push(crea('p', '', voce.segni.map(([s, n]) =>
+                `${n === 1 ? 'Un fatto' : `${integer.format(n)} fatti`} con ${SEGNI[s].toLowerCase()}`).join(', ') + '.'));
         }
         if (segni.get(voce.n)?.bordo) parti.push(crea('p', 'safety-muted', 'Le notizie spesso non dicono il punto esatto: coloriamo tutta la via.'));
         const link = crea('ul', 'news-links');
@@ -591,7 +638,10 @@ export function creaVistaNotizie(dati, mappa, leggiMappa, mapDiv) {
         const nelPeriodo = fatti.filter(f => giorno(f.data) >= da && giorno(f.data) <= a);
         const quanteVie = new Set(nelPeriodo.map(f => f.via)).size;
         const sotto = sottotipoScelto ? `: ${SOTTOTIPI[tipoScelto][sottotipoScelto].toLowerCase()}` : '';
-        const tipo = tipoScelto ? ` (${TIPI[tipoScelto].toLowerCase()}${sotto})` : '';
+        const conSegni = segniScelti.size
+            ? `con ${[...segniScelti].map(s => SEGNI[s].toLowerCase()).join(' o ')}` : '';
+        const tipo = tipoScelto || conSegni
+            ? ` (${[tipoScelto ? `${TIPI[tipoScelto].toLowerCase()}${sotto}` : '', conSegni].filter(Boolean).join(', ')})` : '';
         const esclusi = !tipoScelto && dati.fatti.some(f => A_PARTE.has(f.tipo) && giorno(f.data) >= da && giorno(f.data) <= a)
             ? ', senza contare gli allagamenti' : '';
         nav.riassunto.textContent = `Dal ${formatDate(iso(da))} al ${formatDate(iso(a))}: ${quantiFatti(nelPeriodo.length)}` +

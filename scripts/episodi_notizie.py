@@ -25,10 +25,11 @@ COLLEZIONE = 'notizie_episodi'
 COPERTURA = '_copertura'
 CAMPI = ('fonte', 'url', 'pubblicato', 'episodi')
 # Riassunti e sottotipi dei fatti, scritti a parte da scripts/riassunti_notizie.py: {"tipo|via|giorno": testo} e
-# {"tipo|via|giorno": "casa" | "rifiuti" | "nessuno"}
+# {"tipo|via|giorno": "casa" | "rifiuti" | ... | "nessuno"}; segni: {"tipo|via|giorno": ["alcol", "gelosia"]}, anche vuoto
 RIASSUNTI = 'riassunti'
 SOTTOTIPI = 'sottotipi'
-AGGIUNTI = (RIASSUNTI, SOTTOTIPI)
+SEGNI = 'segni'
+AGGIUNTI = (RIASSUNTI, SOTTOTIPI, SEGNI)
 
 
 def client():

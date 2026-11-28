@@ -122,8 +122,11 @@ Decisioni prese con l'utente a novembre 2026:
   Adesso c'è solo la vista Notizie. I conteggi delle due fonti non si sommano mai.
 - Sottotipi (decisione dell'utente del 28/11/2026): un campo `sottotipo` accanto al tipo, mai tipi nuovi (cambierebbero
   gli id dei fatti). `furto` → `casa` (case, appartamenti, box, cantine e parti comuni dei condomini) e `negozio` (negozi,
-  supermercati, centri commerciali, bar, ristoranti, farmacie, edicole, tabaccherie; aggiunto il 28/11/2026); `vandalismo` →
-  `rifiuti` (abbandono di rifiuti). Sulla mappa sono un secondo filtro che compare scegliendo Furto o Vandalismo.
+  supermercati, centri commerciali, bar, ristoranti, farmacie, edicole, tabaccherie; aggiunto il 28/11/2026) e `pubblico`
+  (scuole, asili, municipio, uffici pubblici, cimiteri, ospedali, biblioteche, musei, impianti sportivi del Comune; non
+  chiese e stazioni; aggiunto il 28/11/2026); `vandalismo` → `rifiuti` (abbandono di rifiuti) e `politica` (scritte o
+  simboli politici, insulti a politici, manifesti strappati, sedi di partiti e sindacati; aggiunto il 28/11/2026). Sulla
+  mappa sono un secondo filtro che compare scegliendo Furto o Vandalismo.
   Elenchi in `build_notizie.SOTTOTIPI` e `js/notizie.js` (SOTTOTIPI), da tenere uguali.
   «Cosa vuol dire ogni tipo?» (`SPIEGAZIONI` in `js/notizie.js`, sotto il filtro della mappa, nella revisione e negli
   studi): parole semplici, per chi ha la quinta elementare (richiesta dell'utente). Devono dire la stessa cosa delle
@@ -131,7 +134,21 @@ Decisioni prese con l'utente a novembre 2026:
   Un sottotipo nuovo per un tipo: togliere da Firestore (`sottotipi`) e dalla memoria di riassunti_notizie.py solo le
   risposte `nessuno` di quel tipo, rifarle con Haiku, poi nel tsv svuotare `sottotipo_giusto = nessuno` solo dove Haiku
   ora dà il sottotipo nuovo: tornano da controllare solo quelli. Fatto così per `negozio` (54 domande, 25 negozi, 8
-  righe del tsv riaperte).
+  righe del tsv riaperte) e per `pubblico` e `politica` (73 domande; le 8 righe del tsv con il sottotipo nuovo, tutte giuste
+  a una lettura del riassunto, scritte direttamente in `sottotipo_giusto` invece di riaprirle).
+- Segni (decisione dell'utente del 28/11/2026): `alcol` (qualcuno coinvolto aveva bevuto o il fatto è nato dal bere; non
+  quando l'alcol è la merce rubata) e `gelosia` (il fatto è nato da gelosia o da una persona contesa), su tutti i fatti
+  di qualsiasi tipo, anche più d'uno. Li dà Haiku in riassunti_notizie.py (campo `segni` di Firestore, una lista per
+  chiave, anche vuota); sono un'informazione in più e non passano dalla revisione a mano (richiesta dell'utente).
+  Sulla mappa: caselle «Solo i fatti con» sotto il filtro dei tipi e una riga nel dettaglio della via; negli studi
+  le righe di data/studi.json hanno `segni`. Elenchi in `build_notizie.SEGNI` e `js/notizie.js` (SEGNI), da tenere uguali.
+- Doppioni: lo stesso fatto raccontato in giorni diversi, con la via scritta in due modi o letto come due tipi da uno
+  stesso articolo sfugge alla conciliazione. `scripts/doppioni_notizie.py` (sul PC, con il data/notizie.json costruito
+  in locale) cerca le coppie a non più di 21 giorni con la stessa via o quasi, un articolo in comune (solo se i tipi
+  sono diversi) o riassunti simili, e Haiku decide. Le risposte vanno in `revisione/doppioni.tsv` (tenuto, doppione,
+  esito si/no, tipo), anche le `no`, così una coppia non si richiede; build_notizie.py e build_studi.py uniscono le
+  `si` prima della revisione (`unisci_doppioni`): resta l'id del fatto già controllato a mano o del più vecchio. Per
+  disfare un'unione basta cambiare l'esito in `no`.
 - Quartieri: `scripts/build_quartieri.py` scrive `data/quartieri.json` da OpenStreetMap, che ha solo i punti (i confini
   mancano, verificato il 25/11/2026). La mappa mostra i nomi, mai confini stimati. Icone dei tipi: Lucide (ISC), nel filtro, nelle tabelle e
   sulla mappa (una per tipo, affiancate sulla stessa via; quelle che si accavallano si nascondono, prima le vie con più fatti).

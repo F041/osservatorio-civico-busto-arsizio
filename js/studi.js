@@ -1,6 +1,6 @@
 // Pezzi in comune delle pagine di studio: i conteggi di data/studi.json (scripts/build_studi.py), i mesi coperti per
 // intero e la retta di tendenza con R² e valore p.
-export { TESTATE, TIPI, spiegazioneTipi } from './notizie.js';
+export { SEGNI, TESTATE, TIPI, spiegazioneTipi } from './notizie.js';
 
 export function caricaStudi() {
     return fetch('data/studi.json').then(r => {
