@@ -2,6 +2,7 @@
 import { CATEGORIE, FASCE, FATTORI, DENUNCIA } from './sicurezza-config.js';
 import { caricaMappa, creaMappa, confiniCella, descriviCella, altreRighe, menoMovimento } from './mappa.js';
 import { creaVistaNotizie } from './notizie.js';
+import { caricaEventi } from './eventi.js';
 import { integer, formatDate } from './formato.js';
 
 // Decisione dell'utente del 28/11/2026: il modulo Segnala è fermo per lavori, quindi la panoramica mostra solo le
@@ -354,9 +355,12 @@ Promise.all([
     fetch('data/notizie.json').then(response => (response.ok ? response.json() : null))
         .then(n => (n && Array.isArray(n.fatti) && [n.da, n.a, n.generato].every(v => typeof v === 'string') ? n : null))
         .catch(() => null),
+    // Facoltativo anche questo: senza, il grafico sotto la mappa non ha le linee degli eventi
+    caricaEventi(),
 ])
-    .then(([data, mappa, notizie]) => {
+    .then(([data, mappa, notizie, eventi]) => {
         overview.replaceChildren();
+        if (notizie) notizie.eventi = eventi;
         if (!SEGNALAZIONI_ATTIVE) {
             if (!notizie) throw new Error('dati delle notizie non disponibili');
             const titoloNotizie = periodo => `Notizie dal ${formatDate(periodo.da)} al ${formatDate(periodo.a)}`;

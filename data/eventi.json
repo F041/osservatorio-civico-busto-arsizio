@@ -1,0 +1,30 @@
+{
+  "nota": "Linee verticali sui grafici del tempo (js/eventi.js). gruppo: storia (giunte) o interventi (bandi, centrale operativa e altri). data vuota = non ancora mostrato. link: pagina del sito da aprire. fonte: da dove viene la data, non mostrata.",
+  "eventi": [
+    {
+      "data": "2021-10-05",
+      "testo": "Giunta Antonelli 2",
+      "gruppo": "storia",
+      "fonte": "https://www.comune.bustoarsizio.va.it/it/documenti_pubblici/risultati-elezioni-comunali-2021"
+    },
+    {
+      "data": null,
+      "testo": "Nuova giunta (elezioni del 2027)",
+      "gruppo": "storia",
+      "fonte": "Da mettere il giorno della proclamazione del sindaco eletto"
+    },
+    {
+      "data": "2024-09-30",
+      "testo": "Centrale operativa polizia locale",
+      "gruppo": "interventi",
+      "link": "studio-telecamere.html",
+      "fonte": "Data scelta dall'utente il 28/11/2026; la centrale è stata presentata il 5/5/2025 (VareseNews)"
+    },
+    {
+      "data": "2026-09-20",
+      "testo": "Scade il bando per agenti di polizia locale",
+      "gruppo": "interventi",
+      "fonte": "Comune di Busto Arsizio, «Lavora con noi: pubblicati otto nuovi bandi» (LegnanoNews, 9/9/2026)"
+    }
+  ]
+}

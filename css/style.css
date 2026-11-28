@@ -357,7 +357,16 @@ html { scroll-padding-bottom: max(90px, 5em); }
 /* Secondo filtro, dentro furti e vandalismi: allineato ai pulsanti del primo */
 .news-subfilter { margin: -4px 0 10px 64px; }
 .news-subfilter[hidden] { display: none; }
-@media (max-width: 480px) { .news-subfilter { margin-left: 0; } }
+@media (max-width: 480px) { .news-subfilter { margin-left: 0; flex-wrap: wrap; } }
+/* Cosa vuol dire ogni tipo: chiusa, sotto i filtri */
+.news-types-help { margin: 0 0 12px; }
+.news-types-help summary { cursor: pointer; color: #0056b3; font-weight: 600; padding: 4px 0; width: fit-content; }
+.news-types-help summary:focus-visible { outline: 2px solid #0d5bb8; outline-offset: 2px; }
+.news-types-help dl { margin: 8px 0 0; max-width: 68ch; }
+.news-types-help dt { font-weight: 600; margin-top: 10px; }
+.news-types-help dd { margin: 2px 0 0 24px; line-height: 1.45; }
+.news-types-help .news-types-sub { margin-left: 40px; }
+.news-types-out { margin: 12px 0 0; color: #4a4945; max-width: 68ch; }
 /* Icone dei tipi sulla mappa: affiancate quando la stessa via ha più tipi */
 .news-pins-icon { background: none; border: none; }
 .news-pins { display: flex; gap: 2px; transform: translate(-50%, -50%); cursor: pointer; }
@@ -413,6 +422,21 @@ html { scroll-padding-bottom: max(90px, 5em); }
 .news-handle:focus-visible { outline: none; }
 .news-handle:focus-visible::after { border-color: #0d5bb8; box-shadow: 0 0 0 2px #0d5bb8; }
 .news-nav-caption { margin: 4px 0 0; }
+/* Eventi sul grafico del tempo (js/eventi.js): Storia continua, Interventi tratteggiata, in grigio scuro come il testo */
+.news-event-line { stroke: #4a4945; stroke-width: 1.5; }
+.news-event-interventi { stroke-dasharray: 4 3; }
+.news-events-strip { position: relative; font-size: 12px; line-height: 16px; }
+.news-event-label { position: absolute; white-space: nowrap; padding: 0 4px; color: #4a4945; }
+a.news-event-label { color: #0056b3; }
+.news-event-label-end { transform: translateX(-100%); }
+.news-events-filter { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; margin: 10px 0 0; padding: 0; border: 0; }
+.news-events-filter legend { float: left; margin-right: 4px; padding: 0; font-weight: 600; }
+.news-events-filter label { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; cursor: pointer; }
+.news-events-filter input { width: 18px; height: 18px; margin: 0; }
+.news-events { list-style: none; margin: 4px 0 0; padding: 0; }
+.news-events li { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; padding: 2px 0; }
+.news-events li[hidden] { display: none; }
+.news-event-date { font-variant-numeric: tabular-nums; color: #4a4945; }
 .overview-map { height: 440px; margin-bottom: 10px; border: 1px solid #e3e3e3; border-radius: 4px; }
 .zone-table { max-width: 760px; margin-top: 8px; }
 .zone-table th { width: 50%; }

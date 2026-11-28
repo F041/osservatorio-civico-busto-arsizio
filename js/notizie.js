@@ -4,6 +4,7 @@
 // due maniglie per scegliere il periodo. Conteggi, soglia e tipi si calcolano qui, sul periodo scelto.
 import { punti, altreRighe, menoMovimento } from './mappa.js';
 import { integer, formatDate } from './formato.js';
+import { eventiGrafico } from './eventi.js';
 
 const L = window.L;
 const nomeMese = new Intl.DateTimeFormat('it-IT', { month: 'short', timeZone: 'UTC' });
@@ -35,6 +36,51 @@ export const SOTTOTIPI = {
 // I fatti di quei tipi senza sottotipo, per la pagina di revisione
 export const SENZA_SOTTOTIPO = { furto: 'Né in casa né in negozio', vandalismo: 'Senza abbandono di rifiuti' };
 const TUTTI_DEL_TIPO = { furto: 'Tutti i furti', vandalismo: 'Tutti i vandalismi' };
+// Cosa vuol dire ogni tipo, in parole semplici (richiesta dell'utente del 28/11/2026: chiare anche a chi ha la quinta
+// elementare). Dicono la stessa cosa delle regole di valutazione/prompt_estrazione.md: se cambiano quelle, cambiano queste
+export const SPIEGAZIONI = {
+    furto: 'Qualcuno ruba o prova a rubare: in casa, in un negozio, in auto o per strada. Anche borseggi, scippi e rapine.',
+    aggressione: "Qualcuno picchia, ferisce o minaccia un'altra persona. Anche le risse.",
+    molestia: 'Qualcuno dà fastidio a una persona: le dice frasi pesanti, la segue, la tocca senza permesso o si mostra nudo. '
+        + 'Non vuol dire rumore o cattivi odori: quelli stanno in «Problemi ricorrenti».',
+    vandalismo: 'Qualcuno rompe o rovina cose di tutti o di altri, dà fuoco a posti abbandonati, butta rifiuti dove non si '
+        + 'può o lascia cibo avvelenato per gli animali. Anche i posti lasciati andare in rovina.',
+    spaccio: 'Qualcuno vende droga o ne tiene per venderla. Anche quando la vende sempre nello stesso posto.',
+    insicurezza: 'Chi abita o lavora in una via racconta problemi che tornano spesso: risse, rumore di notte, sporcizia. '
+        + "Non c'è un fatto con un giorno preciso.",
+    allagamento: "Strade, piazze o sottopassi pieni d'acqua dopo la pioggia, con pericolo o disagi. Non conta in «Tutti».",
+    altro: 'Un fatto che rende pericoloso un posto e non sta negli altri tipi.',
+};
+export const SPIEGAZIONI_SOTTOTIPI = {
+    furto: {
+        casa: 'Nelle case e nei condomini: appartamenti, box, cantine, scale e cortili.',
+        negozio: 'Nei posti aperti al pubblico: negozi, supermercati, centri commerciali, bar, ristoranti, farmacie, '
+            + 'edicole e tabaccherie.',
+    },
+    vandalismo: { rifiuti: 'Rifiuti buttati per terra o lasciati dove non si può.' },
+};
+const FUORI_MAPPA = 'Non ci sono incidenti stradali, truffe, violenze in famiglia e fatti dentro le case, tranne i furti.';
+
+// «Cosa vuol dire ogni tipo?»: una voce da aprire con la spiegazione di ogni tipo e sottotipo, con le icone della mappa.
+// Serve sotto il filtro della mappa e nelle pagine di studio
+export function spiegazioneTipi(tipi = Object.keys(TIPI)) {
+    const box = crea('details', 'news-types-help');
+    box.append(crea('summary', '', 'Cosa vuol dire ogni tipo?'));
+    const elenco = crea('dl');
+    for (const tipo of tipi) {
+        const termine = crea('dt');
+        termine.append(conIcona(tipo, TIPI[tipo]));
+        const testo = crea('dd', '', SPIEGAZIONI[tipo]);
+        elenco.append(termine, testo);
+        for (const [sotto, spiegazione] of Object.entries(SPIEGAZIONI_SOTTOTIPI[tipo] ?? {})) {
+            const voce = crea('dd', 'news-types-sub');
+            voce.append(crea('strong', '', `${SOTTOTIPI[tipo][sotto]}: `), spiegazione);
+            elenco.append(voce);
+        }
+    }
+    box.append(elenco, crea('p', 'news-types-out', FUORI_MAPPA));
+    return box;
+}
 
 // Icone dei tipi da Lucide (https://lucide.dev), licenza ISC:
 // Copyright (c) for portions of Lucide are held by Cole Bemis 2013-2022 as part of Feather (MIT). All other copyright
@@ -199,7 +245,9 @@ function navigatore(dati, cambia) {
     nav.prepend(fondo, scelta);
     const didascalia = crea('p', 'safety-muted news-nav-caption',
         'Fatti per settimana in tutta Busto. Trascina le maniglie o la parte evidenziata per cambiare periodo.');
-    blocco.append(testa, riassunto, nav, didascalia);
+    // Linee degli eventi (data/eventi.json, letto da js/sicurezza.js): etichette sopra, interruttori ed elenco sotto
+    const eventi = eventiGrafico(dati.eventi ?? [], d0, d1, () => disegnaFondo());
+    blocco.append(testa, riassunto, eventi.striscia, nav, didascalia, eventi.blocco);
 
     const larghezza = () => nav.clientWidth;
     const x = g => ((g - d0) / durata) * larghezza();
@@ -228,7 +276,8 @@ function navigatore(dati, cambia) {
             mesi += `<text x="${(+xm + 4).toFixed(1)}" y="${H - 5}" class="news-nav-month">${testo}</text>`;
         }
         fondo.innerHTML = `${mesi}<path d="${linea} L${W},${H} L0,${H} Z" class="news-nav-area"/>` +
-            `<path d="${linea}" class="news-nav-line"/>`;
+            `<path d="${linea}" class="news-nav-line"/>${eventi.linee(x, H)}`;
+        eventi.etichette(x, W);
     }
 
     function posiziona() {
@@ -403,7 +452,7 @@ export function creaVistaNotizie(dati, mappa, leggiMappa, mapDiv) {
     sottoFiltro.setAttribute('aria-label', 'Quali');
     sottoFiltro.hidden = true;
     const bloccoFiltro = crea('div', 'news-filter-block');
-    bloccoFiltro.append(filtro, sottoFiltro);
+    bloccoFiltro.append(filtro, sottoFiltro, spiegazioneTipi(tipiPresenti.map(([id]) => id)));
     let tipoScelto = '';
     let sottotipoScelto = '';
     const fattiScelti = () => diTipo(dati.fatti, tipoScelto, sottotipoScelto);

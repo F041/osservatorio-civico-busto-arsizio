@@ -6,7 +6,7 @@
 // browser finché non si inviano, anche a lotti: il pulsante apre una issue su GitHub già scritta, e
 // .github/workflows/revisione.yml aggiorna il file e ripubblica il sito.
 import { formatDate } from './formato.js';
-import { SENZA_SOTTOTIPO, SOTTOTIPI, TESTATE, TIPI } from './notizie.js';
+import { SENZA_SOTTOTIPO, SOTTOTIPI, TESTATE, TIPI, spiegazioneTipi } from './notizie.js';
 
 const REPO = 'https://github.com/F041/osservatorio-civico-busto-arsizio';
 // Una issue nuova si apre con un link: oltre gli 8.000 caratteri GitHub lo rifiuta. Un fatto giusto con il sottotipo
@@ -20,6 +20,7 @@ const NESSUNO = 'nessuno';
 const SENZA_SOTTOTIPI = 'revisione-senza-sottotipi';
 
 const tabella = document.getElementById('fatti');
+document.getElementById('spiegazione-tipi')?.append(spiegazioneTipi());
 const stato = document.getElementById('stato');
 const barra = document.getElementById('barra');
 const conteggio = document.getElementById('conteggio');
