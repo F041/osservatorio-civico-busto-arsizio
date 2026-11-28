@@ -103,9 +103,14 @@ Decisioni prese con l'utente a novembre 2026:
   con i quadrati, Notizie (`js/notizie.js`, `?vista=notizie`) con vie evidenziate e un punto per parchi e stazioni.
   Adesso c'è solo la vista Notizie. I conteggi delle due fonti non si sommano mai.
 - Sottotipi (decisione dell'utente del 28/11/2026): un campo `sottotipo` accanto al tipo, mai tipi nuovi (cambierebbero
-  gli id dei fatti). `furto` → `casa` (case, appartamenti, box, cantine e parti comuni dei condomini); `vandalismo` →
+  gli id dei fatti). `furto` → `casa` (case, appartamenti, box, cantine e parti comuni dei condomini) e `negozio` (negozi,
+  supermercati, centri commerciali, bar, ristoranti, farmacie, edicole, tabaccherie; aggiunto il 28/11/2026); `vandalismo` →
   `rifiuti` (abbandono di rifiuti). Sulla mappa sono un secondo filtro che compare scegliendo Furto o Vandalismo.
   Elenchi in `build_notizie.SOTTOTIPI` e `js/notizie.js` (SOTTOTIPI), da tenere uguali.
+  Un sottotipo nuovo per un tipo: togliere da Firestore (`sottotipi`) e dalla memoria di riassunti_notizie.py solo le
+  risposte `nessuno` di quel tipo, rifarle con Haiku, poi nel tsv svuotare `sottotipo_giusto = nessuno` solo dove Haiku
+  ora dà il sottotipo nuovo: tornano da controllare solo quelli. Fatto così per `negozio` (54 domande, 25 negozi, 8
+  righe del tsv riaperte).
 - Quartieri: `scripts/build_quartieri.py` scrive `data/quartieri.json` da OpenStreetMap, che ha solo i punti (i confini
   mancano, verificato il 25/11/2026). La mappa mostra i nomi, mai confini stimati. Icone dei tipi: Lucide (ISC), nel filtro, nelle tabelle e
   sulla mappa (una per tipo, affiancate sulla stessa via; quelle che si accavallano si nascondono, prima le vie con più fatti).

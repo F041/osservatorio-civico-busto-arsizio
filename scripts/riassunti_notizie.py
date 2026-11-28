@@ -55,8 +55,10 @@ parole."""
 REGOLE_SOTTOTIPO = {
     'furto': """Sottotipo del furto: "casa" se il furto o il tentato furto è avvenuto in un'abitazione o nelle sue \
 pertinenze: appartamento, casa, villa, box o garage, cantina, solaio, parti comuni di un condominio (androne, cortile, \
-scale, garage condominiale). "nessuno" in tutti gli altri casi: negozi, bar, aziende, uffici, scuole, chiese, cimiteri, \
-cantieri, auto o moto in strada, furti alle persone (borseggi, scippi, rapine in strada).""",
+scale, garage condominiale). "negozio" se è avvenuto in un esercizio aperto al pubblico: negozio, supermercato, centro \
+commerciale, bar, ristorante, farmacia, edicola, tabaccheria, distributore (anche i taccheggi alle casse). "nessuno" in \
+tutti gli altri casi: aziende, uffici, magazzini, scuole, chiese, cimiteri, cantieri, auto o moto in strada, furti alle \
+persone (borseggi, scippi, rapine in strada).""",
     'vandalismo': """Sottotipo del vandalismo o degrado: "rifiuti" se il fatto è un abbandono di rifiuti: sacchi, \
 ingombranti, scarti edili, pneumatici, amianto, discariche abusive. "nessuno" per gli altri danneggiamenti e per il \
 degrado senza rifiuti abbandonati (scritte, vetri rotti, arredi rotti, incendi).""",

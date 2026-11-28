@@ -30,7 +30,9 @@ RIASSUNTI = ('prealpina.it/video/tg/',)
 # Sottotipi (decisione dell'utente del 28/11/2026): un campo in più accanto al tipo, non tipi nuovi, così l'id dei
 # fatti non cambia. casa: furti e tentati furti in case, appartamenti, box, cantine e parti comuni dei condomini;
 # rifiuti: abbandono di rifiuti, dentro vandalismo o degrado. `nessuno` dice che il fatto è stato guardato e non ne ha
-SOTTOTIPI = {'furto': ('casa',), 'vandalismo': ('rifiuti',)}
+# negozio (decisione dell'utente del 28/11/2026): furti in negozi, supermercati, centri commerciali, bar e farmacie.
+# Un sottotipo nuovo: vedi CLAUDE.md, "Sottotipi", per i fatti già controllati con `nessuno`
+SOTTOTIPI = {'furto': ('casa', 'negozio'), 'vandalismo': ('rifiuti',)}
 NESSUNO = 'nessuno'
 
 

@@ -28,9 +28,12 @@ export const TIPI = {
 const TIPI_BREVI = { furto: 'Furto', aggressione: 'Aggressione', vandalismo: 'Vandalismo', insicurezza: 'Problemi ricorrenti' };
 // Sottotipi (decisione dell'utente del 28/11/2026): un filtro dentro il tipo, non tipi nuovi (scripts/build_notizie.py).
 // Nel furto in casa entrano anche box, cantine e parti comuni dei condomini
-export const SOTTOTIPI = { furto: { casa: 'In casa o condominio' }, vandalismo: { rifiuti: 'Abbandono di rifiuti' } };
+export const SOTTOTIPI = {
+    furto: { casa: 'In casa o condominio', negozio: 'In un negozio o supermercato' },
+    vandalismo: { rifiuti: 'Abbandono di rifiuti' },
+};
 // I fatti di quei tipi senza sottotipo, per la pagina di revisione
-export const SENZA_SOTTOTIPO = { furto: 'Fuori da case e condomini', vandalismo: 'Senza abbandono di rifiuti' };
+export const SENZA_SOTTOTIPO = { furto: 'Né in casa né in negozio', vandalismo: 'Senza abbandono di rifiuti' };
 const TUTTI_DEL_TIPO = { furto: 'Tutti i furti', vandalismo: 'Tutti i vandalismi' };
 
 // Icone dei tipi da Lucide (https://lucide.dev), licenza ISC:
