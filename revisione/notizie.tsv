@@ -1,4 +1,43 @@
 id	esito	data	tipo	via	tipo_giusto	sottotipo_giusto
+409680a9da7d	ok	2025-01-03	vandalismo	Via delle Allodole		rifiuti
+f7dc2fc27e90	ok	2025-01-03	insicurezza	Via delle Allodole	vandalismo	rifiuti
+69a0de9e4aa9	ok	2025-01-06	vandalismo	Via Baraggioli		rifiuti
+bee6ff59841b	ok	2025-01-06	vandalismo	Largo Po		rifiuti
+5595cfc9d261	ok	2025-01-09	furto	Piazzale Alcide De Gasperi		casa
+96159863a6e5	ok	2025-01-10	aggressione	Piazza Garibaldi		
+c9f0a5e4295e	ok	2025-01-10	vandalismo	Piazza Garibaldi		nessuno
+d271c600f917	ok	2025-01-10	altro	Piazza Garibaldi		
+d2b459047f44	ok	2025-01-13	insicurezza	Via Girolamo Miani	molestia	
+82ac1244c174	ok	2025-01-15	aggressione	Via Girolamo Miani		
+3367bdcd1894	ok	2025-01-17	furto	Viale Luigi Pirandello		nessuno
+dfd8e64bfac3	ok	2025-01-17	furto	Via Silvio Pellico		nessuno
+1fd6fe28d0d3	ok	2025-01-19	furto	Largo Gaetano Giardino		nessuno
+2a6aac6ee890	ok	2025-01-21	altro	Via Volturno		
+931766be9936	ok	2025-01-24	furto	Viale Duca d'Aosta		casa
+26bd3c2c5aa6	ok	2025-01-25	vandalismo	Via Castellanza		nessuno
+2fa076e4608b	ok	2025-01-28	furto	Via Augusta		casa
+d3782b9f08dd	ok	2025-01-31	furto	Viale Duca d'Aosta		nessuno
+79a06931595b	ok	2025-02-01	furto	Busto Arsizio Nord		nessuno
+7456fc86dccd	ok	2025-02-06	spaccio	Via Genova		
+00d938652ed3	ok	2025-02-07	furto	Viale Luigi Cadorna		nessuno
+0e405d208120	ok	2025-02-07	aggressione	Via Gioacchino Rossini	furto	nessuno
+e2758ff9f9a3	ok	2025-02-07	furto	Via Benvenuto Cellini		nessuno
+9989b7aa6762	ok	2025-02-15	vandalismo	Viale Stelvio		rifiuti
+9801439207ec	ok	2025-02-16	vandalismo	Via Samarate		nessuno
+1393d4dbde5f	ok	2025-02-17	furto	Corso Sempione		nessuno
+0edef3acf212	ok	2025-02-22	insicurezza	Via Bezzecca	altro	
+7896eed0ae7d	ok	2025-02-22	vandalismo	Via dei Mille		nessuno
+5651afd78383	ok	2025-02-24	aggressione	Piazza Garibaldi		
+ba8265cfc450	ok	2025-03-09	aggressione	Corso Venti Settembre		
+3c98f4d9b0e2	ok	2025-03-10	vandalismo	Via Torquato Tasso		rifiuti
+4d59269f2194	ok	2025-03-13	vandalismo	Viale Stelvio		nessuno
+1e14c22f0ba0	ok	2025-03-16	aggressione	Piazza Garibaldi		
+4fcc89fe2676	ok	2025-03-23	aggressione	Piazza Garibaldi		
+4eab42b3dd20	ok	2025-03-25	insicurezza	Piazza Garibaldi	molestia	
+334c5edd2d79	ok	2025-04-02	aggressione	Via Vincenzo Monti		
+f201e15b536f	ok	2025-04-04	aggressione	Piazza Garibaldi		
+3a450025f51b	ok	2025-04-09	furto	Corso Venti Settembre		casa
+a85026777863	ok	2025-04-11	vandalismo	Via Cascina dei Poveri		nessuno
 82211f7d57ec	ok	2025-04-13	aggressione	Via Vercelli		
 bda338f55201	ok	2025-04-17	vandalismo	Piazza Santa Maria		nessuno
 2da4bb17394c	ok	2025-04-19	aggressione	Viale Giovanni Boccaccio		
