@@ -1,5 +1,5 @@
 {
-  "nota": "Linee verticali sui grafici del tempo (js/eventi.js). gruppo: storia (giunte) o interventi (bandi, centrale operativa e altri). data vuota = non ancora mostrato. link: pagina del sito da aprire. fonte: da dove viene la data, non mostrata.",
+  "nota": "Linee verticali sui grafici del tempo (js/eventi.js). gruppo: storia (giunte) o interventi (bandi, centrale operativa e altri). data vuota = non ancora mostrato. link: pagina del sito o fonte ufficiale (inPA, sito del Comune) da aprire. fonte: da dove viene la data, non mostrata.",
   "eventi": [
     {
       "data": "2021-10-05",
@@ -22,9 +22,10 @@
     },
     {
       "data": "2026-09-20",
-      "testo": "Scade il bando per agenti di polizia locale",
+      "testo": "Scade il bando per un agente di polizia locale",
       "gruppo": "interventi",
-      "fonte": "Comune di Busto Arsizio, «Lavora con noi: pubblicati otto nuovi bandi» (LegnanoNews, 9/9/2026)"
+      "link": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=e5e365a107d848a5b0bf9cd47b3f304e",
+      "fonte": "inPA: concorso per 1 posto di agente di polizia locale, candidature dal 21/08/2026 al 20/09/2026 alle 23:59 (verificato il 28/11/2026); anche LegnanoNews, 9/9/2026"
     }
   ]
 }

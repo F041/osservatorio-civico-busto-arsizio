@@ -29,7 +29,9 @@ Lingua del sito e dei commit: italiano.
 - Eventi sui grafici del tempo: `data/eventi.json` (gruppo `storia` = giunte, `interventi` = bandi, centrale operativa
   e altri; data vuota = non mostrato), disegnati da `js/eventi.js` sotto la mappa e nella tendenza. Date scelte
   dall'utente il 28/11/2026: centrale operativa 30/09/2024 (presentata il 5/5/2025), giunta Antonelli 2 dal 5/10/2021,
-  bando agenti con scadenza 20/09/2026. La giunta del 2027 aspetta la data della proclamazione.
+  bando agenti con scadenza 20/09/2026 (1 posto, verificato su inPA). La giunta del 2027 aspetta la data della proclamazione.
+  `link`: una pagina del sito o una fonte ufficiale (solo inPA e sito del Comune, LINK_ESTERNO in js/eventi.js), per
+  conferma (richiesta dell'utente); le fonti esterne si aprono in un'altra scheda.
 - Le segnalazioni vanno su Firestore (progetto `osservatorio-civico-busto`, collezione `segnalazioni`),
   protette da `firestore.rules` e da App Check con reCAPTCHA Enterprise.
 - Gli elenchi (categorie, fasce, fattori, denuncia) devono coincidere in `firestore.rules`,

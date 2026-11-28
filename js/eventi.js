@@ -7,15 +7,28 @@ import { formatDate } from './formato.js';
 export const GRUPPI_EVENTI = { storia: 'Storia: giunte comunali', interventi: 'Interventi del Comune' };
 const GIORNO = 864e5;
 const giorno = iso => Math.round(Date.parse(iso) / GIORNO);
-// Solo pagine del sito: il file è nel repo, ma un link sbagliato non deve diventare un javascript:
+// Pagine del sito o fonti pubbliche ufficiali (il bando su inPA, il sito del Comune): il file è nel repo, ma un link
+// sbagliato non deve diventare un javascript: o portare altrove
 const LINK_VALIDO = /^[a-z0-9-]+\.html(#[a-z0-9-]+)?$/;
+const LINK_ESTERNO = /^https:\/\/(www\.inpa\.gov\.it|www\.comune\.bustoarsizio\.va\.it)\/[^\s"<>]*$/;
+const esterno = link => LINK_ESTERNO.test(link);
+
+// Un link agli eventi: le fonti esterne si aprono in un'altra scheda
+function collega(el, link) {
+    el.href = link;
+    if (esterno(link)) {
+        el.target = '_blank';
+        el.rel = 'noopener noreferrer';
+        el.title = 'Apre la fonte ufficiale in una nuova scheda';
+    }
+}
 
 export function caricaEventi() {
     return fetch('data/eventi.json')
         .then(r => (r.ok ? r.json() : { eventi: [] }))
         .then(j => (Array.isArray(j.eventi) ? j.eventi : []).filter(e => typeof e.data === 'string'
             && /^\d{4}-\d{2}-\d{2}$/.test(e.data) && typeof e.testo === 'string' && e.gruppo in GRUPPI_EVENTI)
-            .map(e => ({ ...e, link: LINK_VALIDO.test(e.link ?? '') ? e.link : null }))
+            .map(e => ({ ...e, link: LINK_VALIDO.test(e.link ?? '') || esterno(e.link ?? '') ? e.link : null }))
             .sort((a, b) => a.data.localeCompare(b.data)))
         .catch(() => []);
 }
@@ -70,8 +83,9 @@ export function eventiGrafico(eventi, d0, d1, ridisegna) {
         const li = crea('li');
         li.dataset.gruppo = e.gruppo;
         const nome = e.link ? crea('a', '', e.testo) : crea('span', '', e.testo);
-        if (e.link) nome.href = e.link;
+        if (e.link) collega(nome, e.link);
         li.append(segno(e.gruppo), crea('span', 'news-event-date', formatDate(e.data)), nome);
+        if (e.link && esterno(e.link)) li.append(crea('span', 'safety-muted', '(fonte ufficiale)'));
         if (giorno(e.data) < d0) li.append(crea('span', 'safety-muted', '(prima del grafico)'));
         elenco.append(li);
         return li;
@@ -105,7 +119,7 @@ export function eventiGrafico(eventi, d0, d1, ridisegna) {
                 righe = Math.max(righe, riga + 1);
                 const el = e.link ? crea('a', 'news-event-label', e.testo) : crea('span', 'news-event-label', e.testo);
                 if (e.link) {
-                    el.href = e.link;
+                    collega(el, e.link);
                     el.tabIndex = -1;
                 }
                 // Nella seconda metà il testo finisce sulla linea; la larghezza stimata serve solo per le righe
