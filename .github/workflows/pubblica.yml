@@ -52,6 +52,9 @@ jobs:
           curl -sfL --retry 3 https://f041.github.io/osservatorio-civico-busto-arsizio/data/notizie.json -o "$RUNNER_TEMP/precedente.json" \
             || { echo "::error::data/notizie.json pubblicato non raggiungibile"; exit 1; }
           python3 scripts/build_notizie.py "$RUNNER_TEMP/episodi.jsonl" data/notizie.json revisione/notizie.tsv "$RUNNER_TEMP/precedente.json"
+          # Conteggi degli studi statistici: rifà i mesi della finestra con la revisione di adesso, tiene gli altri
+          # (anche il 2024 recuperato sul PC) dal data/studi.json del repo. Il file nuovo va solo nel sito pubblicato
+          python3 scripts/build_studi.py "$RUNNER_TEMP/episodi.jsonl" data/notizie.json revisione/notizie.tsv data/studi.json
           rm "$RUNNER_TEMP/episodi.jsonl"
 
       - name: Prepara il sito

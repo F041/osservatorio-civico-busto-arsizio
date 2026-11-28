@@ -1,8 +1,10 @@
 """Episodi per l'anteprima locale della mappa: le risposte del modello su tutti i testi scaricati, nel formato che legge
 scripts/build_notizie.py. Solo in locale: l'uscita contiene i link e va in valutazione/dati/ o in una cartella temporanea.
 
-Uso: python -I valutazione/episodi_anteprima.py valutazione/dati/ uscita.jsonl
+Uso: python -I valutazione/episodi_anteprima.py valutazione/dati/ uscita.jsonl [solo]
      poi: python -I scripts/build_notizie.py uscita.jsonl <copia del sito>/data/notizie.json
+`solo`: prende solo i file con questo pezzo nel nome. Per gli studi statistici, `storico2024` dà i soli articoli del
+2024 da passare a scripts/build_studi.py con --aggiungi (vedi CLAUDE.md).
 """
 import json
 import sys
@@ -14,13 +16,15 @@ COPPIE = (('campione', 'risposte-vie-haiku'), ('campione-arricchito', 'risposte-
           ('testi-storico150-altre', 'risposte-vie-haiku-storico150-altre'),
           ('testi-storico182-altre', 'risposte-vie-haiku-storico182-altre'),
           ('testi-storico2026-altre', 'risposte-vie-haiku-storico2026-altre'),
-          ('testi-storico2026-ilbustese', 'risposte-vie-haiku-storico2026-ilbustese'))
+          ('testi-storico2026-ilbustese', 'risposte-vie-haiku-storico2026-ilbustese'),
+          ('testi-storico2024-altre', 'risposte-vie-haiku-storico2024-altre'),
+          ('testi-storico2024-ilbustese', 'risposte-vie-haiku-storico2024-ilbustese'))
 
 
-def main(dati, uscita):
+def main(dati, uscita, solo=''):
     n, visti = 0, set()
     with open(uscita, 'w', encoding='utf-8', newline='\n') as f:
-        for testi, risposte in COPPIE:
+        for testi, risposte in (c for c in COPPIE if solo in c[0]):
             # I file del recupero in corso possono mancare o essere a metà
             if not (dati / f'{testi}.jsonl').exists() or not (dati / f'{risposte}.jsonl').exists():
                 continue
@@ -38,4 +42,4 @@ def main(dati, uscita):
 
 
 if __name__ == '__main__':
-    main(Path(sys.argv[1]), Path(sys.argv[2]))
+    main(Path(sys.argv[1]), Path(sys.argv[2]), *sys.argv[3:4])

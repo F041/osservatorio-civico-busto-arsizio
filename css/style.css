@@ -755,6 +755,37 @@ td { color: #212529; }
 .open-data .facts { padding-left: 20px; }
 .open-data .facts li { margin-bottom: 6px; }
 .open-data code { font-size: 0.92em; overflow-wrap: anywhere; }
+/* Pagine di studio (studio-*.html) */
+.breadcrumb { margin: 0 0 4px; font-size: 0.95em; }
+.studio-filtri { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 12px 32px; margin: 16px 0; }
+.studio-filtri > label { display: flex; flex-direction: column; gap: 4px; font-weight: 600; }
+.studio-filtri select { font: inherit; font-weight: 400; min-height: 40px; padding: 6px 8px; border: 1px solid #8a8984; border-radius: 4px; background: #fff; max-width: 100%; }
+.studio-scelte { display: flex; flex-wrap: wrap; gap: 0 14px; margin: 0; padding: 0; border: 0; min-width: 0; }
+.studio-scelte legend { width: 100%; padding: 0; margin-bottom: 2px; font-weight: 600; }
+.studio-scelte label { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; cursor: pointer; }
+.studio-scelte input { width: 18px; height: 18px; margin: 0; }
+.studio-sintesi { font-weight: 600; font-size: 1.05em; margin: 16px 0 8px; }
+.studio-testate { max-width: 760px; }
+.bar-stack { display: flex; gap: 2px; height: 14px; }
+.bar-stack > div { min-width: 2px; }
+.bar-stack > :last-child { border-radius: 0 4px 4px 0; }
+.bar-solo { background: #1d4f91; }
+.bar-altre { background: #8fb3e3; }
+.studio-testate .num { width: 30%; }
+.bar-solo-num { display: block; color: #52514e; font-size: 0.85em; }
+.studio-grafico { position: relative; margin: 8px 0 4px; }
+.studio-grafico svg { display: block; overflow: visible; }
+.studio-barra { fill: #dc4c1c; }
+.studio-barra-parziale { fill: #dc4c1c; fill-opacity: 0.35; }
+.chart-swatch.studio-barra { background: #dc4c1c; }
+.chart-swatch.studio-barra-parziale { background: rgba(220, 76, 28, 0.35); }
+.studio-tendenza { stroke: #0d5bb8; stroke-width: 2.5; stroke-linecap: round; }
+.chart-swatch.studio-tendenza-segno { background: #0d5bb8; }
+.studio-griglia { stroke: #e1e0d9; stroke-width: 1; }
+.studio-asse { stroke: #c3c2b7; stroke-width: 1; }
+.studio-etichetta { font-size: 12px; fill: #52514e; }
+.studio-etichetta-anno { font-weight: 600; fill: #333; }
+#spiegazione-numeri p { margin: 6px 0; max-width: 72ch; }
 .dictionary-table { font-size: 0.92em; margin-top: 4px; }
 .dictionary-table caption { text-align: left; font-weight: 600; padding: 6px 0; caption-side: top; }
 .dictionary-table tbody th { background: #fff; font-weight: 400; min-width: 9em; }

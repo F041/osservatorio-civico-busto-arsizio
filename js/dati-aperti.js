@@ -121,6 +121,7 @@ const aggiornamenti = {
     }),
     popolazione: leggi('data/popolazione.json').then(d => formatDate(d.generato)),
     sicurezza: leggi('data/sicurezza.json').then(d => formatDate(d.generato)),
+    studi: leggi('data/studi.json').then(d => formatDate(d.generato)),
 };
 for (const [chiave, promessa] of Object.entries(aggiornamenti)) {
     promessa

@@ -135,9 +135,10 @@ def applica(fatti, esiti):
     return tenuti, tolti, corretti
 
 
-def costruisci(righe, mappa, adesso, noti=frozenset()):
+def costruisci(righe, mappa, adesso, noti=frozenset(), inizio=None):
+    """`inizio`: primo giorno dei fatti; senza, quello della finestra della raccolta (build_studi.py va più indietro)."""
     oggi = adesso.date()
-    inizio = oggi - timedelta(days=FINESTRA_GIORNI)
+    inizio = inizio or oggi - timedelta(days=FINESTRA_GIORNI)
     riassunti = {r['url']: r.get('riassunti') or {} for r in righe}
     sottotipi = {r['url']: r.get('sottotipi') or {} for r in righe}
     fatti = []

@@ -149,6 +149,33 @@
                 }
             },
             {
+                "@type": "Dataset",
+                "name": "Fatti dalle notizie per gli studi statistici, conteggi",
+                "description": "Fatti di cronaca di Busto Arsizio raccontati da ilBustese, Malpensa24, Prealpina e VareseNews, contati per mese, tipo, sottotipo e testate. Solo conteggi, senza link, vie o giorni.",
+                "url": "https://f041.github.io/osservatorio-civico-busto-arsizio/dati-aperti.html#studi",
+                "license": "https://creativecommons.org/licenses/by/4.0/",
+                "creator": { "@type": "Person", "name": "Gabriele" },
+                "inLanguage": "it",
+                "keywords": ["Busto Arsizio", "cronaca locale", "notizie", "sicurezza urbana", "studi statistici"],
+                "isAccessibleForFree": true,
+                "spatialCoverage": { "@id": "#busto-arsizio" },
+                "includedInDataCatalog": { "@id": "#catalogo" },
+                "distribution": [
+                    {
+                        "@type": "DataDownload",
+                        "name": "File JSON",
+                        "contentUrl": "https://f041.github.io/osservatorio-civico-busto-arsizio/data/studi.json",
+                        "encodingFormat": "application/json"
+                    }
+                ],
+                "subjectOf": {
+                    "@type": "CreativeWork",
+                    "name": "JSON Schema di studi.json",
+                    "url": "https://f041.github.io/osservatorio-civico-busto-arsizio/data/schemi/studi.schema.json",
+                    "encodingFormat": "application/schema+json"
+                }
+            },
+            {
                 "@type": "DataCatalog",
                 "@id": "#catalogo",
                 "name": "Osservatorio civico Busto Arsizio",
@@ -201,6 +228,7 @@
                     <tr><th scope="row"><a href="#cruscotto">Pagamenti per categoria e beneficiario</a></th><td><a href="data/cruscotto.json" download="cruscotto_busto_arsizio.json">cruscotto.json</a></td><td><span data-aggiornamento="cruscotto">…</span></td></tr>
                     <tr><th scope="row"><a href="#popolazione">Residenti stimati per gruppo di quartieri</a></th><td><a href="data/popolazione.json" download="popolazione_busto_arsizio.json">popolazione.json</a></td><td><span data-aggiornamento="popolazione">…</span></td></tr>
                     <tr><th scope="row"><a href="#sicurezza">Segnalazioni di Sicurezza, conteggi</a></th><td><a href="data/sicurezza.json" download="sicurezza_busto_arsizio.json">sicurezza.json</a></td><td><span data-aggiornamento="sicurezza">…</span></td></tr>
+                    <tr><th scope="row"><a href="#studi">Fatti dalle notizie per gli studi, conteggi</a></th><td><a href="data/studi.json" download="studi_busto_arsizio.json">studi.json</a></td><td><span data-aggiornamento="studi">…</span></td></tr>
                 </tbody>
             </table>
         </div>
@@ -277,6 +305,20 @@
             <li>Schema per i programmi: <a href="data/schemi/sicurezza.schema.json">sicurezza.schema.json</a> (JSON Schema).</li>
         </ul>
         <div class="table-responsive-wrapper" data-schema="data/schemi/sicurezza.schema.json" data-titolo="Campi di sicurezza.json"></div>
+
+        <h3 id="studi">Fatti dalle notizie per gli studi, conteggi</h3>
+        <ul class="facts">
+            <li>I fatti della <a href="index.html">mappa delle notizie</a> contati per mese, tipo, sottotipo e testate che li
+                raccontano, con le correzioni della revisione. Servono alle pagine <a href="studi.html">Studi statistici</a>.
+                Non ci sono link, vie, giorni o altri dettagli dei singoli fatti.</li>
+            <li>File: <a href="data/studi.json" download="studi_busto_arsizio.json">studi.json</a> (JSON).</li>
+            <li>Aggiornamento: a ogni pubblicazione del sito. Ultimo calcolo: <span data-aggiornamento="studi">…</span>.</li>
+            <li>Fonte: articoli di ilBustese, Malpensa24, Prealpina e VareseNews, letti con un modello di intelligenza
+                artificiale e poi controllati a mano, un po' alla volta. Il campo <code>copertura</code> dice di quali giorni ci sono tutti gli
+                articoli: gli articoli di ilBustese e quelli del 2024 sono ancora in recupero.</li>
+            <li>Schema per i programmi: <a href="data/schemi/studi.schema.json">studi.schema.json</a> (JSON Schema).</li>
+        </ul>
+        <div class="table-responsive-wrapper" data-schema="data/schemi/studi.schema.json" data-titolo="Campi di studi.json"></div>
 
         <h3 id="licenza">Licenza</h3>
         <p>I file di questa pagina sono rilasciati con licenza

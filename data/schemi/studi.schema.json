@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://f041.github.io/osservatorio-civico-busto-arsizio/data/schemi/studi.schema.json",
+  "title": "Fatti dalle notizie per gli studi statistici, conteggi",
+  "description": "Struttura di data/studi.json, calcolato da scripts/build_studi.py a ogni pubblicazione del sito. Solo conteggi per mese: mai link, vie, giorni o id dei fatti.",
+  "type": "object",
+  "required": ["generato", "nota", "copertura", "righe"],
+  "additionalProperties": false,
+  "properties": {
+    "generato": { "type": "string", "format": "date-time", "description": "Momento del calcolo, in UTC." },
+    "nota": { "type": "string", "description": "Cosa contano le righe, in una frase." },
+    "copertura": {
+      "type": "array",
+      "description": "Periodi di cui ci sono tutti gli articoli analizzati, come coppie [primo giorno, ultimo giorno]. Un mese è intero se tutti i suoi giorni stanno in un periodo.",
+      "items": {
+        "type": "array",
+        "prefixItems": [{ "type": "string", "format": "date" }, { "type": "string", "format": "date" }],
+        "minItems": 2,
+        "maxItems": 2
+      }
+    },
+    "righe": {
+      "type": "array",
+      "description": "Una riga per mese, tipo, sottotipo e insieme di testate.",
+      "items": {
+        "type": "object",
+        "required": ["mese", "tipo", "sottotipo", "testate", "fatti"],
+        "additionalProperties": false,
+        "properties": {
+          "mese": { "type": "string", "pattern": "^\\d{4}-\\d{2}$", "description": "Mese del fatto (AAAA-MM): il giorno più vecchio fra quelli degli articoli che lo raccontano." },
+          "tipo": { "type": "string", "enum": ["furto", "aggressione", "molestia", "vandalismo", "spaccio", "insicurezza", "allagamento", "altro"], "description": "Tipo del fatto, con le correzioni della revisione. Il significato di ogni tipo è nella pagina della mappa, sotto «Cosa vuol dire ogni tipo?»." },
+          "sottotipo": { "type": ["string", "null"], "enum": ["casa", "negozio", "rifiuti", null], "description": "Solo per furti (casa, negozio) e vandalismi (rifiuti); null se non c'è." },
+          "testate": {
+            "type": "array",
+            "items": { "type": "string", "enum": ["ilbustese", "malpensa24", "prealpina", "varesenews"] },
+            "minItems": 1,
+            "uniqueItems": true,
+            "description": "Testate che hanno raccontato il fatto, in ordine alfabetico."
+          },
+          "fatti": { "type": "integer", "minimum": 1, "x-unita": "fatti", "description": "Fatti con questo mese, tipo, sottotipo e insieme di testate." }
+        }
+      }
+    }
+  }
+}

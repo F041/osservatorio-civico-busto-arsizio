@@ -3,7 +3,7 @@
 Sito statico su GitHub Pages (https://f041.github.io/osservatorio-civico-busto-arsizio/), pubblicato
 dal ramo `main`. Quattro sezioni: Sicurezza (fatti dalle notizie; le segnalazioni anonime sono ferme), Pagamenti (dati
 dal repo della pipeline, aggiornati da `update_database_from_release.yml`), Popolazione (residenti stimati per gruppo di
-quartieri) e Studi statistici (`studi.html`: per ora solo le domande, con l'avviso che la pagina non è completa).
+quartieri) e Studi statistici (`studi.html`, l'elenco delle domande, e una pagina `studio-*.html` per studio).
 Lingua del sito e dei commit: italiano.
 
 ## Dove stanno le cose
@@ -12,6 +12,24 @@ Lingua del sito e dei commit: italiano.
   Dal 28/11/2026 (decisione dell'utente) il modulo è fermo: `segnala.html` ha solo l'avviso dei lavori in corso e la
   panoramica mostra solo le notizie, senza il selettore della fonte (`SEGNALAZIONI_ATTIVE = false` in `js/sicurezza.js`;
   `js/segnala.js` resta nel repo per quando si riapre).
+- Studi statistici (richieste dell'utente del 28/11/2026): `studio-tendenza.html` (fatti per mese o anno, retta dei
+  minimi quadrati sui soli periodi interi, R² e valore p; `js/studio-tendenza.js`), `studio-testate.html` (fatti per
+  testata, filtri tipo e anno; `js/studio-testate.js`), `studio-telecamere.html` (ancora solo l'avviso). Codice in
+  comune in `js/studi.js`. Nella tendenza partono spenti allagamento, insicurezza e altro (decisione dell'utente) e
+  ilBustese, finché il suo recupero non è finito: contarlo solo negli ultimi mesi farebbe salire la linea per finta.
+  Togliere lo spegnimento di ilBustese (`TESTATE_SPENTE`) e le frasi «in recupero» delle pagine quando è completo.
+- `data/studi.json` (pubblico, nel repo; schema in `data/schemi/studi.schema.json`): solo conteggi per mese, tipo,
+  sottotipo e insieme di testate, mai link, vie, giorni o id. Lo scrive `scripts/build_studi.py` dentro `pubblica.yml`,
+  a ogni pubblicazione, solo nel sito pubblicato: rifà i mesi coperti per intero dall'export di Firestore e tiene gli
+  altri dal file del repo. Il file del repo va quindi rifatto sul PC ogni tanto (i mesi escono dalla finestra di 24
+  mesi) e quando arriva il 2024: `python -I valutazione/episodi_anteprima.py valutazione/dati <tmp>/e2024.jsonl
+  storico2024`, poi `python -I scripts/build_studi.py <export> <notizie.json pubblicato> revisione/notizie.tsv
+  data/studi.json --aggiungi <tmp>/e2024.jsonl:2024-01-01:2024-11-27`, solo quando l'analisi del 2024 è finita
+  (con dati a metà un mese sembrerebbe intero e non lo è). Il file `<tmp>` ha i link: mai nel repo.
+- Eventi sui grafici del tempo: `data/eventi.json` (gruppo `storia` = giunte, `interventi` = bandi, centrale operativa
+  e altri; data vuota = non mostrato), disegnati da `js/eventi.js` sotto la mappa e nella tendenza. Date scelte
+  dall'utente il 28/11/2026: centrale operativa 30/09/2024 (presentata il 5/5/2025), giunta Antonelli 2 dal 5/10/2021,
+  bando agenti con scadenza 20/09/2026. La giunta del 2027 aspetta la data della proclamazione.
 - Le segnalazioni vanno su Firestore (progetto `osservatorio-civico-busto`, collezione `segnalazioni`),
   protette da `firestore.rules` e da App Check con reCAPTCHA Enterprise.
 - Gli elenchi (categorie, fasce, fattori, denuncia) devono coincidere in `firestore.rules`,
@@ -107,6 +125,9 @@ Decisioni prese con l'utente a novembre 2026:
   supermercati, centri commerciali, bar, ristoranti, farmacie, edicole, tabaccherie; aggiunto il 28/11/2026); `vandalismo` →
   `rifiuti` (abbandono di rifiuti). Sulla mappa sono un secondo filtro che compare scegliendo Furto o Vandalismo.
   Elenchi in `build_notizie.SOTTOTIPI` e `js/notizie.js` (SOTTOTIPI), da tenere uguali.
+  «Cosa vuol dire ogni tipo?» (`SPIEGAZIONI` in `js/notizie.js`, sotto il filtro della mappa, nella revisione e negli
+  studi): parole semplici, per chi ha la quinta elementare (richiesta dell'utente). Devono dire la stessa cosa delle
+  regole in `valutazione/prompt_estrazione.md`: se cambia una, cambia l'altra.
   Un sottotipo nuovo per un tipo: togliere da Firestore (`sottotipi`) e dalla memoria di riassunti_notizie.py solo le
   risposte `nessuno` di quel tipo, rifarle con Haiku, poi nel tsv svuotare `sottotipo_giusto = nessuno` solo dove Haiku
   ora dà il sottotipo nuovo: tornano da controllare solo quelli. Fatto così per `negozio` (54 domande, 25 negozi, 8
