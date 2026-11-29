@@ -4,11 +4,16 @@ Uso: python scripts/build_feed.py data/notizie.json revisione/notizie.tsv feed.x
 
 Solo i fatti già controllati nella revisione (con un esito in revisione/notizie.tsv): un lettore RSS tiene le voci che ha
 scaricato anche se poi il fatto si toglie, quindi un fatto sbagliato non si potrebbe più ritirare. Gli ultimi N per
-giorno. Ogni voce ha tipo, via, giorno, riassunto e testate, e porta al fatto nella pagina Ultimi fatti
+data di approvazione: la data di una voce è il momento in cui la sua riga è entrata in revisione/notizie.tsv, letto
+dalla cronologia git (decisione dell'utente del 29/11/2026). Con il giorno del fatto, un fatto di cinque giorni fa
+approvato oggi finiva in fondo e i servizi che mandano un'email al giorno (RSS by email) lo saltavano. Senza
+cronologia (copia senza storia) si usa il giorno del fatto. La pagina Ultimi fatti legge l'ordine da feed.xml.
+approvazione. Ogni voce ha tipo, via, giorno, riassunto e testate, e porta al fatto nella pagina Ultimi fatti
 (ultimi-fatti.html#fatto-ID, che mostra gli stessi 30): nel feed niente link agli articoli, perché nel sito restano 24 mesi (privacy.html) e nei lettori resterebbero per sempre. Come data/notizie.json
 si crea durante la pubblicazione e non sta nel repo.
 """
 import json
+import subprocess
 import sys
 from datetime import datetime, timezone
 from email.utils import format_datetime
@@ -31,7 +36,27 @@ MESI = ('gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 
         'novembre', 'dicembre')
 
 
-def voce(canale, f):
+SEGNO = 'INGRESSO '
+
+
+def ingressi(tsv):
+    """Per id, l'ultima volta che la sua riga è stata aggiunta (o riscritta) in revisione/notizie.tsv, dalla
+    cronologia git: dal commit più recente al più vecchio, la prima riga «+id» trovata."""
+    try:
+        uscita = subprocess.run(['git', 'log', f'--format={SEGNO}%cI', '-p', '-U0', '--', tsv], capture_output=True,
+                                text=True, encoding='utf-8', check=True).stdout
+    except (OSError, subprocess.CalledProcessError):
+        return {}
+    date, quando = {}, None
+    for riga in uscita.splitlines():
+        if riga.startswith(SEGNO):
+            quando = datetime.fromisoformat(riga[len(SEGNO):].strip())
+        elif quando and riga.startswith('+') and not riga.startswith('+++'):
+            date.setdefault(riga[1:].split('	', 1)[0].strip(), quando)
+    return date
+
+
+def voce(canale, f, entrato=None):
     giorno = datetime.fromisoformat(f['data'][:10]).replace(hour=12, tzinfo=timezone.utc)
     tipo = TIPI.get(f['tipo'], f['tipo'])
     if f.get('sottotipo') in SOTTOTIPI:
@@ -47,7 +72,7 @@ def voce(canale, f):
     ET.SubElement(item, 'description').text = ' '.join(testo)
     ET.SubElement(item, 'category').text = TIPI.get(f['tipo'], f['tipo'])
     ET.SubElement(item, 'guid', isPermaLink='false').text = f"osservatorio-busto-fatto-{f['id']}"
-    ET.SubElement(item, 'pubDate').text = format_datetime(giorno)
+    ET.SubElement(item, 'pubDate').text = format_datetime(max(entrato, giorno) if entrato else giorno)
 
 
 def main(argv):
@@ -56,7 +81,9 @@ def main(argv):
     notizie, tsv, uscita = argv
     esiti = revisione(tsv)
     fatti = [f for f in json.load(open(notizie, encoding='utf-8'))['fatti'] if f['id'] in esiti]
-    fatti = sorted(fatti, key=lambda f: (f['data'], f['id']), reverse=True)[:N]
+    entrati = ingressi(tsv)
+    vecchio = datetime(2000, 1, 1, tzinfo=timezone.utc)
+    fatti = sorted(fatti, key=lambda f: (entrati.get(f['id'], vecchio), f['data'], f['id']), reverse=True)[:N]
 
     ET.register_namespace('atom', 'http://www.w3.org/2005/Atom')
     rss = ET.Element('rss', version='2.0')
@@ -71,7 +98,7 @@ def main(argv):
     ET.SubElement(canale, '{http://www.w3.org/2005/Atom}link', href=SITO + 'feed.xml', rel='self',
                   type='application/rss+xml')
     for f in fatti:
-        voce(canale, f)
+        voce(canale, f, entrati.get(f['id']))
     ET.indent(rss)
     ET.ElementTree(rss).write(uscita, encoding='utf-8', xml_declaration=True)
     print(f'Scritto {uscita}: {len(fatti)} fatti controllati, dal {fatti[-1]["data"] if fatti else "-"}')
