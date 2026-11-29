@@ -1,35 +1,14 @@
 rules_version = '2';
 
-// Segnalazioni anonime della sezione Sicurezza.
-// Dal sito si può solo creare una segnalazione con i campi e i valori previsti dal modulo
-// (segnala.html, js/sicurezza-config.js): niente testo libero, nomi o indirizzi.
-// Nessuno può leggerle, modificarle o cancellarle dal sito: i conteggi pubblici li calcola
-// scripts/build_sicurezza.py con un account di servizio, che cancella anche quelle oltre i 12 mesi.
-// Se cambi un elenco qui, cambialo anche in js/sicurezza-config.js e in scripts/build_sicurezza.py.
-// Il luogo è solo il codice di un quadrato di circa 250 m (rRRcCC) della griglia di scripts/build_mappa.py.
+// Dal sito non si può leggere né scrivere niente.
+// Il vecchio modulo anonimo della sezione Sicurezza è chiuso dal 29/11/2026 (segnala.html ora prepara un'email per i
+// giornali): da allora nemmeno la creazione di una segnalazione è permessa. Le segnalazioni già salvate le legge e le
+// cancella dopo 12 mesi scripts/build_sicurezza.py con un account di servizio, che non passa da queste regole; lo
+// stesso vale per l'elenco degli articoli dei giornali (notizie_articoli).
 service cloud.firestore {
   match /databases/{database}/documents {
-    match /segnalazioni/{id} {
-      allow create: if segnalazioneValida(request.resource.data);
-      allow read, update, delete: if false;
-    }
-
-    function segnalazioneValida(d) {
-      let campi = ['categoria', 'data', 'fascia', 'cella', 'fattori', 'denuncia', 'creato'];
-      return d.keys().hasOnly(campi) && d.keys().hasAll(campi)
-        && d.categoria in ['insicurezza', 'furto', 'molestia', 'aggressione', 'vandalismo', 'altro']
-        && d.fascia in ['mattina', 'pomeriggio', 'sera', 'notte']
-        // Griglia di 34 righe e 25 colonne
-        && d.cella is string && d.cella.matches('^r([0-2][0-9]|3[0-3])c([01][0-9]|2[0-4])$')
-        && d.denuncia in ['si', 'no', 'non-dico']
-        && d.fattori is list && d.fattori.size() <= 6
-        && d.fattori.toSet().size() == d.fattori.size()
-        && d.fattori.hasOnly(['illuminazione', 'isolata', 'persone-moleste', 'degrado', 'trasporti', 'nessuno-intorno'])
-        // Data dell'episodio: mezzanotte locale del giorno scelto, negli ultimi 90 giorni
-        && d.data is timestamp
-        && d.data <= request.time
-        && d.data > request.time - duration.value(91, 'd')
-        && d.creato == request.time;
+    match /{documento=**} {
+      allow read, write: if false;
     }
   }
 }

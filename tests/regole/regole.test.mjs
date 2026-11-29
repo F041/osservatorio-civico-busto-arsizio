@@ -44,8 +44,9 @@ const creazioni = [
   ['fattori non lista', false, { ...valid(), fattori: 'degrado' }],
   ['creato falsificato', false, { ...valid(), creato: Timestamp.now() }],
 ];
-for (const [name, expected, data] of creazioni) {
-  await prova(name, (expected ? assertSucceeds : assertFails)(addDoc(col, data)));
+// Dal 29/11/2026 il modulo è chiuso: ogni creazione è negata, anche quelle che prima erano valide
+for (const [name, eraValida, data] of creazioni) {
+  await prova(`${name}${eraValida ? ' (prima valida)' : ''}: negata`, assertFails(addDoc(col, data)));
 }
 
 // Un documento già scritto (con le regole disattivate) per provare letture, modifiche e cancellazioni
@@ -64,14 +65,12 @@ await prova('articoli: lettura elenco negata', assertFails(getDocs(collection(db
 await prova('articoli: scrittura negata', assertFails(setDoc(doc(db, 'notizie_articoli/nuovo'), { fonte: 'prova' })));
 await prova('articoli: cancellazione negata', assertFails(deleteDoc(doc(db, 'notizie_articoli/prova'))));
 
-// Stesso id usato due volte (nuovo tentativo con la rete lenta, js/segnala.js): il secondo invio va rifiutato
+// Nemmeno con un id scelto dal sito si scrive qualcosa
 await env.clearFirestore();
-const ref = doc(col);
-await prova('primo invio con id fisso', assertSucceeds(setDoc(ref, valid())));
-await prova('secondo invio con lo stesso id rifiutato', assertFails(setDoc(ref, valid())));
+await prova('invio con id fisso negato', assertFails(setDoc(doc(col), valid())));
 let n = 0;
 await env.withSecurityRulesDisabled(async ctx => { n = (await getDocs(collection(ctx.firestore(), 'segnalazioni'))).size; });
-if (n === 1) console.log('PASS un solo documento'); else { ok = false; console.log('FAIL documenti:', n); }
+if (n === 0) console.log('PASS nessun documento'); else { ok = false; console.log('FAIL documenti:', n); }
 
 await env.cleanup();
 console.log(ok ? 'Tutte le prove superate' : 'Qualche prova è fallita');

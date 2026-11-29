@@ -59,10 +59,11 @@ Lingua del sito e dei commit: italiano.
   bando agenti con scadenza 20/09/2026 (1 posto, verificato su inPA). La giunta del 2027 aspetta la data della proclamazione.
   `link`: una pagina del sito o una fonte ufficiale (solo inPA e sito del Comune, LINK_ESTERNO in js/eventi.js), per
   conferma (richiesta dell'utente); le fonti esterne si aprono in un'altra scheda.
-- Le segnalazioni vanno su Firestore (progetto `osservatorio-civico-busto`, collezione `segnalazioni`),
-  protette da `firestore.rules` e da App Check con reCAPTCHA Enterprise.
-- Gli elenchi (categorie, fasce, fattori, denuncia) devono coincidere in `firestore.rules`,
-  `js/sicurezza-config.js` e `scripts/build_sicurezza.py`. Se ne cambi uno, cambiali tutti.
+- Le vecchie segnalazioni stanno su Firestore (progetto `osservatorio-civico-busto`, collezione `segnalazioni`).
+  Dal 29/11/2026 `firestore.rules` nega tutto al sito, anche la creazione (richiesta dell'utente; pubblicate con
+  `firebase deploy --only firestore:rules`): le leggono e cancellano solo gli script con l'account di servizio.
+- Gli elenchi (categorie, fasce, fattori, denuncia) restano in `js/sicurezza-config.js` e `scripts/build_sicurezza.py`
+  per contare le segnalazioni già salvate. Se ne cambi uno, cambia anche l'altro.
 - `scripts/build_sicurezza.py` (workflow `sicurezza.yml`, ogni notte) calcola `data/sicurezza.json`:
   ultimi 90 giorni, soglia 3, soppressione dei numeri ricavabili per sottrazione, cancellazione dopo 12 mesi.
 - Mappa: griglia di quadrati di circa 250 m (`rRRcCC`), disegnata da `data/mappa.json`
