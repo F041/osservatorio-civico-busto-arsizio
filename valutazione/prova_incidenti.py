@@ -1,9 +1,9 @@
 """Prova: incidenti stradali dagli articoli locali con Haiku (`claude -p`, abbonamento), per capire se una pagina sulla
 sicurezza stradale regge. Solo in locale: i testi e le risposte non vanno nel repo.
 
-Uso: uv run --no-project --python 3.12 python -I valutazione/prova_incidenti.py USCITA.jsonl AAAA-MM TESTI.jsonl [...]
+Uso: uv run --no-project --python 3.12 python -I valutazione/prova_incidenti.py USCITA.jsonl AAAA-MM[:AAAA-MM] TESTI.jsonl [...]
 
-Dagli articoli del mese tiene quelli che nominano una via di Busto (lo stesso filtro della raccolta) e una parola da
+Dagli articoli dei mesi (uno, o dal primo all'ultimo compresi) tiene quelli che nominano una via di Busto (lo stesso filtro della raccolta) e una parola da
 incidente; a ognuno chiede gli incidenti avvenuti a Busto Arsizio. Riprende da dove era: gli id già nell'uscita si saltano.
 """
 import json
@@ -25,6 +25,8 @@ PAROLE = re.compile(r'incident|investit|scontr|tamponament|ribalt|schiant|caramb
                     r'pirata della strada|sinistro strad|travolt|caduto dalla moto|caduta dalla bici', re.I)
 MEZZI = ['auto', 'moto', 'bici', 'monopattino', 'pedone', 'camion', 'autobus']
 FASCE = ['mattina', 'pomeriggio', 'sera', 'notte']
+# La statale si nomina spesso senza «corso» («sul Sempione»), e il filtro delle vie vuole il prefisso
+SEMPIONE = re.compile(r'\b(sul|lungo il|statale del) sempione\b|\bss ?33\b', re.I)
 
 PROMPT = """Leggi un articolo di una testata locale e trova gli incidenti stradali avvenuti nel comune di Busto Arsizio
 (frazioni comprese: Sacconago, Borsano, Beata Giuliana, Madonna in Campagna e le altre).
@@ -112,31 +114,46 @@ def analizza(a, vie, pulito, cartella):
 def main():
     if len(sys.argv) < 4:
         sys.exit(__doc__)
-    uscita, mese, testi = Path(sys.argv[1]), sys.argv[2], sys.argv[3:]
+    uscita, mesi, testi = Path(sys.argv[1]), sys.argv[2], sys.argv[3:]
+    dal, _, al = mesi.partition(':')
+    al = al or dal
     articoli = togli_copie(json.loads(r) for t in testi for r in open(t, encoding='utf-8') if r.endswith('\n') and r.strip())
-    articoli = [a for a in articoli if (a.get('pubblicato') or a['visto'])[:7] == mese and a.get('testo')]
+    articoli = [a for a in articoli if dal <= (a.get('pubblicato') or a['visto'])[:7] <= al and a.get('testo')]
     stradario = Stradario()
+    sempione = next(v for v in stradario.vie if v['nome'] == 'Corso Sempione')
     scelti = []
     for a in articoli:
         if not PAROLE.search(a['titolo'] + ' ' + a['testo']):
             continue
         pulito, vie = stradario.filtro(a)
+        if vie and 'Corso Sempione' not in {v['nome'] for v in vie} and SEMPIONE.search(a['titolo'] + ' ' + pulito):
+            vie = vie + [{'nome': 'Corso Sempione', 'tipo': 'via', 'celle': sempione['celle'], 'ambigua': False}]
         if vie:
             scelti.append((a, vie, pulito))
-    fatti = set()
-    if uscita.exists():
-        fatti = {r['id'] for r in map(json.loads, open(uscita, encoding='utf-8')) if 'errore' not in r['estrazione']}
-    da_fare = [s for s in scelti if s[0]['id'] not in fatti]
-    print(f'{len(articoli)} articoli nel mese, {len(scelti)} con una via di Busto e una parola da incidente, '
-          f'{len(da_fare)} da analizzare', flush=True)
     cartella = tempfile.mkdtemp(prefix='prova-incidenti-')
-    with open(uscita, 'a', encoding='utf-8', newline='\n') as f, ThreadPoolExecutor(2) as pool:
-        for r in pool.map(lambda s: analizza(*s, cartella), da_fare):
-            f.write(json.dumps(r, ensure_ascii=False) + '\n')
-            f.flush()
-            est = r['estrazione']
-            print(r['id'], 'ERRORE ' + est['errore'][:80] if 'errore' in est else f"incidenti={len(est['risposta']['episodi'])}",
-                  flush=True)
+    # Con il limite delle 5 ore gli articoli in errore si riprovano dopo un'ora, finché non ne restano
+    for giro in range(48):
+        fatti = set()
+        if uscita.exists():
+            fatti = {r['id'] for r in map(json.loads, open(uscita, encoding='utf-8')) if 'errore' not in r['estrazione']}
+        da_fare = [s for s in scelti if s[0]['id'] not in fatti]
+        print(f'{time.strftime("%d/%m %H:%M")} {len(articoli)} articoli, {len(scelti)} con una via di Busto e una parola '
+              f'da incidente, {len(da_fare)} da analizzare', flush=True)
+        if not da_fare:
+            break
+        if giro:
+            time.sleep(3600)
+        errori = 0
+        with open(uscita, 'a', encoding='utf-8', newline='\n') as f, ThreadPoolExecutor(2) as pool:
+            for r in pool.map(lambda s: analizza(*s, cartella), da_fare):
+                f.write(json.dumps(r, ensure_ascii=False) + '\n')
+                f.flush()
+                est = r['estrazione']
+                errori += 'errore' in est
+                print(r['id'], 'ERRORE ' + est['errore'][:80] if 'errore' in est
+                      else f"incidenti={len(est['risposta']['episodi'])}", flush=True)
+        if not errori:
+            break
 
 
 if __name__ == '__main__':
