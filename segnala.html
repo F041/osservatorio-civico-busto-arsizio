@@ -7,9 +7,11 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@300;400;600;700&display=swap" rel="stylesheet">
     <title>Segnala - Osservatorio civico Busto Arsizio</title>
+    <meta name="description" content="Prepara un'email per le redazioni dei giornali locali su un fatto successo a Busto Arsizio. Quello che scrivi resta sul tuo dispositivo.">
     <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
     <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
     <link rel="stylesheet" href="css/style.css">
+    <script src="js/preferenze.js"></script>
 </head>
 <body>
     <a class="skip-link" href="#contenuto">Vai al contenuto</a>
@@ -38,10 +40,126 @@
     </nav>
 
     <main id="contenuto" tabindex="-1" class="container page-content">
-        <h2 class="visually-hidden">Segnala</h2>
-        <div class="emergency-note" role="note">
-            <strong>Lavori in corso: per ora non si possono inviare segnalazioni.</strong> In caso di pericolo chiama il 112.
-        </div>
+        <section class="safety-intro">
+            <h2>Segnala un fatto ai giornali locali</h2>
+            <p>Hai visto un furto, un'aggressione o un vandalismo a Busto Arsizio? Qui prepari un'email per le redazioni
+                di ilBustese, Malpensa24, Prealpina e VareseNews, poi la mandi tu dalla tua posta. Se un giornale ne scrive,
+                il fatto entra anche nella nostra <a href="index.html">mappa</a>.</p>
+            <p><strong>Quello che scrivi resta sul tuo telefono o computer:</strong> non arriva a noi e non viene salvato.
+                Lo ricevono solo le redazioni a cui lo mandi.</p>
+            <div class="emergency-note" role="note">
+                <strong>In caso di pericolo chiama il 112.</strong> I giornali non sono un servizio di emergenza e non
+                sostituiscono una denuncia a Carabinieri, Polizia di Stato o Polizia locale.
+            </div>
+        </section>
+
+        <form id="segnala-form" class="report-form" novalidate>
+            <fieldset>
+                <legend>1. Cosa è successo</legend>
+                <label class="field-label" for="s-tipo">Tipo di fatto</label>
+                <select id="s-tipo" required>
+                    <option value="">Scegli…</option>
+                </select>
+                <label class="field-label" for="s-descrizione">Racconta cosa hai visto</label>
+                <p class="hint" id="s-descrizione-aiuto">Scrivi solo quello che hai visto tu. Niente nomi, targhe o descrizioni
+                    di altre persone: le redazioni verificano prima di pubblicare.</p>
+                <textarea id="s-descrizione" rows="6" required aria-describedby="s-descrizione-aiuto s-conta"></textarea>
+                <p class="hint" id="s-conta" aria-live="polite"></p>
+            </fieldset>
+
+            <fieldset>
+                <legend>2. Dove e quando</legend>
+                <label class="field-label" for="s-via">Via o piazza</label>
+                <input id="s-via" type="text" list="s-vie" autocomplete="off" required>
+                <datalist id="s-vie"></datalist>
+                <label class="field-label" for="s-vicino">Vicino a <span class="safety-muted">(facoltativo: numero civico, negozio, incrocio)</span></label>
+                <input id="s-vicino" type="text" autocomplete="off">
+                <div class="field-row segnala-quando">
+                    <label for="s-giorno">Giorno</label>
+                    <input id="s-giorno" type="date">
+                    <label for="s-fascia">Ora</label>
+                    <select id="s-fascia">
+                        <option value="">Non so</option>
+                        <option value="mattina">Mattina (6-12)</option>
+                        <option value="pomeriggio">Pomeriggio (12-18)</option>
+                        <option value="sera">Sera (18-24)</option>
+                        <option value="notte">Notte (0-6)</option>
+                    </select>
+                </div>
+                <label class="field-label" for="s-avvisati">Le forze dell'ordine lo sanno? <span class="safety-muted">(facoltativo)</span></label>
+                <select id="s-avvisati">
+                    <option value="">Non lo dico</option>
+                    <option>sono intervenute sul posto</option>
+                    <option>le ho chiamate io</option>
+                    <option>ho fatto denuncia</option>
+                    <option>non lo so</option>
+                    <option>no</option>
+                </select>
+            </fieldset>
+
+            <fieldset>
+                <legend>3. Chi sei <span class="safety-muted">(facoltativo)</span></legend>
+                <p class="hint">Una redazione pubblica più volentieri se può richiamarti per verificare. Nome e telefono
+                    finiscono solo nell'email, non sul nostro sito.</p>
+                <div class="field-row">
+                    <label for="s-nome">Nome</label>
+                    <input id="s-nome" type="text" autocomplete="name">
+                </div>
+                <div class="field-row">
+                    <label for="s-telefono">Telefono</label>
+                    <input id="s-telefono" type="tel" autocomplete="tel">
+                </div>
+            </fieldset>
+
+            <fieldset>
+                <legend>4. A chi mandarla</legend>
+                <div class="choice-list" id="s-destinatari"></div>
+                <p class="hint">Gli indirizzi sono quelli che le testate indicano ai lettori. La Prealpina non ne pubblica
+                    uno per la cronaca: usiamo quello della rubrica delle lettere.</p>
+            </fieldset>
+
+            <fieldset>
+                <legend>5. Controlla e invia</legend>
+                <dl class="segnala-anteprima">
+                    <dt>A</dt><dd id="s-anteprima-a"></dd>
+                    <dt>Oggetto</dt><dd id="s-anteprima-oggetto"></dd>
+                    <dt>Testo</dt><dd><pre id="s-anteprima-corpo"></pre></dd>
+                </dl>
+                <p id="s-stato" class="form-status" tabindex="-1" aria-live="polite"></p>
+                <div class="segnala-invio">
+                    <a id="s-invia-app" class="cta-button" href="#">Apri la tua app di posta</a>
+                    <a id="s-invia-gmail" class="segnala-secondario" href="#" target="_blank" rel="noopener">Apri in Gmail</a>
+                    <a id="s-invia-outlook" class="segnala-secondario" href="#" target="_blank" rel="noopener">Apri in Outlook.com</a>
+                </div>
+                <p class="hint">Il primo pulsante apre l'app di posta del telefono o del computer, qualunque sia (Gmail,
+                    Outlook, Libero Mail, Mail di iPhone). Se leggi la posta dal browser, per esempio su Libero o Virgilio,
+                    copia i tre pezzi e incollali in una nuova email:</p>
+                <div class="segnala-invio">
+                    <button type="button" id="s-copia-a" class="segnala-secondario">Copia gli indirizzi</button>
+                    <button type="button" id="s-copia-oggetto" class="segnala-secondario">Copia l'oggetto</button>
+                    <button type="button" id="s-copia-corpo" class="segnala-secondario">Copia il testo</button>
+                </div>
+                <p class="hint">Hai foto o video? Aggiungili come allegato nell'email: da qui non si possono allegare.</p>
+            </fieldset>
+        </form>
+
+        <section class="privacy-text segnala-comune" id="comune">
+            <h2>E il Comune?</h2>
+            <p>Per guasti e disservizi (lampioni, rifiuti, buche) il Comune ha il modulo
+                <a href="https://www.comune.bustoarsizio.va.it/it/new-issue" target="_blank" rel="noopener">Segnala disservizio</a>,
+                che chiede nome, telefono ed email. Gli altri contatti utili sono in <a href="prossimi-passi.html">Prossimi passi</a>.</p>
+            <p>Lo abbiamo provato con una segnalazione su via dei Villini. Ecco cosa è successo finora:</p>
+            <table class="zone-table segnala-diario">
+                <caption>La nostra segnalazione al Comune</caption>
+                <thead><tr><th scope="col">Giorno</th><th scope="col">Cosa è successo</th></tr></thead>
+                <tbody>
+                    <tr><td>11 novembre 2026</td><td>Inviata con il modulo Segnala disservizio</td></tr>
+                    <tr><td>12 novembre 2026</td><td>Il Comune la segna come presa in carico</td></tr>
+                    <tr><td>29 novembre 2026</td><td>Nessun'altra risposta</td></tr>
+                </tbody>
+            </table>
+            <p class="safety-muted">Aggiorniamo la tabella quando arriva una risposta.</p>
+        </section>
     </main>
 
     <footer class="main-footer">
@@ -53,5 +171,6 @@
         <a href="accessibilita.html" class="footer-link">Accessibilità</a>
     </footer>
 
+    <script type="module" src="js/segnala.js"></script>
 </body>
 </html>

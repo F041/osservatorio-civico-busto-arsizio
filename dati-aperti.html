@@ -124,7 +124,7 @@
                 "@type": "Dataset",
                 "@id": "https://f041.github.io/osservatorio-civico-busto-arsizio/dati-aperti.html#sicurezza",
                 "name": "Segnalazioni di insicurezza a Busto Arsizio: conteggi degli ultimi 90 giorni",
-                "description": "Conteggi delle segnalazioni anonime fatte dai cittadini sul sito negli ultimi 90 giorni: per quadrato della mappa di circa 250 metri, per tipo di episodio, fascia oraria, fattori e denuncia. Le singole segnalazioni non sono pubblicate e i conteggi sotto 3 sono nascosti. Si ricalcola ogni notte.",
+                "description": "Conteggi delle segnalazioni anonime fatte dai cittadini sul sito negli ultimi 90 giorni, fino alla chiusura del modulo il 29 novembre 2026: per quadrato della mappa di circa 250 metri, per tipo di episodio, fascia oraria, fattori e denuncia. Le singole segnalazioni non sono pubblicate e i conteggi sotto 3 sono nascosti. Si ricalcola ogni notte.",
                 "url": "https://f041.github.io/osservatorio-civico-busto-arsizio/dati-aperti.html#sicurezza",
                 "license": "https://creativecommons.org/licenses/by/4.0/",
                 "creator": { "@type": "Person", "name": "Gabriele" },
@@ -192,6 +192,7 @@
         ]
     }
     </script>
+    <script src="js/preferenze.js"></script>
 </head>
 <body>
     <a class="skip-link" href="#contenuto">Vai al contenuto</a>
@@ -295,8 +296,10 @@
 
         <h3 id="sicurezza">Segnalazioni di Sicurezza, conteggi</h3>
         <ul class="facts">
-            <li>Conteggi delle segnalazioni anonime fatte con il modulo <a href="segnala.html">Segnala</a> negli ultimi 90 giorni:
-                per quadrato della mappa, tipo, fascia oraria, fattori e denuncia. Le singole segnalazioni non sono mai pubblicate e i numeri sotto 3 sono nascosti.
+            <li>Conteggi delle segnalazioni anonime fatte con il vecchio modulo della pagina Segnala negli ultimi 90 giorni.
+                Il modulo è chiuso dal 29 novembre 2026: i conteggi calano fino a zero man mano che le segnalazioni escono dalla finestra.
+                Per quadrato della mappa,
+                tipo, fascia oraria, fattori e denuncia. Le singole segnalazioni non sono mai pubblicate e i numeri sotto 3 sono nascosti.
                 I dettagli sono in <a href="privacy.html">Come funziona e privacy</a>.</li>
             <li>File: <a href="data/sicurezza.json" download="sicurezza_busto_arsizio.json">sicurezza.json</a> (JSON).</li>
             <li>Aggiornamento: ogni notte. Ultimo calcolo: <span data-aggiornamento="sicurezza">…</span>.</li>

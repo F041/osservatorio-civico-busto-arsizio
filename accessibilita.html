@@ -11,6 +11,7 @@
     <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
     <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
     <link rel="stylesheet" href="css/style.css">
+    <script src="js/preferenze.js"></script>
 </head>
 <body>
     <a class="skip-link" href="#contenuto">Vai al contenuto</a>
@@ -36,8 +37,22 @@
             Lo controlliamo con le regole <a href="https://www.w3.org/Translations/WCAG21-it/" target="_blank" rel="noopener">WCAG 2.1</a>
             al livello AA, le stesse richieste dalla norma europea EN 301 549.</p>
 
+        <h3 id="regola">Cosa puoi regolare</h3>
+        <ul class="facts">
+            <li><strong>Grandezza del testo.</strong> In alto in ogni pagina ci sono i pulsanti A−, A e A+: il testo cresce
+                fino a una volta e mezza. Funziona anche lo zoom del browser (Ctrl e +, oppure Cmd e + su Mac).</li>
+            <li><strong>Scorciatoie da tastiera.</strong> Dal computer, premi <kbd>?</kbd> per l'elenco:
+                <kbd>c</kbd> porta al contenuto, <kbd>/</kbd> alla ricerca, <kbd>m</kbd> alla mappa, <kbd>+</kbd> e <kbd>−</kbd>
+                cambiano la grandezza del testo. Se usi un lettore di schermo e i tasti si confondono, nell'elenco puoi spegnerle.
+                <button type="button" class="link-button" data-scorciatoie>Mostra le scorciatoie</button></li>
+            <li><strong>Colori.</strong> Non serve distinguere i colori per leggere il sito: i tipi di fatto sulla mappa hanno
+                ognuno un'icona, e ogni grafico ha la legenda scritta e una tabella con gli stessi numeri. I colori dei grafici
+                li abbiamo controllati con un programma che simula i tre tipi più comuni di daltonismo.</li>
+        </ul>
+        <p class="safety-muted">Le scelte restano solo in questo browser e non ci arrivano.</p>
+
         <h3 id="stato">A che punto siamo</h3>
-        <p>Il sito è <strong>parzialmente conforme</strong>. L'ultimo controllo è del 27 novembre 2026, su tutte le pagine,
+        <p>Il sito è <strong>parzialmente conforme</strong>. L'ultimo controllo è del 29 novembre 2026, su tutte le pagine,
             a schermo largo e su telefono:</p>
         <ul class="facts">
             <li>controllo automatico con axe-core, contrasto dei colori compreso: nessun errore;</li>

@@ -10,6 +10,7 @@
     <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
     <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
     <link rel="stylesheet" href="css/style.css">
+    <script src="js/preferenze.js"></script>
 </head>
 <body>
     <a class="skip-link" href="#contenuto">Vai al contenuto</a>
@@ -42,27 +43,29 @@
         <div class="draft-banner">Informativa in via di completamento: titolare e contatti saranno indicati a breve.</div>
 
         <div class="privacy-text">
-            <h2>Cosa raccogliamo</h2>
-            <p>Solo le risposte a scelta chiusa del modulo: tipo di episodio, giorno, fascia oraria (mattina, pomeriggio, sera, notte),
-                il quadrato della mappa (circa 250 × 250 metri) in cui è successo, eventuali fattori (per esempio poca illuminazione)
-                e se hai sporto denuncia. A queste si aggiunge l'ora di invio, registrata dal server.</p>
-            <p>Del luogo salviamo solo il codice del quadrato, mai la via, il numero civico o il punto toccato sulla mappa.
-                Se cerchi una via per trovare il quadrato, la ricerca avviene sul tuo dispositivo: quello che scrivi non viene inviato né salvato.
-                La mappa è disegnata dal sito con i dati di <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>
-                salvati sul sito stesso, senza scaricare mappe da altri server: nessuno riceve la zona che stai guardando.</p>
+            <h2>La pagina Segnala</h2>
+            <p>La pagina <a href="segnala.html">Segnala</a> prepara un'email per le redazioni di ilBustese, Malpensa24, Prealpina
+                e VareseNews. Il testo si compone sul tuo telefono o computer: quello che scrivi, nome e telefono compresi,
+                non arriva a noi e non viene salvato. L'email la mandi tu dalla tua posta e la ricevono solo le redazioni che scegli;
+                da lì valgono le loro informative. I pulsanti «Apri in Gmail» e «Apri in Outlook.com» passano il testo a Google
+                o a Microsoft, come quando scrivi un'email dal loro sito.</p>
             <p>Non chiediamo e non salviamo nome, email, telefono, account, indirizzi, foto o testo libero.
                 Non usiamo cookie di profilazione né strumenti di statistica sui visitatori.
-                Le pagine caricano i caratteri tipografici da Google Fonts, che per questo riceve l'indirizzo IP di chi visita il sito.</p>
+                Le pagine caricano i caratteri tipografici da Google Fonts, che per questo riceve l'indirizzo IP di chi visita il sito.
+                La grandezza del testo e le scorciatoie da tastiera che scegli restano nel tuo browser e non ci arrivano.</p>
+            <p>La mappa è disegnata dal sito con i dati di <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>
+                salvati sul sito stesso, senza scaricare mappe da altri server: nessuno riceve la zona che stai guardando.</p>
 
-            <h2>Cosa pubblichiamo</h2>
-            <p>Solo conteggi degli ultimi 90 giorni: per tipo, per fascia oraria, per fattori e per denuncia in tutta la città,
-                e per quadrato della mappa. Per i filtri della mappa pubblichiamo anche i quadrati con una sola altra voce
-                (per esempio i furti, oppure la sera), mai con due voci insieme (per esempio i furti di sera).</p>
-            <p>I numeri sotto 3 non vengono mostrati: un quadrato con una o due segnalazioni non compare sulla mappa.
-                Nascondiamo anche i numeri che si potrebbero ricavare per sottrazione da quelli visibili.
-                Le singole segnalazioni non sono mai pubblicate.</p>
-            <p>I conteggi pubblicati sono nel file <a href="data/sicurezza.json" download="sicurezza_busto_arsizio.json">sicurezza.json</a>,
-                aggiornato ogni notte. Cosa vuol dire ogni campo: <a href="dati-aperti.html#sicurezza">Dati aperti</a>.</p>
+            <h2>Il vecchio modulo anonimo</h2>
+            <p>Fino al 28 novembre 2026 la pagina Segnala aveva un modulo anonimo a scelta chiusa: tipo di episodio, giorno,
+                fascia oraria, quadrato della mappa di circa 250 metri, fattori (per esempio poca illuminazione) e denuncia,
+                più l'ora di invio. Non salvava mai la via, il nome o altri dati personali. Il 29 novembre 2026 lo abbiamo
+                sostituito con l'email ai giornali: il modulo non c'è più.</p>
+            <p>Le segnalazioni già ricevute restano nel database fino alla cancellazione automatica, 12 mesi dopo l'invio.
+                I loro conteggi degli ultimi 90 giorni sono nel file <a href="data/sicurezza.json" download="sicurezza_busto_arsizio.json">sicurezza.json</a>,
+                aggiornato ogni notte, con le regole di sempre: numeri sotto 3 nascosti, anche quelli ricavabili per sottrazione,
+                mai due voci incrociate (per esempio i furti di sera) e mai le singole segnalazioni.
+                Cosa vuol dire ogni campo: <a href="dati-aperti.html#sicurezza">Dati aperti</a>.</p>
 
             <h2>I fatti raccontati dai giornali</h2>
             <p>La mappa ha una seconda fonte, separata dalle segnalazioni: i fatti raccontati da quattro testate locali,
@@ -84,12 +87,6 @@
             <p>Su Google Firebase (Cloud Firestore), con i server a Milano. Google tratta i dati per nostro conto come responsabile del trattamento,
                 secondo i suoi termini per il trattamento dei dati. Per consegnare la richiesta, i server di Google ricevono anche dati tecnici
                 come l'indirizzo IP, che noi non salviamo.</p>
-            <p>Per bloccare gli invii automatici (spam), la pagina del modulo usa reCAPTCHA di Google (tramite Firebase App Check).
-                reCAPTCHA raccoglie dati sul browser e sull'uso della pagina, come indirizzo IP, movimenti del mouse e cookie di Google,
-                per stimare se chi invia è una persona. Questi dati vanno a Google, non a noi, e non sono collegati alla segnalazione.
-                Valgono le <a href="https://policies.google.com/privacy?hl=it" target="_blank" rel="noopener">norme sulla privacy</a>
-                e i <a href="https://policies.google.com/terms?hl=it" target="_blank" rel="noopener">termini di servizio</a> di Google.</p>
-            <p>Le singole segnalazioni vengono cancellate automaticamente dopo 12 mesi. I conteggi già pubblicati restano.</p>
             <p>L'elenco degli articoli dei giornali sta nello stesso database, in una raccolta che il sito non può leggere.
                 Ogni articolo e il suo link vengono cancellati in automatico 24 mesi dopo l'uscita.</p>
             <p>Il <a href="feed.xml">feed RSS</a> contiene gli ultimi 30 fatti già controllati, con tipo, giorno, via e riassunto,
@@ -100,7 +97,7 @@
                 Base giuridica: [da definire, per esempio il legittimo interesse del titolare, art. 6.1.f GDPR].</p>
 
             <h2>I tuoi diritti</h2>
-            <p>Le segnalazioni non contengono dati che ti identificano, quindi non possiamo ritrovare la tua per mostrarla, correggerla o cancellarla
+            <p>Le segnalazioni del vecchio modulo non contengono dati che ti identificano, quindi non possiamo ritrovare la tua per mostrarla, correggerla o cancellarla
                 (art. 11 GDPR). Puoi comunque scriverci per qualsiasi domanda e hai diritto di proporre reclamo al
                 <a href="https://www.garanteprivacy.it" target="_blank" rel="noopener">Garante per la protezione dei dati personali</a>.</p>
             <p>Se un articolo collegato dalla mappa parla di te, puoi chiederci di togliere il suo link prima dei 24 mesi.</p>
@@ -109,24 +106,8 @@
             <p>[Nome e cognome o associazione] – contatto: [email].</p>
 
             <h2>Non è una denuncia</h2>
-            <p>Nessuno legge le segnalazioni in tempo reale e non vengono inoltrate alle forze dell'ordine.
+            <p>Le email della pagina Segnala vanno ai giornali, non alle forze dell'ordine, e noi non le vediamo.
                 In caso di pericolo chiama il 112. Per denunciare un reato rivolgiti a Carabinieri, Polizia di Stato o Polizia locale.</p>
-
-            <h2>Perché non un modulo Google?</h2>
-            <p>Un modulo Google sarebbe stato più semplice da creare, ma per questa raccolta ha quattro limiti.</p>
-            <ul>
-                <li><strong>Si può riempire di risposte false.</strong> I controlli di un modulo Google valgono solo nella pagina:
-                    con un programma si possono inviare migliaia di risposte inventate. Qui è il database a rifiutare
-                    tutto ciò che non è previsto dal modulo, e accetta solo invii fatti da questa pagina, in un browser.</li>
-                <li><strong>Le risposte si leggono una per una.</strong> Con un modulo Google i conteggi li fa chi gestisce il foglio,
-                    guardando le singole risposte. Qui nessuno ha bisogno di aprirle: i numeri pubblici sono calcolati
-                    in automatico ogni notte, solo da 3 segnalazioni in su, e le segnalazioni vengono cancellate dopo 12 mesi
-                    senza che nessuno debba ricordarsene. Solo chi amministra il database potrebbe vederle, per esempio
-                    per cancellare una prova.</li>
-                <li><strong>Non permette di scegliere un punto sulla mappa senza dire la via.</strong> Qui cerchi la via sul
-                    tuo dispositivo e salviamo solo il quadrato di 250 metri.</li>
-                <li><strong>Non si sceglie dove stanno i dati.</strong> Qui sono su server a Milano.</li>
-            </ul>
 
             <h2>Crediti</h2>
             <p>Stemma di Busto Arsizio: F l a n k e r, Fale, Yiyi, da

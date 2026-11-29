@@ -1,17 +1,28 @@
 # Osservatorio civico Busto Arsizio
 
 Sito statico su GitHub Pages (https://f041.github.io/osservatorio-civico-busto-arsizio/), pubblicato
-dal ramo `main`. Quattro sezioni: Sicurezza (fatti dalle notizie; le segnalazioni anonime sono ferme), Pagamenti (dati
+dal ramo `main`. Quattro sezioni: Sicurezza (fatti dalle notizie; il modulo anonimo è chiuso), Pagamenti (dati
 dal repo della pipeline, aggiornati da `update_database_from_release.yml`), Popolazione (residenti stimati per gruppo di
 quartieri) e Statistiche e studi (`studi.html`, prima «Studi statistici», rinominata il 29/11/2026 su richiesta dell'utente, l'elenco delle domande, e una pagina `studio-*.html` per studio).
 Lingua del sito e dei commit: italiano.
 
 ## Dove stanno le cose
-- Sicurezza: `index.html` (panoramica), `segnala.html` (modulo), `prossimi-passi.html`, `privacy.html`;
+- Sicurezza: `index.html` (panoramica), `segnala.html`, `prossimi-passi.html`, `privacy.html`;
   codice in `js/sicurezza.js`, `js/segnala.js`, `js/mappa.js`, elenchi in `js/sicurezza-config.js`.
-  Dal 28/11/2026 (decisione dell'utente) il modulo è fermo: `segnala.html` ha solo l'avviso dei lavori in corso e la
-  panoramica mostra solo le notizie, senza il selettore della fonte (`SEGNALAZIONI_ATTIVE = false` in `js/sicurezza.js`;
-  `js/segnala.js` resta nel repo per quando si riapre).
+  La panoramica mostra solo le notizie, senza il selettore della fonte (`SEGNALAZIONI_ATTIVE = false` in `js/sicurezza.js`).
+- Segnala (decisione dell'utente del 29/11/2026, al posto del modulo anonimo su Firestore con reCAPTCHA, il cui codice è
+  nella storia di git): `js/segnala.js` compone nel browser un'email per le redazioni e la apre con `mailto:` (qualsiasi
+  app di posta), Gmail o Outlook.com, più pulsanti Copia per chi usa la posta dal browser (Libero, Virgilio). Niente
+  arriva al sito e niente si salva. Indirizzi pubblicati dalle testate per i lettori, verificati il 29/11/2026:
+  redazione@ilbustese.it e redazione@varesenews.it (negli articoli), redazione@malpensa24.it (pagina Contatti),
+  lettere@prealpina.it (rubrica delle lettere: il sito della Prealpina non si lascia leggere in automatico, un indirizzo di
+  cronaca va cercato a mano). In fondo il diario della segnalazione dell'utente al modulo «Segnala disservizio» del Comune
+  (11/11/2026 inviata, 12/11 presa in carico, poi nessuna risposta): solo fatti datati, da aggiornare se arriva risposta.
+  Le 4 segnalazioni già in Firestore restano fino ai 12 mesi; `sicurezza.yml` continua a contarle e cancellarle.
+- Accessibilità (richiesta dell'utente del 29/11/2026): `js/preferenze.js`, script classico nel `<head>` di ogni pagina,
+  aggiunge nell'intestazione i pulsanti A− A A+ (100/115/130/150% sulla radice: il CSS usa rem ed em) e le scorciatoie di
+  un tasto (? elenco, c contenuto, / ricerca, m mappa, + e −), spegnibili dall'elenco (WCAG 2.1.4). Scelte in
+  localStorage. Niente barre «tuttofare» né modalità daltonici: i colori si verificano con il validatore di dataviz.
 - Statistiche e studi (richieste dell'utente del 28/11/2026): `studio-tendenza.html` (fatti per mese o anno, retta dei
   minimi quadrati sui soli periodi interi, R² e valore p; `js/studio-tendenza.js`), `studio-testate.html` (fatti per
   testata, filtri tipo e anno; `js/studio-testate.js`), `studio-telecamere.html` (ancora solo l'avviso). Codice in
