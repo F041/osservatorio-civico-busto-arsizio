@@ -34,6 +34,10 @@ Lingua del sito e dei commit: italiano.
   si ritira), link alla vista Notizie e mai agli articoli. Link in index.html (testo e `<link rel="alternate">`) e privacy.
   «Rimani aggiornato» col simbolo RSS nel footer di ogni pagina porta a `aggiornamenti.html` (tre passi per non tecnici,
   pulsante Copia in `js/aggiornamenti.js`). Una pagina nuova riceve il link copiando il footer di un'altra.
+  Ogni voce del feed porta a `ultimi-fatti.html#fatto-ID` (`js/ultimi-fatti.js`: gli stessi 30 fatti, letti da
+  data/notizie.json e revisione/notizie.tsv, con i link agli articoli come nella mappa). Sul telefono il footer dice
+  «Aggiornami» e «Progetto». `altro.html` (voce «Altro» del footer): servizi della città fuori dall'Osservatorio,
+  per ora la Biblioteca delle cose (decisione dell'utente del 29/11/2026).
   Avvisi per email o Telegram no (decisione dell'utente del 29/11/2026): si consigliano app gratuite di terzi
   («Aggregator News - RSS Reader» su Android, Feedly, Inoreader).
 - `data/studi.json` (pubblico, nel repo; schema in `data/schemi/studi.schema.json`): solo conteggi per mese, tipo,

@@ -4,8 +4,8 @@ Uso: python scripts/build_feed.py data/notizie.json revisione/notizie.tsv feed.x
 
 Solo i fatti già controllati nella revisione (con un esito in revisione/notizie.tsv): un lettore RSS tiene le voci che ha
 scaricato anche se poi il fatto si toglie, quindi un fatto sbagliato non si potrebbe più ritirare. Gli ultimi N per
-giorno. Ogni voce ha tipo, via, giorno, riassunto e testate, e porta alla vista Notizie della mappa: niente link agli
-articoli, perché nel sito restano 24 mesi (privacy.html) e nei lettori resterebbero per sempre. Come data/notizie.json
+giorno. Ogni voce ha tipo, via, giorno, riassunto e testate, e porta al fatto nella pagina Ultimi fatti
+(ultimi-fatti.html#fatto-ID, che mostra gli stessi 30): nel feed niente link agli articoli, perché nel sito restano 24 mesi (privacy.html) e nei lettori resterebbero per sempre. Come data/notizie.json
 si crea durante la pubblicazione e non sta nel repo.
 """
 import json
@@ -43,7 +43,7 @@ def voce(canale, f):
     testo.append(f"Raccontato da {', '.join(testate)}.")
     item = ET.SubElement(canale, 'item')
     ET.SubElement(item, 'title').text = f"{tipo}, {f['via']}"
-    ET.SubElement(item, 'link').text = SITO + 'index.html?vista=notizie'
+    ET.SubElement(item, 'link').text = SITO + f"ultimi-fatti.html#fatto-{f['id']}"
     ET.SubElement(item, 'description').text = ' '.join(testo)
     ET.SubElement(item, 'category').text = TIPI.get(f['tipo'], f['tipo'])
     ET.SubElement(item, 'guid', isPermaLink='false').text = f"osservatorio-busto-fatto-{f['id']}"
@@ -62,7 +62,7 @@ def main(argv):
     rss = ET.Element('rss', version='2.0')
     canale = ET.SubElement(rss, 'channel')
     ET.SubElement(canale, 'title').text = 'Osservatorio civico Busto Arsizio: fatti nelle notizie'
-    ET.SubElement(canale, 'link').text = SITO + 'index.html?vista=notizie'
+    ET.SubElement(canale, 'link').text = SITO + 'ultimi-fatti.html'
     ET.SubElement(canale, 'description').text = (
         'Furti, aggressioni, vandalismi e altri fatti avvenuti in una via di Busto Arsizio, raccontati dalle testate '
         'locali e controllati a mano. Solo i fatti arrivati sui giornali.')
