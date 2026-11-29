@@ -6,6 +6,17 @@ dal repo della pipeline, aggiornati da `update_database_from_release.yml`), Popo
 quartieri) e Statistiche e studi (`studi.html`, prima «Studi statistici», rinominata il 29/11/2026 su richiesta dell'utente, l'elenco delle domande, e una pagina `studio-*.html` per studio).
 Lingua del sito e dei commit: italiano.
 
+## Come si costruisce (Astro, dal 29/11/2026, richiesta dell'utente)
+- Ogni pagina `x.html` del sito si scrive in `src/pages/x.astro`: le pagine citate sotto come `x.html` sono lì.
+  Testata, menu delle sezioni e schede (`src/components/Testata.astro`, voci in `src/sezioni.js`), piede
+  (`src/components/Piede.astro`) e `<head>` comune (`src/layouts/Base.astro`) stanno in un posto solo: una pagina nuova
+  li riceve da sola. Script e stili delle pagine hanno `is:inline`, così Astro non li tocca; gli script vanno in
+  `slot="fine"`, le righe in più del `<head>` in `slot="head"`.
+- Tutto il resto (css, js, img, vendor, data, revisione, busto_pagamenti.db...) resta nella radice, dove lo scrivono gli
+  script Python e i workflow; `astro.config.mjs` lo copia in `dist/` a fine build. Link sempre relativi (`css/style.css`).
+- In locale: `npm install`, poi `npm run dev` (anteprima che si aggiorna da sola) oppure `npm run build` e si serve
+  `dist/`. `pubblica.yml` fa i passi Python, poi `npm ci && npm run build`, e pubblica `dist/`.
+
 ## Dove stanno le cose
 - Sicurezza: `index.html` (panoramica), `segnala.html`, `prossimi-passi.html`, `privacy.html`;
   codice in `js/sicurezza.js`, `js/segnala.js`, `js/mappa.js`, elenchi in `js/sicurezza-config.js`.
@@ -33,7 +44,7 @@ Lingua del sito e dei commit: italiano.
   da data/notizie.json, mai nel repo. Ultimi 30 fatti già controllati in revisione (una voce arrivata in un lettore non
   si ritira), link alla vista Notizie e mai agli articoli. Link in index.html (testo e `<link rel="alternate">`) e privacy.
   «Rimani aggiornato» col simbolo RSS nel footer di ogni pagina porta a `aggiornamenti.html` (tre passi per non tecnici,
-  pulsante Copia in `js/aggiornamenti.js`). Una pagina nuova riceve il link copiando il footer di un'altra.
+  pulsante Copia in `js/aggiornamenti.js`). Il link sta nel piede comune (`src/components/Piede.astro`).
   Le voci del feed sono ordinate e datate per approvazione (cronologia git di revisione/notizie.tsv, per questo
   `fetch-depth: 0` in pubblica.yml; decisione dell'utente del 29/11/2026, per RSS by email). Ogni voce del feed porta a `ultimi-fatti.html#fatto-ID`, linguetta di Sicurezza dopo Panoramica (`js/ultimi-fatti.js`: gli stessi 30 fatti, letti da
   data/notizie.json e revisione/notizie.tsv, con i link agli articoli come nella mappa). Sul telefono il footer dice

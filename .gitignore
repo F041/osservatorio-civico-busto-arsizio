@@ -21,3 +21,8 @@ data/notizie.json
 __pycache__/
 # Il feed RSS dei fatti si crea da data/notizie.json durante la pubblicazione
 feed.xml
+
+# Astro: dipendenze, build e cache
+node_modules/
+dist/
+.astro/

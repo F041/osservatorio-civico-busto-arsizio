@@ -1,0 +1,42 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base titolo="Popolazione" descrizione="Residenti stimati per gruppo di quartieri di Busto Arsizio, dagli elettori di ogni sezione elettorale e dai residenti ISTAT." sottotitolo="Popolazione · Residenti per quartiere" sezione="popolazione" pagina="popolazione.html">
+    <main id="contenuto" tabindex="-1" class="container page-content population">
+        <h2>Residenti stimati per gruppo di quartieri</h2>
+        <p class="population-intro">ISTAT pubblica i residenti di tutto il Comune, non dei singoli quartieri. Li stimiamo dagli
+            elettori di ogni sezione elettorale: serviranno a confrontare i numeri delle altre sezioni del sito con la
+            popolazione di ogni zona.</p>
+        <p id="population-status" class="safety-muted" role="status">Caricamento dei dati…</p>
+
+        <div id="population-content" hidden>
+            <div class="population-figures" id="population-figures"></div>
+
+            <section class="population-section" aria-labelledby="gruppi-titolo">
+                <h3 id="gruppi-titolo">Residenti stimati per gruppo</h3>
+                <div class="table-responsive-wrapper" tabindex="0" role="region" aria-label="Tabella dei residenti stimati per gruppo"><table id="population-groups" class="population-table"></table></div>
+            </section>
+
+            <section class="population-section" aria-labelledby="scuole-titolo">
+                <h3 id="scuole-titolo">Dove si vota e a quale gruppo conta</h3>
+                <p class="safety-muted">Ogni scuola conta per un gruppo. La colonna "Perché" dice come l'abbiamo deciso.</p>
+                <div class="table-responsive-wrapper"><table id="population-schools" class="population-table"></table></div>
+            </section>
+
+            <section class="population-section">
+                <details>
+                    <summary id="sezioni-titolo">Elettori di tutte le sezioni</summary>
+                    <div class="table-responsive-wrapper" tabindex="0" role="region" aria-label="Tabella degli elettori per sezione"><table id="population-sections" class="population-table"></table></div>
+                </details>
+            </section>
+
+            <section class="population-section privacy-text" aria-labelledby="metodo-titolo">
+                <h3 id="metodo-titolo">Come è fatta la stima</h3>
+                <ul id="population-method"></ul>
+                <p><a href="data/popolazione.json" download="popolazione_busto_arsizio.json">Scarica tutti i dati (JSON)</a>.
+                    Cosa vuol dire ogni campo e le licenze delle fonti: <a href="dati-aperti.html#popolazione">Dati aperti</a>.</p>
+            </section>
+        </div>
+    </main>
+    <script slot="fine" is:inline type="module" src="js/popolazione.js"></script>
+</Base>

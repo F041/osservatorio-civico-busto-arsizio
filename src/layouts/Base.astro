@@ -1,0 +1,44 @@
+---
+// Scheletro comune a tutte le pagine. Ogni pagina in src/pages passa titolo, sottotitolo, sezione e il proprio nome
+// di file, e mette il contenuto tra <Base> e </Base>:
+//   slot="head"  righe in più nella testata (feed RSS, dati strutturati, stili della pagina)
+//   slot="fine"  gli script della pagina, dopo il piede
+// Gli script e gli stili delle pagine hanno is:inline: Astro li lascia come sono, senza raggrupparli
+import Testata from '../components/Testata.astro';
+import Piede from '../components/Piede.astro';
+
+interface Props {
+    titolo: string;
+    descrizione?: string;
+    sottotitolo: string;
+    sezione?: 'sicurezza' | 'pagamenti' | 'popolazione' | 'studi';
+    pagina: string;
+    fogli?: string[];
+}
+const { titolo, descrizione, sottotitolo, sezione, pagina, fogli = [] } = Astro.props;
+---
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <title>{titolo} - Osservatorio civico Busto Arsizio</title>
+    {descrizione && <meta name="description" content={descrizione}>}
+    {fogli.map(f => <link rel="stylesheet" href={f}>)}
+    <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+    <link rel="stylesheet" href="css/style.css">
+    <slot name="head" />
+    <script is:inline src="js/preferenze.js"></script>
+</head>
+<body>
+    <a class="skip-link" href="#contenuto">Vai al contenuto</a>
+    <Testata sottotitolo={sottotitolo} sezione={sezione} pagina={pagina} />
+    <slot />
+    <Piede pagina={pagina} />
+    <slot name="fine" />
+</body>
+</html>

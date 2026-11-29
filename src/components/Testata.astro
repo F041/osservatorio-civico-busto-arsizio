@@ -1,0 +1,32 @@
+---
+// Testata con stemma, titolo, sottotitolo e menu delle sezioni; sotto, le schede della sezione se la pagina è una di quelle
+import { SEZIONI, SCHEDE } from '../sezioni.js';
+
+interface Props {
+    sottotitolo: string;
+    sezione?: string;
+    pagina: string;
+}
+const { sottotitolo, sezione, pagina } = Astro.props;
+const schede = sezione ? SCHEDE[sezione] : undefined;
+const conSchede = schede?.voci.some(v => v.href === pagina);
+---
+<header class="main-header">
+    <div class="container header-content">
+        <img src="img/stemma.png" alt="Stemma Comune Busto Arsizio" class="header-logo" width="67" height="80">
+        <div class="header-text">
+            <h1 class="main-title">Osservatorio civico <span class="location-name">Busto Arsizio</span></h1>
+            <p class="sub-title">{sottotitolo}</p>
+        </div>
+        <nav class="header-nav" aria-label="Sezioni del sito">
+            {SEZIONI.map(s => <a href={s.href} aria-current={s.id === sezione ? 'true' : undefined}>{s.nome}</a>)}
+        </nav>
+    </div>
+</header>
+{conSchede && (
+    <nav class="section-nav" aria-label={schede.etichetta}>
+        <div class="container">
+            {schede.voci.map(v => <a href={v.href} aria-current={v.href === pagina ? 'page' : undefined}>{v.nome}</a>)}
+        </div>
+    </nav>
+)}

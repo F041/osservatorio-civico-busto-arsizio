@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base titolo="Sicurezza" descrizione="Furti, aggressioni, vandalismi e altri fatti di cronaca a Busto Arsizio raccontati dalle testate locali, con la mappa delle vie dove succedono più spesso." sottotitolo="Sicurezza · Panoramica" sezione="sicurezza" pagina="index.html" fogli={["vendor/leaflet/leaflet.css"]}>
+    <script slot="head" is:inline>
+        // I vecchi link alla ricerca pagamenti (index.html?q=...) ora vanno su pagamenti.html
+        if (new URLSearchParams(location.search).has('q')) location.replace('pagamenti.html' + location.search);
+    </script>
+    <link slot="head" rel="alternate" type="application/rss+xml" title="Fatti nelle notizie" href="feed.xml">
+    <main id="contenuto" tabindex="-1" class="container page-content">
+        <section class="safety-intro">
+            <h2>Fatti di cronaca nelle notizie locali</h2>
+            <p>Ogni giorno leggiamo gli articoli di quattro testate locali, ilBustese, Malpensa24, Prealpina e VareseNews,
+                e segniamo sulla mappa i fatti avvenuti in una via di Busto Arsizio: tipo, giorno e via, con il link agli articoli.
+                Un fatto raccontato da più testate conta una volta. <a href="privacy.html">Come funziona</a>.</p>
+            <p>Per sapere dei fatti nuovi senza aprire la mappa c'è il <a href="feed.xml">feed RSS</a>, da aggiungere a
+                un'app gratuita che raccoglie le notizie, come <a href="https://play.google.com/store/apps/details?id=com.and96.aggregator_news" target="_blank" rel="noopener">Aggregator News - RSS Reader</a> su Android, oppure Feedly o
+                Inoreader, che ci sono anche su iPhone. Contiene gli ultimi 30 fatti già controllati a mano.</p>
+            <div class="emergency-note" role="note">
+                <strong>La mappa mostra solo i fatti arrivati sui giornali.</strong>
+                In caso di pericolo chiama il <strong>112</strong>. Per denunciare un reato rivolgiti a Carabinieri, Polizia di Stato o Polizia locale.
+            </div>
+        </section>
+
+        <section class="dashboard-section overview-section">
+            <h2 id="overview-title">Notizie</h2>
+            <div class="safety-grid" id="overview">
+                <p class="safety-muted">Caricamento della mappa…</p>
+            </div>
+            <p class="safety-muted" id="overview-note"></p>
+        </section>
+    </main>
+    <script slot="fine" is:inline src="vendor/leaflet/leaflet.js"></script>
+    <script slot="fine" is:inline type="module" src="js/sicurezza.js"></script>
+</Base>

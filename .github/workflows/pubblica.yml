@@ -62,10 +62,23 @@ jobs:
           python3 scripts/build_feed.py data/notizie.json revisione/notizie.tsv feed.xml
           rm "$RUNNER_TEMP/episodi.jsonl"
 
+      - name: Configura Node
+        uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+          cache: npm
+
+      # Le pagine si costruiscono con Astro (src/pages, con testata e piede in src/components). astro.config.mjs copia
+      # in dist/ il resto della radice così com'è, compresi data/notizie.json e feed.xml appena creati
+      - name: Costruisci le pagine
+        run: |
+          npm ci
+          npm run build
+
       - name: Prepara il sito
         uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: dist
 
       # Una sola issue di avviso aperta alla volta: si apre quando ci sono fatti da controllare, riceve un commento
       # quando ne arrivano di nuovi e si chiude quando sono tutti controllati (revisione.html e revisione.yml).

@@ -1,0 +1,47 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base titolo="La criminalità sta aumentando negli anni? - Statistiche e studi" descrizione="I fatti di cronaca di Busto Arsizio raccontati dai giornali locali, mese per mese, con la linea di tendenza." sottotitolo="Statistiche e studi" sezione="studi" pagina="studio-tendenza.html">
+    <main id="contenuto" tabindex="-1" class="container page-content open-data studio">
+        <nav class="breadcrumb" aria-label="Percorso"><a href="studi.html">Statistiche e studi</a> ›</nav>
+        <h2>La criminalità sta aumentando negli anni?</h2>
+        <p>Qui contiamo i fatti che i giornali locali raccontano, mese per mese, e tracciamo una linea di tendenza. Non sono
+            i reati denunciati: un fatto finisce sul giornale solo se qualcuno lo racconta.</p>
+        <div class="studio-filtri">
+            <fieldset class="studio-scelte" id="raggruppa">
+                <legend>Raggruppa</legend>
+                <label><input type="radio" name="raggruppa" value="mese" checked> Per mese</label>
+                <label><input type="radio" name="raggruppa" value="anno"> Per anno</label>
+            </fieldset>
+            <fieldset class="studio-scelte" id="tipi"><legend>Tipi contati</legend></fieldset>
+            <fieldset class="studio-scelte" id="testate"><legend>Testate</legend></fieldset>
+            <fieldset class="studio-scelte" id="segni" hidden><legend>Solo i fatti con</legend></fieldset>
+        </div>
+        <p id="stato" class="studio-sintesi" role="status">Caricamento dei dati…</p>
+        <ul class="chart-legend" id="legenda" hidden>
+            <li><span class="chart-swatch studio-barra"></span><span id="legenda-barre">Fatti nel mese</span></li>
+            <li><span class="chart-swatch studio-barra-parziale"></span>Periodo non intero, fuori dalla tendenza</li>
+            <li><span class="chart-swatch chart-swatch-line studio-tendenza-segno"></span>Linea di tendenza</li>
+        </ul>
+        <div class="studio-grafico" id="grafico"></div>
+        <div id="spiegazione-numeri"></div>
+        <details class="chart-table" id="tabella" hidden>
+            <summary>Vedi i numeri</summary>
+            <table class="summary-table"><thead></thead><tbody></tbody></table>
+        </details>
+        <div id="spiegazione-tipi"></div>
+        <h3>Da sapere</h3>
+        <ul class="facts">
+            <li>Allagamenti, problemi ricorrenti e «altro» sono spenti all'inizio: non sono reati, o non hanno un giorno
+                preciso. Si possono accendere sopra.</li>
+            <li>ilBustese è spento all'inizio: i suoi articoli sono ancora in recupero e per ora ci sono quasi solo quelli da
+                maggio 2026. Contarlo farebbe salire la linea solo perché arriva una testata in più. Un fatto raccontato
+                anche da un'altra testata conta lo stesso.</li>
+            <li>Il 2024, da gennaio a novembre, viene dall'archivio di Malpensa24, Prealpina e VareseNews; ilBustese arriverà quando finisce il recupero. I fatti del 2024 non sono ancora passati dalla revisione a mano e non hanno i segni (alcol, gelosia).</li>
+            <li>La linea non tiene conto delle stagioni: alcuni mesi hanno sempre più fatti di altri. Con pochi anni di dati
+                una stagione può sembrare una tendenza.</li>
+        </ul>
+        <p class="safety-muted" id="aggiornato"></p>
+    </main>
+    <script slot="fine" is:inline type="module" src="js/studio-tendenza.js"></script>
+</Base>
