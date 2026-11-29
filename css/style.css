@@ -842,8 +842,20 @@ td { color: #212529; }
     .dictionary-table code { font-size: 0.8em; overflow-wrap: anywhere; }
 }
 
-/* Footer con tre link: sul telefono più stretti, per restare su una riga */
+/* Footer con quattro link: sul telefono più stretti e «Il progetto» al posto di «Progetto su GitHub» (che resta per i lettori di schermo), per restare su una riga.
+   Col testo ingrandito va a capo invece di uscire dallo schermo. */
+.main-footer { flex-wrap: wrap; row-gap: 8px; }
+.rss-icon { flex: none; }
+.aggiornamenti-indirizzo { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 4px; }
+.aggiornamenti-indirizzo input { flex: 1 1 16em; min-width: 0; max-width: 100%; padding: 10px; font: inherit; font-size: 0.95em;
+    border: 1px solid #6c757d; border-radius: 4px; background: #fff; }
+.aggiornamenti-passi li { margin-bottom: 12px; }
+.aggiornamenti-sottopassi { list-style: lower-alpha; margin: 6px 0; padding-left: 1.5em; }
+.aggiornamenti-sottopassi li { margin-bottom: 2px; }
+.footer-corto { display: none; }
 @media (max-width: 480px) {
-    .main-footer { gap: 18px; }
+    .main-footer { gap: 6px 14px; padding: 10px 8px; }
     .footer-link { font-size: 1em; gap: 6px; }
+    .footer-corto { display: inline; }
+    .footer-lungo { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 }
