@@ -21,6 +21,8 @@ Lingua del sito e dei commit: italiano.
 - `feed.xml` (feed RSS, richiesta dell'utente del 29/11/2026): lo scrive `scripts/build_feed.py` dentro `pubblica.yml`
   da data/notizie.json, mai nel repo. Ultimi 30 fatti già controllati in revisione (una voce arrivata in un lettore non
   si ritira), link alla vista Notizie e mai agli articoli. Link in index.html (testo e `<link rel="alternate">`) e privacy.
+  Avvisi per email o Telegram no (decisione dell'utente del 29/11/2026): si consigliano app gratuite di terzi
+  («Aggregatore News - RSS Reader» su Android, Feedly, Inoreader).
 - `data/studi.json` (pubblico, nel repo; schema in `data/schemi/studi.schema.json`): solo conteggi per mese, tipo,
   sottotipo e insieme di testate, mai link, vie, giorni o id. Lo scrive `scripts/build_studi.py` dentro `pubblica.yml`,
   a ogni pubblicazione, solo nel sito pubblicato: rifà i mesi coperti per intero dall'export di Firestore e tiene gli
