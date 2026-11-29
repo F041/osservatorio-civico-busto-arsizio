@@ -55,6 +55,8 @@ jobs:
           # Conteggi degli studi statistici: rifà i mesi della finestra con la revisione di adesso, tiene gli altri
           # (anche il 2024 recuperato sul PC) dal data/studi.json del repo. Il file nuovo va solo nel sito pubblicato
           python3 scripts/build_studi.py "$RUNNER_TEMP/episodi.jsonl" data/notizie.json revisione/notizie.tsv data/studi.json
+          # Feed RSS con gli ultimi fatti già controllati, senza link agli articoli
+          python3 scripts/build_feed.py data/notizie.json revisione/notizie.tsv feed.xml
           rm "$RUNNER_TEMP/episodi.jsonl"
 
       - name: Prepara il sito
