@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://f041.github.io/osservatorio-civico-busto-arsizio/data/schemi/studi.schema.json",
-  "title": "Fatti dalle notizie per gli studi statistici, conteggi",
+  "title": "Fatti dalle notizie per statistiche e studi, conteggi",
   "description": "Struttura di data/studi.json, calcolato da scripts/build_studi.py a ogni pubblicazione del sito. Solo conteggi per mese: mai link, vie, giorni o id dei fatti.",
   "type": "object",
   "required": ["generato", "nota", "copertura", "segni_da", "righe"],

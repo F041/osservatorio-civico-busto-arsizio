@@ -3,7 +3,7 @@
 Sito statico su GitHub Pages (https://f041.github.io/osservatorio-civico-busto-arsizio/), pubblicato
 dal ramo `main`. Quattro sezioni: Sicurezza (fatti dalle notizie; le segnalazioni anonime sono ferme), Pagamenti (dati
 dal repo della pipeline, aggiornati da `update_database_from_release.yml`), Popolazione (residenti stimati per gruppo di
-quartieri) e Studi statistici (`studi.html`, l'elenco delle domande, e una pagina `studio-*.html` per studio).
+quartieri) e Statistiche e studi (`studi.html`, prima «Studi statistici», rinominata il 29/11/2026 su richiesta dell'utente, l'elenco delle domande, e una pagina `studio-*.html` per studio).
 Lingua del sito e dei commit: italiano.
 
 ## Dove stanno le cose
@@ -12,7 +12,7 @@ Lingua del sito e dei commit: italiano.
   Dal 28/11/2026 (decisione dell'utente) il modulo è fermo: `segnala.html` ha solo l'avviso dei lavori in corso e la
   panoramica mostra solo le notizie, senza il selettore della fonte (`SEGNALAZIONI_ATTIVE = false` in `js/sicurezza.js`;
   `js/segnala.js` resta nel repo per quando si riapre).
-- Studi statistici (richieste dell'utente del 28/11/2026): `studio-tendenza.html` (fatti per mese o anno, retta dei
+- Statistiche e studi (richieste dell'utente del 28/11/2026): `studio-tendenza.html` (fatti per mese o anno, retta dei
   minimi quadrati sui soli periodi interi, R² e valore p; `js/studio-tendenza.js`), `studio-testate.html` (fatti per
   testata, filtri tipo e anno; `js/studio-testate.js`), `studio-telecamere.html` (ancora solo l'avviso). Codice in
   comune in `js/studi.js`. Nella tendenza partono spenti allagamento, insicurezza e altro (decisione dell'utente) e
