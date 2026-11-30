@@ -1,0 +1,163 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://f041.github.io/osservatorio-civico-busto-arsizio/data/schemi/incidenti.schema.json",
+  "title": "Incidenti stradali dalle notizie locali",
+  "description": "Struttura di data/incidenti.json, costruito da scripts/build_incidenti.py a ogni pubblicazione del sito. Un incidente è un giorno e una via: lo stesso incidente raccontato da più testate conta una volta. Mai link o titoli degli articoli.",
+  "type": "object",
+  "required": [
+    "generato",
+    "nota",
+    "periodo",
+    "incidenti"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "generato": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Momento del calcolo, in UTC."
+    },
+    "nota": {
+      "type": "string",
+      "description": "Cosa contano le righe, in una frase."
+    },
+    "periodo": {
+      "type": "array",
+      "prefixItems": [
+        {
+          "type": "string",
+          "format": "date"
+        },
+        {
+          "type": "string",
+          "format": "date"
+        }
+      ],
+      "minItems": 2,
+      "maxItems": 2,
+      "description": "Primo e ultimo giorno degli incidenti."
+    },
+    "incidenti": {
+      "type": "array",
+      "description": "Un incidente per giorno e via.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "giorno",
+          "via",
+          "incrocio",
+          "fascia",
+          "mezzi",
+          "feriti",
+          "morti",
+          "gravi",
+          "fuga",
+          "riassunto",
+          "testate",
+          "articoli"
+        ],
+        "properties": {
+          "giorno": {
+            "type": "string",
+            "format": "date",
+            "description": "Giorno dell'incidente; senza data nell'articolo, il giorno dell'articolo. Gli incidenti ricordati più di 31 giorni dopo (anniversari, processi) non ci sono."
+          },
+          "via": {
+            "type": "string",
+            "description": "Via o luogo di Busto Arsizio."
+          },
+          "incrocio": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Via dell'incrocio, se l'articolo la dice."
+          },
+          "fascia": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "mattina",
+              "pomeriggio",
+              "sera",
+              "notte",
+              null
+            ],
+            "description": "Parte del giorno, se l'articolo la dice."
+          },
+          "mezzi": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "pedone",
+                "bici",
+                "monopattino",
+                "moto",
+                "auto",
+                "camion",
+                "autobus"
+              ]
+            },
+            "uniqueItems": true,
+            "description": "Chi è coinvolto: pedoni, bici, monopattini, moto, auto, camion, autobus."
+          },
+          "feriti": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0,
+            "x-unita": "persone",
+            "description": "Feriti, il numero più alto fra gli articoli; null se non lo dicono."
+          },
+          "morti": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0,
+            "x-unita": "persone",
+            "description": "Morti, il numero più alto fra gli articoli; null se non lo dicono."
+          },
+          "gravi": {
+            "type": "boolean",
+            "description": "Vero se un articolo parla di feriti gravi."
+          },
+          "fuga": {
+            "type": "boolean",
+            "description": "Vero se un veicolo è fuggito."
+          },
+          "riassunto": {
+            "type": "string",
+            "description": "Riassunto breve, riscritto senza nomi, ruoli di persone, partiti, età, targhe o numeri civici; vuoto se il controllo l'ha scartato."
+          },
+          "testate": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "ilbustese",
+                "malpensa24",
+                "prealpina",
+                "varesenews"
+              ]
+            },
+            "minItems": 1,
+            "uniqueItems": true,
+            "description": "Testate che lo raccontano, in ordine alfabetico."
+          },
+          "articoli": {
+            "type": "integer",
+            "minimum": 1,
+            "x-unita": "articoli",
+            "description": "Quanti articoli lo raccontano, di tutte le testate."
+          }
+        }
+      }
+    }
+  }
+}

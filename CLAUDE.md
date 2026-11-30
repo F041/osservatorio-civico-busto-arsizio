@@ -1,8 +1,8 @@
 # Osservatorio civico Busto Arsizio
 
 Sito statico su GitHub Pages (https://f041.github.io/osservatorio-civico-busto-arsizio/), pubblicato
-dal ramo `main`. Quattro sezioni: Sicurezza (fatti dalle notizie; il modulo anonimo è chiuso), Pagamenti (dati
-dal repo della pipeline, aggiornati da `update_database_from_release.yml`), Popolazione (residenti stimati per gruppo di
+dal ramo `main`. Cinque sezioni: Sicurezza (fatti dalle notizie; il modulo anonimo è chiuso), Pagamenti (dati
+dal repo della pipeline, aggiornati da `update_database_from_release.yml`), Manutenzione (temi e incidenti dalle notizie), Popolazione (residenti stimati per gruppo di
 quartieri) e Statistiche e studi (`studi.html`, prima «Studi statistici», rinominata il 29/11/2026 su richiesta dell'utente, l'elenco delle domande, e una pagina `studio-*.html` per studio).
 Lingua del sito e dei commit: italiano.
 
@@ -22,13 +22,24 @@ Lingua del sito e dei commit: italiano.
   revisione del 2023-2024, nuovi trimestri dei pagamenti). Le vulnerabilità si segnalano in privato su GitHub (SECURITY.md).
 
 ## Dove stanno le cose
-- Manutenzione (decisioni dell'utente del 30/11/2026, ramo `manutenzione`, SOLO IN LOCALE): sezione a sé nel menu, schede
-  Mappa (`manutenzione.html`, `js/manutenzione.js`), Incidenti (`incidenti.html`), Promesse e cantieri (`promesse.html`),
-  Proposte low cost (`proposte.html`); pezzi comuni in `js/manutenzione-comune.js`. Dati: `scripts/build_manutenzione.py`
-  (temi = via, tipo, mese) e `scripts/build_incidenti.py` (incidente = giorno e via; senza data il giorno dell'articolo;
-  scartati quelli di più di 31 giorni prima) dai file di valutazione/dati. `data/manutenzione.json` e `data/incidenti.json`
-  sono in .gitignore: i riassunti nominano ancora persone, ruoli e partiti. Prima di pubblicare: riscriverli senza nomi,
-  controllare un campione, decidere la soglia di vie (le notizie mostrano solo vie con almeno 2 fatti).
+- Manutenzione (decisioni dell'utente del 30/11/2026): sezione a sé nel menu, schede Mappa (`manutenzione.html`,
+  `js/manutenzione.js`), Incidenti (`incidenti.html`), Promesse e cantieri (`promesse.html`), Proposte low cost
+  (`proposte.html`, solo le vie con almeno un incidente); pezzi comuni in `js/manutenzione-comune.js`, icone Lucide in
+  `js/icone-manutenzione.js` (generate da lucide-static 1.70.0, non scriverle a mano). Mappa e Incidenti hanno il
+  navigatore del periodo e le icone di Sicurezza (`navigatore`, `icona`, `diradaIcone` esportati da `js/notizie.js`) e
+  mostrano solo le vie con almeno 2 temi o incidenti nel periodo (`SOGLIA`). Sicurezza tiene i reati e i pericoli per le
+  persone, Manutenzione lo stato della città: allagamenti e abbandono di rifiuti stanno qui (tipi «acqua» e «rifiuti»),
+  e `build_notizie.in_manutenzione` li toglie dalla mappa di Sicurezza; gli studi li tengono, perché prima del 2025 i
+  fatti non hanno sottotipo.
+  Dati: `scripts/build_manutenzione.py` (tema = via, tipo, mese) e `scripts/build_incidenti.py` (incidente = giorno e
+  via; senza data il giorno dell'articolo; scartati quelli di più di 31 giorni prima). Sul PC
+  `bash valutazione/aggiorna_manutenzione.sh` (dopo aver scaricato i testi nuovi) estrae con Haiku temi e incidenti
+  (`valutazione/prova_manutenzione.py`, `valutazione/prova_incidenti.py`), fa riscrivere a Haiku i riassunti senza nomi,
+  ruoli o partiti con un controllo fisso dopo (`scripts/manutenzione_notizie.py riscrivi`, memoria in
+  valutazione/dati/riassunti-manutenzione-memoria.jsonl) e li carica nella collezione Firestore `manutenzione_mesi`, un
+  documento per mese, senza link né titoli (`carica`). `pubblica.yml` li esporta e costruisce `data/manutenzione.json` e
+  `data/incidenti.json`, che non vanno mai nel repo (.gitignore). Schemi in `data/schemi/manutenzione.schema.json` e
+  `incidenti.schema.json`. Le pagine dicono «In prova» finché non c'è una revisione a mano.
 - Sicurezza: `index.html` (panoramica), `segnala.html`, `a-chi-rivolgersi.html` (prima `prossimi-passi.html`, che ora rimanda lì), `privacy.html`;
   codice in `js/sicurezza.js`, `js/segnala.js`, `js/mappa.js`, elenchi in `js/sicurezza-config.js`.
   La panoramica mostra solo le notizie, senza il selettore della fonte (`SEGNALAZIONI_ATTIVE = false` in `js/sicurezza.js`).
@@ -167,10 +178,11 @@ Decisioni prese con l'utente a novembre 2026:
   del 25/11/2026: esclusi ricordi di anni prima, danni lasciati da mercati ed eventi, volantini e proteste politiche,
   auto in fiamme senza dolo, elenchi di luoghi letti in consiglio; i fatti sul treno contano solo se avvenuti in
   stazione o col treno fermo a Busto (decisione dell'utente); commenti e reazioni a un fatto già raccontato sono seguiti.
-  I rifiuti abbandonati restano in "Vandalismo o degrado" (decisione dell'utente del 25/11/2026). Categoria
-  "Allagamento" solo per le notizie (sottopassi, strade o piazze allagate con pericolo o disagi); gli altri danni del
-  maltempo, le buche e i guasti no. Sulla mappa si separano dai reati col filtro "Mostra": "Tutti" li esclude e
-  si vedono solo scegliendo "Allagamento" (decisione dell'utente del 26/11/2026). Nel dettaglio di una via e sulle icone
+  I rifiuti abbandonati restano in "Vandalismo o degrado" (decisione dell'utente del 25/11/2026), con il sottotipo
+  "rifiuti". Categoria "Allagamento" solo per le notizie (sottopassi, strade o piazze allagate con pericolo o disagi);
+  gli altri danni del maltempo, le buche e i guasti no. Dal 30/11/2026 (decisione dell'utente) allagamenti e
+  abbandono di rifiuti non vanno sulla mappa di Sicurezza ma nella sezione Manutenzione (`build_notizie.in_manutenzione`):
+  il modello continua a riconoscerli proprio per toglierli. Nel dettaglio di una via e sulle icone
   compaiono tutti i tipi, anche con un fatto solo (stessa data).
 - Mappa: con le segnalazioni attive, selettore "Fonte" con due viste, una alla volta e mai sovrapposte: Segnalazioni
   con i quadrati, Notizie (`js/notizie.js`, `?vista=notizie`) con vie evidenziate e un punto per parchi e stazioni.

@@ -167,6 +167,62 @@ import Base from '../layouts/Base.astro';
                 }
             },
             {
+                "@type": "Dataset",
+                "@id": "https://f041.github.io/osservatorio-civico-busto-arsizio/dati-aperti.html#manutenzione",
+                "name": "Temi di manutenzione a Busto Arsizio dalle notizie locali",
+                "description": "Problemi di manutenzione, lavori pubblici e lavori annunciati a Busto Arsizio raccontati da ilBustese, Malpensa24, Prealpina e VareseNews: un tema per via, tipo e mese, con riassunti brevi senza nomi. Senza link agli articoli.",
+                "url": "https://f041.github.io/osservatorio-civico-busto-arsizio/dati-aperti.html#manutenzione",
+                "license": "https://creativecommons.org/licenses/by/4.0/",
+                "creator": { "@type": "Person", "name": "Gabriele" },
+                "inLanguage": "it",
+                "keywords": ["Busto Arsizio", "manutenzione urbana", "lavori pubblici", "strade", "notizie"],
+                "isAccessibleForFree": true,
+                "spatialCoverage": { "@id": "#busto-arsizio" },
+                "includedInDataCatalog": { "@id": "#catalogo" },
+                "distribution": [
+                    {
+                        "@type": "DataDownload",
+                        "name": "File JSON",
+                        "contentUrl": "https://f041.github.io/osservatorio-civico-busto-arsizio/data/manutenzione.json",
+                        "encodingFormat": "application/json"
+                    }
+                ],
+                "subjectOf": {
+                    "@type": "CreativeWork",
+                    "name": "JSON Schema di manutenzione.json",
+                    "url": "https://f041.github.io/osservatorio-civico-busto-arsizio/data/schemi/manutenzione.schema.json",
+                    "encodingFormat": "application/schema+json"
+                }
+            },
+            {
+                "@type": "Dataset",
+                "@id": "https://f041.github.io/osservatorio-civico-busto-arsizio/dati-aperti.html#incidenti",
+                "name": "Incidenti stradali a Busto Arsizio dalle notizie locali",
+                "description": "Incidenti stradali a Busto Arsizio raccontati da ilBustese, Malpensa24, Prealpina e VareseNews: un incidente per giorno e via, con mezzi coinvolti, feriti e morti. Senza link agli articoli.",
+                "url": "https://f041.github.io/osservatorio-civico-busto-arsizio/dati-aperti.html#incidenti",
+                "license": "https://creativecommons.org/licenses/by/4.0/",
+                "creator": { "@type": "Person", "name": "Gabriele" },
+                "inLanguage": "it",
+                "keywords": ["Busto Arsizio", "incidenti stradali", "sicurezza stradale", "notizie"],
+                "isAccessibleForFree": true,
+                "spatialCoverage": { "@id": "#busto-arsizio" },
+                "includedInDataCatalog": { "@id": "#catalogo" },
+                "distribution": [
+                    {
+                        "@type": "DataDownload",
+                        "name": "File JSON",
+                        "contentUrl": "https://f041.github.io/osservatorio-civico-busto-arsizio/data/incidenti.json",
+                        "encodingFormat": "application/json"
+                    }
+                ],
+                "subjectOf": {
+                    "@type": "CreativeWork",
+                    "name": "JSON Schema di incidenti.json",
+                    "url": "https://f041.github.io/osservatorio-civico-busto-arsizio/data/schemi/incidenti.schema.json",
+                    "encodingFormat": "application/schema+json"
+                }
+            },
+            {
                 "@type": "DataCatalog",
                 "@id": "#catalogo",
                 "name": "Osservatorio civico Busto Arsizio",
@@ -201,6 +257,8 @@ import Base from '../layouts/Base.astro';
                     <tr><th scope="row"><a href="#popolazione">Residenti stimati per gruppo di quartieri</a></th><td><a href="data/popolazione.json" download="popolazione_busto_arsizio.json">popolazione.json</a></td><td><span data-aggiornamento="popolazione">…</span></td></tr>
                     <tr><th scope="row"><a href="#sicurezza">Segnalazioni di Sicurezza, conteggi</a></th><td><a href="data/sicurezza.json" download="sicurezza_busto_arsizio.json">sicurezza.json</a></td><td><span data-aggiornamento="sicurezza">…</span></td></tr>
                     <tr><th scope="row"><a href="#studi">Fatti dalle notizie per gli studi, conteggi</a></th><td><a href="data/studi.json" download="studi_busto_arsizio.json">studi.json</a></td><td><span data-aggiornamento="studi">…</span></td></tr>
+                    <tr><th scope="row"><a href="#manutenzione">Temi di manutenzione dalle notizie</a></th><td><a href="data/manutenzione.json" download="manutenzione_busto_arsizio.json">manutenzione.json</a></td><td><span data-aggiornamento="manutenzione">…</span></td></tr>
+                    <tr><th scope="row"><a href="#incidenti">Incidenti stradali dalle notizie</a></th><td><a href="data/incidenti.json" download="incidenti_busto_arsizio.json">incidenti.json</a></td><td><span data-aggiornamento="incidenti">…</span></td></tr>
                 </tbody>
             </table>
         </div>
@@ -283,7 +341,8 @@ import Base from '../layouts/Base.astro';
         <h3 id="studi">Fatti dalle notizie per gli studi, conteggi</h3>
         <ul class="facts">
             <li>I fatti della <a href="index.html">mappa delle notizie</a> contati per mese, tipo, sottotipo, segni (alcol, gelosia) e testate che li
-                raccontano, con le correzioni della revisione. Servono alle pagine <a href="studi.html">Statistiche e studi</a>.
+                raccontano, con le correzioni della revisione. Ci sono anche allagamenti e abbandono di rifiuti, che sulla mappa
+                stanno nella sezione Manutenzione: prima del 2025 i fatti non hanno il sottotipo e non si potrebbero separare. Servono alle pagine <a href="studi.html">Statistiche e studi</a>.
                 Non ci sono link, vie, giorni o altri dettagli dei singoli fatti.</li>
             <li>File: <a href="data/studi.json" download="studi_busto_arsizio.json">studi.json</a> (JSON).</li>
             <li>Aggiornamento: a ogni pubblicazione del sito. Ultimo calcolo: <span data-aggiornamento="studi">…</span>.</li>
@@ -294,6 +353,30 @@ import Base from '../layouts/Base.astro';
             <li>Schema per i programmi: <a href="data/schemi/studi.schema.json">studi.schema.json</a> (JSON Schema).</li>
         </ul>
         <div class="table-responsive-wrapper" data-schema="data/schemi/studi.schema.json" data-titolo="Campi di studi.json"></div>
+
+        <h3 id="manutenzione">Temi di manutenzione dalle notizie</h3>
+        <ul class="facts">
+            <li>Problemi di manutenzione, lavori fatti e lavori annunciati che i giornali raccontano, un tema per via, tipo e mese.
+                Sono i dati delle pagine <a href="manutenzione.html">Mappa</a>, <a href="promesse.html">Promesse e cantieri</a>
+                e <a href="proposte.html">Proposte low cost</a> della sezione Manutenzione.</li>
+            <li>File: <a href="data/manutenzione.json" download="manutenzione_busto_arsizio.json">manutenzione.json</a> (JSON).</li>
+            <li>Aggiornamento: a ogni pubblicazione del sito. Ultimo calcolo: <span data-aggiornamento="manutenzione">…</span>.</li>
+            <li>Fonte: articoli di ilBustese, Malpensa24, Prealpina e VareseNews, letti con un modello di intelligenza
+                artificiale. I riassunti sono riscritti senza nomi, ruoli di persone o partiti; non ci sono link né titoli.</li>
+            <li>Schema per i programmi: <a href="data/schemi/manutenzione.schema.json">manutenzione.schema.json</a> (JSON Schema).</li>
+        </ul>
+        <div class="table-responsive-wrapper" data-schema="data/schemi/manutenzione.schema.json" data-titolo="Campi di manutenzione.json"></div>
+
+        <h3 id="incidenti">Incidenti stradali dalle notizie</h3>
+        <ul class="facts">
+            <li>Gli incidenti stradali che i giornali raccontano, uno per giorno e via. Sono i dati della pagina
+                <a href="incidenti.html">Incidenti</a> della sezione Manutenzione.</li>
+            <li>File: <a href="data/incidenti.json" download="incidenti_busto_arsizio.json">incidenti.json</a> (JSON).</li>
+            <li>Aggiornamento: a ogni pubblicazione del sito. Ultimo calcolo: <span data-aggiornamento="incidenti">…</span>.</li>
+            <li>Fonte: gli stessi articoli dei temi di manutenzione, letti nello stesso modo.</li>
+            <li>Schema per i programmi: <a href="data/schemi/incidenti.schema.json">incidenti.schema.json</a> (JSON Schema).</li>
+        </ul>
+        <div class="table-responsive-wrapper" data-schema="data/schemi/incidenti.schema.json" data-titolo="Campi di incidenti.json"></div>
 
         <h3 id="limiti">Limiti noti</h3>
         <p>Quello che i dati non dicono, o dicono solo in parte. Lo teniamo aggiornato quando un limite cambia.</p>
@@ -311,6 +394,9 @@ import Base from '../layouts/Base.astro';
             <li>Fatti dalle notizie: ilBustese è ancora in recupero, con quasi solo gli articoli da maggio 2026. Il 2023 e il
                 2024 vengono dall'archivio di Malpensa24, Prealpina e VareseNews, senza revisione a mano e senza i segni
                 (alcol, gelosia). Di Prealpina e VareseNews manca il 1° gennaio 2023.</li>
+            <li>Manutenzione e incidenti: sono i temi e gli incidenti che arrivano sui giornali, non tutti quelli della città
+                (gli incidenti senza feriti spesso mancano). Li legge un modello di intelligenza artificiale, che può sbagliare
+                tipo, via o mese, e non c'è ancora una revisione a mano.</li>
         </ul>
 
         <h3 id="licenza">Licenza</h3>

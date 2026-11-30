@@ -1,7 +1,9 @@
 """Incidenti stradali per la scheda Incidenti della sezione Manutenzione (incidenti.html), dagli episodi estratti
 dagli articoli (valutazione/prova_incidenti.py).
 
-Uso: python -I scripts/build_incidenti.py valutazione/dati/incidenti-haiku.jsonl data/incidenti.json
+Uso: python -I scripts/build_incidenti.py incidenti.jsonl data/incidenti.json
+
+`incidenti.jsonl` viene da `scripts/manutenzione_notizie.py esporta` (in pubblica.yml), con i riassunti già riscritti.
 
 Correzioni dopo il controllo a mano del campione (29/11/2026, 21 giusti su 25):
 - senza data si usa il giorno dell'articolo (3 su 25 non l'avevano);
@@ -9,8 +11,8 @@ Correzioni dopo il controllo a mano del campione (29/11/2026, 21 giusti su 25):
 - lo stesso giorno e la stessa via sono lo stesso incidente, anche se lo raccontano più testate.
 Restano gli errori di luogo (un incidente di Castellanza attribuito a Busto): li toglierà la revisione.
 
-Del singolo articolo restano solo testata e giorno, mai link o titolo. ATTENZIONE: i riassunti possono nominare
-persone; finché un passaggio non li riscrive, data/incidenti.json resta solo in locale (.gitignore).
+Del singolo articolo restano solo testata e giorno, mai link o titolo. data/incidenti.json non va mai nel repo
+(.gitignore): si costruisce durante la pubblicazione.
 """
 import json
 import sys
@@ -57,6 +59,7 @@ def main(entrata, uscita):
             'morti': max((e['morti'] for e in eps if e.get('morti') is not None), default=None),
             'gravi': any(e.get('gravi') for e in eps),
             'fuga': any(e.get('fuga') for e in eps),
+            # Un riassunto scartato dal controllo dei nomi (manutenzione_notizie.py) arriva vuoto: si prende il prossimo
             'riassunto': next((e['riassunto'] for e in eps if e.get('riassunto')), ''),
             'testate': sorted({a['fonte'] for a, _ in voci}),
             'articoli': len({a['id'] for a, _ in voci}),

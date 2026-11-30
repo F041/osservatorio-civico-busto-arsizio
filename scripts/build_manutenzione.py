@@ -1,19 +1,22 @@
 """Temi della manutenzione per la sezione Manutenzione (manutenzione.html, promesse.html, proposte.html), dagli episodi
 estratti dagli articoli con valutazione/prova_manutenzione.py.
 
-Uso: python -I scripts/build_manutenzione.py valutazione/dati/manutenzione-haiku-v3.jsonl data/manutenzione.json
+Uso: python -I scripts/build_manutenzione.py manutenzione.jsonl data/manutenzione.json
 
-Un tema è una via, un tipo e un mese: gli articoli che raccontano la stessa cosa nello stesso mese diventano una riga.
-Del singolo articolo restano solo testata e giorno, mai link o titolo (i titoli nominano persone).
-
-ATTENZIONE: i riassunti di Haiku a volte nominano persone, ruoli o partiti, che sul sito non vanno mai (CLAUDE.md).
-Finché un passaggio non li riscrive, data/manutenzione.json resta solo in locale (.gitignore).
+`manutenzione.jsonl` viene da `scripts/manutenzione_notizie.py esporta` (in pubblica.yml), con i riassunti già
+riscritti senza nomi, ruoli o partiti; sul PC si può usare anche il file di Haiku. Un tema è una via, un tipo e un
+mese: gli articoli che raccontano la stessa cosa nello stesso mese diventano una riga. Del singolo articolo restano solo
+testata e giorno, mai link o titolo (i titoli nominano persone). data/manutenzione.json non va mai nel repo
+(.gitignore): si costruisce durante la pubblicazione.
 """
 import hashlib
 import json
 import sys
 from collections import defaultdict
-from datetime import datetime, timezone
+from datetime import date, datetime, timedelta, timezone
+
+# Un episodio con una data di più di un mese prima dell'articolo è un fatto ricordato: conta il giorno dell'articolo
+RICORDO_GIORNI = 31
 
 
 def leggi(percorso):
@@ -31,11 +34,12 @@ def main(entrata, uscita):
     gruppi = defaultdict(list)
     for a in leggi(entrata):
         risposta = (a.get('estrazione') or {}).get('risposta') or {}
+        pubblicato = a['pubblicato'][:10]
+        primo = (date.fromisoformat(pubblicato) - timedelta(days=RICORDO_GIORNI)).isoformat()
         for e in risposta.get('episodi') or []:
-            giorno = e.get('data') or a['pubblicato'][:10]
-            # Una data molto prima dell'articolo è un fatto ricordato, non nuovo: conta il giorno dell'articolo
-            if giorno > a['pubblicato'][:10] or giorno[:7] < '2025-11':
-                giorno = a['pubblicato'][:10]
+            giorno = e.get('data') or pubblicato
+            if not primo <= giorno <= pubblicato:
+                giorno = pubblicato
             gruppi[(e['via'], e['tipo'], giorno[:7])].append((a, e, giorno))
 
     temi = []

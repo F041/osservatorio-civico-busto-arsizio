@@ -1,0 +1,200 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://f041.github.io/osservatorio-civico-busto-arsizio/data/schemi/manutenzione.schema.json",
+  "title": "Temi di manutenzione dalle notizie locali",
+  "description": "Struttura di data/manutenzione.json, costruito da scripts/build_manutenzione.py a ogni pubblicazione del sito. Un tema è una via, un tipo e un mese: più articoli sulla stessa cosa nello stesso mese contano una volta. Mai link o titoli degli articoli.",
+  "type": "object",
+  "required": [
+    "generato",
+    "nota",
+    "periodo",
+    "temi"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "generato": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Momento del calcolo, in UTC."
+    },
+    "nota": {
+      "type": "string",
+      "description": "Cosa contano le righe, in una frase."
+    },
+    "periodo": {
+      "type": "array",
+      "prefixItems": [
+        {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}$"
+        },
+        {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}$"
+        }
+      ],
+      "minItems": 2,
+      "maxItems": 2,
+      "description": "Primo e ultimo mese dei temi (AAAA-MM)."
+    },
+    "temi": {
+      "type": "array",
+      "description": "Un tema per via, tipo e mese.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "via",
+          "tipo",
+          "mese",
+          "giorni",
+          "generi",
+          "competenze",
+          "da_chi",
+          "ripetuto",
+          "scadenze",
+          "costo_euro",
+          "riassunti",
+          "testate",
+          "articoli"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{10}$",
+            "description": "Codice del tema, lo stesso finché non cambiano via, tipo e mese."
+          },
+          "via": {
+            "type": "string",
+            "description": "Via, piazza o luogo di Busto Arsizio; «Tutta la città» per piani e lavori che riguardano tutto il comune."
+          },
+          "tipo": {
+            "type": "string",
+            "enum": [
+              "strada",
+              "marciapiede",
+              "illuminazione",
+              "verde",
+              "rifiuti",
+              "segnaletica",
+              "acqua",
+              "accessibilita",
+              "edificio",
+              "arredo",
+              "traffico",
+              "progetto",
+              "altro"
+            ],
+            "description": "Di cosa parla: strade e asfalto, marciapiedi, illuminazione, verde e parchi, rifiuti e degrado (anche l'abbandono di rifiuti), segnaletica, acqua e fognature (anche gli allagamenti), barriere architettoniche, edifici pubblici, panchine giochi e fontanelle, traffico e viabilità, progetti e grandi opere, altro."
+          },
+          "mese": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}$",
+            "description": "Mese del tema (AAAA-MM). Una data di più di un mese prima dell'articolo conta come il giorno dell'articolo."
+          },
+          "giorni": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "date"
+            },
+            "description": "Giorni raccontati nel mese, in ordine."
+          },
+          "generi": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "segnalazione",
+                "intervento",
+                "annuncio"
+              ]
+            },
+            "uniqueItems": true,
+            "description": "Cosa raccontano gli articoli: segnalazione (un problema), intervento (lavori fatti o in corso), annuncio (lavori annunciati)."
+          },
+          "competenze": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "comune",
+                "altro_ente",
+                "privato",
+                "non_chiaro"
+              ]
+            },
+            "uniqueItems": true,
+            "description": "Chi deve intervenire secondo gli articoli: il Comune, un altro ente (per esempio ferrovie o il gestore dell'acqua), un privato, o non è chiaro."
+          },
+          "da_chi": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "residenti",
+                "comitato",
+                "consiglio",
+                "comune",
+                "giornale",
+                "altro"
+              ]
+            },
+            "uniqueItems": true,
+            "description": "Chi ne parla negli articoli: residenti, un comitato, il consiglio comunale, il Comune, il giornale, altri."
+          },
+          "ripetuto": {
+            "type": "boolean",
+            "description": "Vero se un articolo descrive il problema come ricorrente."
+          },
+          "scadenze": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Scadenze annunciate, riassunte dagli articoli."
+          },
+          "costo_euro": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0,
+            "x-unita": "euro",
+            "description": "Costo indicato dagli articoli (il più alto), null se non c'è."
+          },
+          "riassunti": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 3,
+            "description": "Fino a tre riassunti brevi, riscritto senza nomi, ruoli di persone, partiti, età, targhe o numeri civici."
+          },
+          "testate": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "ilbustese",
+                "malpensa24",
+                "prealpina",
+                "varesenews"
+              ]
+            },
+            "minItems": 1,
+            "uniqueItems": true,
+            "description": "Testate che lo raccontano, in ordine alfabetico."
+          },
+          "articoli": {
+            "type": "integer",
+            "minimum": 1,
+            "x-unita": "articoli",
+            "description": "Quanti articoli lo raccontano, di tutte le testate."
+          }
+        }
+      }
+    }
+  }
+}

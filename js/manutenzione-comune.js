@@ -1,7 +1,8 @@
 // Sezione Manutenzione (decisione dell'utente del 30/11/2026): manutenzione.html (mappa), incidenti.html,
 // promesse.html e proposte.html. Qui i pezzi in comune: etichette, mappa delle vie, tabella delle vie, dettaglio.
 // Dati: data/manutenzione.json (scripts/build_manutenzione.py) e data/incidenti.json (scripts/build_incidenti.py).
-// Per ora solo in locale: i riassunti possono ancora nominare persone, che sul sito non vanno mai.
+// I due file si costruiscono durante la pubblicazione, con i riassunti già riscritti senza nomi, ruoli o partiti
+// (scripts/manutenzione_notizie.py).
 import { creaMappa, punti, altreRighe } from './mappa.js';
 import { TESTATE, icona, metaLinea, diradaIcone } from './notizie.js';
 
@@ -11,7 +12,7 @@ const L = window.L;
 
 export const TIPI = {
     strada: 'Strade e asfalto', marciapiede: 'Marciapiedi', illuminazione: 'Illuminazione', verde: 'Verde e parchi',
-    rifiuti: 'Rifiuti e degrado', segnaletica: 'Segnaletica', acqua: 'Acqua e fognature',
+    rifiuti: 'Rifiuti abbandonati e degrado', segnaletica: 'Segnaletica', acqua: 'Acqua, fognature e allagamenti',
     accessibilita: 'Barriere architettoniche', edificio: 'Edifici pubblici', arredo: 'Panchine, giochi e fontanelle',
     traffico: 'Traffico e viabilità', progetto: 'Progetti e grandi opere', altro: 'Altro',
 };

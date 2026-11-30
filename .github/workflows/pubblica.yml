@@ -62,6 +62,21 @@ jobs:
           python3 scripts/build_feed.py data/notizie.json revisione/notizie.tsv feed.xml
           rm "$RUNNER_TEMP/episodi.jsonl"
 
+      # Sezione Manutenzione: temi e incidenti dalla collezione manutenzione_mesi, chiusa al sito, caricata dal PC
+      # (scripts/manutenzione_notizie.py). Un documento per mese: circa 25 letture. data/manutenzione.json e
+      # data/incidenti.json non vanno mai nel repo, come data/notizie.json
+      - name: Temi della manutenzione e incidenti
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: |
+          echo "$FIREBASE_SERVICE_ACCOUNT" > "$RUNNER_TEMP/account.json"
+          GOOGLE_APPLICATION_CREDENTIALS="$RUNNER_TEMP/account.json" python3 scripts/manutenzione_notizie.py esporta \
+            "$RUNNER_TEMP/manutenzione.jsonl" "$RUNNER_TEMP/incidenti.jsonl"
+          rm "$RUNNER_TEMP/account.json"
+          python3 scripts/build_manutenzione.py "$RUNNER_TEMP/manutenzione.jsonl" data/manutenzione.json
+          python3 scripts/build_incidenti.py "$RUNNER_TEMP/incidenti.jsonl" data/incidenti.json
+          rm "$RUNNER_TEMP/manutenzione.jsonl" "$RUNNER_TEMP/incidenti.jsonl"
+
       - name: Configura Node
         uses: actions/setup-node@v5
         with:

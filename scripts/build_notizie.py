@@ -103,6 +103,14 @@ def id_fatto(gruppo, noti=frozenset()):
 TIPI = ('furto', 'molestia', 'aggressione', 'vandalismo', 'spaccio', 'insicurezza', 'allagamento', 'altro')
 
 
+def in_manutenzione(fatto):
+    """Allagamenti e abbandono di rifiuti stanno nella sezione Manutenzione (decisione dell'utente del 30/11/2026):
+    Sicurezza tiene i reati e i pericoli per le persone. Il modello li riconosce ancora (tipo `allagamento`, sottotipo
+    `rifiuti` del vandalismo) proprio per toglierli; si tolgono dopo la revisione, che può cambiare tipo e sottotipo.
+    Gli studi statistici (build_studi.py) li tengono: prima del 2025 i sottotipi non ci sono e la serie si spezzerebbe."""
+    return fatto['tipo'] == 'allagamento' or (fatto['tipo'], fatto.get('sottotipo')) == ('vandalismo', 'rifiuti')
+
+
 def revisione(percorso):
     """Esiti della revisione per id: colonna esito (`no` toglie il fatto), tipo_giusto (corregge il tipo) e
     sottotipo_giusto (corregge il sottotipo; `nessuno` lo toglie)."""
@@ -250,6 +258,9 @@ if __name__ == '__main__':
     dati['fatti'], tolti, corretti = applica(dati['fatti'], esiti)
     if tolti or corretti:
         print(f'Revisione: {tolti} fatti tolti, {corretti} con il tipo o il sottotipo corretto')
+    spostati = [f for f in dati['fatti'] if in_manutenzione(f)]
+    dati['fatti'] = [f for f in dati['fatti'] if not in_manutenzione(f)]
+    print(f'Allagamenti e abbandono di rifiuti, nella sezione Manutenzione: {len(spostati)} fatti tolti dalla mappa')
     with open(sys.argv[2], 'w', encoding='utf-8', newline='\n') as f:
         json.dump(dati, f, ensure_ascii=False, indent=1)
     print(f"Scritto {sys.argv[2]}: {len(dati['fatti'])} fatti dal {dati['da']} al {dati['a']}")

@@ -32,7 +32,9 @@ const TIPI_BREVI = { furto: 'Furto', aggressione: 'Aggressione', vandalismo: 'Va
 // pubblico e politica
 export const SOTTOTIPI = {
     furto: { casa: 'In casa o condominio', negozio: 'In un negozio o supermercato', pubblico: 'In un edificio pubblico' },
-    vandalismo: { rifiuti: 'Abbandono di rifiuti', politica: 'Scritte o danni politici' },
+    // L'abbandono di rifiuti sta nella sezione Manutenzione (decisione dell'utente del 30/11/2026): scripts/build_notizie.py
+    // lo toglie, anche se il modello lo riconosce ancora come sottotipo
+    vandalismo: { politica: 'Scritte o danni politici' },
 };
 // I fatti di quei tipi senza sottotipo, per la pagina di revisione
 export const SENZA_SOTTOTIPO = { furto: 'Altri furti', vandalismo: 'Altri vandalismi' };
@@ -50,8 +52,8 @@ export const SPIEGAZIONI = {
     aggressione: "Qualcuno picchia, ferisce o minaccia un'altra persona. Anche le risse.",
     molestia: 'Qualcuno dà fastidio a una persona: le dice frasi pesanti, la segue, la tocca senza permesso o si mostra nudo. '
         + 'Non vuol dire rumore o cattivi odori: quelli stanno in «Problemi ricorrenti».',
-    vandalismo: 'Qualcuno rompe o rovina cose di tutti o di altri, dà fuoco a posti abbandonati, butta rifiuti dove non si '
-        + 'può o lascia cibo avvelenato per gli animali. Anche i posti lasciati andare in rovina.',
+    vandalismo: 'Qualcuno rompe o rovina cose di tutti o di altri, dà fuoco a posti abbandonati o lascia cibo avvelenato '
+        + 'per gli animali. Anche i posti lasciati andare in rovina.',
     spaccio: 'Qualcuno vende droga o ne tiene per venderla. Anche quando la vende sempre nello stesso posto.',
     insicurezza: 'Chi abita o lavora in una via racconta problemi che tornano spesso: risse, rumore di notte, sporcizia. '
         + "Non c'è un fatto con un giorno preciso.",
@@ -67,12 +69,12 @@ export const SPIEGAZIONI_SOTTOTIPI = {
             + 'musei e impianti sportivi del Comune. Non le chiese e le stazioni.',
     },
     vandalismo: {
-        rifiuti: 'Rifiuti buttati per terra o lasciati dove non si può.',
         politica: 'Scritte o simboli politici, insulti a politici, manifesti elettorali strappati, danni alle sedi di '
             + 'partiti e sindacati.',
     },
 };
-const FUORI_MAPPA = 'Non ci sono incidenti stradali, truffe, violenze in famiglia e fatti dentro le case, tranne i furti.';
+const FUORI_MAPPA = 'Non ci sono truffe, violenze in famiglia e fatti dentro le case, tranne i furti. Incidenti stradali, '
+    + 'allagamenti e abbandono di rifiuti stanno nella sezione Manutenzione.';
 
 // «Cosa vuol dire ogni tipo?»: una voce da aprire con la spiegazione di ogni tipo e sottotipo, con le icone della mappa.
 // Serve sotto il filtro della mappa e nelle pagine di studio
@@ -173,8 +175,8 @@ function crea(tag, classe, testo) {
     return el;
 }
 
-// Gli allagamenti non sono reati: "Tutti" li lascia fuori, si vedono solo scegliendo il loro tipo (decisione
-// dell'utente del 26/11/2026)
+// Tipi che "Tutti" lascia fuori e che si vedono solo scegliendoli (gli allagamenti dal 26/11/2026). Dal 30/11/2026 gli
+// allagamenti stanno nella sezione Manutenzione e la mappa non li ha più: resta per gli studi, che li tengono
 const A_PARTE = new Set(['allagamento']);
 // `conSegni`: insieme dei segni scelti; vuoto, tutti i fatti; altrimenti quelli con almeno uno dei segni
 const diTipo = (fatti, tipo, sottotipo, conSegni = new Set()) => fatti.filter(f => (tipo
@@ -472,7 +474,7 @@ export function creaVistaNotizie(dati, mappa, leggiMappa, mapDiv) {
         if (id) nome.append(icona(id));
         const parole = crea('span', 'news-filter-text', TIPI_BREVI[id] ?? testo);
         nome.append(parole);
-        label.title = id ? testo : 'Tutti i tipi, tranne gli allagamenti';
+        label.title = id ? testo : tipiPresenti.some(([t]) => A_PARTE.has(t)) ? 'Tutti i tipi, tranne gli allagamenti' : 'Tutti i tipi';
         // Gli allagamenti stanno in fondo, separati dai tipi che contano in "Tutti"
         if (A_PARTE.has(id)) label.className = 'news-filter-apart';
         label.append(input, nome);
