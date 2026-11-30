@@ -16,9 +16,13 @@ Lingua del sito e dei commit: italiano.
   script Python e i workflow; `astro.config.mjs` lo copia in `dist/` a fine build. Link sempre relativi (`css/style.css`).
 - In locale: `npm install`, poi `npm run dev` (anteprima che si aggiorna da sola) oppure `npm run build` e si serve
   `dist/`. `pubblica.yml` fa i passi Python, poi `npm ci && npm run build`, e pubblica `dist/`.
+- Il carattere Titillium Web sta in `fonts/` (da @fontsource, licenza OFL in `fonts/OFL.txt`), non su Google Fonts:
+  il sito non fa richieste a server esterni (decisione dell'utente del 30/11/2026). Non rimettere link a Google Fonts.
+- `dati-aperti.html#limiti` (Limiti noti): da aggiornare quando un limite cambia (fine del recupero di ilBustese,
+  revisione del 2023-2024, nuovi trimestri dei pagamenti). Le vulnerabilità si segnalano in privato su GitHub (SECURITY.md).
 
 ## Dove stanno le cose
-- Sicurezza: `index.html` (panoramica), `segnala.html`, `prossimi-passi.html`, `privacy.html`;
+- Sicurezza: `index.html` (panoramica), `segnala.html`, `a-chi-rivolgersi.html` (prima `prossimi-passi.html`, che ora rimanda lì), `privacy.html`;
   codice in `js/sicurezza.js`, `js/segnala.js`, `js/mappa.js`, elenchi in `js/sicurezza-config.js`.
   La panoramica mostra solo le notizie, senza il selettore della fonte (`SEGNALAZIONI_ATTIVE = false` in `js/sicurezza.js`).
 - Segnala (decisione dell'utente del 29/11/2026, al posto del modulo anonimo su Firestore con reCAPTCHA, il cui codice è

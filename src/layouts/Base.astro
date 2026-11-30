@@ -22,9 +22,9 @@ const { titolo, descrizione, sottotitolo, sezione, pagina, fogli = [] } = Astro.
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Il carattere sta sul sito (fonts/), non su Google Fonts: chi visita non manda il suo IP a Google -->
+    <link rel="preload" href="fonts/titillium-web-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="fonts/titillium-web.css">
     <title>{titolo} - Osservatorio civico Busto Arsizio</title>
     {descrizione && <meta name="description" content={descrizione}>}
     {fogli.map(f => <link rel="stylesheet" href={f}>)}

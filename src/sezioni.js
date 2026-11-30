@@ -17,7 +17,7 @@ export const SCHEDE = {
             { href: 'index.html', nome: 'Panoramica' },
             { href: 'ultimi-fatti.html', nome: 'Ultimi fatti' },
             { href: 'segnala.html', nome: 'Segnala' },
-            { href: 'prossimi-passi.html', nome: 'Prossimi passi' },
+            { href: 'a-chi-rivolgersi.html', nome: 'A chi rivolgersi' },
             { href: 'privacy.html', nome: 'Come funziona e privacy' },
         ],
     },

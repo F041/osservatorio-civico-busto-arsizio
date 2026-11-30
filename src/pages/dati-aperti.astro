@@ -289,11 +289,29 @@ import Base from '../layouts/Base.astro';
             <li>Aggiornamento: a ogni pubblicazione del sito. Ultimo calcolo: <span data-aggiornamento="studi">…</span>.</li>
             <li>Fonte: articoli di ilBustese, Malpensa24, Prealpina e VareseNews, letti con un modello di intelligenza
                 artificiale e poi controllati a mano, un po' alla volta. Il campo <code>copertura</code> dice di quali giorni ci sono tutti gli
-                articoli: quelli di ilBustese sono ancora in recupero. Il 2024 viene dall'archivio delle altre testate, senza
-                revisione a mano; <code>segni_da</code> dice da quando i fatti hanno i segni (alcol, gelosia).</li>
+                articoli: quelli di ilBustese sono ancora in recupero. Il 2023 e il 2024 vengono dall'archivio delle altre testate,
+                senza revisione a mano; <code>segni_da</code> dice da quando i fatti hanno i segni (alcol, gelosia).</li>
             <li>Schema per i programmi: <a href="data/schemi/studi.schema.json">studi.schema.json</a> (JSON Schema).</li>
         </ul>
         <div class="table-responsive-wrapper" data-schema="data/schemi/studi.schema.json" data-titolo="Campi di studi.json"></div>
+
+        <h3 id="limiti">Limiti noti</h3>
+        <p>Quello che i dati non dicono, o dicono solo in parte. Lo teniamo aggiornato quando un limite cambia.</p>
+        <ul class="facts">
+            <li>Pagamenti: dal quarto trimestre 2025 il Comune pubblica solo importi aggregati, quindi il database si ferma a
+                settembre 2025. La colonna <code>CIG</code> è vuota. Le categorie del cruscotto vengono da regole scritte da noi,
+                non dal Comune.</li>
+            <li>Popolazione: è una stima. Moltiplica gli elettori di ogni gruppo di quartieri per lo stesso rapporto tra
+                residenti ed elettori, quello del Comune: dove ci sono più minorenni o più stranieri senza diritto di voto, la stima resta sotto il vero.
+                Gli elettori vengono da dati ufficiosi.</li>
+            <li>Segnalazioni: il modulo ha raccolto poche segnalazioni prima di chiudere, quindi quasi tutti i
+                conteggi sono sotto 3 e restano nascosti.</li>
+            <li>Fatti dalle notizie: sono i fatti che i giornali raccontano, non i reati denunciati. Li legge un modello di
+                intelligenza artificiale, che può sbagliare tipo, via o giorno; la revisione a mano li corregge un po' alla volta.</li>
+            <li>Fatti dalle notizie: ilBustese è ancora in recupero, con quasi solo gli articoli da maggio 2026. Il 2023 e il
+                2024 vengono dall'archivio di Malpensa24, Prealpina e VareseNews, senza revisione a mano e senza i segni
+                (alcol, gelosia). Di Prealpina e VareseNews manca il 1° gennaio 2023.</li>
+        </ul>
 
         <h3 id="licenza">Licenza</h3>
         <p>I file di questa pagina sono rilasciati con licenza
