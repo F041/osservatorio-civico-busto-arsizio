@@ -18,7 +18,9 @@ COPPIE = (('campione', 'risposte-vie-haiku'), ('campione-arricchito', 'risposte-
           ('testi-storico2026-altre', 'risposte-vie-haiku-storico2026-altre'),
           ('testi-storico2026-ilbustese', 'risposte-vie-haiku-storico2026-ilbustese'),
           ('testi-storico2024-altre', 'risposte-vie-haiku-storico2024-altre'),
-          ('testi-storico2024-ilbustese', 'risposte-vie-haiku-storico2024-ilbustese'))
+          ('testi-storico2024-ilbustese', 'risposte-vie-haiku-storico2024-ilbustese'),
+          ('testi-storico2023-altre', 'risposte-vie-haiku-storico2023-altre'),
+          ('testi-storico2023-ilbustese', 'risposte-vie-haiku-storico2023-ilbustese'))
 
 
 def main(dati, uscita, solo=''):

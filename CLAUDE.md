@@ -62,6 +62,9 @@ Lingua del sito e dei commit: italiano.
   (con dati a metà un mese sembrerebbe intero e non lo è). Il file `<tmp>` ha i link: mai nel repo.
   Fatto il 28/11/2026 per Malpensa24, Prealpina e VareseNews (5246 articoli, 86 fatti da gennaio a novembre 2024);
   ilBustese 2024 va aggiunto con un altro --aggiungi quando il suo recupero finisce (i mesi interi si ricalcolano).
+  Il 30/11/2026 aggiunto il 2023 delle stesse tre testate (`storico2023`, 5824 articoli, 103 fatti) con
+  `--aggiungi <tmp>/e2023.jsonl:2023-01-02:2023-12-31`: Prealpina e VareseNews non arrivano al 1° gennaio, quindi
+  gennaio 2023 non è intero. Ogni --aggiungi deve usare i giorni davvero coperti da tutte le testate.
   I fatti aggiunti così non hanno segni, sottotipi, revisione e doppioni: `segni_da` in data/studi.json dice da quando
   ci sono i segni, e la tendenza con un segno scelto lascia fuori i mesi prima.
 - Eventi sui grafici del tempo: `data/eventi.json` (gruppo `storia` = giunte, `interventi` = bandi, centrale operativa
