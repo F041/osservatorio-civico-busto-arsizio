@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base titolo="Incidenti" descrizione="Gli incidenti stradali di Busto Arsizio raccontati dai giornali locali, via per via." sottotitolo="Manutenzione · Incidenti" sezione="manutenzione" pagina="incidenti.html" fogli={["vendor/leaflet/leaflet.css"]}>
+    <main id="contenuto" tabindex="-1" class="container page-content">
+        <div class="draft-banner">In prova: gli incidenti non sono ancora controllati a mano.</div>
+        <section class="safety-intro">
+            <h2>Incidenti stradali nelle notizie locali</h2>
+            <p>Gli incidenti in una via di Busto Arsizio raccontati da ilBustese, Malpensa24, Prealpina e VareseNews.
+                Lo stesso giorno nella stessa via conta come un incidente, anche se lo raccontano più testate.</p>
+        </section>
+        <section class="dashboard-section" id="inc-mappa">
+            <p class="safety-muted" id="inc-stato">Caricamento della mappa…</p>
+        </section>
+        <h2>Da sapere</h2>
+        <ul class="facts">
+            <li>Sono gli incidenti che arrivano sui giornali: quelli senza feriti spesso non ci sono.</li>
+            <li>Gli articoli di ilBustese sono ancora in recupero: gli anni non si possono ancora confrontare tra loro.</li>
+            <li>Un incidente raccontato più di un mese dopo, per esempio per un processo, non conta.</li>
+        </ul>
+    </main>
+    <script slot="fine" is:inline src="vendor/leaflet/leaflet.js"></script>
+    <script slot="fine" is:inline type="module" src="js/incidenti.js"></script>
+</Base>

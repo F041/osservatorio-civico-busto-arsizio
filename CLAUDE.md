@@ -22,6 +22,13 @@ Lingua del sito e dei commit: italiano.
   revisione del 2023-2024, nuovi trimestri dei pagamenti). Le vulnerabilità si segnalano in privato su GitHub (SECURITY.md).
 
 ## Dove stanno le cose
+- Manutenzione (decisioni dell'utente del 30/11/2026, ramo `manutenzione`, SOLO IN LOCALE): sezione a sé nel menu, schede
+  Mappa (`manutenzione.html`, `js/manutenzione.js`), Incidenti (`incidenti.html`), Promesse e cantieri (`promesse.html`),
+  Proposte low cost (`proposte.html`); pezzi comuni in `js/manutenzione-comune.js`. Dati: `scripts/build_manutenzione.py`
+  (temi = via, tipo, mese) e `scripts/build_incidenti.py` (incidente = giorno e via; senza data il giorno dell'articolo;
+  scartati quelli di più di 31 giorni prima) dai file di valutazione/dati. `data/manutenzione.json` e `data/incidenti.json`
+  sono in .gitignore: i riassunti nominano ancora persone, ruoli e partiti. Prima di pubblicare: riscriverli senza nomi,
+  controllare un campione, decidere la soglia di vie (le notizie mostrano solo vie con almeno 2 fatti).
 - Sicurezza: `index.html` (panoramica), `segnala.html`, `a-chi-rivolgersi.html` (prima `prossimi-passi.html`, che ora rimanda lì), `privacy.html`;
   codice in `js/sicurezza.js`, `js/segnala.js`, `js/mappa.js`, elenchi in `js/sicurezza-config.js`.
   La panoramica mostra solo le notizie, senza il selettore della fonte (`SEGNALAZIONI_ATTIVE = false` in `js/sicurezza.js`).

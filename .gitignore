@@ -26,3 +26,7 @@ feed.xml
 node_modules/
 dist/
 .astro/
+
+# Sezione Manutenzione: i riassunti possono ancora nominare persone. Solo in locale finché non si riscrivono
+data/manutenzione.json
+data/incidenti.json

@@ -5,6 +5,7 @@
 export const SEZIONI = [
     { id: 'sicurezza', href: 'index.html', nome: 'Sicurezza' },
     { id: 'pagamenti', href: 'pagamenti.html', nome: 'Pagamenti' },
+    { id: 'manutenzione', href: 'manutenzione.html', nome: 'Manutenzione' },
     { id: 'popolazione', href: 'popolazione.html', nome: 'Popolazione' },
     { id: 'studi', href: 'studi.html', nome: 'Statistiche e studi' },
 ];
@@ -27,6 +28,16 @@ export const SCHEDE = {
             { href: 'pagamenti.html', nome: 'Cerca pagamenti' },
             { href: 'cruscotto.html', nome: 'Cruscotto' },
             { href: 'dati.html', nome: 'Scarica dati' },
+        ],
+    },
+    // Decisione dell'utente del 30/11/2026: sezione a sé, con gli incidenti come scheda
+    manutenzione: {
+        etichetta: 'Manutenzione',
+        voci: [
+            { href: 'manutenzione.html', nome: 'Mappa' },
+            { href: 'incidenti.html', nome: 'Incidenti' },
+            { href: 'promesse.html', nome: 'Promesse e cantieri' },
+            { href: 'proposte.html', nome: 'Proposte low cost' },
         ],
     },
 };

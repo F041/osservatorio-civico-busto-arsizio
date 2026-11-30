@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base titolo="Promesse e cantieri" descrizione="I lavori pubblici annunciati a Busto Arsizio con una scadenza, e se i giornali raccontano poi i lavori." sottotitolo="Manutenzione · Promesse e cantieri" sezione="manutenzione" pagina="promesse.html">
+    <main id="contenuto" tabindex="-1" class="container page-content open-data">
+        <div class="draft-banner">In prova: gli annunci non sono ancora controllati a mano.</div>
+        <h2>Lavori annunciati con una scadenza</h2>
+        <p>Ogni voce è un lavoro annunciato in un articolo, con la scadenza scritta nell'articolo. Sotto, se dopo
+            l'annuncio i giornali raccontano lavori nella stessa via e dello stesso tipo.</p>
+        <div id="pro-elenco"><p class="safety-muted" id="pro-stato">Caricamento…</p></div>
+        <h2>Da sapere</h2>
+        <ul class="facts">
+            <li>«Nessun articolo racconta lavori» non vuol dire che i lavori non ci siano stati: solo che i giornali non ne hanno scritto.</li>
+            <li>La scadenza è quella detta nell'articolo, con le sue parole.</li>
+        </ul>
+    </main>
+    <script slot="fine" is:inline type="module" src="js/promesse.js"></script>
+</Base>
