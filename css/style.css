@@ -95,6 +95,11 @@ html { scroll-padding-bottom: max(90px, 5em); }
     .header-nav a { padding: 8px 11px; }
 }
 
+/* Sezione Manutenzione: il navigatore del periodo di Sicurezza nel blu della sua scala, con un margine per le maniglie */
+.manutenzione-vista .news-nav { margin: 0 6px; }
+.manutenzione-vista .news-nav-area { fill: #2a6fc0; }
+.manutenzione-vista .news-nav-line { stroke: #2a6fc0; }
+
 /* Grandezza del testo e scorciatoie (js/preferenze.js) */
 .text-size { display: flex; align-items: center; gap: 4px; margin-left: 12px; }
 .text-size-label { color: #ced4da; font-size: 0.875rem; margin-right: 2px; }

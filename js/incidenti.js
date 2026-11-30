@@ -1,51 +1,73 @@
 // Manutenzione · Incidenti (incidenti.html): gli incidenti stradali raccontati dai giornali, per via.
-// Un incidente è un giorno e una via (scripts/build_incidenti.py).
+// Un incidente è un giorno e una via (scripts/build_incidenti.py). Sotto la mappa il navigatore del periodo di
+// Sicurezza (js/notizie.js), che prende il posto del filtro per anno; accanto alle vie le icone dei mezzi coinvolti;
+// sulla mappa solo le vie con almeno SOGLIA incidenti.
 import { caricaMappa } from './mappa.js';
-import { MEZZI, caricaJson, crea, filtro, fonti, integer, mappaVie, nomeGiorno, perVia, tabellaVie } from './manutenzione-comune.js';
+import { navigatore } from './notizie.js';
+import { formatDate } from './formato.js';
+import { ICONE_MEZZI } from './icone-manutenzione.js';
+import {
+    MEZZI, SOGLIA, caricaJson, crea, filtro, fonti, giorno, integer, iso, mappaVie, nomeGiorno, perVia, tabellaVie,
+} from './manutenzione-comune.js';
 
 const stato = document.getElementById('inc-stato');
 const contenitore = document.getElementById('inc-mappa');
 const FASCE = { notte: 'di notte', mattina: 'di mattina', pomeriggio: 'di pomeriggio', sera: 'di sera' };
+const quantiIncidenti = n => `${integer.format(n)} ${n === 1 ? 'incidente' : 'incidenti'}`;
 
 Promise.all([caricaMappa(), caricaJson('data/incidenti.json')]).then(([mappa, dati]) => {
-    const tutti = dati.incidenti;
-    const anni = [...new Set(tutti.map(i => i.giorno.slice(0, 4)))].sort().reverse();
+    const tutti = dati.incidenti.map(i => ({ ...i, data: i.giorno }));
+    const giorni = tutti.map(i => i.data).sort();
     const mezzi = Object.entries(MEZZI).filter(([m]) => tutti.some(i => i.mezzi.includes(m)));
-    const fAnno = filtro('Anno', [['', 'Tutti'], ...anni.map(a => [a, a])], { scelti: [''], nome: 'anno' });
-    const fMezzo = filtro('Coinvolti', [['', 'Tutti'], ...mezzi], { scelti: [''], nome: 'mezzo' });
-    const sintesi = crea('p', 'studio-sintesi');
+    const fMezzo = filtro('Coinvolti', [['', 'Tutti'], ...mezzi], { scelti: [''], nome: 'mezzo', icone: ICONE_MEZZI });
     const elenco = crea('div');
     const dettaglio = crea('section', 'news-detail');
     dettaglio.setAttribute('aria-live', 'polite');
 
     let scelti = tutti;
+    let nelPeriodo = tutti;
     const mostraVia = (nome, daTabella) => {
-        const suoi = scelti.filter(i => i.via === nome).sort((a, b) => b.giorno.localeCompare(a.giorno));
+        const suoi = nelPeriodo.filter(i => i.via === nome).sort((a, b) => b.giorno.localeCompare(a.giorno));
         dettaglio.replaceChildren(crea('h3', '', nome), ...suoi.map(voceIncidente));
         if (daTabella) mappa_.mostra(nome);
         dettaglio.scrollIntoView({ block: 'nearest' });
     };
-    const mappa_ = mappaVie(contenitore, mappa, { etichetta: 'Mappa delle vie con incidenti', unita: 'incidenti', alClick: mostraVia });
-    contenitore.prepend(fAnno.gruppo, fMezzo.gruppo, sintesi);
-    contenitore.append(elenco, dettaglio);
+    contenitore.append(fMezzo.gruppo);
+    const mappa_ = mappaVie(contenitore, mappa, {
+        etichetta: 'Mappa delle vie con incidenti', unita: 'incidenti', alClick: mostraVia, insieme: ICONE_MEZZI, nomi: MEZZI,
+    });
+    const nav = navigatore({ da: giorni[0], a: giorni.at(-1), eventi: [] }, (da, a) => disegna(da, a), {
+        fatti: tutti,
+        didascalia: 'Incidenti per settimana in tutta Busto. Trascina le maniglie o la parte evidenziata per cambiare periodo.',
+    });
+    contenitore.append(nav.blocco, elenco, dettaglio);
 
-    function disegna() {
-        const [anno] = fAnno.valori();
-        const [mezzo] = fMezzo.valori();
-        scelti = tutti.filter(i => (!anno || i.giorno.startsWith(anno)) && (!mezzo || i.mezzi.includes(mezzo)));
-        const conta = perVia(scelti).map(([n, valore]) => ({ n, valore, testo: `${n}: ${integer.format(valore)} ${valore === 1 ? 'incidente' : 'incidenti'}` }));
+    function disegna(da, a) {
+        nelPeriodo = scelti.filter(i => giorno(i.data) >= da && giorno(i.data) <= a);
+        const tutte = perVia(nelPeriodo, i => i.mezzi);
+        const conta = tutte.filter(([, n]) => n >= SOGLIA)
+            .map(([n, valore, icone]) => ({ n, valore, icone, testo: `${n}: ${quantiIncidenti(valore)}` }));
         mappa_.aggiorna(conta);
-        const morti = scelti.reduce((s, i) => s + (i.morti ?? 0), 0);
-        const conFeriti = scelti.filter(i => i.feriti).length;
-        sintesi.textContent = `${integer.format(scelti.length)} incidenti in ${integer.format(conta.length)} vie e luoghi; ` +
-            `${integer.format(conFeriti)} con feriti` + (morti ? `, ${integer.format(morti)} ${morti === 1 ? 'morto' : 'morti'}.` : '.');
-        tabellaVie(elenco, conta, { didascalia: 'Vie e luoghi con più incidenti', alClick: mostraVia, sullaMappa: mappa_.sullaMappa });
-        dettaglio.replaceChildren(crea('p', 'safety-muted', 'Tocca una via sulla mappa o nella tabella per vedere i suoi incidenti.'));
+        const morti = nelPeriodo.reduce((s, i) => s + (i.morti ?? 0), 0);
+        const conFeriti = nelPeriodo.filter(i => i.feriti).length;
+        nav.riassunto.textContent = `Dal ${formatDate(iso(da))} al ${formatDate(iso(a))}: ${quantiIncidenti(nelPeriodo.length)} in ` +
+            `${integer.format(tutte.length)} ${tutte.length === 1 ? 'via o luogo' : 'vie e luoghi'}, ${integer.format(conFeriti)} con feriti` +
+            (morti ? `, ${integer.format(morti)} ${morti === 1 ? 'morto' : 'morti'}` : '') + '. Sulla mappa e nella tabella ' +
+            `${conta.length === 1 ? 'la via' : `le ${integer.format(conta.length)} vie`} con almeno ${SOGLIA} incidenti.`;
+        tabellaVie(elenco, conta, { didascalia: 'Vie e luoghi con più incidenti nel periodo', alClick: mostraVia, sullaMappa: mappa_.sullaMappa });
+        dettaglio.replaceChildren(crea('p', 'safety-muted', conta.length
+            ? 'Tocca una via sulla mappa o nella tabella per vedere i suoi incidenti.'
+            : `Nessuna via ha almeno ${SOGLIA} incidenti in questo periodo: allarga il periodo sotto la mappa.`));
     }
-    fAnno.gruppo.addEventListener('change', disegna);
-    fMezzo.gruppo.addEventListener('change', disegna);
-    disegna();
-    stato.textContent = '';
+    function filtra() {
+        const [mezzo] = fMezzo.valori();
+        scelti = tutti.filter(i => !mezzo || i.mezzi.includes(mezzo));
+        nav.serie(scelti);
+        disegna(...nav.periodo());
+    }
+    fMezzo.gruppo.addEventListener('change', filtra);
+    filtra();
+    stato.remove();
 }).catch(err => {
     console.error(err);
     stato.textContent = 'Non riesco a caricare i dati degli incidenti. Riprova tra qualche minuto.';

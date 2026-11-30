@@ -116,13 +116,14 @@ const ICONE = {
     altro: '<circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/>',
 };
 
-function icona(tipo) {
+// `insieme`: le icone di un'altra pagina (js/icone-manutenzione.js); un tipo che non c'è prende l'icona di «Altro»
+export function icona(tipo, insieme = ICONE) {
     const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
     for (const [k, v] of Object.entries({ viewBox: '0 0 24 24', width: 16, height: 16, fill: 'none', stroke: 'currentColor',
         'stroke-width': 2, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'aria-hidden': 'true', class: 'news-icon' })) {
         svg.setAttribute(k, v);
     }
-    svg.innerHTML = ICONE[tipo] ?? ICONE.altro;
+    svg.innerHTML = insieme[tipo] ?? ICONE.altro;
     return svg;
 }
 
@@ -133,7 +134,7 @@ function conIcona(tipo, testo) {
     return span;
 }
 // Punto a metà del tratto più lungo di una via, dove mettere le icone
-function metaLinea(linee) {
+export function metaLinea(linee) {
     const linea = linee.reduce((x, y) => (y.length > x.length ? y : x));
     return linea[Math.floor(linea.length / 2)];
 }
@@ -214,9 +215,29 @@ function vieNelPeriodo(fatti, da, a, soglia) {
     return vie.sort((x, y) => y.fatti - x.fatti || x.n.localeCompare(y.n));
 }
 
+// Da lontano le vie del centro sono vicine: si tengono le icone delle vie che vengono prima in `icone` (quelle con più
+// fatti) e si nascondono quelle che coprirebbero un gruppo già messo. Avvicinando la mappa ricompaiono.
+// `icone`: [{ marker, quante (icone nel gruppo), luogo (true se è un punto e non una via) }]
+export function diradaIcone(map, stratoIcone, icone) {
+    const messi = [];
+    for (const { marker, quante, luogo } of icone) {
+        const p = map.latLngToLayerPoint(marker.getLatLng());
+        const w = quante * ICONA_PASSO + 6;
+        const box = { x: p.x - w / 2, y: p.y - (luogo ? ICONA_SOPRA_LUOGO : ICONA_ALTEZZA / 2), w, h: ICONA_ALTEZZA };
+        const urta = messi.some(m => box.x < m.x + m.w && m.x < box.x + box.w && box.y < m.y + m.h && m.y < box.y + box.h);
+        if (urta) stratoIcone.removeLayer(marker);
+        else { stratoIcone.addLayer(marker); messi.push(box); }
+    }
+}
+
 // Navigatore: area dei fatti per settimana su tutto lo storico, parte scelta evidenziata, due maniglie.
-// Si trascinano le maniglie o la parte scelta; un tocco fuori sposta lì il periodo. Le maniglie vanno anche da tastiera
-function navigatore(dati, cambia) {
+// Si trascinano le maniglie o la parte scelta; un tocco fuori sposta lì il periodo. Le maniglie vanno anche da tastiera.
+// `dati`: { da, a, eventi } e, se non si passa `fatti`, i fatti di Sicurezza; ogni fatto ha `data` (giorno ISO).
+// Lo usa anche la sezione Manutenzione, con i suoi temi e incidenti e la sua didascalia
+export function navigatore(dati, cambia, {
+    fatti = diTipo(dati.fatti, ''),
+    didascalia = 'Fatti per settimana in tutta Busto. Trascina le maniglie o la parte evidenziata per cambiare periodo.',
+} = {}) {
     const d0 = giorno(dati.da);
     const d1 = giorno(dati.a);
     const durata = Math.max(1, d1 - d0);
@@ -228,7 +249,7 @@ function navigatore(dati, cambia) {
         for (const f of fatti) settimane[tra(Math.floor((giorno(f.data) - d0) / 7), 0, settimane.length - 1)] += 1;
         massimo = Math.max(1, ...settimane);
     }
-    calcolaSerie(diTipo(dati.fatti, ''));
+    calcolaSerie(fatti);
     let da = Math.max(d0, d1 - PRESET.find(([valore]) => valore === PREDEFINITO)[2]);
     let a = d1;
 
@@ -268,11 +289,10 @@ function navigatore(dati, cambia) {
         return m;
     });
     nav.prepend(fondo, scelta);
-    const didascalia = crea('p', 'safety-muted news-nav-caption',
-        'Fatti per settimana in tutta Busto. Trascina le maniglie o la parte evidenziata per cambiare periodo.');
+    const testoSotto = crea('p', 'safety-muted news-nav-caption', didascalia);
     // Linee degli eventi (data/eventi.json, letto da js/sicurezza.js): etichette sopra, interruttori ed elenco sotto
     const eventi = eventiGrafico(dati.eventi ?? [], d0, d1, () => disegnaFondo());
-    blocco.append(testa, riassunto, eventi.striscia, nav, didascalia, eventi.blocco);
+    blocco.append(testa, riassunto, eventi.striscia, nav, testoSotto, eventi.blocco);
 
     const larghezza = () => nav.clientWidth;
     const x = g => ((g - d0) / durata) * larghezza();
@@ -397,24 +417,13 @@ export function creaVistaNotizie(dati, mappa, leggiMappa, mapDiv) {
     const stratoIcone = L.layerGroup().addTo(strato);
     let icone = [];
     let zoomAscoltato = false;
-    // Da lontano le vie del centro sono vicine: si tengono le icone delle vie con più fatti e si nascondono quelle
-    // che coprirebbero un gruppo già messo. Avvicinando la mappa ricompaiono.
-    function diradaIcone() {
+    function dirada() {
         const map = leggiMappa();
-        if (!map || !map.hasLayer(strato)) return;
-        const messi = [];
-        for (const { marker, quante, luogo } of icone) {
-            const p = map.latLngToLayerPoint(marker.getLatLng());
-            const w = quante * ICONA_PASSO + 6;
-            const box = { x: p.x - w / 2, y: p.y - (luogo ? ICONA_SOPRA_LUOGO : ICONA_ALTEZZA / 2), w, h: ICONA_ALTEZZA };
-            const urta = messi.some(m => box.x < m.x + m.w && m.x < box.x + box.w && box.y < m.y + m.h && m.y < box.y + box.h);
-            if (urta) stratoIcone.removeLayer(marker);
-            else { stratoIcone.addLayer(marker); messi.push(box); }
-        }
+        if (map && map.hasLayer(strato)) diradaIcone(map, stratoIcone, icone);
     }
     strato.on('add', () => {
-        if (!zoomAscoltato) { leggiMappa().on('zoomend', diradaIcone); zoomAscoltato = true; }
-        diradaIcone();
+        if (!zoomAscoltato) { leggiMappa().on('zoomend', dirada); zoomAscoltato = true; }
+        dirada();
     });
 
     const pannello = crea('div');
@@ -694,7 +703,7 @@ export function creaVistaNotizie(dati, mappa, leggiMappa, mapDiv) {
             segni.set(voce.n, { segno, bordo, limiti });
         }
 
-        diradaIcone();
+        dirada();
         const visibili = vie.filter(v => segni.has(v.n));
         elenco.replaceChildren();
         vuota.hidden = visibili.length > 0;

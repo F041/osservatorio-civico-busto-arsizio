@@ -16,12 +16,14 @@ Promise.all([caricaJson('data/manutenzione.json'), caricaJson('data/incidenti.js
         vie.set(t.via, v);
     }
     for (const i of incidenti) if (vie.has(i.via)) vie.get(i.via).incidenti++;
-    const ordinate = [...vie.values()].sort((a, b) => b.incidenti - a.incidenti || b.temi.length - a.temi.length || a.via.localeCompare(b.via, 'it'));
+    // Solo le vie con almeno un incidente (decisione dell'utente del 30/11/2026): le altre non dicono niente su questa pagina
+    const ordinate = [...vie.values()].filter(v => v.incidenti)
+        .sort((a, b) => b.incidenti - a.incidenti || b.temi.length - a.temi.length || a.via.localeCompare(b.via, 'it'));
 
     contenitore.append(crea('p', 'studio-sintesi',
-        `Da ${nomeMese(da)} a ${nomeMese(dati.periodo[1])}: ${integer.format(ordinate.length)} vie e luoghi con un problema che ` +
-        `gli articoli descrivono come ricorrente; in ${integer.format(ordinate.filter(v => v.incidenti).length)} di questi ` +
-        `i giornali raccontano anche incidenti.`));
+        `Da ${nomeMese(da)} a ${nomeMese(dati.periodo[1])}: ${integer.format(vie.size)} vie e luoghi con un problema che ` +
+        `gli articoli descrivono come ricorrente. Qui ${ordinate.length === 1 ? 'la sola' : `le ${integer.format(ordinate.length)}`} ` +
+        `dove nello stesso periodo i giornali raccontano anche incidenti.`));
 
     const tabella = crea('table', 'summary-table');
     tabella.createCaption().textContent = 'Problemi che tornano, per via, con gli incidenti nella stessa via';

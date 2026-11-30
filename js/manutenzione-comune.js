@@ -3,7 +3,9 @@
 // Dati: data/manutenzione.json (scripts/build_manutenzione.py) e data/incidenti.json (scripts/build_incidenti.py).
 // Per ora solo in locale: i riassunti possono ancora nominare persone, che sul sito non vanno mai.
 import { creaMappa, punti, altreRighe } from './mappa.js';
-import { TESTATE } from './notizie.js';
+import { TESTATE, icona, metaLinea, diradaIcone } from './notizie.js';
+
+export { icona };
 
 const L = window.L;
 
@@ -16,6 +18,12 @@ export const TIPI = {
 export const GENERI = { segnalazione: 'Problemi segnalati', intervento: 'Lavori fatti o in corso', annuncio: 'Lavori annunciati' };
 export const MEZZI = { pedone: 'Pedoni', bici: 'Bici', monopattino: 'Monopattini', moto: 'Moto', auto: 'Auto', camion: 'Camion', autobus: 'Autobus' };
 export const TUTTA_LA_CITTA = 'Tutta la città';
+// Sulla mappa e nella tabella solo le vie con almeno 2 temi o incidenti nel periodo, come per le notizie di Sicurezza
+// (decisione dell'utente del 30/11/2026): una via con un caso solo non dice ancora niente
+export const SOGLIA = 2;
+const GIORNO = 864e5;
+export const giorno = iso => Math.round(Date.parse(iso) / GIORNO);
+export const iso = g => new Date(g * GIORNO).toISOString().slice(0, 10);
 
 const MESI = ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre',
     'novembre', 'dicembre'];
@@ -44,8 +52,9 @@ export function fonti(testate, articoli) {
     return `Raccontato da ${elenco}${articoli > 1 ? ` (${integer.format(articoli)} articoli)` : ''}.`;
 }
 
-// Gruppo di caselle o di scelte singole, nello stile dei filtri degli studi (.studio-scelte)
-export function filtro(titolo, voci, { multiplo = false, scelti = [], nome }) {
+// Gruppo di caselle o di scelte singole, nello stile dei filtri degli studi (.studio-scelte).
+// `icone`: le icone della mappa (js/icone-manutenzione.js), davanti al nome di ogni voce
+export function filtro(titolo, voci, { multiplo = false, scelti = [], nome, icone = null }) {
     const gruppo = crea('fieldset', 'studio-scelte');
     gruppo.append(crea('legend', '', titolo));
     for (const [valore, etichetta] of voci) {
@@ -55,7 +64,13 @@ export function filtro(titolo, voci, { multiplo = false, scelti = [], nome }) {
         input.name = nome;
         input.value = valore;
         input.checked = scelti.includes(valore);
-        label.append(input, ` ${etichetta}`);
+        if (icone && valore) {
+            const testo = crea('span', 'news-type');
+            testo.append(icona(valore, icone), etichetta);
+            label.append(input, testo);
+        } else {
+            label.append(input, ` ${etichetta}`);
+        }
         gruppo.append(label);
     }
     const valori = () => [...gruppo.querySelectorAll('input:checked')].map(i => i.value);
@@ -63,16 +78,18 @@ export function filtro(titolo, voci, { multiplo = false, scelti = [], nome }) {
 }
 
 // Scala sequenziale di una sola tinta, dal chiaro allo scuro (skill dataviz): blu, per non confondersi con i
-// gialli e rossi della mappa di Sicurezza
-const SCALA = ['#9cc3ee', '#5b9be0', '#2a6fc0', '#163f7a'];
+// gialli e rossi della mappa di Sicurezza. Tre classi: con la soglia (SOGLIA) le vie con un tema solo non compaiono
+const SCALA = ['#7ab0ec', '#2a6fc0', '#163f7a'];
 const BORDO = '#4a4945';
-const CLASSI = [{ da: 5, label: '5 o più' }, { da: 3, label: '3 o 4' }, { da: 2, label: '2' }, { da: 1, label: '1' }];
+const CLASSI = [{ da: 5, label: '5 o più' }, { da: 3, label: '3 o 4' }, { da: 2, label: '2' }];
 const colore = n => SCALA[SCALA.length - 1 - CLASSI.findIndex(c => n >= c.da)];
-export const COLORE_BARRA = SCALA[2];
+export const COLORE_BARRA = SCALA[1];
 
-// Mappa delle vie: ogni voce è { n: nome della via, valore, testo del riquadro }. Le vie che non sono nella mappa
-// (parchi senza un punto, «Tutta la città») restano solo nella tabella.
-export function mappaVie(contenitore, mappa, { etichetta, unita, alClick }) {
+// Mappa delle vie: ogni voce è { n: nome della via, valore, testo del riquadro, icone: [[chiave, quanti]] }. Accanto
+// a ogni via le icone dei suoi tipi (o mezzi), dalla più frequente, come in Sicurezza; da lontano quelle che si
+// accavallano si nascondono. Le vie che non sono nella mappa (parchi senza un punto, «Tutta la città») restano solo
+// nella tabella.
+export function mappaVie(contenitore, mappa, { etichetta, unita, alClick, insieme, nomi }) {
     const legenda = crea('ul', 'chart-legend');
     legenda.append(crea('li', 'safety-muted', `${unita[0].toUpperCase()}${unita.slice(1)} per via:`), ...[...CLASSI].reverse().map(c => {
         const voce = crea('li');
@@ -90,24 +107,32 @@ export function mappaVie(contenitore, mappa, { etichetta, unita, alClick }) {
     const g = mappa.griglia;
     let map = null;
     const strato = L.layerGroup();
+    const stratoIcone = L.layerGroup();
+    let icone = [];
     const segni = new Map();
+    const dirada = () => { if (map) diradaIcone(map, stratoIcone, icone); };
     const pronta = new Promise(resolve => requestAnimationFrame(() => {
         map = creaMappa(div, mappa, { griglia: false, tenue: true });
         strato.addTo(map);
+        stratoIcone.addTo(map);
+        map.on('zoomend', dirada);
+        dirada();
         resolve();
     }));
     const renderer = L.canvas({ padding: 0.5, tolerance: 10 });
 
     function aggiorna(voci) {
         strato.clearLayers();
+        stratoIcone.clearLayers();
+        icone = [];
         segni.clear();
         // Prima le vie con meno, così quelle con di più restano sopra
         for (const voce of [...voci].sort((a, b) => a.valore - b.valore)) {
             const via = mappa.vie.find(v => v.n === voce.n);
             const luogo = via ? null : mappa.luoghi.find(l => l.n === voce.n);
-            let segno, limiti;
+            let segno, limiti, linee;
             if (via) {
-                const linee = via.g.map(l => punti(g, l));
+                linee = via.g.map(l => punti(g, l));
                 strato.addLayer(L.polyline(linee, { renderer, color: BORDO, weight: 8, lineCap: 'round', interactive: false }));
                 segno = L.polyline(linee, { renderer, color: colore(voce.valore), weight: 5, lineCap: 'round' });
                 limiti = segno.getBounds();
@@ -120,7 +145,24 @@ export function mappaVie(contenitore, mappa, { etichetta, unita, alClick }) {
             segno.on('click', () => alClick(voce.n, false));
             strato.addLayer(segno);
             segni.set(voce.n, limiti);
+            if (!voce.icone?.length) continue;
+            const gruppo = crea('span', 'news-pins');
+            for (const [k] of voce.icone) {
+                const pin = crea('span', 'news-pin');
+                pin.append(icona(k, insieme));
+                gruppo.append(pin);
+            }
+            const marker = L.marker(via ? metaLinea(linee) : punti(g, luogo.p)[0], {
+                icon: L.divIcon({ className: `news-pins-icon${via ? '' : ' news-pins-luogo'}`, html: gruppo, iconSize: null }),
+                keyboard: false, pane: 'markerPane',
+            });
+            marker.bindTooltip(`${voce.n}: ${voce.icone.map(([k, n]) => `${(nomi[k] ?? k).toLowerCase()} ${n}`).join(', ')}`, { direction: 'top' });
+            marker.on('click', () => alClick(voce.n, false));
+            icone.push({ marker, quante: voce.icone.length, luogo: !via, valore: voce.valore });
         }
+        // Le icone delle vie con di più si mettono per prime: sono quelle che restano quando la mappa è lontana
+        icone.sort((a, b) => b.valore - a.valore);
+        dirada();
     }
     async function mostra(nome) {
         await pronta;
@@ -165,9 +207,16 @@ export function tabellaVie(contenitore, voci, { didascalia, alClick, sullaMappa 
     altreRighe(contenitore, voci.slice(10), aggiungiRiga, `Mostra tutte le ${integer.format(voci.length)} vie e luoghi`);
 }
 
-// Conta per via: Map nome → numero, in ordine dal più alto
-export function perVia(righe) {
+// Conta per via: [nome, numero, [[chiave, quanti]]], in ordine dal più alto. `chiavi(riga)` dà le chiavi delle icone
+// di una riga (il tipo di un tema, i mezzi di un incidente)
+export function perVia(righe, chiavi = () => []) {
     const conta = new Map();
-    for (const r of righe) conta.set(r.via, (conta.get(r.via) ?? 0) + 1);
-    return [...conta].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'it'));
+    for (const r of righe) {
+        const v = conta.get(r.via) ?? { n: 0, k: new Map() };
+        v.n += 1;
+        for (const k of chiavi(r)) v.k.set(k, (v.k.get(k) ?? 0) + 1);
+        conta.set(r.via, v);
+    }
+    return [...conta].map(([via, v]) => [via, v.n, [...v.k].sort((a, b) => b[1] - a[1])])
+        .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'it'));
 }
