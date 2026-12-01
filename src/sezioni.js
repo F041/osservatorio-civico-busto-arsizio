@@ -45,4 +45,12 @@ export const SCHEDE = {
             { href: 'proposte.html', nome: 'Proposte low cost' },
         ],
     },
+    // Dal 01/12/2026 (decisione dell'utente): la pagina di prima è la Panoramica; i comitati per ora sono «Lavori in corso»
+    popolazione: {
+        etichetta: 'Popolazione',
+        voci: [
+            { href: 'popolazione.html', nome: 'Panoramica' },
+            { href: 'comitati.html', nome: 'Comitati di quartiere' },
+        ],
+    },
 };

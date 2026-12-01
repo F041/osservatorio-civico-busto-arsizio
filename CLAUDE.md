@@ -22,6 +22,8 @@ Lingua del sito e dei commit: italiano.
   revisione del 2023-2024, nuovi trimestri dei pagamenti). Le vulnerabilità si segnalano in privato su GitHub (SECURITY.md).
 
 ## Dove stanno le cose
+- Popolazione ha due schede dal 01/12/2026 (decisione dell'utente): Panoramica (`popolazione.html`) e Comitati di
+  quartiere (`comitati.html`, per ora vuota con l'avviso «Lavori in corso»).
 - Fotovoltaico ed Eventi (decisione dell'utente del 01/12/2026): due voci del menu, `fotovoltaico.html` ed
   `eventi.html`, per ora vuote con l'avviso «Lavori in corso». Fotovoltaico seguirà il Service Design Document
   dell'utente (mappa dei tetti più grandi, filtri per proprietà, stato del tetto e potenza; dati Zornade,
