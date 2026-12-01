@@ -29,8 +29,9 @@ Lingua del sito e dei commit: italiano.
   navigatore del periodo e le icone di Sicurezza (`navigatore`, `icona`, `diradaIcone` esportati da `js/notizie.js`) e
   mostrano solo le vie con almeno 2 temi o incidenti nel periodo (`SOGLIA`). Sicurezza tiene i reati e i pericoli per le
   persone, Manutenzione lo stato della città: allagamenti e abbandono di rifiuti stanno qui (tipi «acqua» e «rifiuti»),
-  e `build_notizie.in_manutenzione` li toglie dalla mappa di Sicurezza; gli studi li tengono, perché prima del 2025 i
-  fatti non hanno sottotipo.
+  e `build_notizie.in_manutenzione` li toglie dalla mappa di Sicurezza e, dal 01/12/2026 (decisione dell'utente),
+  anche dagli studi in tutti gli anni. Temi e incidenti coprono gli stessi 24 mesi della mappa di Sicurezza (temi
+  allargati a dicembre 2024 il 01/12/2026).
   Dati: `scripts/build_manutenzione.py` (tema = via, tipo, mese) e `scripts/build_incidenti.py` (incidente = giorno e
   via; senza data il giorno dell'articolo; scartati quelli di più di 31 giorni prima). Sul PC
   `bash valutazione/aggiorna_manutenzione.sh` (dopo aver scaricato i testi nuovi) estrae con Haiku temi e incidenti
@@ -59,7 +60,7 @@ Lingua del sito e dei commit: italiano.
 - Statistiche e studi (richieste dell'utente del 28/11/2026): `studio-tendenza.html` (fatti per mese o anno, retta dei
   minimi quadrati sui soli periodi interi, R² e valore p; `js/studio-tendenza.js`), `studio-testate.html` (fatti per
   testata, filtri tipo e anno; `js/studio-testate.js`), `studio-telecamere.html` (ancora solo l'avviso). Codice in
-  comune in `js/studi.js`. Nella tendenza partono spenti allagamento, insicurezza e altro (decisione dell'utente) e
+  comune in `js/studi.js`. Nella tendenza partono spenti insicurezza e altro (decisione dell'utente) e
   ilBustese, finché il suo recupero non è finito: contarlo solo negli ultimi mesi farebbe salire la linea per finta.
   Togliere lo spegnimento di ilBustese (`TESTATE_SPENTE`) e le frasi «in recupero» delle pagine quando è completo.
 - `feed.xml` (feed RSS, richiesta dell'utente del 29/11/2026): lo scrive `scripts/build_feed.py` dentro `pubblica.yml`
@@ -79,7 +80,9 @@ Lingua del sito e dei commit: italiano.
   a ogni pubblicazione, solo nel sito pubblicato: rifà i mesi coperti per intero dall'export di Firestore e tiene gli
   altri dal file del repo. Il file del repo va quindi rifatto sul PC ogni tanto (i mesi escono dalla finestra di 24
   mesi) e quando arriva il 2024: `python -I valutazione/episodi_anteprima.py valutazione/dati <tmp>/e2024.jsonl
-  storico2024`, poi `python -I scripts/build_studi.py <export> <notizie.json pubblicato> revisione/notizie.tsv
+  storico2024`, poi `python -I valutazione/sottotipi_storico.py <tmp>/e2024.jsonl valutazione/dati
+  valutazione/dati/sottotipi-storico-memoria.jsonl` (sottotipo dei vandalismi con Haiku: senza, l'abbandono di rifiuti
+  non si toglie dagli studi), poi `python -I scripts/build_studi.py <export> <notizie.json pubblicato> revisione/notizie.tsv
   data/studi.json --aggiungi <tmp>/e2024.jsonl:2024-01-01:2024-11-27`, solo quando l'analisi del 2024 è finita
   (con dati a metà un mese sembrerebbe intero e non lo è). Il file `<tmp>` ha i link: mai nel repo.
   Fatto il 28/11/2026 per Malpensa24, Prealpina e VareseNews (5246 articoli, 86 fatti da gennaio a novembre 2024);
@@ -87,7 +90,9 @@ Lingua del sito e dei commit: italiano.
   Il 30/11/2026 aggiunto il 2023 delle stesse tre testate (`storico2023`, 5824 articoli, 103 fatti) con
   `--aggiungi <tmp>/e2023.jsonl:2023-01-02:2023-12-31`: Prealpina e VareseNews non arrivano al 1° gennaio, quindi
   gennaio 2023 non è intero. Ogni --aggiungi deve usare i giorni davvero coperti da tutte le testate.
-  I fatti aggiunti così non hanno segni, sottotipi, revisione e doppioni: `segni_da` in data/studi.json dice da quando
+  Il 01/12/2026 rifatti 2023 e 2024 con i sottotipi dei vandalismi (49 fatti, 15 abbandoni di rifiuti) per togliere
+  allagamenti e rifiuti da tutti gli anni.
+  I fatti aggiunti così non hanno segni, revisione e doppioni: `segni_da` in data/studi.json dice da quando
   ci sono i segni, e la tendenza con un segno scelto lascia fuori i mesi prima.
 - Eventi sui grafici del tempo: `data/eventi.json` (gruppo `storia` = giunte, `interventi` = bandi, centrale operativa
   e altri; data vuota = non mostrato), disegnati da `js/eventi.js` sotto la mappa e nella tendenza. Date scelte

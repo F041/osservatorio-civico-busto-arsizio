@@ -6,7 +6,7 @@ import { caricaEventi, eventiGrafico } from './eventi.js';
 import { formatDate, integer } from './formato.js';
 
 // Spenti all'inizio (decisione dell'utente del 28/11/2026): non sono reati o non hanno un giorno preciso
-const TIPI_SPENTI = new Set(['allagamento', 'insicurezza', 'altro']);
+const TIPI_SPENTI = new Set(['insicurezza', 'altro']);
 // ilBustese è ancora in recupero: contarlo solo negli ultimi mesi farebbe salire la linea per finta
 const TESTATE_SPENTE = new Set(['ilbustese']);
 const SVG = 'http://www.w3.org/2000/svg';

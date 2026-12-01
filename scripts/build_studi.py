@@ -8,7 +8,9 @@ Uso: python scripts/build_studi.py episodi.jsonl data/notizie.json revisione/not
 - data/notizie.json: i fatti appena costruiti da build_notizie.py. Servono i loro id: la revisione vale per id, e un
   fatto che con gli episodi più vecchi avrebbe un altro primo articolo deve tenere l'id pubblicato.
 - --aggiungi: episodi recuperati sul PC (valutazione/episodi_anteprima.py, per esempio il 2024) con i giorni che
-  coprono per intero. Solo in locale: in GitHub Actions questi file non ci sono.
+  coprono per intero, passati prima da valutazione/sottotipi_storico.py (serve il sottotipo per togliere l'abbandono
+  di rifiuti). Solo in locale: in GitHub Actions questi file non ci sono.
+- Allagamenti e abbandono di rifiuti non ci sono: stanno nella sezione Manutenzione (build_notizie.in_manutenzione).
 - data/studi.json si legge prima e si riscrive. I mesi coperti per intero dai dati di questo giro si ricalcolano; gli
   altri restano come erano, perché la finestra di Firestore va avanti e lascia indietro i mesi più vecchi.
 
@@ -23,7 +25,8 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-from build_notizie import FINESTRA_GIORNI, applica, costruisci, doppioni, noti, revisione, unisci_doppioni  # noqa: E402
+from build_notizie import (FINESTRA_GIORNI, applica, costruisci, doppioni, in_manutenzione, noti, revisione,  # noqa: E402
+                           unisci_doppioni)
 from conciliazione import carica_mappa  # noqa: E402
 
 
@@ -90,13 +93,17 @@ def main(argv):
     dati = costruisci(righe, carica_mappa(), adesso, noti(notizie, esiti), inizio=inizio)
     fatti, _ = unisci_doppioni(dati['fatti'], doppioni(Path(tsv).with_name('doppioni.tsv')))
     fatti, _, _ = applica(fatti, esiti)
+    # Allagamenti e abbandono di rifiuti stanno nella sezione Manutenzione, anche negli studi (decisione dell'utente
+    # del 01/12/2026). Gli episodi aggiunti con --aggiungi hanno il sottotipo da valutazione/sottotipi_storico.py
+    fatti = [f for f in fatti if not in_manutenzione(f)]
     nuove = conta(fatti)
 
     # Mesi: quelli coperti per intero adesso si rifanno; gli altri restano dal file di prima se là erano interi
     prima = json.load(open(uscita, encoding='utf-8')) if Path(uscita).exists() else {'copertura': [], 'righe': []}
-    # Le righe scritte prima dei segni non li hanno
+    # Le righe scritte prima dei segni non li hanno; quelle di allagamenti e abbandono di rifiuti scritte prima del
+    # 01/12/2026 si tolgono anche dai mesi tenuti
     prima['righe'] = [{'mese': r['mese'], 'tipo': r['tipo'], 'sottotipo': r['sottotipo'], 'segni': r.get('segni', []),
-                       'testate': r['testate'], 'fatti': r['fatti']} for r in prima['righe']]
+                       'testate': r['testate'], 'fatti': r['fatti']} for r in prima['righe'] if not in_manutenzione(r)]
     coperti_prima = [(date.fromisoformat(da), date.fromisoformat(a)) for da, a in prima['copertura']]
     interi_ora, interi_prima = mesi_interi(coperti), mesi_interi(coperti_prima)
     tenuti = {m for m in {r['mese'] for r in prima['righe']} if m in interi_prima and m not in interi_ora}
@@ -108,8 +115,8 @@ def main(argv):
         'nota': 'Fatti dalle notizie locali, contati una volta per mese, tipo, sottotipo, segni (alcol, gelosia) e insieme '
                 'di testate che li raccontano. Copertura: i giorni di cui ci sono tutti gli articoli analizzati.',
         'copertura': [[da.isoformat(), a.isoformat()] for da, a in copertura],
-        # Segni e sottotipi li dà Haiku solo ai fatti di Firestore: gli episodi aggiunti con --aggiungi non li hanno.
-        # Da qui in poi ci sono; i mesi tenuti dal file di prima li avevano già
+        # I segni li dà Haiku solo ai fatti di Firestore: gli episodi aggiunti con --aggiungi non li hanno (i sottotipi
+        # dei vandalismi sì, da valutazione/sottotipi_storico.py). Da qui in poi ci sono
         'segni_da': min(prima.get('segni_da', primo.isoformat()), primo.isoformat()),
         'righe': righe_out,
     }

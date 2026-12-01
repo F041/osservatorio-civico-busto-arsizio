@@ -107,7 +107,8 @@ def in_manutenzione(fatto):
     """Allagamenti e abbandono di rifiuti stanno nella sezione Manutenzione (decisione dell'utente del 30/11/2026):
     Sicurezza tiene i reati e i pericoli per le persone. Il modello li riconosce ancora (tipo `allagamento`, sottotipo
     `rifiuti` del vandalismo) proprio per toglierli; si tolgono dopo la revisione, che può cambiare tipo e sottotipo.
-    Gli studi statistici (build_studi.py) li tengono: prima del 2025 i sottotipi non ci sono e la serie si spezzerebbe."""
+    Dal 01/12/2026 li tolgono anche gli studi statistici (build_studi.py); per gli anni recuperati sul PC il sottotipo
+    dei vandalismi lo dà valutazione/sottotipi_storico.py."""
     return fatto['tipo'] == 'allagamento' or (fatto['tipo'], fatto.get('sottotipo')) == ('vandalismo', 'rifiuti')
 
 

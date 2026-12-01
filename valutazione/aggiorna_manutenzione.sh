@@ -16,10 +16,10 @@ py() { uv run --no-project --python 3.12 "$@"; }
 passo() { echo "== $(date '+%d/%m %H:%M') $*"; }
 
 MESE=$(date +%Y-%m)
-# I temi partono da novembre 2025, il primo mese estratto (29-30/11/2026); allargare vuol dire migliaia di articoli
-# in più per Haiku. Gli incidenti coprono quanto la raccolta tiene gli articoli, 24 mesi
-DA_MANUTENZIONE=2025-11
+# Temi e incidenti coprono quanto la raccolta tiene gli articoli, 24 mesi, come la mappa di Sicurezza (temi allargati
+# da novembre 2025 a dicembre 2024 il 01/12/2026, decisione dell'utente)
 DA_INCIDENTI=$(date -d "$(date +%Y-%m-01) -23 months" +%Y-%m)
+DA_MANUTENZIONE=$DA_INCIDENTI
 TESTI=("$D"/testi-*.jsonl)
 
 passo "1. temi di manutenzione, $DA_MANUTENZIONE - $MESE"
