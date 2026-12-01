@@ -3,6 +3,11 @@
 // Il vecchio modulo anonimo su Firestore è chiuso; il suo codice è nella storia di git (prima del 29/11/2026).
 import { TIPI } from './notizie.js';
 
+// Tipi del modulo (decisione dell'utente del 01/12/2026): quelli di Sicurezza, che dal 01/12/2026 ha anche gli incidenti
+// stradali, senza gli allagamenti, che sono stato della città (sezione Manutenzione)
+const TIPI_SEGNALA = { ...Object.fromEntries(Object.entries(TIPI).filter(([id]) => id !== 'allagamento' && id !== 'altro')),
+    incidente: 'Incidente stradale', altro: TIPI.altro };
+
 // Indirizzi pubblicati dalle testate per i lettori (verificati il 29/11/2026: CLAUDE.md, sezione Segnala)
 export const REDAZIONI = [
     { id: 'ilbustese', nome: 'ilBustese', email: 'redazione@ilbustese.it' },
@@ -33,7 +38,7 @@ const destinatari = () => REDAZIONI.filter(r => $(`s-dest-${r.id}`).checked);
 
 function componi() {
     const v = valori();
-    const tipo = v.tipo ? TIPI[v.tipo] : 'Fatto';
+    const tipo = v.tipo ? TIPI_SEGNALA[v.tipo] : 'Fatto';
     const dove = [v.via, v.vicino].filter(Boolean).join(', ');
     const righe = ['Buongiorno,', '', 'vi segnalo un fatto successo a Busto Arsizio.', '', `Cosa: ${tipo}`];
     if (dove) righe.push(`Dove: ${dove}`);
@@ -119,7 +124,7 @@ async function preparaVie() {
     }
 }
 
-for (const [id, testo] of Object.entries(TIPI)) $('s-tipo').append(new Option(testo, id));
+for (const [id, testo] of Object.entries(TIPI_SEGNALA)) $('s-tipo').append(new Option(testo, id));
 $('s-giorno').value = $('s-giorno').max = oggi();
 $('s-descrizione').maxLength = MAX_DESCRIZIONE;
 preparaDestinatari();

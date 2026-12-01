@@ -39,7 +39,7 @@ Promise.all([caricaJson('data/manutenzione.json'), caricaJson('data/incidenti.js
     const tabella = crea('table', 'summary-table');
     tabella.createCaption().textContent = 'Problemi che tornano, senza lavori, per via, con gli incidenti stradali nella stessa via';
     const testa = tabella.createTHead().insertRow();
-    for (const t of ['Via o luogo', 'Problemi che tornano', 'Fatti (incidenti stradali)']) {
+    for (const t of ['Via o luogo', 'Problemi che tornano', 'Fatti']) {
         const th = crea('th', '', t);
         th.scope = 'col';
         testa.append(th);

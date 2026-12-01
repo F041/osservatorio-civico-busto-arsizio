@@ -392,9 +392,11 @@ kbd { display: inline-block; padding: 1px 6px; border: 1px solid #8a8984; border
 .news-tables { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 16px 40px; align-items: start; }
 .news-tables .zone-table { max-width: none; }
 /* Filtro per tipo: pulsanti con l'icona, uno solo scelto */
+/* I pulsanti dei tipi vanno a capo, in Sicurezza e in Manutenzione: niente scorrimento di lato (decisione dell'utente
+   del 01/12/2026) */
 .map-filter.news-filter { align-items: flex-start; flex-wrap: nowrap; margin-bottom: 10px; }
 .news-filter .map-source-label { line-height: 40px; }
-.news-filter-options { display: flex; flex-wrap: nowrap; gap: 8px; flex: 1 1 0; min-width: 0; overflow-x: auto; padding: 2px 2px 6px; scrollbar-width: thin; }
+.news-filter-options { display: flex; flex-wrap: wrap; gap: 8px; flex: 1 1 0; min-width: 0; padding: 2px 2px 6px; }
 .news-filter-text { display: block; max-width: 12em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .news-filter-options label { flex: none; position: relative; cursor: pointer; }
 .news-filter-options label.news-filter-apart { margin-left: 4px; padding-left: 12px; border-left: 1px solid #d6d5d0; }
@@ -404,6 +406,13 @@ kbd { display: inline-block; padding: 1px 6px; border: 1px solid #8a8984; border
 .news-filter-options input:checked + span { background: #0d5bb8; border-color: #0d5bb8; color: #fff; font-weight: 600; }
 .news-filter-options input:checked + span .news-icon { color: #fff; }
 .news-filter-options input:focus-visible + span { outline: 2px solid #0d5bb8; outline-offset: 2px; }
+/* Sul telefono «Mostra» sta sopra e i pulsanti sono più compatti, così ne stanno due o tre per riga */
+@media (max-width: 600px) {
+    .map-filter.news-filter { flex-direction: column; gap: 4px; }
+    .news-filter .map-source-label { line-height: 1.4; }
+    .news-filter-options { gap: 6px; }
+    .news-filter-options label > span { min-height: 36px; padding: 0 10px; gap: 5px; font-size: 0.9rem; }
+}
 /* Secondo filtro, dentro furti e vandalismi: allineato ai pulsanti del primo */
 .news-subfilter { margin: -4px 0 10px 64px; }
 .news-subfilter[hidden] { display: none; }
