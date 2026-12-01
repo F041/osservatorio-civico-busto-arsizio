@@ -1,12 +1,13 @@
 ---
 import Base from '../layouts/Base.astro';
 ---
-<Base titolo="Proposte low cost" descrizione="Le vie di Busto Arsizio dove un problema di manutenzione torna negli articoli, con gli incidenti nella stessa via." sottotitolo="Manutenzione · Proposte low cost" sezione="manutenzione" pagina="proposte.html">
+<Base titolo="Proposte" descrizione="Le vie di Busto Arsizio dove un problema di manutenzione torna negli articoli, senza lavori fatti o annunciati, e con più incidenti stradali." sottotitolo="Manutenzione · Proposte" sezione="manutenzione" pagina="proposte.html">
     <main id="contenuto" tabindex="-1" class="container page-content open-data">
         <div class="draft-banner">In prova: le proposte sono in preparazione.</div>
         <h2>Problemi che tornano</h2>
-        <p>Le vie dove un articolo descrive un problema come ricorrente e dove i giornali raccontano anche incidenti.
-            Da qui partiranno le proposte di interventi che costano poco.</p>
+        <p>Le vie dove un articolo descrive un problema come ricorrente, dove i giornali non raccontano lavori fatti o
+            annunciati per quel problema e dove raccontano almeno 2 incidenti stradali. Da qui partiranno le proposte di
+            intervento.</p>
         <div id="prp-elenco"><p class="safety-muted" id="prp-stato">Caricamento…</p></div>
     </main>
     <script slot="fine" is:inline type="module" src="js/proposte.js"></script>

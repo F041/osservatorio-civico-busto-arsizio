@@ -31,9 +31,11 @@ Lingua del sito e dei commit: italiano.
   Comune (bustoeventi.it), associazioni di promozione sociale, oratori, privati. Non c'entra con `data/eventi.json`
   (le date sui grafici).
 - Manutenzione (decisioni dell'utente del 30/11 e del 01/12/2026): sezione a sé nel menu, schede Mappa
-  (`manutenzione.html`, `js/manutenzione.js`: solo i problemi segnalati, con le caselle dei tipi), Lavori e promesse
-  (`promesse.html`, `js/promesse.js`: mappa dei lavori fatti e annunciati, poi gli annunci con scadenza), Proposte low
-  cost (`proposte.html`, solo le vie con almeno un incidente). I lavori sono usciti dalla Mappa il 01/12/2026 perché
+  (`manutenzione.html`, `js/manutenzione.js`: solo i problemi segnalati, con il filtro dei tipi), Lavori e promesse
+  (`promesse.html`, `js/promesse.js`: mappa dei lavori fatti e annunciati, poi gli annunci con scadenza), Proposte
+  (`proposte.html`; dal 01/12/2026 senza «low cost», senza i problemi che hanno già lavori fatti o annunciati dello
+  stesso tipo nella stessa via, e solo le vie con almeno 2 incidenti stradali). Il filtro dei tipi della Mappa è come
+  quello di Sicurezza («Tutti» o un tipo solo) e «Progetti e grandi opere» sta solo in Lavori e promesse (01/12/2026). I lavori sono usciti dalla Mappa il 01/12/2026 perché
   aveva troppi filtri. Mappa, navigatore del periodo, tabella e dettaglio dei temi in `js/vista-temi.js`; pezzi comuni in
   `js/manutenzione-comune.js`, icone Lucide in `js/icone-manutenzione.js` (generate da lucide-static 1.70.0, non
   scriverle a mano). Le mappe usano il navigatore e le icone di Sicurezza (`navigatore`, `icona`, `diradaIcone`

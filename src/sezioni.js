@@ -42,7 +42,7 @@ export const SCHEDE = {
         voci: [
             { href: 'manutenzione.html', nome: 'Mappa' },
             { href: 'promesse.html', nome: 'Lavori e promesse' },
-            { href: 'proposte.html', nome: 'Proposte low cost' },
+            { href: 'proposte.html', nome: 'Proposte' },
         ],
     },
     // Dal 01/12/2026 (decisione dell'utente): la pagina di prima è la Panoramica; i comitati per ora sono «Lavori in corso»

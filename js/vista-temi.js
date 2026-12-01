@@ -7,7 +7,7 @@ import { navigatore } from './notizie.js';
 import { formatDate } from './formato.js';
 import { ICONE_TIPI } from './icone-manutenzione.js';
 import {
-    TIPI, GENERI, TUTTA_LA_CITTA, SOGLIA, crea, filtro, fonti, giorno, integer, iso, mappaVie, nomeMese, perVia, tabellaVie,
+    TIPI, GENERI, TUTTA_LA_CITTA, SOGLIA, crea, filtro, filtroTipi, fonti, giorno, integer, iso, mappaVie, nomeMese, perVia, tabellaVie,
 } from './manutenzione-comune.js';
 
 const quantiTemi = n => `${integer.format(n)} ${n === 1 ? 'tema' : 'temi'}`;
@@ -24,7 +24,7 @@ function voceTema(t, conGeneri) {
 
 /**
  * contenitore: dove vanno filtri, mappa e tabelle. temi: già ristretti ai generi della pagina.
- * conTipi: le caselle dei tipi. generi: i generi della pagina; con più di uno, una scelta fra «Tutti» e ognuno.
+ * conTipi: il filtro dei tipi, come in Sicurezza: «Tutti» o un tipo solo. generi: i generi della pagina; con più di uno, una scelta fra «Tutti» e ognuno.
  * etichetta: il nome della mappa per chi usa un lettore di schermo.
  */
 export function vistaTemi(contenitore, mappa, temi, { conTipi = false, generi = [], etichetta, titoloScelta = 'Quali' }) {
@@ -32,7 +32,7 @@ export function vistaTemi(contenitore, mappa, temi, { conTipi = false, generi = 
     temi = temi.map(t => ({ ...t, data: t.giorni[0] ?? `${t.mese}-15` }));
     const giorni = temi.map(t => t.data).sort();
     const tipi = Object.entries(TIPI).filter(([t]) => temi.some(x => x.tipo === t));
-    const fTipi = conTipi ? filtro('Tipi', tipi, { multiplo: true, scelti: tipi.map(([t]) => t), nome: 'tipo', icone: ICONE_TIPI }) : null;
+    const fTipi = conTipi ? filtroTipi(tipi, ICONE_TIPI, 'tipo') : null;
     const fGeneri = generi.length > 1
         ? filtro(titoloScelta, [['', 'Tutti'], ...generi.map(g => [g, GENERI[g]])], { scelti: [''], nome: 'genere' }) : null;
     const conGeneri = generi.length > 1 ? generi : null;
@@ -70,7 +70,7 @@ export function vistaTemi(contenitore, mappa, temi, { conTipi = false, generi = 
         tabellaVie(elenco, conta, { didascalia: 'Vie e luoghi con più temi nel periodo', alClick: mostraVia, sullaMappa: mappa_.sullaMappa });
         dettaglio.replaceChildren(crea('p', 'safety-muted', conta.length
             ? 'Tocca una via sulla mappa o nella tabella per vedere i suoi temi.'
-            : `Nessuna via ha almeno ${SOGLIA} temi in questo periodo: allarga il periodo sotto la mappa${fTipi ? ' o scegli altri tipi' : ''}.`));
+            : `Nessuna via ha almeno ${SOGLIA} temi in questo periodo: allarga il periodo sotto la mappa${fTipi ? ' o scegli un altro tipo' : ''}.`));
         const perCitta = nelPeriodo.filter(t => t.via === TUTTA_LA_CITTA).sort((x, y) => y.data.localeCompare(x.data));
         citta.hidden = !perCitta.length;
         citta.replaceChildren(crea('summary', '', `Temi che riguardano tutta la città nel periodo (${integer.format(perCitta.length)})`),

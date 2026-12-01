@@ -18,6 +18,10 @@ export const TIPI = {
     accessibilita: 'Barriere architettoniche', edificio: 'Edifici pubblici', arredo: 'Panchine, giochi e fontanelle',
     traffico: 'Traffico e viabilità', progetto: 'Progetti e grandi opere', altro: 'Altro',
 };
+// Nomi brevi per i pulsanti del filtro, come TIPI_BREVI di Sicurezza; il nome intero resta nel suggerimento
+export const TIPI_BREVI = {
+    rifiuti: 'Rifiuti e degrado', acqua: 'Acqua e allagamenti', accessibilita: 'Barriere', arredo: 'Panchine e giochi',
+};
 export const GENERI = { segnalazione: 'Problemi segnalati', intervento: 'Lavori fatti o in corso', annuncio: 'Lavori annunciati' };
 export const MEZZI = { pedone: 'Pedoni', bici: 'Bici', monopattino: 'Monopattini', moto: 'Moto', auto: 'Auto', camion: 'Camion', autobus: 'Autobus' };
 export const TUTTA_LA_CITTA = 'Tutta la città';
@@ -93,6 +97,38 @@ export function filtro(titolo, voci, { multiplo = false, scelti = [], nome, icon
         gruppo.append(label);
     }
     const valori = () => [...gruppo.querySelectorAll('input:checked')].map(i => i.value);
+    return { gruppo, valori };
+}
+
+// Filtro dei tipi come quello di Sicurezza (js/notizie.js), con le stesse classi: «Tutti» o un tipo alla volta, pulsanti
+// con l'icona (decisione dell'utente del 01/12/2026, al posto delle caselle da spuntare una per una).
+// valori() dà i tipi scelti: tutti con «Tutti», altrimenti quello solo
+export function filtroTipi(voci, icone, nome) {
+    const gruppo = crea('div', 'map-filter news-filter');
+    const etichetta = crea('span', 'map-source-label', 'Mostra');
+    etichetta.id = `${nome}-etichetta`;
+    const scelte = crea('div', 'news-filter-options');
+    scelte.setAttribute('role', 'radiogroup');
+    scelte.setAttribute('aria-labelledby', etichetta.id);
+    for (const [valore, testo] of [['', 'Tutti'], ...voci]) {
+        const label = crea('label');
+        const input = crea('input');
+        input.type = 'radio';
+        input.name = nome;
+        input.value = valore;
+        input.checked = !valore;
+        const nomeTipo = crea('span');
+        if (valore) nomeTipo.append(icona(valore, icone));
+        nomeTipo.append(crea('span', 'news-filter-text', TIPI_BREVI[valore] ?? testo));
+        label.title = valore ? testo : 'Tutti i tipi';
+        label.append(input, nomeTipo);
+        scelte.append(label);
+    }
+    gruppo.append(etichetta, scelte);
+    const valori = () => {
+        const v = gruppo.querySelector('input:checked')?.value;
+        return v ? [v] : voci.map(([t]) => t);
+    };
     return { gruppo, valori };
 }
 
