@@ -1,0 +1,48 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base titolo="Revisione degli incidenti" sottotitolo="Manutenzione · Revisione" sezione="manutenzione" pagina="revisione-manutenzione.html">
+    {/* Pagina di lavoro per la revisione della sezione Manutenzione: non va nei motori di ricerca e non è nei menu.
+        Prima gli incidenti (decisione dell'utente del 01/12/2026), poi i temi */}
+    <meta slot="head" name="robots" content="noindex, nofollow">
+    <main id="contenuto" tabindex="-1" class="container page-content">
+        <div class="privacy-text">
+            <h2 id="titolo">Incidenti da controllare</h2>
+            <p>Ogni riga è un incidente della pagina <a href="incidenti.html">Incidenti</a>. Leggi il riassunto e, se hai
+                dubbi, cerca l'articolo: i link non sono salvati, quindi <strong>Cerca su</strong> apre una ricerca sul sito
+                della testata con via e giorno. Poi decidi: <strong>Giusto</strong>; <strong>Togli</strong> se l'incidente
+                non c'è, è fuori Busto, è nella via o nel giorno sbagliati, o è lo stesso di un'altra riga;
+                <strong>Correggi i numeri</strong> se sono sbagliati solo feriti o morti. La riga sparisce e passi alla
+                successiva.</p>
+            <p>Quando vuoi, premi <strong>Invia</strong>: si apre GitHub con il messaggio già scritto e basta premere
+                <strong>Create</strong>. Partono solo gli incidenti già decisi; gli altri restano qui per la volta dopo.
+                Le decisioni non ancora inviate restano salvate in questo browser.</p>
+            <p id="stato" role="status">Caricamento degli incidenti…</p>
+            <fieldset class="review-views">
+                <legend>Mostra</legend>
+                <label><input type="radio" name="vista" value="da-decidere" checked> Da decidere <span data-quanti="da-decidere"></span></label>
+                <label><input type="radio" name="vista" value="decisi"> Decisi, da inviare <span data-quanti="decisi"></span></label>
+                <label><input type="radio" name="vista" value="inviati"> Già inviati <span data-quanti="inviati"></span></label>
+            </fieldset>
+        </div>
+        <div class="table-responsive-wrapper review-wrapper">
+            <table class="review-table" id="fatti" hidden>
+                <thead>
+                    <tr><th scope="col">Giorno</th><th scope="col">Cosa è successo</th><th scope="col">Via o luogo</th><th scope="col">Articoli</th><th scope="col">Esito</th></tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+        <div class="review-bar" id="barra" hidden>
+            <div class="review-bar-text">
+                <p id="conteggio"></p>
+                <p id="ultima" aria-live="polite"></p>
+            </div>
+            <div class="review-bar-actions">
+                <button type="button" class="link-button" id="annulla" hidden>Annulla l'ultima scelta</button>
+                <a id="invia" class="download-button" href="#" target="_blank" rel="noopener">Invia</a>
+            </div>
+        </div>
+    </main>
+    <script slot="fine" is:inline type="module" src="js/revisione-manutenzione.js"></script>
+</Base>

@@ -74,7 +74,7 @@ jobs:
             "$RUNNER_TEMP/manutenzione.jsonl" "$RUNNER_TEMP/incidenti.jsonl"
           rm "$RUNNER_TEMP/account.json"
           python3 scripts/build_manutenzione.py "$RUNNER_TEMP/manutenzione.jsonl" data/manutenzione.json
-          python3 scripts/build_incidenti.py "$RUNNER_TEMP/incidenti.jsonl" data/incidenti.json
+          python3 scripts/build_incidenti.py "$RUNNER_TEMP/incidenti.jsonl" data/incidenti.json revisione/incidenti.tsv
           rm "$RUNNER_TEMP/manutenzione.jsonl" "$RUNNER_TEMP/incidenti.jsonl"
 
       - name: Configura Node

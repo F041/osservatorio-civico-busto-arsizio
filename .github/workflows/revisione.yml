@@ -1,8 +1,9 @@
 name: Applica la revisione delle notizie
 
-# revisione.html prepara una issue con i fatti controllati e quelli sbagliati. Quando il proprietario del repo la crea,
-# questo workflow aggiorna revisione/notizie.tsv su main, chiude la issue e ripubblica il sito (pubblica.yml): i fatti
-# sbagliati spariscono dalla mappa. Le issue di altre persone con lo stesso titolo non fanno niente.
+# revisione.html prepara una issue con i fatti controllati e quelli sbagliati («Revisione notizie»),
+# revisione-manutenzione.html una con gli incidenti («Revisione incidenti»). Quando il proprietario del repo la crea,
+# questo workflow aggiorna revisione/notizie.tsv o revisione/incidenti.tsv su main, chiude la issue e ripubblica il
+# sito (pubblica.yml): i fatti e gli incidenti sbagliati spariscono. Le issue di altre persone non fanno niente.
 on:
   issues:
     types: [opened]
@@ -13,10 +14,12 @@ concurrency:
 
 jobs:
   applica:
-    if: startsWith(github.event.issue.title, 'Revisione notizie') && github.event.issue.user.login == github.repository_owner
+    if: >-
+      (startsWith(github.event.issue.title, 'Revisione notizie') || startsWith(github.event.issue.title, 'Revisione incidenti'))
+      && github.event.issue.user.login == github.repository_owner
     runs-on: ubuntu-latest
     permissions:
-      contents: write   # commit di revisione/notizie.tsv
+      contents: write   # commit di revisione/notizie.tsv o revisione/incidenti.tsv
       issues: write     # commento e chiusura della issue
       actions: write    # avvio di pubblica.yml
     steps:
@@ -26,20 +29,25 @@ jobs:
           ref: main
 
       # Il corpo della issue passa da una variabile d'ambiente a un file: mai dentro lo script
-      - name: Aggiorna revisione/notizie.tsv
+      - name: Aggiorna il file della revisione
         id: applica
         env:
           CORPO: ${{ github.event.issue.body }}
+          TITOLO: ${{ github.event.issue.title }}
         run: |
           printf '%s' "$CORPO" > "$RUNNER_TEMP/corpo.txt"
-          curl -sfL https://f041.github.io/osservatorio-civico-busto-arsizio/data/notizie.json -o "$RUNNER_TEMP/notizie.json"
-          RIEPILOGO=$(python3 scripts/applica_revisione.py "$RUNNER_TEMP/corpo.txt" "$RUNNER_TEMP/notizie.json" revisione/notizie.tsv)
+          case "$TITOLO" in
+            "Revisione incidenti"*) NOME=incidenti; SCRIPT=scripts/applica_revisione_incidenti.py ;;
+            *) NOME=notizie; SCRIPT=scripts/applica_revisione.py ;;
+          esac
+          curl -sfL "https://f041.github.io/osservatorio-civico-busto-arsizio/data/$NOME.json" -o "$RUNNER_TEMP/$NOME.json"
+          RIEPILOGO=$(python3 "$SCRIPT" "$RUNNER_TEMP/corpo.txt" "$RUNNER_TEMP/$NOME.json" "revisione/$NOME.tsv")
           echo "riepilogo=$RIEPILOGO" >> "$GITHUB_OUTPUT"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add revisione/notizie.tsv
+          git add "revisione/$NOME.tsv"
           git diff --cached --quiet && exit 0
-          git commit -q -m "Revisione notizie (issue #${{ github.event.issue.number }}): $RIEPILOGO"
+          git commit -q -m "Revisione $NOME (issue #${{ github.event.issue.number }}): $RIEPILOGO"
           for tentativo in 1 2 3; do
             git pull -q --rebase origin main && git push -q origin HEAD:main && break
             sleep 5

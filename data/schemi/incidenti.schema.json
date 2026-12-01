@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://f041.github.io/osservatorio-civico-busto-arsizio/data/schemi/incidenti.schema.json",
   "title": "Incidenti stradali dalle notizie locali",
-  "description": "Struttura di data/incidenti.json, costruito da scripts/build_incidenti.py a ogni pubblicazione del sito. Un incidente è un giorno e una via: lo stesso incidente raccontato da più testate conta una volta. Mai link o titoli degli articoli.",
+  "description": "Struttura di data/incidenti.json, costruito da scripts/build_incidenti.py a ogni pubblicazione del sito. Un incidente è un giorno e una via: lo stesso incidente raccontato da più testate conta una volta. Gli incidenti tolti dalla revisione a mano non ci sono. Mai link o titoli degli articoli.",
   "type": "object",
   "required": [
     "generato",
@@ -44,6 +44,8 @@
         "type": "object",
         "additionalProperties": false,
         "required": [
+          "id",
+          "controllato",
           "giorno",
           "via",
           "incrocio",
@@ -58,6 +60,15 @@
           "articoli"
         ],
         "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{12}$",
+            "description": "Codice dell'incidente, lo stesso finché non cambiano giorno e via."
+          },
+          "controllato": {
+            "type": "boolean",
+            "description": "Vero se l'incidente è stato controllato a mano sugli articoli; i numeri di feriti e morti possono essere stati corretti."
+          },
           "giorno": {
             "type": "string",
             "format": "date",

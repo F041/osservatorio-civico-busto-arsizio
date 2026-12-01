@@ -41,6 +41,13 @@ Lingua del sito e dei commit: italiano.
   documento per mese, senza link né titoli (`carica`). `pubblica.yml` li esporta e costruisce `data/manutenzione.json` e
   `data/incidenti.json`, che non vanno mai nel repo (.gitignore). Schemi in `data/schemi/manutenzione.schema.json` e
   `incidenti.schema.json`. Le pagine dicono «In prova» finché non c'è una revisione a mano.
+  Revisione (decisione dell'utente del 01/12/2026): pagina a parte, `revisione-manutenzione.html`
+  (`js/revisione-manutenzione.js`, fuori dai menu), prima gli incidenti, poi i temi. Stesso giro di Sicurezza:
+  Giusto, Togli o Correggi i numeri (feriti e morti), Invia apre una issue «Revisione incidenti» che
+  `revisione.yml` applica con `scripts/applica_revisione_incidenti.py` a `revisione/incidenti.tsv`; build_incidenti.py
+  toglie i `no`, corregge i numeri e segna `controllato`. L'id di un incidente è giorno e via. I link agli articoli non
+  ci sono (i dati della Manutenzione non li hanno): «Cerca su» apre una ricerca Google sul sito della testata. Il
+  riquadro «In prova» di incidenti.html dice quanti sono controllati e sparisce quando lo sono tutti.
 - Sicurezza: `index.html` (panoramica), `segnala.html`, `a-chi-rivolgersi.html` (prima `prossimi-passi.html`, che ora rimanda lì), `privacy.html`;
   codice in `js/sicurezza.js`, `js/segnala.js`, `js/mappa.js`, elenchi in `js/sicurezza-config.js`.
   La panoramica mostra solo le notizie, senza il selettore della fonte (`SEGNALAZIONI_ATTIVE = false` in `js/sicurezza.js`).
