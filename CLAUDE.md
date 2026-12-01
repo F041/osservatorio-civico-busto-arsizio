@@ -22,6 +22,12 @@ Lingua del sito e dei commit: italiano.
   revisione del 2023-2024, nuovi trimestri dei pagamenti). Le vulnerabilità si segnalano in privato su GitHub (SECURITY.md).
 
 ## Dove stanno le cose
+- Fotovoltaico ed Eventi (decisione dell'utente del 01/12/2026): due voci del menu, `fotovoltaico.html` ed
+  `eventi.html`, per ora vuote con l'avviso «Lavori in corso». Fotovoltaico seguirà il Service Design Document
+  dell'utente (mappa dei tetti più grandi, filtri per proprietà, stato del tetto e potenza; dati Zornade,
+  OpenStreetMap, catasto, PVGIS). Eventi sarà un calendario con un primo filtro per chi organizza: patrocinati dal
+  Comune (bustoeventi.it), associazioni di promozione sociale, oratori, privati. Non c'entra con `data/eventi.json`
+  (le date sui grafici).
 - Manutenzione (decisioni dell'utente del 30/11 e del 01/12/2026): sezione a sé nel menu, schede Mappa
   (`manutenzione.html`, `js/manutenzione.js`: solo i problemi segnalati, con le caselle dei tipi), Lavori e promesse
   (`promesse.html`, `js/promesse.js`: mappa dei lavori fatti e annunciati, poi gli annunci con scadenza), Proposte low

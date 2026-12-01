@@ -7,6 +7,9 @@ export const SEZIONI = [
     { id: 'pagamenti', href: 'pagamenti.html', nome: 'Pagamenti' },
     { id: 'manutenzione', href: 'manutenzione.html', nome: 'Manutenzione' },
     { id: 'popolazione', href: 'popolazione.html', nome: 'Popolazione' },
+    // Dal 01/12/2026 (decisione dell'utente): pagine con l'avviso «Lavori in corso», da riempire più avanti
+    { id: 'fotovoltaico', href: 'fotovoltaico.html', nome: 'Fotovoltaico' },
+    { id: 'eventi', href: 'eventi.html', nome: 'Eventi' },
     { id: 'studi', href: 'studi.html', nome: 'Statistiche e studi' },
 ];
 

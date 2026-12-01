@@ -87,12 +87,14 @@ html { scroll-padding-bottom: max(90px, 5em); }
     font-weight: 600;
 }
 
-/* Cinque sezioni da quando c'è Manutenzione (30/11/2026): il titolo resta su una riga e, se lo spazio non basta,
-   il menu va sotto il titolo invece di spezzarlo */
+/* Cinque sezioni da quando c'è Manutenzione (30/11/2026), sette con Fotovoltaico ed Eventi (01/12/2026): il titolo
+   resta su una riga e, se lo spazio non basta, il menu va sotto il titolo invece di spezzarlo. I pulsanti del testo,
+   quando vanno a capo, restano a destra sotto il menu */
 @media (min-width: 769px) {
     .header-content { flex-wrap: wrap; row-gap: 6px; }
     .header-text { white-space: nowrap; }
     .header-nav a { padding: 8px 11px; }
+    .header-content .text-size { margin-left: auto; }
 }
 
 /* Sezione Manutenzione: il navigatore del periodo di Sicurezza nel blu della sua scala, con un margine per le maniglie */
