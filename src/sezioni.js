@@ -3,13 +3,14 @@
 
 // Menu in alto: una voce per sezione
 export const SEZIONI = [
+    // Ordine deciso dall'utente il 01/12/2026: Fotovoltaico dopo Manutenzione e prima di Eventi, Pagamenti subito prima
+    // di Popolazione. Fotovoltaico ed Eventi per ora sono pagine con l'avviso «Lavori in corso»
     { id: 'sicurezza', href: 'index.html', nome: 'Sicurezza' },
-    { id: 'pagamenti', href: 'pagamenti.html', nome: 'Pagamenti' },
     { id: 'manutenzione', href: 'manutenzione.html', nome: 'Manutenzione' },
-    { id: 'popolazione', href: 'popolazione.html', nome: 'Popolazione' },
-    // Dal 01/12/2026 (decisione dell'utente): pagine con l'avviso «Lavori in corso», da riempire più avanti
     { id: 'fotovoltaico', href: 'fotovoltaico.html', nome: 'Fotovoltaico' },
     { id: 'eventi', href: 'eventi.html', nome: 'Eventi' },
+    { id: 'pagamenti', href: 'pagamenti.html', nome: 'Pagamenti' },
+    { id: 'popolazione', href: 'popolazione.html', nome: 'Popolazione' },
     { id: 'studi', href: 'studi.html', nome: 'Statistiche e studi' },
 ];
 

@@ -639,13 +639,16 @@ td { color: #212529; }
 }
 .pagination input[type="number"]#page-input { width: 50px; text-align: center; }
 .pagination select#rows-per-page { padding-right: 25px; }
-.pagination button { background-color: #fff; color: #0069d9; cursor: pointer; transition: background-color 0.15s ease-in-out; }
+.pagination button { background-color: #fff; color: #0069d9; cursor: pointer; transition: background-color 0.15s ease-in-out;
+    display: inline-flex; align-items: center; justify-content: center; min-width: 40px; min-height: 36px; }
+.pagination-icon { display: block; }
 .pagination button:hover { background-color: #e9ecef; }
 .pagination button:disabled { color: #6c757d; background-color: #f8f9fa; opacity: 0.65; cursor: not-allowed; }
 .pagination .page-indicator, .pagination .rows-per-page-label { 
     padding: 6px 0; font-size: 0.9rem; color: #495057; margin: 0 5px; 
 }
 .pagination .rows-per-page-label { margin-left: 15px; }
+.pagination .rows-per-page { display: inline-flex; align-items: center; justify-content: center; }
 
 #loading-spinner { 
     display: flex; /* Flex per centrare lo spinner figlio; JS lo mostra e nasconde con l'attributo hidden */
@@ -762,6 +765,11 @@ td { color: #212529; }
     .pagination .page-indicator, .pagination .rows-per-page-label {
         font-size: 0.85rem; 
     }
+    /* Sul telefono: pulsanti e numero di pagina su una riga, le righe per pagina sotto */
+    .pagination { padding: 10px 8px; gap: 4px; }
+    .pagination button { margin: 0; min-width: 36px; padding: 6px; }
+    .pagination .page-indicator { margin: 0 2px; }
+    .pagination .rows-per-page { flex-basis: 100%; }
     .control-button-style, .search-button, .apply-button, #reset-all-filters-button, .download-button {
         font-size: 0.85rem; /* Riduci font bottoni */
         padding: 5px 10px; /* Riduci padding bottoni */

@@ -63,14 +63,17 @@ import Base from '../layouts/Base.astro';
             </table>
         </div>
 
+        {/* Icone Lucide (lucide-static 1.70.0, licenza ISC) al posto delle emoji, dal 01/12/2026: chevrons-left,
+            chevron-left, chevron-right, chevrons-right */}
         <div class="pagination">
-            <button id="first-page-button" title="Prima pagina" aria-label="Prima pagina">⏮️</button>
-            <button id="prev-page-button" title="Pagina precedente" aria-label="Pagina precedente">⬅️</button>
+            <button id="first-page-button" title="Prima pagina" aria-label="Prima pagina"><svg class="pagination-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m11 17-5-5 5-5"/><path d="m18 17-5-5 5-5"/></svg></button>
+            <button id="prev-page-button" title="Pagina precedente" aria-label="Pagina precedente"><svg class="pagination-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m15 18-6-6 6-6"/></svg></button>
             <span class="page-indicator">
                 <label for="page-input">Pagina</label> <input type="number" id="page-input" value="1" min="1"> di <span id="pagination-total-pages">1</span>
             </span>
-            <button id="next-page-button" title="Pagina successiva" aria-label="Pagina successiva">➡️</button>
-            <button id="last-page-button" title="Ultima pagina" aria-label="Ultima pagina">⏭️</button>
+            <button id="next-page-button" title="Pagina successiva" aria-label="Pagina successiva"><svg class="pagination-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg></button>
+            <button id="last-page-button" title="Ultima pagina" aria-label="Ultima pagina"><svg class="pagination-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 17 5-5-5-5"/><path d="m13 17 5-5-5-5"/></svg></button>
+            <span class="rows-per-page">
             <label for="rows-per-page" class="rows-per-page-label">Righe per pagina:</label>
             <select id="rows-per-page">
                 <option value="25">25</option>
@@ -78,6 +81,7 @@ import Base from '../layouts/Base.astro';
                 <option value="100">100</option>
                 <option value="200">200</option>
             </select>
+            </span>
         </div>
     </main>
     <script slot="fine" is:inline src="js/lib/sql-wasm.js"></script>
