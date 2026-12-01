@@ -12,7 +12,7 @@ Dati pubblici su Busto Arsizio, spiegati in modo che si leggano in fretta.
 - **Manutenzione.** Buche, marciapiedi, lampioni, verde, allagamenti e rifiuti abbandonati raccontati dagli stessi
   giornali, via per via; i lavori fatti e annunciati, con le promesse; le vie dove un problema torna e ci sono incidenti.
   Gli incidenti stradali hanno una scheda in Sicurezza.
-- **Popolazione.** Residenti stimati per gruppo di quartieri.
+- **Popolazione.** Residenti stimati per quartiere.
 - **Statistiche e studi.** Domande sulla città con la risposta nei dati, per esempio se i fatti di cronaca aumentano.
 
 ## Come funziona

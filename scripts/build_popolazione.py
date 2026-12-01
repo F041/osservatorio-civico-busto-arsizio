@@ -11,12 +11,14 @@ Metodo (foglio di calcolo preparato dall'utente a novembre 2026): ogni sezione v
 si vota. I residenti di un quartiere sono i suoi elettori per K, con K = residenti del Comune / elettori del Comune.
 È una stima: dove vivono più minorenni o più stranieri, che non votano, i residenti sono più di quelli stimati.
 
-Quartieri (issue #23, 01/12/2026): gli 11 di una mappa che circola in città. Il Comune non pubblica né un elenco
+Quartieri (issue #23, decisioni dell'utente del 01/12/2026): 12, cioè gli 11 di una mappa che circola in città più il
+Redentore, che il Comune, Agesp e OpenStreetMap trattano come quartiere a sé. Il Comune non pubblica né un elenco
 ufficiale né i confini. Wikipedia ne elenca 10 (senza fonte): gli stessi, con il centro chiamato San Giovanni e senza i
 Frati. Il Comune stesso, negli incontri del PUMS del 2023, usa 13 nomi, come le parrocchie: in più Redentore e Santa
 Croce (https://www.varesenews.it/2023/03/ciclo-di-incontri-nei-quartieri-di-busto-arsizio-per-parlare-del-piano-urbano-della-mobilita-sostenibile/1577781/).
-Anche OpenStreetMap ha 13 punti di quartiere con questi nomi (data/quartieri.json). Qui Redentore non c'è: le sue due
-scuole di confine contano per il quartiere vicino (vedi PLESSI). Nessuna scuola dove si vota sta a Santa Croce.
+Anche OpenStreetMap ha 13 punti di quartiere con questi nomi (data/quartieri.json). Nessuna scuola dove si vota sta a
+Santa Croce, che qui non compare. Le due attribuzioni «secondo la traccia» del foglio originale sono superate dalle fonti
+in PLESSI (decisione dell'utente del 01/12/2026).
 Fino al 01/12/2026 la stima usava 8 gruppi di quartieri presi dal foglio.
 Le attribuzioni delle scuole ai quartieri sono in PLESSI, con il criterio e la fonte di ciascuna. Senza uno stradario
 elettorale pubblico le sezioni non si possono dividere per via: una sezione a cavallo conta tutta per un quartiere.
@@ -42,9 +44,10 @@ ISTAT = {
 USER_AGENT = 'osservatorio-civico-busto/1.0 (+https://github.com/F041/osservatorio-civico-busto-arsizio)'
 
 SPECIALI = 'Sezioni speciali (ospedale e istituto La Provvidenza)'
-# Gli 11 quartieri, nell'ordine della mappa che circola in città (issue #23). Nel JSON restano nei campi "gruppi" e
+# I 12 quartieri: quelli della mappa che circola in città, nel suo ordine, con il Redentore dopo Beata Giuliana
+# (issue #23). Nel JSON restano nei campi "gruppi" e
 # "gruppo", per non rompere chi già legge il file; il gruppo in più è quello delle sezioni speciali.
-GRUPPI = ['Sant’Anna', 'Beata Giuliana', 'San Giuseppe', 'Santi Apostoli', 'Frati', 'Centro', 'San Michele',
+GRUPPI = ['Sant’Anna', 'Beata Giuliana', 'Redentore', 'San Giuseppe', 'Santi Apostoli', 'Frati', 'Centro', 'San Michele',
           'Madonna Regina', 'Sant’Edoardo', 'Sacconago', 'Borsano', SPECIALI]
 
 COMUNE_REFERENDUM = 'https://www.comune.bustoarsizio.va.it/it/page/referendum-costituzionale-del-22-23-marzo-2026-160980-162166'
@@ -58,10 +61,9 @@ PLESSI = [
      'https://comprensivocrespi.edu.it/la-scuola/'),
     ('Beata Giuliana – Puricelli', 9, 13, 'Beata Giuliana', 'Beata Giuliana', 'Scuola nel quartiere',
      'L’istituto conferma scuola e indirizzo.', 'https://icpertinibusto.edu.it/luogo/istituto/beata-giuliana-puricelli/'),
-    ('Marco Polo', 14, 16, 'Confine Redentore / Beata Giuliana', 'Beata Giuliana', 'Confine',
-     'La scuola di via Azimonti è tra Beata Giuliana e il Redentore. Il Redentore non è tra gli 11 quartieri: '
-     'conta per Beata Giuliana.',
-     'https://www.malpensa24.it/busto-un-anno-di-piazza-scolastica-alle-marco-polo-unidea-per-le-tommaseo/'),
+    ('Marco Polo', 14, 16, 'Confine Redentore / Beata Giuliana', 'Redentore', 'Confine',
+     'La scuola di via Azimonti è tra Beata Giuliana e il Redentore; VareseNews mette via Azimonti nel Redentore.',
+     'https://www.varesenews.it/2022/03/redentore-quartiere-busto-arsizio-dal-potenziale-inutilizzato/1440872/'),
     ('Ospedale di Circolo', 17, 17, 'Sede sanitaria', SPECIALI, 'A parte',
      'Sede ospedaliera indicata nel prospetto del referendum, tenuta separata dai quartieri.', COMUNE_REFERENDUM),
     ('Luigi Morelli', 18, 22, 'Santi Apostoli', 'Santi Apostoli', 'Scuola nel quartiere',
@@ -80,8 +82,8 @@ PLESSI = [
      'L’istituto di via Dante dice di essere in una zona centrale della città.',
      'https://www.icbossibusto.edu.it/luoghi?id=19'),
     ('Pontida, via Pontida', 43, 48, 'Confine San Michele / Redentore', 'San Michele', 'Confine',
-     'L’istituto descrive la scuola a cavallo tra San Michele e il Redentore. Il Redentore non è tra gli 11 quartieri: '
-     'conta per San Michele.', 'https://icdeamicis.edu.it/luogo/primaria-pontida-via-montello/'),
+     'L’istituto descrive la scuola a cavallo tra San Michele e il Redentore. Senza l’elenco delle vie delle sezioni '
+     'conta tutta per San Michele.', 'https://icdeamicis.edu.it/luogo/primaria-pontida-via-montello/'),
     ('Pontida, viale Montello', 49, 51, 'Confine San Michele / Redentore', 'San Michele', 'Confine',
      'Seconda sede della Pontida, contata come quella di via Pontida.',
      'https://icdeamicis.edu.it/luogo/primaria-pontida-via-montello/'),

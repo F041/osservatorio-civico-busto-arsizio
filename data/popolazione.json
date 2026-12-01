@@ -1,5 +1,5 @@
 {
- "generato": "2026-12-01T20:12:46Z",
+ "generato": "2026-12-01T20:31:49Z",
  "residenti": {
   "mese": "2026-08",
   "valore": 84828,
@@ -71,10 +71,17 @@
   },
   {
    "nome": "Beata Giuliana",
-   "sezioni": 13,
-   "elettori": 10020,
-   "quota_elettori": 0.1559,
-   "residenti_stimati": 13222
+   "sezioni": 10,
+   "elettori": 8056,
+   "quota_elettori": 0.1253,
+   "residenti_stimati": 10630
+  },
+  {
+   "nome": "Redentore",
+   "sezioni": 3,
+   "elettori": 1964,
+   "quota_elettori": 0.0306,
+   "residenti_stimati": 2592
   },
   {
    "nome": "San Giuseppe",
@@ -198,10 +205,10 @@
     16
    ],
    "zona": "Confine Redentore / Beata Giuliana",
-   "gruppo": "Beata Giuliana",
+   "gruppo": "Redentore",
    "criterio": "Confine",
-   "nota": "La scuola di via Azimonti è tra Beata Giuliana e il Redentore. Il Redentore non è tra gli 11 quartieri: conta per Beata Giuliana.",
-   "fonte": "https://www.malpensa24.it/busto-un-anno-di-piazza-scolastica-alle-marco-polo-unidea-per-le-tommaseo/",
+   "nota": "La scuola di via Azimonti è tra Beata Giuliana e il Redentore; VareseNews mette via Azimonti nel Redentore.",
+   "fonte": "https://www.varesenews.it/2022/03/redentore-quartiere-busto-arsizio-dal-potenziale-inutilizzato/1440872/",
    "elettori": 1964
   },
   {
@@ -312,7 +319,7 @@
    "zona": "Confine San Michele / Redentore",
    "gruppo": "San Michele",
    "criterio": "Confine",
-   "nota": "L’istituto descrive la scuola a cavallo tra San Michele e il Redentore. Il Redentore non è tra gli 11 quartieri: conta per San Michele.",
+   "nota": "L’istituto descrive la scuola a cavallo tra San Michele e il Redentore. Senza l’elenco delle vie delle sezioni conta tutta per San Michele.",
    "fonte": "https://icdeamicis.edu.it/luogo/primaria-pontida-via-montello/",
    "elettori": 5381
   },
@@ -536,7 +543,7 @@
   {
    "numero": 14,
    "scuola": "Marco Polo",
-   "gruppo": "Beata Giuliana",
+   "gruppo": "Redentore",
    "ubicazione": "SC. ELEM. \"M. POLO\" VIA CAVALIER CARLO AZIMONTI, 28",
    "elettori_m": 314,
    "elettori_f": 354,
@@ -545,7 +552,7 @@
   {
    "numero": 15,
    "scuola": "Marco Polo",
-   "gruppo": "Beata Giuliana",
+   "gruppo": "Redentore",
    "ubicazione": "SC. ELEM. \"M. POLO\" VIA CAVALIER CARLO AZIMONTI, 28",
    "elettori_m": 282,
    "elettori_f": 300,
@@ -554,7 +561,7 @@
   {
    "numero": 16,
    "scuola": "Marco Polo",
-   "gruppo": "Beata Giuliana",
+   "gruppo": "Redentore",
    "ubicazione": "SC. ELEM. \"M. POLO\" VIA CAVALIER CARLO AZIMONTI, 28",
    "elettori_m": 351,
    "elettori_f": 363,

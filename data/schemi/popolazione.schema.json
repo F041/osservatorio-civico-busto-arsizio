@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://f041.github.io/osservatorio-civico-busto-arsizio/data/schemi/popolazione.schema.json",
   "title": "Residenti stimati per quartiere",
-  "description": "Struttura di data/popolazione.json, scritto da scripts/build_popolazione.py. Gli elettori di ogni sezione vengono dall'Ufficio elettorale del Comune, i residenti dal bilancio demografico mensile ISTAT. I residenti di un quartiere sono una stima: elettori del quartiere per k. I quartieri sono gli 11 di una mappa che circola in città: il Comune non pubblica un elenco ufficiale né i confini.",
+  "description": "Struttura di data/popolazione.json, scritto da scripts/build_popolazione.py. Gli elettori di ogni sezione vengono dall'Ufficio elettorale del Comune, i residenti dal bilancio demografico mensile ISTAT. I residenti di un quartiere sono una stima: elettori del quartiere per k. I quartieri sono 12: gli 11 di una mappa che circola in città più il Redentore. Il Comune non pubblica un elenco ufficiale né i confini.",
   "type": "object",
   "required": ["generato", "residenti", "consultazione", "k", "gruppi", "plessi", "sezioni"],
   "additionalProperties": false,
@@ -55,7 +55,7 @@
     "k": { "type": "number", "x-unita": "residenti per elettore", "description": "Residenti del Comune diviso elettori del Comune, arrotondato a 6 decimali." },
     "gruppi": {
       "type": "array",
-      "description": "Gli 11 quartieri, nell'ordine della pagina, più il gruppo delle sezioni speciali (ospedale e istituto La Provvidenza). Il nome del campo è rimasto quello dei vecchi gruppi di quartieri, in uso fino al 1° dicembre 2026.",
+      "description": "I 12 quartieri, nell'ordine della pagina, più il gruppo delle sezioni speciali (ospedale e istituto La Provvidenza). Il nome del campo è rimasto quello dei vecchi gruppi di quartieri, in uso fino al 1° dicembre 2026.",
       "items": {
         "type": "object",
         "required": ["nome", "sezioni", "elettori", "quota_elettori", "residenti_stimati"],

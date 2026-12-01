@@ -94,20 +94,21 @@ function mostra(d) {
 
     const metodo = document.getElementById('population-method');
     const voce = (...parti) => { const li = crea('li'); li.append(...parti); metodo.append(li); };
-    voce('I quartieri sono gli 11 di una mappa che circola in città. Il Comune non pubblica un elenco ufficiale dei ',
-        'quartieri né i loro confini.');
+    voce('I quartieri sono 12: gli 11 di una mappa che circola in città più il Redentore, che il Comune tratta come ',
+        'quartiere a sé, per esempio negli incontri sul piano della mobilità del 2023. Il Comune non pubblica un elenco ',
+        'ufficiale dei quartieri né i loro confini.');
     voce('Ogni sezione conta per il quartiere della scuola dove si vota, anche se una parte dei suoi elettori abita in ',
         'un quartiere vicino. Il Comune non pubblica l’elenco delle vie di ogni sezione: per questo una sezione non si ',
         'può dividere tra due quartieri.');
-    voce('Il Redentore, che in altri elenchi è un quartiere a sé, nella mappa non c’è. La scuola Marco Polo, tra ',
-        'Redentore e Beata Giuliana, conta per Beata Giuliana. Le due sedi della Pontida, tra Redentore e San Michele, ',
-        'contano per San Michele.');
+    voce('Scuole a cavallo tra due quartieri: la Marco Polo, tra Redentore e Beata Giuliana, conta per il Redentore; ',
+        'le due sedi della Pontida, tra Redentore e San Michele, contano per San Michele. Il liceo Candiani e la primaria ',
+        'De Amicis contano per il Centro in base all’indirizzo.');
     voce(`Residenti stimati di un quartiere = elettori del quartiere × ${decimale.format(d.k)}, cioè i residenti del `,
         'Comune divisi per gli elettori del Comune.');
     voce('Minorenni e stranieri non votano. Dove sono di più, i residenti veri sono più di quelli stimati, e altrove meno.');
     voce('Le sezioni dell’ospedale e dell’istituto La Provvidenza restano a parte.');
     voce('Cosa è cambiato: fino al 1° dicembre 2026 la stima usava 8 gruppi di quartieri. Centro, Frati e San Giuseppe ',
-        'erano un solo gruppo. Sant’Anna, Santi Apostoli e la scuola Marco Polo erano nel gruppo Redentore / Santi Apostoli.');
+        'erano un solo gruppo; Redentore, Santi Apostoli e Sant’Anna erano un altro.');
     voce('Elettori: ', link(c.link_sezioni, 'dettaglio per sezione'), ' e ', link(c.link_comune, 'totale del Comune'),
         `, dati ufficiosi dell’Ufficio elettorale, rilevazione del ${c.aggiornamento.slice(0, 10)}. Residenti: `,
         link(r.link, 'bilancio demografico mensile ISTAT'), `${provvisorio}, rivisto da ISTAT nel bilancio definitivo dell’anno.`);

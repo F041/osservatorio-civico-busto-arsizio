@@ -2,8 +2,8 @@
 
 Sito statico su GitHub Pages (https://f041.github.io/osservatorio-civico-busto-arsizio/), pubblicato
 dal ramo `main`. Cinque sezioni: Sicurezza (fatti dalle notizie; il modulo anonimo è chiuso), Pagamenti (dati
-dal repo della pipeline, aggiornati da `update_database_from_release.yml`), Manutenzione (temi e incidenti dalle notizie), Popolazione (residenti stimati per gruppo di
-quartieri) e Statistiche e studi (`studi.html`, prima «Studi statistici», rinominata il 29/11/2026 su richiesta dell'utente, l'elenco delle domande, e una pagina `studio-*.html` per studio).
+dal repo della pipeline, aggiornati da `update_database_from_release.yml`), Manutenzione (temi e incidenti dalle notizie), Popolazione (residenti stimati per
+quartiere) e Statistiche e studi (`studi.html`, prima «Studi statistici», rinominata il 29/11/2026 su richiesta dell'utente, l'elenco delle domande, e una pagina `studio-*.html` per studio).
 Lingua del sito e dei commit: italiano.
 
 ## Come si costruisce (Astro, dal 29/11/2026, richiesta dell'utente)
@@ -138,8 +138,12 @@ Lingua del sito e dei commit: italiano.
 - Popolazione: `popolazione.html`, `js/popolazione.js`, dati in `data/popolazione.json` da `scripts/build_popolazione.py`
   (elettori per sezione dai file XML dell'Ufficio elettorale, residenti dal servizio del bilancio mensile ISTAT, tutto
   scaricato a ogni esecuzione). Dati pubblici e aggregati: stanno nel repo, non su Firestore, così git ne tiene la storia.
-  Metodo e attribuzioni delle scuole ai gruppi vengono dal foglio dell'utente (novembre 2026); le due "secondo la
-  traccia" restano così per sua decisione. Confini dei quartieri: il Comune non li pubblica; le zone OMI dell'Agenzia
+  Metodo dal foglio dell'utente (novembre 2026). Dal 01/12/2026 (issue #23, decisioni dell'utente) i quartieri sono 12:
+  gli 11 di una mappa che circola in città più il Redentore, che il Comune (incontri del PUMS 2023), Agesp e
+  OpenStreetMap trattano come quartiere a sé; prima erano 8 gruppi. Ogni scuola ha in `PLESSI` criterio e fonte; le due
+  attribuzioni "secondo la traccia" del foglio sono superate. Scuole a cavallo: Marco Polo al Redentore, Pontida a San
+  Michele, Candiani e De Amicis al Centro per indirizzo. Lo stradario elettorale (vie per sezione) non è pubblico: si
+  può chiedere all'Ufficio elettorale con un accesso civico; servirebbe a dividere le sezioni a cavallo. Confini dei quartieri: il Comune non li pubblica; le zone OMI dell'Agenzia
   delle Entrate sono fasce di mercato (centro, semicentro, periferia), non quartieri; quelle di immobiliare.it sono di un
   portale commerciale e non si riusano.
 
