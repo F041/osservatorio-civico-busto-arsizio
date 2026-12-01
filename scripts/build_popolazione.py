@@ -1,4 +1,4 @@
-"""Residenti stimati per gruppo di quartieri, dagli elettori di ogni sezione elettorale e dai residenti ISTAT.
+"""Residenti stimati per quartiere, dagli elettori di ogni sezione elettorale e dai residenti ISTAT.
 
 Uso: python scripts/build_popolazione.py data/popolazione.json
 
@@ -8,10 +8,18 @@ Fonti, tutte pubbliche e lette a ogni esecuzione:
 - residenti dell'ultimo mese disponibile, dal bilancio demografico mensile ISTAT (dati provvisori).
 
 Metodo (foglio di calcolo preparato dall'utente a novembre 2026): ogni sezione vale per il quartiere della scuola dove
-si vota. I residenti di un gruppo sono i suoi elettori per K, con K = residenti del Comune / elettori del Comune.
+si vota. I residenti di un quartiere sono i suoi elettori per K, con K = residenti del Comune / elettori del Comune.
 È una stima: dove vivono più minorenni o più stranieri, che non votano, i residenti sono più di quelli stimati.
-Le attribuzioni delle scuole ai gruppi sono in PLESSI, con il criterio e la fonte di ciascuna. Due ("secondo la
-traccia") restano come nel foglio originale per decisione dell'utente del 25/11/2026, anche se la fonte non è nota.
+
+Quartieri (issue #23, 01/12/2026): gli 11 di una mappa che circola in città. Il Comune non pubblica né un elenco
+ufficiale né i confini. Wikipedia ne elenca 10 (senza fonte): gli stessi, con il centro chiamato San Giovanni e senza i
+Frati. Il Comune stesso, negli incontri del PUMS del 2023, usa 13 nomi, come le parrocchie: in più Redentore e Santa
+Croce (https://www.varesenews.it/2023/03/ciclo-di-incontri-nei-quartieri-di-busto-arsizio-per-parlare-del-piano-urbano-della-mobilita-sostenibile/1577781/).
+Anche OpenStreetMap ha 13 punti di quartiere con questi nomi (data/quartieri.json). Qui Redentore non c'è: le sue due
+scuole di confine contano per il quartiere vicino (vedi PLESSI). Nessuna scuola dove si vota sta a Santa Croce.
+Fino al 01/12/2026 la stima usava 8 gruppi di quartieri presi dal foglio.
+Le attribuzioni delle scuole ai quartieri sono in PLESSI, con il criterio e la fonte di ciascuna. Senza uno stradario
+elettorale pubblico le sezioni non si possono dividere per via: una sezione a cavallo conta tutta per un quartiere.
 
 Per una consultazione nuova: cambia CONSULTAZIONE e controlla che le sezioni di PLESSI coincidano con il prospetto.
 """
@@ -34,48 +42,55 @@ ISTAT = {
 USER_AGENT = 'osservatorio-civico-busto/1.0 (+https://github.com/F041/osservatorio-civico-busto-arsizio)'
 
 SPECIALI = 'Sezioni speciali (ospedale e istituto La Provvidenza)'
-GRUPPI = ['Centro / Zona Stazione / Frati', 'San Michele / Centro Nord', 'Sant’Edoardo', 'Beata Giuliana',
-          'Redentore / Santi Apostoli', 'Madonna Regina', 'Borsano', 'Sacconago', SPECIALI]
+# Gli 11 quartieri, nell'ordine della mappa che circola in città (issue #23). Nel JSON restano nei campi "gruppi" e
+# "gruppo", per non rompere chi già legge il file; il gruppo in più è quello delle sezioni speciali.
+GRUPPI = ['Sant’Anna', 'Beata Giuliana', 'San Giuseppe', 'Santi Apostoli', 'Frati', 'Centro', 'San Michele',
+          'Madonna Regina', 'Sant’Edoardo', 'Sacconago', 'Borsano', SPECIALI]
 
 COMUNE_REFERENDUM = 'https://www.comune.bustoarsizio.va.it/it/page/referendum-costituzionale-del-22-23-marzo-2026-160980-162166'
-# Scuola o sede, sezioni (prima e ultima), zona della scuola, gruppo, criterio, nota, fonte
+# Scuola o sede, sezioni (prima e ultima), zona della scuola, quartiere, criterio, nota, fonte
 PLESSI = [
-    ('Ezio Crespi', 1, 5, 'San Giuseppe', 'Centro / Zona Stazione / Frati', 'Aggregazione',
-     'San Giuseppe è compreso nel gruppo centrale insieme alla zona stazione.', 'https://comprensivocrespi.edu.it/la-scuola/'),
-    ('Sant’Anna', 6, 8, 'Sant’Anna', 'Redentore / Santi Apostoli', 'Aggregazione',
-     'Come nel foglio originale ("secondo la traccia"): la fonte di questa scelta non è nota.',
+    ('Ezio Crespi', 1, 5, 'San Giuseppe', 'San Giuseppe', 'Scuola nel quartiere',
+     'L’istituto colloca la primaria Crespi di via Maino nel quartiere San Giuseppe.',
+     'https://comprensivocrespi.edu.it/la-scuola/'),
+    ('Sant’Anna', 6, 8, 'Sant’Anna', 'Sant’Anna', 'Scuola nel quartiere',
+     'L’istituto ha sede nel quartiere Sant’Anna, in via Comerio, con la primaria Sant’Anna.',
      'https://comprensivocrespi.edu.it/la-scuola/'),
     ('Beata Giuliana – Puricelli', 9, 13, 'Beata Giuliana', 'Beata Giuliana', 'Scuola nel quartiere',
      'L’istituto conferma scuola e indirizzo.', 'https://icpertinibusto.edu.it/luogo/istituto/beata-giuliana-puricelli/'),
-    ('Marco Polo', 14, 16, 'Confine Redentore / Beata Giuliana', 'Redentore / Santi Apostoli', 'Confine',
-     'Attribuita al Redentore come nel foglio originale ("secondo la traccia"): la fonte di questa scelta non è nota.',
+    ('Marco Polo', 14, 16, 'Confine Redentore / Beata Giuliana', 'Beata Giuliana', 'Confine',
+     'La scuola di via Azimonti è tra Beata Giuliana e il Redentore. Il Redentore non è tra gli 11 quartieri: '
+     'conta per Beata Giuliana.',
      'https://www.malpensa24.it/busto-un-anno-di-piazza-scolastica-alle-marco-polo-unidea-per-le-tommaseo/'),
     ('Ospedale di Circolo', 17, 17, 'Sede sanitaria', SPECIALI, 'A parte',
      'Sede ospedaliera indicata nel prospetto del referendum, tenuta separata dai quartieri.', COMUNE_REFERENDUM),
-    ('Luigi Morelli', 18, 22, 'Santi Apostoli', 'Redentore / Santi Apostoli', 'Scuola nel quartiere',
-     'L’istituto colloca le Morelli in Santi Apostoli.', 'https://comprensivocrespi.edu.it/la-scuola/'),
+    ('Luigi Morelli', 18, 22, 'Santi Apostoli', 'Santi Apostoli', 'Scuola nel quartiere',
+     'L’istituto colloca le Morelli di via Toce nel quartiere Santi Apostoli.', 'https://comprensivocrespi.edu.it/la-scuola/'),
     ('Istituto La Provvidenza', 23, 23, 'Sede assistenziale', SPECIALI, 'A parte',
      'Sede assistenziale indicata nel prospetto del referendum, tenuta separata dai quartieri.', COMUNE_REFERENDUM),
-    ('Nicolò Tommaseo', 24, 27, 'Frati', 'Centro / Zona Stazione / Frati', 'Scuola nel quartiere',
-     'L’istituto indica i Frati e la vicinanza alla stazione.', 'https://www.tommaseobusto.edu.it/pagine/la-storia'),
+    ('Nicolò Tommaseo', 24, 27, 'Frati', 'Frati', 'Scuola nel quartiere',
+     'L’istituto dice che i suoi alunni vengono soprattutto dal quartiere Frati.',
+     'https://www.tommaseobusto.edu.it/pagine/la-storia'),
     ('G. Bertacchi', 28, 33, 'Sant’Edoardo', 'Sant’Edoardo', 'Scuola nel quartiere',
      'L’istituto colloca le Bertacchi a Sant’Edoardo.', 'https://www.istitutobertacchi.edu.it/luoghi?id=339'),
-    ('Liceo artistico Paolo Candiani', 34, 37, 'Centro sud-est', 'Centro / Zona Stazione / Frati', 'Indirizzo',
+    ('Liceo artistico Paolo Candiani', 34, 37, 'Centro sud-est', 'Centro', 'Indirizzo',
      'Via Manara parte da piazza Trento e Trieste, sul lato sud-est del centro.',
      'https://it.wikipedia.org/wiki/Toponomastica_storica_di_Busto_Arsizio'),
-    ('Primaria Edmondo De Amicis', 38, 42, 'Zona stazione Ferrovienord', 'Centro / Zona Stazione / Frati', 'Indirizzo',
-     'La sede di via Dante è vicino alla stazione di Busto Arsizio Nord.', 'https://www.icbossibusto.edu.it/luoghi?id=19'),
-    ('Pontida, via Pontida', 43, 48, 'Confine San Michele / Redentore', 'San Michele / Centro Nord', 'Confine',
-     'L’istituto descrive la scuola a cavallo tra San Michele e Redentore. Attribuita a San Michele.',
-     'https://icdeamicis.edu.it/luogo/primaria-pontida-via-montello/'),
-    ('Pontida, viale Montello', 49, 51, 'Confine San Michele / Redentore', 'San Michele / Centro Nord', 'Confine',
-     'Seconda sede della Pontida, attribuita come quella di via Pontida.',
+    ('Primaria Edmondo De Amicis', 38, 42, 'Centro, vicino alla stazione Nord', 'Centro', 'Indirizzo',
+     'L’istituto di via Dante dice di essere in una zona centrale della città.',
+     'https://www.icbossibusto.edu.it/luoghi?id=19'),
+    ('Pontida, via Pontida', 43, 48, 'Confine San Michele / Redentore', 'San Michele', 'Confine',
+     'L’istituto descrive la scuola a cavallo tra San Michele e il Redentore. Il Redentore non è tra gli 11 quartieri: '
+     'conta per San Michele.', 'https://icdeamicis.edu.it/luogo/primaria-pontida-via-montello/'),
+    ('Pontida, viale Montello', 49, 51, 'Confine San Michele / Redentore', 'San Michele', 'Confine',
+     'Seconda sede della Pontida, contata come quella di via Pontida.',
      'https://icdeamicis.edu.it/luogo/primaria-pontida-via-montello/'),
     ('Sandro Pertini', 52, 56, 'Beata Giuliana (ovest)', 'Beata Giuliana', 'Scuola nel quartiere',
      'L’istituto indica la parte ovest di Beata Giuliana.',
      'https://icpertinibusto.edu.it/struttura/istituto-comprensivo/plesso-sandro-pertini/'),
     ('Giovanni Pascoli', 57, 62, 'Madonna Regina', 'Madonna Regina', 'Scuola nel quartiere',
-     'L’istituto colloca la scuola a Madonna Regina.', 'https://icdeamicis.edu.it/struttura/il-nostro-istituto/'),
+     'La palestra delle scuole Pascoli di via Samarate è descritta come la struttura del quartiere Madonna Regina.',
+     'https://www.varesenews.it/2005/12/una-nuova-palestra-per-le-scuole-pascoli/268026/'),
     ('Ada Negri', 63, 67, 'Sacconago', 'Sacconago', 'Scuola nel quartiere',
      'L’IC Galilei colloca la primaria Negri a Sacconago.', 'https://www.galileibusto.edu.it/pagine/presentazione'),
     ('Galilei / Parini', 68, 71, 'Sacconago', 'Sacconago', 'Indirizzo',

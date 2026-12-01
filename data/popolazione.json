@@ -1,5 +1,5 @@
 {
- "generato": "2026-11-25T20:23:01Z",
+ "generato": "2026-12-01T20:12:46Z",
  "residenti": {
   "mese": "2026-08",
   "valore": 84828,
@@ -63,39 +63,53 @@
  "k": 1.31952,
  "gruppi": [
   {
-   "nome": "Centro / Zona Stazione / Frati",
-   "sezioni": 18,
-   "elettori": 14014,
-   "quota_elettori": 0.218,
-   "residenti_stimati": 18492
+   "nome": "Sant’Anna",
+   "sezioni": 3,
+   "elettori": 2355,
+   "quota_elettori": 0.0366,
+   "residenti_stimati": 3107
   },
   {
-   "nome": "San Michele / Centro Nord",
+   "nome": "Beata Giuliana",
+   "sezioni": 13,
+   "elettori": 10020,
+   "quota_elettori": 0.1559,
+   "residenti_stimati": 13222
+  },
+  {
+   "nome": "San Giuseppe",
+   "sezioni": 5,
+   "elettori": 3671,
+   "quota_elettori": 0.0571,
+   "residenti_stimati": 4844
+  },
+  {
+   "nome": "Santi Apostoli",
+   "sezioni": 5,
+   "elettori": 4168,
+   "quota_elettori": 0.0648,
+   "residenti_stimati": 5500
+  },
+  {
+   "nome": "Frati",
+   "sezioni": 4,
+   "elettori": 3267,
+   "quota_elettori": 0.0508,
+   "residenti_stimati": 4311
+  },
+  {
+   "nome": "Centro",
+   "sezioni": 9,
+   "elettori": 7076,
+   "quota_elettori": 0.1101,
+   "residenti_stimati": 9337
+  },
+  {
+   "nome": "San Michele",
    "sezioni": 9,
    "elettori": 8011,
    "quota_elettori": 0.1246,
    "residenti_stimati": 10571
-  },
-  {
-   "nome": "Sant’Edoardo",
-   "sezioni": 10,
-   "elettori": 8467,
-   "quota_elettori": 0.1317,
-   "residenti_stimati": 11172
-  },
-  {
-   "nome": "Beata Giuliana",
-   "sezioni": 10,
-   "elettori": 8056,
-   "quota_elettori": 0.1253,
-   "residenti_stimati": 10630
-  },
-  {
-   "nome": "Redentore / Santi Apostoli",
-   "sezioni": 11,
-   "elettori": 8487,
-   "quota_elettori": 0.132,
-   "residenti_stimati": 11199
   },
   {
    "nome": "Madonna Regina",
@@ -105,11 +119,11 @@
    "residenti_stimati": 6974
   },
   {
-   "nome": "Borsano",
-   "sezioni": 6,
-   "elettori": 5149,
-   "quota_elettori": 0.0801,
-   "residenti_stimati": 6794
+   "nome": "Sant’Edoardo",
+   "sezioni": 10,
+   "elettori": 8467,
+   "quota_elettori": 0.1317,
+   "residenti_stimati": 11172
   },
   {
    "nome": "Sacconago",
@@ -117,6 +131,13 @@
    "elettori": 6602,
    "quota_elettori": 0.1027,
    "residenti_stimati": 8711
+  },
+  {
+   "nome": "Borsano",
+   "sezioni": 6,
+   "elettori": 5149,
+   "quota_elettori": 0.0801,
+   "residenti_stimati": 6794
   },
   {
    "nome": "Sezioni speciali (ospedale e istituto La Provvidenza)",
@@ -135,9 +156,9 @@
     5
    ],
    "zona": "San Giuseppe",
-   "gruppo": "Centro / Zona Stazione / Frati",
-   "criterio": "Aggregazione",
-   "nota": "San Giuseppe è compreso nel gruppo centrale insieme alla zona stazione.",
+   "gruppo": "San Giuseppe",
+   "criterio": "Scuola nel quartiere",
+   "nota": "L’istituto colloca la primaria Crespi di via Maino nel quartiere San Giuseppe.",
    "fonte": "https://comprensivocrespi.edu.it/la-scuola/",
    "elettori": 3671
   },
@@ -149,9 +170,9 @@
     8
    ],
    "zona": "Sant’Anna",
-   "gruppo": "Redentore / Santi Apostoli",
-   "criterio": "Aggregazione",
-   "nota": "Come nel foglio originale (\"secondo la traccia\"): la fonte di questa scelta non è nota.",
+   "gruppo": "Sant’Anna",
+   "criterio": "Scuola nel quartiere",
+   "nota": "L’istituto ha sede nel quartiere Sant’Anna, in via Comerio, con la primaria Sant’Anna.",
    "fonte": "https://comprensivocrespi.edu.it/la-scuola/",
    "elettori": 2355
   },
@@ -177,9 +198,9 @@
     16
    ],
    "zona": "Confine Redentore / Beata Giuliana",
-   "gruppo": "Redentore / Santi Apostoli",
+   "gruppo": "Beata Giuliana",
    "criterio": "Confine",
-   "nota": "Attribuita al Redentore come nel foglio originale (\"secondo la traccia\"): la fonte di questa scelta non è nota.",
+   "nota": "La scuola di via Azimonti è tra Beata Giuliana e il Redentore. Il Redentore non è tra gli 11 quartieri: conta per Beata Giuliana.",
    "fonte": "https://www.malpensa24.it/busto-un-anno-di-piazza-scolastica-alle-marco-polo-unidea-per-le-tommaseo/",
    "elettori": 1964
   },
@@ -205,9 +226,9 @@
     22
    ],
    "zona": "Santi Apostoli",
-   "gruppo": "Redentore / Santi Apostoli",
+   "gruppo": "Santi Apostoli",
    "criterio": "Scuola nel quartiere",
-   "nota": "L’istituto colloca le Morelli in Santi Apostoli.",
+   "nota": "L’istituto colloca le Morelli di via Toce nel quartiere Santi Apostoli.",
    "fonte": "https://comprensivocrespi.edu.it/la-scuola/",
    "elettori": 4168
   },
@@ -233,9 +254,9 @@
     27
    ],
    "zona": "Frati",
-   "gruppo": "Centro / Zona Stazione / Frati",
+   "gruppo": "Frati",
    "criterio": "Scuola nel quartiere",
-   "nota": "L’istituto indica i Frati e la vicinanza alla stazione.",
+   "nota": "L’istituto dice che i suoi alunni vengono soprattutto dal quartiere Frati.",
    "fonte": "https://www.tommaseobusto.edu.it/pagine/la-storia",
    "elettori": 3267
   },
@@ -261,7 +282,7 @@
     37
    ],
    "zona": "Centro sud-est",
-   "gruppo": "Centro / Zona Stazione / Frati",
+   "gruppo": "Centro",
    "criterio": "Indirizzo",
    "nota": "Via Manara parte da piazza Trento e Trieste, sul lato sud-est del centro.",
    "fonte": "https://it.wikipedia.org/wiki/Toponomastica_storica_di_Busto_Arsizio",
@@ -274,10 +295,10 @@
     38,
     42
    ],
-   "zona": "Zona stazione Ferrovienord",
-   "gruppo": "Centro / Zona Stazione / Frati",
+   "zona": "Centro, vicino alla stazione Nord",
+   "gruppo": "Centro",
    "criterio": "Indirizzo",
-   "nota": "La sede di via Dante è vicino alla stazione di Busto Arsizio Nord.",
+   "nota": "L’istituto di via Dante dice di essere in una zona centrale della città.",
    "fonte": "https://www.icbossibusto.edu.it/luoghi?id=19",
    "elettori": 3844
   },
@@ -289,9 +310,9 @@
     48
    ],
    "zona": "Confine San Michele / Redentore",
-   "gruppo": "San Michele / Centro Nord",
+   "gruppo": "San Michele",
    "criterio": "Confine",
-   "nota": "L’istituto descrive la scuola a cavallo tra San Michele e Redentore. Attribuita a San Michele.",
+   "nota": "L’istituto descrive la scuola a cavallo tra San Michele e il Redentore. Il Redentore non è tra gli 11 quartieri: conta per San Michele.",
    "fonte": "https://icdeamicis.edu.it/luogo/primaria-pontida-via-montello/",
    "elettori": 5381
   },
@@ -303,9 +324,9 @@
     51
    ],
    "zona": "Confine San Michele / Redentore",
-   "gruppo": "San Michele / Centro Nord",
+   "gruppo": "San Michele",
    "criterio": "Confine",
-   "nota": "Seconda sede della Pontida, attribuita come quella di via Pontida.",
+   "nota": "Seconda sede della Pontida, contata come quella di via Pontida.",
    "fonte": "https://icdeamicis.edu.it/luogo/primaria-pontida-via-montello/",
    "elettori": 2630
   },
@@ -333,8 +354,8 @@
    "zona": "Madonna Regina",
    "gruppo": "Madonna Regina",
    "criterio": "Scuola nel quartiere",
-   "nota": "L’istituto colloca la scuola a Madonna Regina.",
-   "fonte": "https://icdeamicis.edu.it/struttura/il-nostro-istituto/",
+   "nota": "La palestra delle scuole Pascoli di via Samarate è descritta come la struttura del quartiere Madonna Regina.",
+   "fonte": "https://www.varesenews.it/2005/12/una-nuova-palestra-per-le-scuole-pascoli/268026/",
    "elettori": 5285
   },
   {
@@ -398,7 +419,7 @@
   {
    "numero": 1,
    "scuola": "Ezio Crespi",
-   "gruppo": "Centro / Zona Stazione / Frati",
+   "gruppo": "San Giuseppe",
    "ubicazione": "SC. ELEM. 'E.CRESPI' VIA LUIGI MAINO, 19",
    "elettori_m": 366,
    "elettori_f": 401,
@@ -407,7 +428,7 @@
   {
    "numero": 2,
    "scuola": "Ezio Crespi",
-   "gruppo": "Centro / Zona Stazione / Frati",
+   "gruppo": "San Giuseppe",
    "ubicazione": "SC. ELEM. 'E.CRESPI' VIA LUIGI MAINO, 19",
    "elettori_m": 397,
    "elettori_f": 377,
@@ -416,7 +437,7 @@
   {
    "numero": 3,
    "scuola": "Ezio Crespi",
-   "gruppo": "Centro / Zona Stazione / Frati",
+   "gruppo": "San Giuseppe",
    "ubicazione": "SC. ELEM. 'E.CRESPI' VIA LUIGI MAINO, 19",
    "elettori_m": 314,
    "elettori_f": 358,
@@ -425,7 +446,7 @@
   {
    "numero": 4,
    "scuola": "Ezio Crespi",
-   "gruppo": "Centro / Zona Stazione / Frati",
+   "gruppo": "San Giuseppe",
    "ubicazione": "SC. ELEM. 'E.CRESPI' VIA LUIGI MAINO, 19",
    "elettori_m": 373,
    "elettori_f": 396,
@@ -434,7 +455,7 @@
   {
    "numero": 5,
    "scuola": "Ezio Crespi",
-   "gruppo": "Centro / Zona Stazione / Frati",
+   "gruppo": "San Giuseppe",
    "ubicazione": "SC. ELEM. 'E.CRESPI' VIA LUIGI MAINO, 19",
    "elettori_m": 337,
    "elettori_f": 352,
@@ -443,7 +464,7 @@
   {
    "numero": 6,
    "scuola": "Sant’Anna",
-   "gruppo": "Redentore / Santi Apostoli",
+   "gruppo": "Sant’Anna",
    "ubicazione": "SCUOLA ELEM. \"SANT'ANNA\" VIA ERCOLE COMERIO, 10",
    "elettori_m": 385,
    "elettori_f": 403,
@@ -452,7 +473,7 @@
   {
    "numero": 7,
    "scuola": "Sant’Anna",
-   "gruppo": "Redentore / Santi Apostoli",
+   "gruppo": "Sant’Anna",
    "ubicazione": "SCUOLA ELEM. \"SANT'ANNA\" VIA ERCOLE COMERIO, 10",
    "elettori_m": 359,
    "elettori_f": 390,
@@ -461,7 +482,7 @@
   {
    "numero": 8,
    "scuola": "Sant’Anna",
-   "gruppo": "Redentore / Santi Apostoli",
+   "gruppo": "Sant’Anna",
    "ubicazione": "SCUOLA ELEM. \"SANT'ANNA\" VIA ERCOLE COMERIO, 10",
    "elettori_m": 424,
    "elettori_f": 394,
@@ -515,7 +536,7 @@
   {
    "numero": 14,
    "scuola": "Marco Polo",
-   "gruppo": "Redentore / Santi Apostoli",
+   "gruppo": "Beata Giuliana",
    "ubicazione": "SC. ELEM. \"M. POLO\" VIA CAVALIER CARLO AZIMONTI, 28",
    "elettori_m": 314,
    "elettori_f": 354,
@@ -524,7 +545,7 @@
   {
    "numero": 15,
    "scuola": "Marco Polo",
-   "gruppo": "Redentore / Santi Apostoli",
+   "gruppo": "Beata Giuliana",
    "ubicazione": "SC. ELEM. \"M. POLO\" VIA CAVALIER CARLO AZIMONTI, 28",
    "elettori_m": 282,
    "elettori_f": 300,
@@ -533,7 +554,7 @@
   {
    "numero": 16,
    "scuola": "Marco Polo",
-   "gruppo": "Redentore / Santi Apostoli",
+   "gruppo": "Beata Giuliana",
    "ubicazione": "SC. ELEM. \"M. POLO\" VIA CAVALIER CARLO AZIMONTI, 28",
    "elettori_m": 351,
    "elettori_f": 363,
@@ -551,7 +572,7 @@
   {
    "numero": 18,
    "scuola": "Luigi Morelli",
-   "gruppo": "Redentore / Santi Apostoli",
+   "gruppo": "Santi Apostoli",
    "ubicazione": "SC. ELEM. \"L. MORELLI\" VIA TOCE, 14",
    "elettori_m": 487,
    "elettori_f": 450,
@@ -560,7 +581,7 @@
   {
    "numero": 19,
    "scuola": "Luigi Morelli",
-   "gruppo": "Redentore / Santi Apostoli",
+   "gruppo": "Santi Apostoli",
    "ubicazione": "SC. ELEM.\"L. MORELLI\" VIA TOCE, 14",
    "elettori_m": 429,
    "elettori_f": 433,
@@ -569,7 +590,7 @@
   {
    "numero": 20,
    "scuola": "Luigi Morelli",
-   "gruppo": "Redentore / Santi Apostoli",
+   "gruppo": "Santi Apostoli",
    "ubicazione": "SC. ELEM. \"L. MORELLI\" VIA TOCE, 14",
    "elettori_m": 331,
    "elettori_f": 359,
@@ -578,7 +599,7 @@
   {
    "numero": 21,
    "scuola": "Luigi Morelli",
-   "gruppo": "Redentore / Santi Apostoli",
+   "gruppo": "Santi Apostoli",
    "ubicazione": "SC. ELEM. \"L. MORELLI\" VIA TOCE, 14",
    "elettori_m": 439,
    "elettori_f": 451,
@@ -587,7 +608,7 @@
   {
    "numero": 22,
    "scuola": "Luigi Morelli",
-   "gruppo": "Redentore / Santi Apostoli",
+   "gruppo": "Santi Apostoli",
    "ubicazione": "SC. ELEM. \"L. MORELLI\" VIA TOCE, 14",
    "elettori_m": 391,
    "elettori_f": 398,
@@ -605,7 +626,7 @@
   {
    "numero": 24,
    "scuola": "Nicolò Tommaseo",
-   "gruppo": "Centro / Zona Stazione / Frati",
+   "gruppo": "Frati",
    "ubicazione": "SC. ELEM. \"N. TOMMASEO\" VIA RAFFAELLO SANZIO, 9 A",
    "elettori_m": 332,
    "elettori_f": 374,
@@ -614,7 +635,7 @@
   {
    "numero": 25,
    "scuola": "Nicolò Tommaseo",
-   "gruppo": "Centro / Zona Stazione / Frati",
+   "gruppo": "Frati",
    "ubicazione": "SC. ELEM. \"N. TOMMASEO\" VIA RAFFAELLO SANZIO, 9 A",
    "elettori_m": 405,
    "elettori_f": 498,
@@ -623,7 +644,7 @@
   {
    "numero": 26,
    "scuola": "Nicolò Tommaseo",
-   "gruppo": "Centro / Zona Stazione / Frati",
+   "gruppo": "Frati",
    "ubicazione": "SC. ELEM.\"N. TOMMASEO\" VIA RAFFAELLO SANZIO, 9 A",
    "elettori_m": 355,
    "elettori_f": 373,
@@ -632,7 +653,7 @@
   {
    "numero": 27,
    "scuola": "Nicolò Tommaseo",
-   "gruppo": "Centro / Zona Stazione / Frati",
+   "gruppo": "Frati",
    "ubicazione": "SC. ELEM. \"N. TOMMASEO\" VIA RAFFAELLO SANZIO, 9 A",
    "elettori_m": 456,
    "elettori_f": 474,
@@ -695,7 +716,7 @@
   {
    "numero": 34,
    "scuola": "Liceo artistico Paolo Candiani",
-   "gruppo": "Centro / Zona Stazione / Frati",
+   "gruppo": "Centro",
    "ubicazione": "LICEO ARTISTICO VIA LUCIANO MANARA, 10",
    "elettori_m": 468,
    "elettori_f": 557,
@@ -704,7 +725,7 @@
   {
    "numero": 35,
    "scuola": "Liceo artistico Paolo Candiani",
-   "gruppo": "Centro / Zona Stazione / Frati",
+   "gruppo": "Centro",
    "ubicazione": "LICEO ARTISTICO VIA LUCIANO MANARA, 10",
    "elettori_m": 341,
    "elettori_f": 391,
@@ -713,7 +734,7 @@
   {
    "numero": 36,
    "scuola": "Liceo artistico Paolo Candiani",
-   "gruppo": "Centro / Zona Stazione / Frati",
+   "gruppo": "Centro",
    "ubicazione": "LICEO ARTISTICO VIA LUCIANO MANARA, 10",
    "elettori_m": 330,
    "elettori_f": 395,
@@ -722,7 +743,7 @@
   {
    "numero": 37,
    "scuola": "Liceo artistico Paolo Candiani",
-   "gruppo": "Centro / Zona Stazione / Frati",
+   "gruppo": "Centro",
    "ubicazione": "LICEO ARTISTICO VIA LUCIANO MANARA, 10",
    "elettori_m": 346,
    "elettori_f": 404,
@@ -731,7 +752,7 @@
   {
    "numero": 38,
    "scuola": "Primaria Edmondo De Amicis",
-   "gruppo": "Centro / Zona Stazione / Frati",
+   "gruppo": "Centro",
    "ubicazione": "SCUOLA ELEM. \"DE AMICIS\" VIA DANTE ALIGHIERI, 5",
    "elettori_m": 352,
    "elettori_f": 417,
@@ -740,7 +761,7 @@
   {
    "numero": 39,
    "scuola": "Primaria Edmondo De Amicis",
-   "gruppo": "Centro / Zona Stazione / Frati",
+   "gruppo": "Centro",
    "ubicazione": "SCUOLA ELEM. \"DE AMICIS\" VIA DANTE ALIGHIERI, 5",
    "elettori_m": 316,
    "elettori_f": 368,
@@ -749,7 +770,7 @@
   {
    "numero": 40,
    "scuola": "Primaria Edmondo De Amicis",
-   "gruppo": "Centro / Zona Stazione / Frati",
+   "gruppo": "Centro",
    "ubicazione": "SCUOLA ELEM. \"DE AMICIS\" VIA DANTE ALIGHIERI, 5",
    "elettori_m": 430,
    "elettori_f": 456,
@@ -758,7 +779,7 @@
   {
    "numero": 41,
    "scuola": "Primaria Edmondo De Amicis",
-   "gruppo": "Centro / Zona Stazione / Frati",
+   "gruppo": "Centro",
    "ubicazione": "SCUOLA ELEM. \"DE AMICIS\" VIA DANTE ALIGHIERI, 5",
    "elettori_m": 339,
    "elettori_f": 382,
@@ -767,7 +788,7 @@
   {
    "numero": 42,
    "scuola": "Primaria Edmondo De Amicis",
-   "gruppo": "Centro / Zona Stazione / Frati",
+   "gruppo": "Centro",
    "ubicazione": "SCUOLA ELEM. \"DE AMICIS\" VIA DANTE ALIGHIERI, 5",
    "elettori_m": 367,
    "elettori_f": 417,
@@ -776,7 +797,7 @@
   {
    "numero": 43,
    "scuola": "Pontida, via Pontida",
-   "gruppo": "San Michele / Centro Nord",
+   "gruppo": "San Michele",
    "ubicazione": "SC. ELEM. \"PONTIDA\" VIA PONTIDA, 1",
    "elettori_m": 399,
    "elettori_f": 447,
@@ -785,7 +806,7 @@
   {
    "numero": 44,
    "scuola": "Pontida, via Pontida",
-   "gruppo": "San Michele / Centro Nord",
+   "gruppo": "San Michele",
    "ubicazione": "SC. ELEM. \"PONTIDA\" VIA PONTIDA, 1",
    "elettori_m": 400,
    "elettori_f": 442,
@@ -794,7 +815,7 @@
   {
    "numero": 45,
    "scuola": "Pontida, via Pontida",
-   "gruppo": "San Michele / Centro Nord",
+   "gruppo": "San Michele",
    "ubicazione": "SC. ELEM. \"PONTIDA\" VIA PONTIDA, 1",
    "elettori_m": 487,
    "elettori_f": 549,
@@ -803,7 +824,7 @@
   {
    "numero": 46,
    "scuola": "Pontida, via Pontida",
-   "gruppo": "San Michele / Centro Nord",
+   "gruppo": "San Michele",
    "ubicazione": "SC. ELEM. \"PONTIDA\" VIA PONTIDA, 1",
    "elettori_m": 472,
    "elettori_f": 513,
@@ -812,7 +833,7 @@
   {
    "numero": 47,
    "scuola": "Pontida, via Pontida",
-   "gruppo": "San Michele / Centro Nord",
+   "gruppo": "San Michele",
    "ubicazione": "SC. ELEM. \"PONTIDA\" VIA PONTIDA, 1",
    "elettori_m": 401,
    "elettori_f": 454,
@@ -821,7 +842,7 @@
   {
    "numero": 48,
    "scuola": "Pontida, via Pontida",
-   "gruppo": "San Michele / Centro Nord",
+   "gruppo": "San Michele",
    "ubicazione": "SC. ELEM. \"PONTIDA\" VIA PONTIDA, 1",
    "elettori_m": 407,
    "elettori_f": 410,
@@ -830,7 +851,7 @@
   {
    "numero": 49,
    "scuola": "Pontida, viale Montello",
-   "gruppo": "San Michele / Centro Nord",
+   "gruppo": "San Michele",
    "ubicazione": "SC. ELEM. \"PONTIDA\" VIALE MONTELLO, 11",
    "elettori_m": 435,
    "elettori_f": 520,
@@ -839,7 +860,7 @@
   {
    "numero": 50,
    "scuola": "Pontida, viale Montello",
-   "gruppo": "San Michele / Centro Nord",
+   "gruppo": "San Michele",
    "ubicazione": "SC. ELEM. \"PONTIDA\" VIALE MONTELLO, 11",
    "elettori_m": 421,
    "elettori_f": 451,
@@ -848,7 +869,7 @@
   {
    "numero": 51,
    "scuola": "Pontida, viale Montello",
-   "gruppo": "San Michele / Centro Nord",
+   "gruppo": "San Michele",
    "ubicazione": "SC. ELEM. \"PONTIDA\" VIALE MONTELLO, 11",
    "elettori_m": 374,
    "elettori_f": 429,

@@ -1,25 +1,25 @@
 ---
 import Base from '../layouts/Base.astro';
 ---
-<Base titolo="Popolazione" descrizione="Residenti stimati per gruppo di quartieri di Busto Arsizio, dagli elettori di ogni sezione elettorale e dai residenti ISTAT." sottotitolo="Popolazione · Panoramica" sezione="popolazione" pagina="popolazione.html">
+<Base titolo="Popolazione" descrizione="Residenti stimati per quartiere di Busto Arsizio, dagli elettori di ogni sezione elettorale e dai residenti ISTAT." sottotitolo="Popolazione · Panoramica" sezione="popolazione" pagina="popolazione.html">
     <main id="contenuto" tabindex="-1" class="container page-content population">
-        <h2>Residenti stimati per gruppo di quartieri</h2>
+        <h2>Residenti stimati per quartiere</h2>
         <p class="population-intro">ISTAT pubblica i residenti di tutto il Comune, non dei singoli quartieri. Li stimiamo dagli
             elettori di ogni sezione elettorale: serviranno a confrontare i numeri delle altre sezioni del sito con la
-            popolazione di ogni zona.</p>
+            popolazione di ogni quartiere.</p>
         <p id="population-status" class="safety-muted" role="status">Caricamento dei dati…</p>
 
         <div id="population-content" hidden>
             <div class="population-figures" id="population-figures"></div>
 
             <section class="population-section" aria-labelledby="gruppi-titolo">
-                <h3 id="gruppi-titolo">Residenti stimati per gruppo</h3>
-                <div class="table-responsive-wrapper" tabindex="0" role="region" aria-label="Tabella dei residenti stimati per gruppo"><table id="population-groups" class="population-table"></table></div>
+                <h3 id="gruppi-titolo">Quartiere per quartiere</h3>
+                <div class="table-responsive-wrapper" tabindex="0" role="region" aria-label="Tabella dei residenti stimati per quartiere"><table id="population-groups" class="population-table"></table></div>
             </section>
 
             <section class="population-section" aria-labelledby="scuole-titolo">
-                <h3 id="scuole-titolo">Dove si vota e a quale gruppo conta</h3>
-                <p class="safety-muted">Ogni scuola conta per un gruppo. La colonna "Perché" dice come l'abbiamo deciso.</p>
+                <h3 id="scuole-titolo">Dove si vota e a quale quartiere conta</h3>
+                <p class="safety-muted">Ogni scuola conta per un quartiere. La colonna "Perché" dice come l'abbiamo deciso.</p>
                 <div class="table-responsive-wrapper"><table id="population-schools" class="population-table"></table></div>
             </section>
 

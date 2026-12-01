@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://f041.github.io/osservatorio-civico-busto-arsizio/data/schemi/popolazione.schema.json",
-  "title": "Residenti stimati per gruppo di quartieri",
-  "description": "Struttura di data/popolazione.json, scritto da scripts/build_popolazione.py. Gli elettori di ogni sezione vengono dall'Ufficio elettorale del Comune, i residenti dal bilancio demografico mensile ISTAT. I residenti di un gruppo sono una stima: elettori del gruppo per k.",
+  "title": "Residenti stimati per quartiere",
+  "description": "Struttura di data/popolazione.json, scritto da scripts/build_popolazione.py. Gli elettori di ogni sezione vengono dall'Ufficio elettorale del Comune, i residenti dal bilancio demografico mensile ISTAT. I residenti di un quartiere sono una stima: elettori del quartiere per k. I quartieri sono gli 11 di una mappa che circola in città: il Comune non pubblica un elenco ufficiale né i confini.",
   "type": "object",
   "required": ["generato", "residenti", "consultazione", "k", "gruppi", "plessi", "sezioni"],
   "additionalProperties": false,
@@ -55,23 +55,23 @@
     "k": { "type": "number", "x-unita": "residenti per elettore", "description": "Residenti del Comune diviso elettori del Comune, arrotondato a 6 decimali." },
     "gruppi": {
       "type": "array",
-      "description": "Gruppi di quartieri, nell'ordine della pagina.",
+      "description": "Gli 11 quartieri, nell'ordine della pagina, più il gruppo delle sezioni speciali (ospedale e istituto La Provvidenza). Il nome del campo è rimasto quello dei vecchi gruppi di quartieri, in uso fino al 1° dicembre 2026.",
       "items": {
         "type": "object",
         "required": ["nome", "sezioni", "elettori", "quota_elettori", "residenti_stimati"],
         "additionalProperties": false,
         "properties": {
-          "nome": { "type": "string", "description": "Nome del gruppo." },
-          "sezioni": { "type": "integer", "x-unita": "sezioni", "description": "Sezioni elettorali che contano per il gruppo." },
-          "elettori": { "type": "integer", "x-unita": "persone", "description": "Elettori delle sezioni del gruppo." },
-          "quota_elettori": { "type": "number", "minimum": 0, "maximum": 1, "x-unita": "frazione (0-1)", "description": "Elettori del gruppo diviso elettori del Comune, arrotondato a 4 decimali." },
-          "residenti_stimati": { "type": "integer", "x-unita": "persone", "description": "Elettori del gruppo per k, arrotondati a interi che sommano esattamente i residenti del Comune (metodo dei resti maggiori). Dove vivono più minorenni o più stranieri, che non votano, i residenti veri sono di più." }
+          "nome": { "type": "string", "description": "Nome del quartiere, o del gruppo delle sezioni speciali." },
+          "sezioni": { "type": "integer", "x-unita": "sezioni", "description": "Sezioni elettorali che contano per il quartiere." },
+          "elettori": { "type": "integer", "x-unita": "persone", "description": "Elettori delle sezioni del quartiere." },
+          "quota_elettori": { "type": "number", "minimum": 0, "maximum": 1, "x-unita": "frazione (0-1)", "description": "Elettori del quartiere diviso elettori del Comune, arrotondato a 4 decimali." },
+          "residenti_stimati": { "type": "integer", "x-unita": "persone", "description": "Elettori del quartiere per k, arrotondati a interi che sommano esattamente i residenti del Comune (metodo dei resti maggiori). Dove vivono più minorenni o più stranieri, che non votano, i residenti veri sono di più." }
         }
       }
     },
     "plessi": {
       "type": "array",
-      "description": "Scuole e sedi dove si vota, con il gruppo per cui contano.",
+      "description": "Scuole e sedi dove si vota, con il quartiere per cui contano.",
       "items": {
         "type": "object",
         "required": ["nome", "seggio", "sezioni", "zona", "gruppo", "criterio", "nota", "fonte", "elettori"],
@@ -81,8 +81,8 @@
           "seggio": { "type": "string", "description": "Ubicazione del seggio come scritta nel prospetto dell'Ufficio elettorale." },
           "sezioni": { "type": "array", "items": { "type": "integer" }, "minItems": 2, "maxItems": 2, "description": "Prima e ultima sezione della scuola." },
           "zona": { "type": "string", "description": "Quartiere o zona della scuola." },
-          "gruppo": { "type": "string", "description": "Gruppo per cui contano le sezioni della scuola (un nome di gruppi)." },
-          "criterio": { "type": "string", "enum": ["Scuola nel quartiere", "Aggregazione", "Indirizzo", "Confine", "A parte"], "description": "Come è stato scelto il gruppo. La colonna Perché della pagina Popolazione lo mostra insieme alla nota." },
+          "gruppo": { "type": "string", "description": "Quartiere per cui contano le sezioni della scuola (un nome di gruppi)." },
+          "criterio": { "type": "string", "enum": ["Scuola nel quartiere", "Aggregazione", "Indirizzo", "Confine", "A parte"], "description": "Come è stato scelto il quartiere. La colonna Perché della pagina Popolazione lo mostra insieme alla nota." },
           "nota": { "type": "string", "description": "Spiegazione della scelta." },
           "fonte": { "type": "string", "description": "Pagina usata per la scelta." },
           "elettori": { "type": "integer", "x-unita": "persone", "description": "Elettori delle sezioni della scuola." }
@@ -99,7 +99,7 @@
         "properties": {
           "numero": { "type": "integer", "description": "Numero della sezione." },
           "scuola": { "type": "string", "description": "Scuola o sede (un nome di plessi)." },
-          "gruppo": { "type": "string", "description": "Gruppo per cui conta la sezione." },
+          "gruppo": { "type": "string", "description": "Quartiere per cui conta la sezione (un nome di gruppi)." },
           "ubicazione": { "type": "string", "description": "Ubicazione del seggio come scritta nel prospetto." },
           "elettori_m": { "type": "integer", "x-unita": "persone", "description": "Elettori maschi della sezione." },
           "elettori_f": { "type": "integer", "x-unita": "persone", "description": "Elettrici della sezione." },

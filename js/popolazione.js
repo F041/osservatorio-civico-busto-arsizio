@@ -73,12 +73,12 @@ function mostra(d) {
     const massimo = Math.max(...d.gruppi.map(g => g.residenti_stimati));
     tabella(document.getElementById('population-groups'),
         `A fine ${fineMese(r.mese)}, dagli elettori della consultazione di ${nomeMese.format(new Date(`${c.data.slice(0, 7)}-01T00:00:00Z`))}`,
-        [['Gruppo di quartieri'], ['Sezioni', true], ['Elettori', true], ['Quota', true], ['Residenti stimati', true]],
+        [['Quartiere'], ['Sezioni', true], ['Elettori', true], ['Quota', true], ['Residenti stimati', true]],
         d.gruppi.map(g => [g.nome, g.sezioni, integer.format(g.elettori), percento.format(g.quota_elettori),
             conBarra(g.residenti_stimati, massimo)]));
 
     tabella(document.getElementById('population-schools'), 'Scuole e sedi dove si vota',
-        [['Scuola o sede'], ['Sezioni'], ['Zona'], ['Gruppo'], ['Elettori', true], ['Perché']],
+        [['Scuola o sede'], ['Sezioni'], ['Zona'], ['Quartiere'], ['Elettori', true], ['Perché']],
         d.plessi.map(p => {
             const perche = crea('span');
             perche.append(`${p.nota} `, link(p.fonte, 'Fonte'));
@@ -88,20 +88,26 @@ function mostra(d) {
 
     document.getElementById('sezioni-titolo').textContent = `Elettori di tutte le ${d.sezioni.length} sezioni`;
     tabella(document.getElementById('population-sections'), `Elettori per sezione, ${c.nome}`,
-        [['Sezione'], ['Scuola o sede'], ['Gruppo'], ['Uomini', true], ['Donne', true], ['Totale', true]],
+        [['Sezione'], ['Scuola o sede'], ['Quartiere'], ['Uomini', true], ['Donne', true], ['Totale', true]],
         d.sezioni.map(s => [s.numero, s.scuola, s.gruppo, integer.format(s.elettori_m), integer.format(s.elettori_f),
             integer.format(s.elettori)]));
 
     const metodo = document.getElementById('population-method');
     const voce = (...parti) => { const li = crea('li'); li.append(...parti); metodo.append(li); };
+    voce('I quartieri sono gli 11 di una mappa che circola in città. Il Comune non pubblica un elenco ufficiale dei ',
+        'quartieri né i loro confini.');
     voce('Ogni sezione conta per il quartiere della scuola dove si vota, anche se una parte dei suoi elettori abita in ',
-        'un quartiere vicino. Il Comune non pubblica i confini dei quartieri: i gruppi valgono solo per questa stima.');
-    voce(`Residenti stimati di un gruppo = elettori del gruppo × ${decimale.format(d.k)}, cioè i residenti del Comune `,
-        'divisi per gli elettori del Comune.');
+        'un quartiere vicino. Il Comune non pubblica l’elenco delle vie di ogni sezione: per questo una sezione non si ',
+        'può dividere tra due quartieri.');
+    voce('Il Redentore, che in altri elenchi è un quartiere a sé, nella mappa non c’è. La scuola Marco Polo, tra ',
+        'Redentore e Beata Giuliana, conta per Beata Giuliana. Le due sedi della Pontida, tra Redentore e San Michele, ',
+        'contano per San Michele.');
+    voce(`Residenti stimati di un quartiere = elettori del quartiere × ${decimale.format(d.k)}, cioè i residenti del `,
+        'Comune divisi per gli elettori del Comune.');
     voce('Minorenni e stranieri non votano. Dove sono di più, i residenti veri sono più di quelli stimati, e altrove meno.');
-    voce('Due attribuzioni non hanno una fonte nota: Sant’Anna e la scuola Marco Polo, contate nel gruppo ',
-        'Redentore / Santi Apostoli. Le teniamo come nel foglio di calcolo da cui è partita la stima.');
     voce('Le sezioni dell’ospedale e dell’istituto La Provvidenza restano a parte.');
+    voce('Cosa è cambiato: fino al 1° dicembre 2026 la stima usava 8 gruppi di quartieri. Centro, Frati e San Giuseppe ',
+        'erano un solo gruppo. Sant’Anna, Santi Apostoli e la scuola Marco Polo erano nel gruppo Redentore / Santi Apostoli.');
     voce('Elettori: ', link(c.link_sezioni, 'dettaglio per sezione'), ' e ', link(c.link_comune, 'totale del Comune'),
         `, dati ufficiosi dell’Ufficio elettorale, rilevazione del ${c.aggiornamento.slice(0, 10)}. Residenti: `,
         link(r.link, 'bilancio demografico mensile ISTAT'), `${provvisorio}, rivisto da ISTAT nel bilancio definitivo dell’anno.`);

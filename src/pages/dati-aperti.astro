@@ -81,8 +81,8 @@ import Base from '../layouts/Base.astro';
             {
                 "@type": "Dataset",
                 "@id": "https://f041.github.io/osservatorio-civico-busto-arsizio/dati-aperti.html#popolazione",
-                "name": "Residenti stimati per gruppo di quartieri di Busto Arsizio",
-                "description": "Elettori di ogni sezione elettorale di Busto Arsizio, residenti del Comune secondo ISTAT e la stima dei residenti per gruppo di quartieri. La stima moltiplica gli elettori di ogni gruppo per il rapporto tra residenti ed elettori del Comune. Ogni scuola dove si vota conta per un gruppo, con il criterio della scelta.",
+                "name": "Residenti stimati per quartiere di Busto Arsizio",
+                "description": "Elettori di ogni sezione elettorale di Busto Arsizio, residenti del Comune secondo ISTAT e la stima dei residenti per ognuno degli 11 quartieri. La stima moltiplica gli elettori di ogni quartiere per il rapporto tra residenti ed elettori del Comune. Ogni scuola dove si vota conta per un quartiere, con il criterio della scelta.",
                 "url": "https://f041.github.io/osservatorio-civico-busto-arsizio/dati-aperti.html#popolazione",
                 "license": "https://creativecommons.org/licenses/by/4.0/",
                 "creator": { "@type": "Person", "name": "Gabriele" },
@@ -254,7 +254,7 @@ import Base from '../layouts/Base.astro';
                 <tbody>
                     <tr><th scope="row"><a href="#pagamenti">Pagamenti del Comune</a></th><td><a href="busto_pagamenti.db" download="pagamenti_busto_arsizio.db">busto_pagamenti.db</a> (SQLite), CSV da <a href="dati.html">Scarica dati</a></td><td><span data-aggiornamento="pagamenti">…</span></td></tr>
                     <tr><th scope="row"><a href="#cruscotto">Pagamenti per categoria e beneficiario</a></th><td><a href="data/cruscotto.json" download="cruscotto_busto_arsizio.json">cruscotto.json</a></td><td><span data-aggiornamento="cruscotto">…</span></td></tr>
-                    <tr><th scope="row"><a href="#popolazione">Residenti stimati per gruppo di quartieri</a></th><td><a href="data/popolazione.json" download="popolazione_busto_arsizio.json">popolazione.json</a></td><td><span data-aggiornamento="popolazione">…</span></td></tr>
+                    <tr><th scope="row"><a href="#popolazione">Residenti stimati per quartiere</a></th><td><a href="data/popolazione.json" download="popolazione_busto_arsizio.json">popolazione.json</a></td><td><span data-aggiornamento="popolazione">…</span></td></tr>
                     <tr><th scope="row"><a href="#sicurezza">Segnalazioni di Sicurezza, conteggi</a></th><td><a href="data/sicurezza.json" download="sicurezza_busto_arsizio.json">sicurezza.json</a></td><td><span data-aggiornamento="sicurezza">…</span></td></tr>
                     <tr><th scope="row"><a href="#studi">Fatti dalle notizie per gli studi, conteggi</a></th><td><a href="data/studi.json" download="studi_busto_arsizio.json">studi.json</a></td><td><span data-aggiornamento="studi">…</span></td></tr>
                     <tr><th scope="row"><a href="#manutenzione">Temi di manutenzione dalle notizie</a></th><td><a href="data/manutenzione.json" download="manutenzione_busto_arsizio.json">manutenzione.json</a></td><td><span data-aggiornamento="manutenzione">…</span></td></tr>
@@ -304,9 +304,9 @@ import Base from '../layouts/Base.astro';
         </ul>
         <div class="table-responsive-wrapper" data-schema="data/schemi/cruscotto.schema.json" data-titolo="Campi di cruscotto.json"></div>
 
-        <h3 id="popolazione">Residenti stimati per gruppo di quartieri</h3>
+        <h3 id="popolazione">Residenti stimati per quartiere</h3>
         <ul class="facts">
-            <li>Elettori di ogni sezione elettorale, residenti del Comune secondo ISTAT e la stima dei residenti per gruppo di quartieri.
+            <li>Elettori di ogni sezione elettorale, residenti del Comune secondo ISTAT e la stima dei residenti per quartiere.
                 Il metodo è spiegato nella pagina <a href="popolazione.html">Popolazione</a>.</li>
             <li>File: <a href="data/popolazione.json" download="popolazione_busto_arsizio.json">popolazione.json</a> (JSON).</li>
             <li>Aggiornamento: lo rigeneriamo a mano con
@@ -384,7 +384,7 @@ import Base from '../layouts/Base.astro';
             <li>Pagamenti: dal quarto trimestre 2025 il Comune pubblica solo importi aggregati, quindi il database si ferma a
                 settembre 2025. La colonna <code>CIG</code> è vuota. Le categorie del cruscotto vengono da regole scritte da noi,
                 non dal Comune.</li>
-            <li>Popolazione: è una stima. Moltiplica gli elettori di ogni gruppo di quartieri per lo stesso rapporto tra
+            <li>Popolazione: è una stima. Moltiplica gli elettori di ogni quartiere per lo stesso rapporto tra
                 residenti ed elettori, quello del Comune: dove ci sono più minorenni o più stranieri senza diritto di voto, la stima resta sotto il vero.
                 Gli elettori vengono da dati ufficiosi.</li>
             <li>Segnalazioni: il modulo ha raccolto poche segnalazioni prima di chiudere, quindi quasi tutti i
