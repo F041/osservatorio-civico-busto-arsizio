@@ -37,7 +37,7 @@ e2758ff9f9a3	ok	2025-02-07	furto	Via Benvenuto Cellini		nessuno
 9989b7aa6762	ok	2025-02-15	vandalismo	Viale Stelvio		rifiuti
 9801439207ec	ok	2025-02-16	vandalismo	Via Samarate		nessuno
 1393d4dbde5f	ok	2025-02-17	furto	Corso Sempione		nessuno
-0edef3acf212	ok	2025-02-22	vandalismo	Via Bezzecca		
+0edef3acf212	ok	2025-02-22	vandalismo	Via Bezzecca		nessuno
 7896eed0ae7d	ok	2025-02-22	vandalismo	Via dei Mille		nessuno
 5651afd78383	ok	2025-02-24	aggressione	Piazza Garibaldi		
 ba8265cfc450	ok	2025-03-09	aggressione	Corso Venti Settembre		
@@ -246,7 +246,7 @@ dff615c2b7ff	ok	2026-10-30	aggressione	Busto Arsizio FS
 41e136deca1d	ok	2026-11-07	furto	Via Giulio Pastore		casa
 7720821c8752	ok	2026-11-07	furto	Via Alpe di Siusi		casa
 edc36e330797	ok	2026-11-08	vandalismo	Via Veroncora	aggressione	
-23528308138f	ok	2026-11-09	vandalismo	Via Veroncorella		
+23528308138f	ok	2026-11-09	vandalismo	Via Veroncorella		nessuno
 4b7555d86d22	ok	2026-11-09	vandalismo	Via Corbetta		
 58b31cb91ee2	ok	2026-11-09	aggressione	Via Filippo Meda		
 5a8d6d3366af	ok	2026-11-10	vandalismo	Viale Sardegna		rifiuti
