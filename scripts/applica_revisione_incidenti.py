@@ -1,4 +1,4 @@
-"""Applica una revisione degli incidenti inviata da revisione-manutenzione.html come issue su GitHub
+"""Applica una revisione degli incidenti inviata da revisione-incidenti.html come issue su GitHub
 (.github/workflows/revisione.yml).
 
 Uso: python scripts/applica_revisione_incidenti.py corpo_issue.txt incidenti.json revisione/incidenti.tsv

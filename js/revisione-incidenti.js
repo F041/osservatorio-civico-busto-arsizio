@@ -1,8 +1,7 @@
-// Revisione degli incidenti della sezione Manutenzione (revisione-manutenzione.html), sul modello di js/revisione.js.
+// Revisione degli incidenti stradali (revisione-incidenti.html), sul modello di js/revisione.js.
 // Mostra gli incidenti di data/incidenti.json che non sono ancora in revisione/incidenti.tsv. Per ognuno chi controlla
-// sceglie Giusto, Togli o Correggi i numeri (feriti e morti); la riga sparisce e si passa alla successiva. I link agli
-// articoli non ci sono (i dati della Manutenzione non li hanno, perché contengono i titoli): «Cerca su» apre una
-// ricerca sul sito della testata con via e giorno. Le decisioni restano nel browser finché non si inviano: il pulsante
+// sceglie Giusto, Togli o Correggi i numeri (feriti e morti); la riga sparisce e si passa alla successiva, con i link
+// agli articoli come nella revisione delle notizie. Le decisioni restano nel browser finché non si inviano: il pulsante
 // apre una issue su GitHub già scritta, e .github/workflows/revisione.yml aggiorna il file e ripubblica il sito.
 import { formatDate } from './formato.js';
 import { TESTATE } from './notizie.js';
@@ -17,7 +16,6 @@ const GIUSTO = 'giusto';
 const TOGLI = 'togli';
 // I numeri corretti si salvano come «n:feriti/morti», con «-» per un numero che l'articolo non dice
 const NUMERI = 'n:';
-const SITI = { ilbustese: 'ilbustese.it', malpensa24: 'malpensa24.it', prealpina: 'prealpina.it', varesenews: 'varesenews.it' };
 
 const tabella = document.getElementById('fatti');
 const stato = document.getElementById('stato');
@@ -87,18 +85,6 @@ function cella(riga, etichetta, testo) {
     c.dataset.label = etichetta;
     if (testo !== undefined) c.textContent = testo;
     return c;
-}
-
-function giornoIso(giorno, spostamento) {
-    const d = new Date(`${giorno}T12:00:00Z`);
-    d.setUTCDate(d.getUTCDate() + spostamento);
-    return d.toISOString().slice(0, 10);
-}
-
-// Ricerca sul sito della testata: via e giorno, con gli articoli usciti fra il giorno prima e una settimana dopo
-function cerca(i, fonte) {
-    const q = `site:${SITI[fonte]} incidente ${i.via} Busto Arsizio after:${giornoIso(i.giorno, -1)} before:${giornoIso(i.giorno, 7)}`;
-    return `https://www.google.com/search?${new URLSearchParams({ q })}`;
 }
 
 function dettagli(i) {
@@ -213,7 +199,7 @@ function aggiornaBarra() {
     invia.hidden = !decisi.length;
     invia.textContent = decisi.length > MASSIMO ? `Invia i primi ${MASSIMO}` : `Invia ${plurale(decisi.length, 'deciso', 'decisi')}`;
     const corpo = [
-        'Revisione degli incidenti, preparata da revisione-manutenzione.html.',
+        'Revisione degli incidenti, preparata da revisione-incidenti.html.',
         'Premi «Create»: GitHub aggiorna revisione/incidenti.tsv e ripubblica il sito in un paio di minuti.',
         '',
         `controllati: ${giusti.map(i => i.id).join(' ')}`,
@@ -242,18 +228,16 @@ function disegna(posto) {
         const via = cella(riga, 'Via o luogo', i.via);
         if (i.incrocio) via.append(crea('span', 'review-subtype', `incrocio con ${i.incrocio}`));
         const lista = document.createElement('ul');
-        for (const fonte of i.testate) {
+        for (const a of i.link ?? []) {
             const voce = document.createElement('li');
-            const link = crea('a', '', `Cerca su ${TESTATE[fonte] ?? fonte}`);
-            link.href = cerca(i, fonte);
+            const link = crea('a', '', `${TESTATE[a.fonte] ?? a.fonte}, ${formatDate(a.data)}`);
+            link.href = a.url;
             link.target = '_blank';
             link.rel = 'noopener';
             voce.append(link);
             lista.append(voce);
         }
-        const articoli = cella(riga, 'Articoli');
-        articoli.append(lista);
-        if (i.articoli > 1) articoli.append(crea('span', 'review-subtype', plurale(i.articoli, 'articolo', 'articoli')));
+        cella(riga, 'Articoli').append(lista);
         const esito = cella(riga, 'Esito');
         if (esiti.has(i.id)) esito.append(crea('span', 'review-done', `Deciso: ${descrivi(esiti.get(i.id))}`));
         esito.append(comandi(i, riga));

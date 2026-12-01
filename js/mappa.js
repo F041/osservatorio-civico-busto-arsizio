@@ -119,7 +119,7 @@ export function altreRighe(contenitore, resto, aggiungiRiga, testo) {
     pulsante.addEventListener('click', () => {
         const righe = resto.map(aggiungiRiga);
         pulsante.remove();
-        righe[0]?.querySelector('button')?.focus();
+        righe[0]?.querySelector('button, a')?.focus();
     });
     contenitore.append(pulsante);
 }

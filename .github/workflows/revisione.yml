@@ -1,7 +1,7 @@
 name: Applica la revisione delle notizie
 
 # revisione.html prepara una issue con i fatti controllati e quelli sbagliati («Revisione notizie»),
-# revisione-manutenzione.html una con gli incidenti («Revisione incidenti»). Quando il proprietario del repo la crea,
+# revisione-incidenti.html una con gli incidenti («Revisione incidenti»). Quando il proprietario del repo la crea,
 # questo workflow aggiorna revisione/notizie.tsv o revisione/incidenti.tsv su main, chiude la issue e ripubblica il
 # sito (pubblica.yml): i fatti e gli incidenti sbagliati spariscono. Le issue di altre persone non fanno niente.
 on:

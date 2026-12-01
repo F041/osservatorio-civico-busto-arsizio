@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://f041.github.io/osservatorio-civico-busto-arsizio/data/schemi/incidenti.schema.json",
   "title": "Incidenti stradali dalle notizie locali",
-  "description": "Struttura di data/incidenti.json, costruito da scripts/build_incidenti.py a ogni pubblicazione del sito. Un incidente è un giorno e una via: lo stesso incidente raccontato da più testate conta una volta. Gli incidenti tolti dalla revisione a mano non ci sono. Mai link o titoli degli articoli.",
+  "description": "Struttura di data/incidenti.json, costruito da scripts/build_incidenti.py a ogni pubblicazione del sito. Un incidente è un giorno e una via: lo stesso incidente raccontato da più testate conta una volta. Gli incidenti tolti dalla revisione a mano non ci sono. Degli articoli ci sono testata, giorno e link, mai il titolo.",
   "type": "object",
   "required": [
     "generato",
@@ -57,7 +57,8 @@
           "fuga",
           "riassunto",
           "testate",
-          "articoli"
+          "articoli",
+          "link"
         ],
         "properties": {
           "id": {
@@ -166,6 +167,41 @@
             "minimum": 1,
             "x-unita": "articoli",
             "description": "Quanti articoli lo raccontano, di tutte le testate."
+          },
+          "link": {
+            "type": "array",
+            "description": "Gli articoli, dal più recente: testata, giorno di uscita e link. Mai il titolo.",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "fonte",
+                "data",
+                "url"
+              ],
+              "properties": {
+                "fonte": {
+                  "type": "string",
+                  "enum": [
+                    "ilbustese",
+                    "malpensa24",
+                    "prealpina",
+                    "varesenews"
+                  ],
+                  "description": "Testata."
+                },
+                "data": {
+                  "type": "string",
+                  "format": "date",
+                  "description": "Giorno di uscita dell'articolo."
+                },
+                "url": {
+                  "type": "string",
+                  "format": "uri",
+                  "description": "Link all'articolo sul sito della testata."
+                }
+              }
+            }
           }
         }
       }

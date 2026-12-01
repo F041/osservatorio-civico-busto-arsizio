@@ -1,16 +1,15 @@
 ---
 import Base from '../layouts/Base.astro';
 ---
-<Base titolo="Revisione degli incidenti" sottotitolo="Manutenzione · Revisione" sezione="manutenzione" pagina="revisione-manutenzione.html">
-    {/* Pagina di lavoro per la revisione della sezione Manutenzione: non va nei motori di ricerca e non è nei menu.
-        Prima gli incidenti (decisione dell'utente del 01/12/2026), poi i temi */}
+<Base titolo="Revisione degli incidenti" sottotitolo="Sicurezza · Revisione degli incidenti" sezione="sicurezza" pagina="revisione-incidenti.html">
+    {/* Pagina di lavoro per la revisione degli incidenti stradali (decisione dell'utente del 01/12/2026): non va nei
+        motori di ricerca e non è nei menu. I temi della Manutenzione avranno la loro, revisione-manutenzione.html */}
     <meta slot="head" name="robots" content="noindex, nofollow">
     <main id="contenuto" tabindex="-1" class="container page-content">
         <div class="privacy-text">
             <h2 id="titolo">Incidenti da controllare</h2>
-            <p>Ogni riga è un incidente della pagina <a href="incidenti.html">Incidenti</a>. Leggi il riassunto e, se hai
-                dubbi, cerca l'articolo: i link non sono salvati, quindi <strong>Cerca su</strong> apre una ricerca sul sito
-                della testata con via e giorno. Poi decidi: <strong>Giusto</strong>; <strong>Togli</strong> se l'incidente
+            <p>Ogni riga è un incidente della pagina <a href="incidenti.html">Incidenti stradali</a>. Leggi il riassunto e, se hai
+                dubbi, l'articolo. Poi decidi: <strong>Giusto</strong>; <strong>Togli</strong> se l'incidente
                 non c'è, è fuori Busto, è nella via o nel giorno sbagliati, o è lo stesso di un'altra riga;
                 <strong>Correggi i numeri</strong> se sono sbagliati solo feriti o morti. La riga sparisce e passi alla
                 successiva.</p>
@@ -44,5 +43,5 @@ import Base from '../layouts/Base.astro';
             </div>
         </div>
     </main>
-    <script slot="fine" is:inline type="module" src="js/revisione-manutenzione.js"></script>
+    <script slot="fine" is:inline type="module" src="js/revisione-incidenti.js"></script>
 </Base>

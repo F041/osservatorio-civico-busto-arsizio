@@ -5,9 +5,9 @@ Uso: python -I scripts/build_manutenzione.py manutenzione.jsonl data/manutenzion
 
 `manutenzione.jsonl` viene da `scripts/manutenzione_notizie.py esporta` (in pubblica.yml), con i riassunti già
 riscritti senza nomi, ruoli o partiti; sul PC si può usare anche il file di Haiku. Un tema è una via, un tipo e un
-mese: gli articoli che raccontano la stessa cosa nello stesso mese diventano una riga. Del singolo articolo restano solo
-testata e giorno, mai link o titolo (i titoli nominano persone). data/manutenzione.json non va mai nel repo
-(.gitignore): si costruisce durante la pubblicazione.
+mese: gli articoli che raccontano la stessa cosa nello stesso mese diventano una riga. Del singolo articolo restano
+testata, giorno e link (dal 01/12/2026, decisione dell'utente), mai il titolo. data/manutenzione.json non va mai nel
+repo (.gitignore): si costruisce durante la pubblicazione.
 """
 import hashlib
 import json
@@ -28,6 +28,13 @@ def leggi(percorso):
                 r = json.loads(riga)
                 ultimi[r['id']] = r
     return ultimi.values()
+
+
+def link(articoli):
+    """Gli articoli di un tema o di un incidente, dal più recente: testata, giorno e link, come in data/notizie.json."""
+    visti = {a['id']: a for a in articoli if a.get('url')}
+    return sorted(({'fonte': a['fonte'], 'data': a['pubblicato'][:10], 'url': a['url']} for a in visti.values()),
+                  key=lambda x: (x['data'], x['fonte']), reverse=True)
 
 
 def main(entrata, uscita):
@@ -63,6 +70,7 @@ def main(entrata, uscita):
             'riassunti': riassunti[:3],
             'testate': sorted({a['fonte'] for a, _, _ in voci}),
             'articoli': len({a['id'] for a, _, _ in voci}),
+            'link': link(a for a, _, _ in voci),
         })
 
     mesi = [t['mese'] for t in temi]

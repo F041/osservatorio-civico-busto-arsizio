@@ -44,7 +44,7 @@ Promise.all([caricaJson('data/manutenzione.json'), caricaJson('data/incidenti.js
         const tipi = [...new Set(v.temi.map(t => TIPI[t.tipo] ?? t.tipo))].join(', ');
         dettagli.append(crea('summary', '', tipi));
         for (const t of v.temi.sort((a, b) => b.mese.localeCompare(a.mese))) {
-            dettagli.append(crea('p', '', `${nomeMese(t.mese)}: ${t.riassunti[0] ?? ''}`), crea('p', 'safety-muted', fonti(t.testate, t.articoli)));
+            dettagli.append(crea('p', '', `${nomeMese(t.mese)}: ${t.riassunti[0] ?? ''}`), fonti(t));
         }
         cella.append(dettagli);
         const n = riga.insertCell();

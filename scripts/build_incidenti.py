@@ -1,4 +1,4 @@
-"""Incidenti stradali per la scheda Incidenti della sezione Manutenzione (incidenti.html), dagli episodi estratti
+"""Incidenti stradali per la scheda Incidenti stradali della sezione Sicurezza (incidenti.html), dagli episodi estratti
 dagli articoli (valutazione/prova_incidenti.py).
 
 Uso: python -I scripts/build_incidenti.py incidenti.jsonl data/incidenti.json [revisione/incidenti.tsv]
@@ -11,18 +11,22 @@ Correzioni dopo il controllo a mano del campione (29/11/2026, 21 giusti su 25):
 - lo stesso giorno e la stessa via sono lo stesso incidente, anche se lo raccontano più testate.
 Restano gli errori di luogo (un incidente di Castellanza attribuito a Busto): li toglie la revisione.
 
-Revisione (revisione-manutenzione.html, .github/workflows/revisione.yml, scripts/applica_revisione_incidenti.py):
+Revisione (revisione-incidenti.html, .github/workflows/revisione.yml, scripts/applica_revisione_incidenti.py):
 revisione/incidenti.tsv ha una riga per incidente controllato, con il suo id (giorno e via). Esito `no` lo toglie;
 feriti_giusti e morti_giusti, se ci sono, correggono i numeri (`-` vuol dire che l'articolo non lo dice). Se una nuova estrazione cambia giorno o via,
 l'incidente ha un altro id e torna da controllare.
 
-Del singolo articolo restano solo testata e giorno, mai link o titolo. data/incidenti.json non va mai nel repo
-(.gitignore): si costruisce durante la pubblicazione.
+Del singolo articolo restano testata, giorno e link (dal 01/12/2026, decisione dell'utente), mai il titolo.
+data/incidenti.json non va mai nel repo (.gitignore): si costruisce durante la pubblicazione.
 """
 import csv
 import hashlib
 import json
 import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).parent))
+from build_manutenzione import link  # noqa: E402
 from collections import defaultdict
 from datetime import date, datetime, timedelta, timezone
 
@@ -95,6 +99,7 @@ def main(entrata, uscita, tsv=None):
             'riassunto': next((e['riassunto'] for e in eps if e.get('riassunto')), ''),
             'testate': sorted({a['fonte'] for a, _ in voci}),
             'articoli': len({a['id'] for a, _ in voci}),
+            'link': link(a for a, _ in voci),
         })
         for campo in ('feriti', 'morti'):
             valore = (esito.get(f'{campo}_giusti') or '').strip()

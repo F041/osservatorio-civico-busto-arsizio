@@ -17,6 +17,8 @@ export const SCHEDE = {
         voci: [
             { href: 'index.html', nome: 'Panoramica' },
             { href: 'ultimi-fatti.html', nome: 'Ultimi fatti' },
+            // Dal 01/12/2026 (decisione dell'utente): un incidente è un pericolo per le persone, quindi sta in Sicurezza
+            { href: 'incidenti.html', nome: 'Incidenti stradali' },
             { href: 'segnala.html', nome: 'Segnala' },
             { href: 'a-chi-rivolgersi.html', nome: 'A chi rivolgersi' },
             { href: 'privacy.html', nome: 'Come funziona e privacy' },
@@ -30,13 +32,13 @@ export const SCHEDE = {
             { href: 'dati.html', nome: 'Scarica dati' },
         ],
     },
-    // Decisione dell'utente del 30/11/2026: sezione a sé, con gli incidenti come scheda
+    // Decisione dell'utente del 30/11/2026: sezione a sé. Dal 01/12/2026 gli incidenti stanno in Sicurezza e i lavori
+    // fatti e annunciati nella scheda Lavori e promesse (la Mappa ha solo i problemi segnalati)
     manutenzione: {
         etichetta: 'Manutenzione',
         voci: [
             { href: 'manutenzione.html', nome: 'Mappa' },
-            { href: 'incidenti.html', nome: 'Incidenti' },
-            { href: 'promesse.html', nome: 'Promesse e cantieri' },
+            { href: 'promesse.html', nome: 'Lavori e promesse' },
             { href: 'proposte.html', nome: 'Proposte low cost' },
         ],
     },

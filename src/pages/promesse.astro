@@ -1,18 +1,31 @@
 ---
 import Base from '../layouts/Base.astro';
 ---
-<Base titolo="Promesse e cantieri" descrizione="I lavori pubblici annunciati a Busto Arsizio con una scadenza, e se i giornali raccontano poi i lavori." sottotitolo="Manutenzione · Promesse e cantieri" sezione="manutenzione" pagina="promesse.html">
-    <main id="contenuto" tabindex="-1" class="container page-content open-data">
-        <div class="draft-banner">In prova: gli annunci non sono ancora controllati a mano.</div>
-        <h2>Lavori annunciati con una scadenza</h2>
-        <p>Ogni voce è un lavoro annunciato in un articolo, con la scadenza scritta nell'articolo. Sotto, se dopo
-            l'annuncio i giornali raccontano lavori nella stessa via e dello stesso tipo.</p>
-        <div id="pro-elenco"><p class="safety-muted" id="pro-stato">Caricamento…</p></div>
+<Base titolo="Lavori e promesse" descrizione="I lavori pubblici fatti e annunciati a Busto Arsizio, via per via, e i lavori annunciati con una scadenza." sottotitolo="Manutenzione · Lavori e promesse" sezione="manutenzione" pagina="promesse.html" fogli={["vendor/leaflet/leaflet.css"]}>
+    <main id="contenuto" tabindex="-1" class="container page-content">
+        <div class="draft-banner">In prova: i lavori e gli annunci non sono ancora controllati a mano.</div>
+        <section class="safety-intro">
+            <h2>Lavori nelle notizie locali</h2>
+            <p>I lavori pubblici di Busto Arsizio fatti, in corso o annunciati, come li raccontano ilBustese, Malpensa24,
+                Prealpina e VareseNews. Un tema è una via, un tipo e un mese: più articoli sulla stessa cosa contano una volta.</p>
+        </section>
+        <section class="dashboard-section manutenzione-vista" id="lav-mappa">
+            <p class="safety-muted" id="lav-stato">Caricamento della mappa…</p>
+        </section>
+        <section class="open-data">
+            <h2>Lavori annunciati con una scadenza</h2>
+            <p>Ogni voce è un lavoro annunciato in un articolo, con la scadenza scritta nell'articolo. Sotto, se dopo
+                l'annuncio i giornali raccontano lavori nella stessa via e dello stesso tipo.</p>
+            <div id="pro-elenco"><p class="safety-muted" id="pro-stato">Caricamento…</p></div>
+        </section>
         <h2>Da sapere</h2>
         <ul class="facts">
+            <li>Sono i lavori che arrivano sui giornali, non tutti quelli della città.</li>
             <li>«Nessun articolo racconta lavori» non vuol dire che i lavori non ci siano stati: solo che i giornali non ne hanno scritto.</li>
             <li>La scadenza è quella detta nell'articolo, con le sue parole.</li>
+            <li>I problemi segnalati, senza lavori, sono nella <a href="manutenzione.html">Mappa</a>.</li>
         </ul>
     </main>
+    <script slot="fine" is:inline src="vendor/leaflet/leaflet.js"></script>
     <script slot="fine" is:inline type="module" src="js/promesse.js"></script>
 </Base>

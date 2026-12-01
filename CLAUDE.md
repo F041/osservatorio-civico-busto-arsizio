@@ -22,32 +22,37 @@ Lingua del sito e dei commit: italiano.
   revisione del 2023-2024, nuovi trimestri dei pagamenti). Le vulnerabilità si segnalano in privato su GitHub (SECURITY.md).
 
 ## Dove stanno le cose
-- Manutenzione (decisioni dell'utente del 30/11/2026): sezione a sé nel menu, schede Mappa (`manutenzione.html`,
-  `js/manutenzione.js`), Incidenti (`incidenti.html`), Promesse e cantieri (`promesse.html`), Proposte low cost
-  (`proposte.html`, solo le vie con almeno un incidente); pezzi comuni in `js/manutenzione-comune.js`, icone Lucide in
-  `js/icone-manutenzione.js` (generate da lucide-static 1.70.0, non scriverle a mano). Mappa e Incidenti hanno il
-  navigatore del periodo e le icone di Sicurezza (`navigatore`, `icona`, `diradaIcone` esportati da `js/notizie.js`) e
-  mostrano solo le vie con almeno 2 temi o incidenti nel periodo (`SOGLIA`). Sicurezza tiene i reati e i pericoli per le
-  persone, Manutenzione lo stato della città: allagamenti e abbandono di rifiuti stanno qui (tipi «acqua» e «rifiuti»),
-  e `build_notizie.in_manutenzione` li toglie dalla mappa di Sicurezza e, dal 01/12/2026 (decisione dell'utente),
-  anche dagli studi in tutti gli anni. Temi e incidenti coprono gli stessi 24 mesi della mappa di Sicurezza (temi
-  allargati a dicembre 2024 il 01/12/2026).
+- Manutenzione (decisioni dell'utente del 30/11 e del 01/12/2026): sezione a sé nel menu, schede Mappa
+  (`manutenzione.html`, `js/manutenzione.js`: solo i problemi segnalati, con le caselle dei tipi), Lavori e promesse
+  (`promesse.html`, `js/promesse.js`: mappa dei lavori fatti e annunciati, poi gli annunci con scadenza), Proposte low
+  cost (`proposte.html`, solo le vie con almeno un incidente). I lavori sono usciti dalla Mappa il 01/12/2026 perché
+  aveva troppi filtri. Mappa, navigatore del periodo, tabella e dettaglio dei temi in `js/vista-temi.js`; pezzi comuni in
+  `js/manutenzione-comune.js`, icone Lucide in `js/icone-manutenzione.js` (generate da lucide-static 1.70.0, non
+  scriverle a mano). Le mappe usano il navigatore e le icone di Sicurezza (`navigatore`, `icona`, `diradaIcone`
+  esportati da `js/notizie.js`) e mostrano solo le vie con almeno 2 temi o incidenti nel periodo (`SOGLIA`).
+  Sicurezza tiene i reati e i pericoli per le persone, Manutenzione lo stato della città: allagamenti e abbandono di
+  rifiuti stanno qui (tipi «acqua» e «rifiuti»), e `build_notizie.in_manutenzione` li toglie dalla mappa di Sicurezza e,
+  dal 01/12/2026, anche dagli studi in tutti gli anni. Per la stessa regola gli incidenti stradali sono la scheda
+  «Incidenti stradali» di Sicurezza (`incidenti.html`, `js/incidenti.js`, dal 01/12/2026), ma i dati e la pipeline sono
+  quelli della Manutenzione. Temi e incidenti coprono gli stessi 24 mesi della mappa di Sicurezza (temi allargati a
+  dicembre 2024 il 01/12/2026).
   Dati: `scripts/build_manutenzione.py` (tema = via, tipo, mese) e `scripts/build_incidenti.py` (incidente = giorno e
   via; senza data il giorno dell'articolo; scartati quelli di più di 31 giorni prima). Sul PC
   `bash valutazione/aggiorna_manutenzione.sh` (dopo aver scaricato i testi nuovi) estrae con Haiku temi e incidenti
   (`valutazione/prova_manutenzione.py`, `valutazione/prova_incidenti.py`), fa riscrivere a Haiku i riassunti senza nomi,
   ruoli o partiti con un controllo fisso dopo (`scripts/manutenzione_notizie.py riscrivi`, memoria in
   valutazione/dati/riassunti-manutenzione-memoria.jsonl) e li carica nella collezione Firestore `manutenzione_mesi`, un
-  documento per mese, senza link né titoli (`carica`). `pubblica.yml` li esporta e costruisce `data/manutenzione.json` e
-  `data/incidenti.json`, che non vanno mai nel repo (.gitignore). Schemi in `data/schemi/manutenzione.schema.json` e
-  `incidenti.schema.json`. Le pagine dicono «In prova» finché non c'è una revisione a mano.
-  Revisione (decisione dell'utente del 01/12/2026): pagina a parte, `revisione-manutenzione.html`
-  (`js/revisione-manutenzione.js`, fuori dai menu), prima gli incidenti, poi i temi. Stesso giro di Sicurezza:
-  Giusto, Togli o Correggi i numeri (feriti e morti), Invia apre una issue «Revisione incidenti» che
-  `revisione.yml` applica con `scripts/applica_revisione_incidenti.py` a `revisione/incidenti.tsv`; build_incidenti.py
-  toglie i `no`, corregge i numeri e segna `controllato`. L'id di un incidente è giorno e via. I link agli articoli non
-  ci sono (i dati della Manutenzione non li hanno): «Cerca su» apre una ricerca Google sul sito della testata. Il
-  riquadro «In prova» di incidenti.html dice quanti sono controllati e sparisce quando lo sono tutti.
+  documento per mese, con testata, giorno e link degli articoli ma mai i titoli (`carica`; i link dal 01/12/2026,
+  decisione dell'utente, come nella mappa di Sicurezza). `pubblica.yml` li esporta e costruisce `data/manutenzione.json`
+  e `data/incidenti.json` (campo `link` per tema e incidente), che non vanno mai nel repo (.gitignore). Schemi in
+  `data/schemi/manutenzione.schema.json` e `incidenti.schema.json`. Le pagine dicono «In prova» finché non c'è una
+  revisione a mano.
+  Revisione degli incidenti (decisione dell'utente del 01/12/2026): pagina a parte, `revisione-incidenti.html`
+  (`js/revisione-incidenti.js`, fuori dai menu), con i link agli articoli. Stesso giro di Sicurezza: Giusto, Togli o
+  Correggi i numeri (feriti e morti), Invia apre una issue «Revisione incidenti» che `revisione.yml` applica con
+  `scripts/applica_revisione_incidenti.py` a `revisione/incidenti.tsv`; build_incidenti.py toglie i `no`, corregge i
+  numeri e segna `controllato`. L'id di un incidente è giorno e via. Il riquadro «In prova» di incidenti.html dice
+  quanti sono controllati e sparisce quando lo sono tutti. La revisione dei temi verrà dopo, in una pagina sua.
 - Sicurezza: `index.html` (panoramica), `segnala.html`, `a-chi-rivolgersi.html` (prima `prossimi-passi.html`, che ora rimanda lì), `privacy.html`;
   codice in `js/sicurezza.js`, `js/segnala.js`, `js/mappa.js`, elenchi in `js/sicurezza-config.js`.
   La panoramica mostra solo le notizie, senza il selettore della fonte (`SEGNALAZIONI_ATTIVE = false` in `js/sicurezza.js`).

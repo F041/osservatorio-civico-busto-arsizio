@@ -73,8 +73,8 @@ export const SPIEGAZIONI_SOTTOTIPI = {
             + 'partiti e sindacati.',
     },
 };
-const FUORI_MAPPA = 'Non ci sono truffe, violenze in famiglia e fatti dentro le case, tranne i furti. Incidenti stradali, '
-    + 'allagamenti e abbandono di rifiuti stanno nella sezione Manutenzione.';
+const FUORI_MAPPA = 'Non ci sono truffe, violenze in famiglia e fatti dentro le case, tranne i furti. Gli incidenti '
+    + 'stradali hanno la loro scheda; allagamenti e abbandono di rifiuti stanno nella sezione Manutenzione.';
 
 // «Cosa vuol dire ogni tipo?»: una voce da aprire con la spiegazione di ogni tipo e sottotipo, con le icone della mappa.
 // Serve sotto il filtro della mappa e nelle pagine di studio

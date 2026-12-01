@@ -1,13 +1,14 @@
 ---
 import Base from '../layouts/Base.astro';
 ---
-<Base titolo="Manutenzione" descrizione="Strade, marciapiedi, lampioni, verde e lavori pubblici a Busto Arsizio: i temi raccontati dai giornali locali, via per via." sottotitolo="Manutenzione · Mappa" sezione="manutenzione" pagina="manutenzione.html" fogli={["vendor/leaflet/leaflet.css"]}>
+<Base titolo="Manutenzione" descrizione="Buche, marciapiedi, lampioni, verde, allagamenti e rifiuti abbandonati a Busto Arsizio: i problemi raccontati dai giornali locali, via per via." sottotitolo="Manutenzione · Mappa" sezione="manutenzione" pagina="manutenzione.html" fogli={["vendor/leaflet/leaflet.css"]}>
     <main id="contenuto" tabindex="-1" class="container page-content">
-        <div class="draft-banner">In prova: i temi non sono ancora controllati a mano.</div>
+        <div class="draft-banner">In prova: i problemi non sono ancora controllati a mano.</div>
         <section class="safety-intro">
             <h2>Manutenzione nelle notizie locali</h2>
-            <p>Buche, marciapiedi, lampioni, verde, allagamenti, rifiuti abbandonati e lavori pubblici di Busto Arsizio, come li raccontano ilBustese,
-                Malpensa24, Prealpina e VareseNews. Un tema è una via, un tipo e un mese: più articoli sulla stessa cosa contano una volta.</p>
+            <p>Buche, marciapiedi, lampioni, verde, allagamenti e rifiuti abbandonati di Busto Arsizio, come li segnalano ilBustese,
+                Malpensa24, Prealpina e VareseNews. Un tema è una via, un tipo e un mese: più articoli sulla stessa cosa contano una volta.
+                I lavori fatti e annunciati sono in <a href="promesse.html">Lavori e promesse</a>.</p>
         </section>
         <section class="dashboard-section manutenzione-vista" id="man-mappa">
             <p class="safety-muted" id="man-stato">Caricamento della mappa…</p>
@@ -16,7 +17,6 @@ import Base from '../layouts/Base.astro';
         <ul class="facts">
             <li>Sono i temi che arrivano sui giornali, non tutti i problemi della città: una buca segnalata solo al Comune qui non c'è.</li>
             <li>Gli articoli li legge un modello di intelligenza artificiale, che può sbagliare tipo, via o mese.</li>
-            <li>«Cosa raccontano» distingue i problemi segnalati, i lavori fatti o in corso e i lavori annunciati.</li>
             <li>Allagamenti e abbandono di rifiuti erano nella mappa di Sicurezza: dal 30 novembre 2026 stanno qui, nei tipi
                 «Acqua, fognature e allagamenti» e «Rifiuti abbandonati e degrado».</li>
         </ul>

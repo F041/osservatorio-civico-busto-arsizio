@@ -1,4 +1,4 @@
-// Manutenzione · Incidenti (incidenti.html): gli incidenti stradali raccontati dai giornali, per via.
+// Sicurezza · Incidenti stradali (incidenti.html; in Manutenzione fino al 01/12/2026): gli incidenti stradali raccontati dai giornali, per via.
 // Un incidente è un giorno e una via (scripts/build_incidenti.py). Sotto la mappa il navigatore del periodo di
 // Sicurezza (js/notizie.js), che prende il posto del filtro per anno; accanto alle vie le icone dei mezzi coinvolti;
 // sulla mappa solo le vie con almeno SOGLIA incidenti.
@@ -15,7 +15,7 @@ const contenitore = document.getElementById('inc-mappa');
 const FASCE = { notte: 'di notte', mattina: 'di mattina', pomeriggio: 'di pomeriggio', sera: 'di sera' };
 const quantiIncidenti = n => `${integer.format(n)} ${n === 1 ? 'incidente' : 'incidenti'}`;
 
-// «In prova» finché c'è un incidente non controllato a mano (revisione-manutenzione.html); poi sparisce
+// «In prova» finché c'è un incidente non controllato a mano (revisione-incidenti.html); poi sparisce
 function avvisoProva(incidenti) {
     const avviso = document.getElementById('inc-prova');
     const controllati = incidenti.filter(i => i.controllato).length;
@@ -92,6 +92,6 @@ function voceIncidente(i) {
         i.gravi ? 'feriti gravi' : '', i.fuga ? 'un veicolo è fuggito' : ''].filter(Boolean).join(', ');
     voce.append(crea('p', 'safety-muted', [chi && `Coinvolti: ${chi}`, esito].filter(Boolean).join('. ')));
     if (i.riassunto) voce.append(crea('p', '', i.riassunto));
-    voce.append(crea('p', 'safety-muted', fonti(i.testate, i.articoli)));
+    voce.append(fonti(i));
     return voce;
 }

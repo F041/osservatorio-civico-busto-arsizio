@@ -1,10 +1,12 @@
-// Sezione Manutenzione (decisione dell'utente del 30/11/2026): manutenzione.html (mappa), incidenti.html,
-// promesse.html e proposte.html. Qui i pezzi in comune: etichette, mappa delle vie, tabella delle vie, dettaglio.
+// Sezione Manutenzione (decisione dell'utente del 30/11/2026): manutenzione.html (mappa dei problemi), promesse.html
+// (lavori e promesse) e proposte.html; li usa anche incidenti.html, che dal 01/12/2026 sta in Sicurezza. Qui i pezzi in
+// comune: etichette, mappa delle vie, tabella delle vie, dettaglio.
 // Dati: data/manutenzione.json (scripts/build_manutenzione.py) e data/incidenti.json (scripts/build_incidenti.py).
 // I due file si costruiscono durante la pubblicazione, con i riassunti già riscritti senza nomi, ruoli o partiti
 // (scripts/manutenzione_notizie.py).
 import { creaMappa, punti, altreRighe } from './mappa.js';
 import { TESTATE, icona, metaLinea, diradaIcone } from './notizie.js';
+import { formatDate } from './formato.js';
 
 export { icona };
 
@@ -47,10 +49,26 @@ export async function caricaJson(url) {
 }
 
 // «Raccontato da Malpensa24 e Prealpina (3 articoli).»
-export function fonti(testate, articoli) {
-    const nomi = testate.map(t => TESTATE[t] ?? t).sort((a, b) => a.localeCompare(b, 'it'));
-    const elenco = nomi.length > 1 ? `${nomi.slice(0, -1).join(', ')} e ${nomi.at(-1)}` : nomi[0];
-    return `Raccontato da ${elenco}${articoli > 1 ? ` (${integer.format(articoli)} articoli)` : ''}.`;
+// Gli articoli di un tema o di un incidente, con i link (dal 01/12/2026, come nella mappa di Sicurezza); senza link
+// (dati costruiti prima) solo le testate
+export function fonti(voce) {
+    const p = crea('p', 'safety-muted');
+    if (!voce.link?.length) {
+        const nomi = voce.testate.map(t => TESTATE[t] ?? t).sort((a, b) => a.localeCompare(b, 'it'));
+        const elenco = nomi.length > 1 ? `${nomi.slice(0, -1).join(', ')} e ${nomi.at(-1)}` : nomi[0];
+        p.textContent = `Raccontato da ${elenco}${voce.articoli > 1 ? ` (${integer.format(voce.articoli)} articoli)` : ''}.`;
+        return p;
+    }
+    p.append('Articoli: ');
+    voce.link.forEach((x, n) => {
+        if (n) p.append(' · ');
+        const a = crea('a', '', `${TESTATE[x.fonte] ?? x.fonte}, ${formatDate(x.data)}`);
+        a.href = x.url;
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        p.append(a);
+    });
+    return p;
 }
 
 // Gruppo di caselle o di scelte singole, nello stile dei filtri degli studi (.studio-scelte).

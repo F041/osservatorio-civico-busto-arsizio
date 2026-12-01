@@ -15,7 +15,8 @@ riscrivi: i riassunti di Haiku a volte nominano persone, ruoli o partiti, che su
   riscrive tutti, a gruppi, con regole strette; poi un controllo fisso (CONTROLLO) scarta quelli che nominano ancora
   ruoli, partiti o età. MEMORIA.jsonl, fuori dal repo, tiene originale e riscritto: un riassunto si riscrive una volta.
 carica: un documento per mese di uscita degli articoli, con i soli articoli che hanno almeno un episodio: id, testata,
-  giorno e gli episodi con il riassunto riscritto. Niente link, titoli o testi. Un riassunto non ancora riscritto, o
+  giorno, link e gli episodi con il riassunto riscritto. Mai titoli o testi. Il link c'è dal 01/12/2026 (decisione
+  dell'utente: serve alla revisione e a chi legge, come nella mappa di Sicurezza). Un riassunto non ancora riscritto, o
   scartato dal controllo, non si carica. Si scrivono solo i mesi cambiati; i mesi oltre CONSERVAZIONE_GIORNI si tolgono.
 esporta: le righe nel formato dei file di Haiku, che scripts/build_manutenzione.py e scripts/build_incidenti.py leggono.
 """
@@ -159,7 +160,7 @@ def riscrivi(manutenzione, incidenti, percorso_memoria):
 
 
 def mesi_da_caricare(manutenzione, incidenti, memoria, limite):
-    """{mese: {'articoli': [...]}}: per articolo id, testata, giorno e gli episodi con il riassunto riscritto."""
+    """{mese: {'articoli': [...]}}: per articolo id, testata, link, giorno e gli episodi con il riassunto riscritto."""
     articoli = {}
     mancanti = 0
     for campo, percorso in (('manutenzione', manutenzione), ('incidenti', incidenti)):
@@ -179,7 +180,8 @@ def mesi_da_caricare(manutenzione, incidenti, memoria, limite):
                     e['scadenza'] = None
                 lista.append(e)
             if lista:
-                v = articoli.setdefault(a['id'], {'id': a['id'], 'fonte': a['fonte'], 'pubblicato': a['pubblicato'][:10]})
+                v = articoli.setdefault(a['id'], {'id': a['id'], 'fonte': a['fonte'], 'url': a['url'],
+                                                  'pubblicato': a['pubblicato'][:10]})
                 v[campo] = lista
     mesi = {}
     for v in sorted(articoli.values(), key=lambda x: (x['pubblicato'], x['id'])):
@@ -228,7 +230,7 @@ def esporta(manutenzione, incidenti):
         for a in d.to_dict()['articoli']:
             for campo in righe:
                 if a.get(campo):
-                    righe[campo].append({'id': a['id'], 'fonte': a['fonte'], 'pubblicato': a['pubblicato'],
+                    righe[campo].append({'id': a['id'], 'fonte': a['fonte'], 'url': a.get('url'), 'pubblicato': a['pubblicato'],
                                          'estrazione': {'risposta': {'episodi': a[campo]}}})
     for campo, percorso in (('manutenzione', manutenzione), ('incidenti', incidenti)):
         with open(percorso, 'w', encoding='utf-8', newline='\n') as f:

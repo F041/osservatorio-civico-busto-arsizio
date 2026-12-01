@@ -9,8 +9,9 @@ Dati pubblici su Busto Arsizio, spiegati in modo che si leggano in fretta.
 - **Sicurezza.** I fatti di cronaca raccontati da ilBustese, Malpensa24, Prealpina e VareseNews, su una mappa delle vie.
   Gli ultimi 30 fatti controllati arrivano anche come feed RSS o per email. La pagina Segnala prepara un'email per i giornali.
 - **Pagamenti.** Cosa ha pagato il Comune e a chi, dal 2017: ricerca, cruscotto per categoria e file da scaricare.
-- **Manutenzione.** Buche, marciapiedi, lampioni, verde, allagamenti, rifiuti abbandonati e lavori pubblici raccontati
-  dagli stessi giornali, via per via, con gli incidenti stradali, i lavori annunciati e le vie dove un problema torna.
+- **Manutenzione.** Buche, marciapiedi, lampioni, verde, allagamenti e rifiuti abbandonati raccontati dagli stessi
+  giornali, via per via; i lavori fatti e annunciati, con le promesse; le vie dove un problema torna e ci sono incidenti.
+  Gli incidenti stradali hanno una scheda in Sicurezza.
 - **Popolazione.** Residenti stimati per gruppo di quartieri.
 - **Statistiche e studi.** Domande sulla città con la risposta nei dati, per esempio se i fatti di cronaca aumentano.
 
