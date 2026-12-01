@@ -1,0 +1,28 @@
+name: Prova ilBustese dai runner
+
+# Prova una tantum per l'issue #13: ilBustese risponde ai runner di GitHub anche per le pagine degli articoli?
+# Parte solo a mano. Nessun segreto, nessun file salvato; il log stampa solo esiti e dimensioni (scripts/prova_ilbustese.py)
+on:
+  workflow_dispatch:
+
+jobs:
+  prova:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Configura Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+
+      - name: Installa trafilatura
+        run: pip install trafilatura==2.4.0
+
+      - name: Scarica tre articoli di ilBustese
+        run: python3 scripts/prova_ilbustese.py 3
