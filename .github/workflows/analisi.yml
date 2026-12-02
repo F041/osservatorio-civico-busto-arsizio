@@ -20,13 +20,17 @@ jobs:
     permissions:
       contents: read
     env:
-      # Testi degli articoli solo qui, nella cartella temporanea del runner; l'ultimo passo la cancella
-      CARTELLA: ${{ runner.temp }}/analisi
-      MEMORIA: ${{ runner.temp }}/memoria-riassunti.jsonl
       PYTHONIOENCODING: utf-8
       PYTHONUNBUFFERED: '1'
 
     steps:
+      # Testi degli articoli solo qui, nella cartella temporanea del runner; l'ultimo passo la cancella. Il contesto
+      # `runner` non si può usare nell'env del job, per questo i percorsi passano da GITHUB_ENV
+      - name: Cartelle temporanee
+        run: |
+          echo "CARTELLA=$RUNNER_TEMP/analisi" >> "$GITHUB_ENV"
+          echo "MEMORIA=$RUNNER_TEMP/memoria-riassunti.jsonl" >> "$GITHUB_ENV"
+
       - name: Checkout
         uses: actions/checkout@v5
 
