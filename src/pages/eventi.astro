@@ -1,17 +1,51 @@
 ---
-// Eventi (decisione dell'utente del 01/12/2026): per ora solo la pagina con l'avviso «Lavori in corso».
-// Sarà un calendario degli eventi in città, con un primo filtro per chi li organizza: patrocinati dal Comune
-// (bustoeventi.it), associazioni di promozione sociale (per esempio il Circolo Gagarin), oratori, privati.
+// Eventi (issue #12, decisioni dell'utente del 01-02/12/2026): calendario degli eventi in città da data/calendario.json
+// (scripts/raccogli_eventi.py, workflow calendario.yml), con il filtro «Chi organizza». Mai il titolo dell'evento, che
+// ha spesso nomi di artisti: tipo, luogo e link alla pagina dell'evento. Codice in js/calendario.js.
 // Da non confondere con data/eventi.json e js/eventi.js, le date segnate sui grafici del tempo.
 import Base from '../layouts/Base.astro';
 ---
-<Base titolo="Eventi" descrizione="Il calendario degli eventi a Busto Arsizio: pagina in preparazione." sottotitolo="Eventi" sezione="eventi" pagina="eventi.html">
+<Base titolo="Eventi" descrizione="Il calendario degli eventi a Busto Arsizio dal portale del Comune e dalle associazioni, da aggiungere al calendario del telefono." sottotitolo="Eventi" sezione="eventi" pagina="eventi.html">
     <main id="contenuto" tabindex="-1" class="container page-content">
-        <div class="draft-banner">Lavori in corso: la pagina è in preparazione.</div>
+        <div class="draft-banner">In prova: le date si leggono in automatico dalle pagine degli eventi. Prima di andare, controlla sulla pagina dell'evento.</div>
         <section class="safety-intro">
             <h2>Eventi a Busto Arsizio</h2>
-            <p>Qui ci sarà un calendario degli eventi in città, da filtrare per chi li organizza: eventi patrocinati
-                dal Comune, delle associazioni di promozione sociale, degli oratori e dei privati.</p>
+            <p>Gli eventi del portale del Comune e del Circolo Gagarin, mese per mese. Tocca un evento per titolo,
+                programma e orari sulla sua pagina.</p>
         </section>
+        <section class="dashboard-section" id="calendario">
+            <p class="safety-muted" id="cal-stato">Caricamento del calendario…</p>
+        </section>
+        <section class="open-data" id="telefono">
+            <h2>Nel calendario del telefono</h2>
+            <p>Gli eventi da oggi in poi compaiono da soli nel calendario del telefono e si aggiornano ogni giorno.</p>
+            <ol class="facts aggiornamenti-passi">
+                <li><strong>Copia l'indirizzo:</strong>
+                    <span class="aggiornamenti-indirizzo">
+                        <label class="visually-hidden" for="cal-indirizzo">Indirizzo del calendario</label>
+                        <input type="text" id="cal-indirizzo" readonly value="https://f041.github.io/osservatorio-civico-busto-arsizio/data/calendario.ics">
+                        <button type="button" class="cta-button" id="cal-copia">Copia</button>
+                    </span>
+                    <span id="cal-copia-stato" class="safety-muted" role="status"></span></li>
+                <li><strong>Su iPhone:</strong> Impostazioni, Calendario, Account, Aggiungi account, Altro, poi
+                    <strong>Aggiungi calendario sottoscritto</strong>. Incolla l'indirizzo.</li>
+                <li><strong>Con Google Calendar:</strong> dal computer apri calendar.google.com, accanto ad «Altri
+                    calendari» scegli «+», poi <strong>Da URL</strong>. Incolla l'indirizzo: dopo qualche minuto gli
+                    eventi compaiono anche sul telefono.</li>
+            </ol>
+        </section>
+        <h2>Da sapere</h2>
+        <ul class="facts">
+            <li>«Comune e patrocinati» sono gli eventi del portale del Comune,
+                <a href="https://www.bustoeventi.it/" target="_blank" rel="noopener">bustoeventi.it</a>. Molti li
+                organizzano associazioni, scuole o negozi, non il Comune.</li>
+            <li>«Associazioni» per ora è solo il <a href="https://www.circologagarin.it/" target="_blank" rel="noopener">Circolo Gagarin</a>.
+                Oratori e privati arriveranno più avanti.</li>
+            <li>Qui non c'è il titolo dell'evento, perché spesso contiene nomi di artisti e relatori. Ci sono il tipo di
+                evento, come lo chiama la fonte, e il luogo.</li>
+            <li>L'organizzatore compare solo quando è un ente o un'associazione.</li>
+            <li id="cal-aggiornato">Il calendario si aggiorna ogni mattina.</li>
+        </ul>
     </main>
+    <script slot="fine" is:inline type="module" src="js/calendario.js"></script>
 </Base>

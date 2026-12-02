@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
   # I commit dei workflow di dati usano GITHUB_TOKEN e non fanno partire "push": si pubblica quando finiscono
   workflow_run:
-    workflows: ['Aggiorna conteggi Sicurezza', 'Aggiorna Database da Release Esterna']
+    workflows: ['Aggiorna conteggi Sicurezza', 'Aggiorna Database da Release Esterna', 'Aggiorna calendario eventi']
     types: [completed]
   # Ogni giorno, dopo la raccolta delle 4:41 UTC: porta sul sito i fatti caricati dal PC (scripts/episodi_notizie.py)
   schedule:

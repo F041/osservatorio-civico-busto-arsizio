@@ -1,0 +1,2 @@
+# Il calendario iCalendar va a capo con CRLF per standard (RFC 5545): git non deve convertirlo
+data/calendario.ics -text

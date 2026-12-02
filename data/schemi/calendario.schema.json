@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://f041.github.io/osservatorio-civico-busto-arsizio/data/schemi/calendario.schema.json",
+  "title": "Calendario degli eventi a Busto Arsizio",
+  "description": "Struttura di data/calendario.json, scritto ogni mattina da scripts/raccogli_eventi.py dal portale del Comune (bustoeventi.it) e dal Circolo Gagarin. Gli eventi futuri e quelli finiti da non più di 30 giorni. Mai il titolo dell'evento, che spesso contiene nomi di artisti e relatori: il tipo, il luogo e il link alla pagina dell'evento. Lo stesso calendario, solo dagli eventi di oggi in poi, è in data/calendario.ics (iCalendar).",
+  "type": "object",
+  "required": ["aggiornato", "fonti", "eventi"],
+  "additionalProperties": false,
+  "properties": {
+    "aggiornato": { "type": "string", "format": "date", "description": "Giorno dell'ultima lettura delle fonti." },
+    "fonti": {
+      "type": "object",
+      "description": "Le fonti, per chiave di fonte: il nome mostrato nel filtro «Chi organizza» e il sito.",
+      "x-chiave": "fonte",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["nome", "sito"],
+        "additionalProperties": false,
+        "properties": {
+          "nome": { "type": "string", "description": "Nome nel filtro, per esempio «Comune e patrocinati»." },
+          "sito": { "type": "string", "format": "uri", "description": "Sito della fonte." }
+        }
+      }
+    },
+    "eventi": {
+      "type": "array",
+      "description": "Gli eventi, in ordine di primo giorno.",
+      "items": {
+        "type": "object",
+        "required": ["id", "fonte", "dal", "al", "ora", "cosa", "luogo", "organizzatore", "tipo_organizzatore", "link", "cambiato"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "description": "Fonte e numero dell'evento nella fonte, per esempio comune-8984." },
+          "fonte": { "enum": ["comune", "associazioni"], "description": "Chiave di fonti: comune è il portale bustoeventi.it, associazioni il Circolo Gagarin." },
+          "dal": { "type": "string", "format": "date", "description": "Primo giorno dell'evento." },
+          "al": { "type": "string", "format": "date", "description": "Ultimo giorno dell'evento, uguale a dal per gli eventi di un giorno." },
+          "ora": { "type": ["string", "null"], "pattern": "^\\d{2}:\\d{2}$", "description": "Ora d'inizio (HH:MM), solo per gli eventi di un giorno che la scrivono; altrimenti null." },
+          "cosa": { "type": "string", "description": "Tipo di evento come lo chiama la fonte: il tema o la categoria del portale, la categoria del Circolo." },
+          "luogo": { "type": ["string", "null"], "description": "Luogo come lo chiama la fonte; null se non c'è." },
+          "organizzatore": { "type": ["string", "null"], "description": "Nome dell'organizzatore, solo se è un ente o un'associazione riconoscibile dal nome; altrimenti null (può essere una persona)." },
+          "tipo_organizzatore": { "enum": ["Comune", "Ente pubblico", "Parrocchia", "Associazione", null], "description": "Tipo dell'organizzatore, ricavato dal nome; null quando organizzatore è null." },
+          "link": { "type": "string", "format": "uri", "description": "Pagina dell'evento sul sito della fonte, con titolo e programma." },
+          "cambiato": { "type": "string", "description": "Ultima modifica dell'evento nella fonte (UTC per il portale, ora di pubblicazione per il Circolo): serve a rileggere solo gli eventi cambiati." }
+        }
+      }
+    }
+  }
+}

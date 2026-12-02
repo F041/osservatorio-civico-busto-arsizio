@@ -124,6 +124,7 @@ const aggiornamenti = {
     studi: leggi('data/studi.json').then(d => formatDate(d.generato)),
     manutenzione: leggi('data/manutenzione.json').then(d => formatDate(d.generato)),
     incidenti: leggi('data/incidenti.json').then(d => formatDate(d.generato)),
+    calendario: leggi('data/calendario.json').then(d => giorno(d.aggiornato)),
 };
 for (const [chiave, promessa] of Object.entries(aggiornamenti)) {
     promessa

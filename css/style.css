@@ -883,6 +883,10 @@ td { color: #212529; }
    Col testo ingrandito va a capo invece di uscire dallo schermo. */
 .main-footer { flex-wrap: wrap; row-gap: 8px; }
 .rss-icon { flex: none; }
+/* Icone del piede in em: seguono il testo (circa 1,1 volte), anche sul telefono e col testo ingrandito. Il quadrato
+   pieno dell'RSS sembra più grande del cerchio di GitHub, per questo è un po' più piccolo (parere UI del 02/12/2026) */
+.footer-link svg { flex: none; width: 1.125em; height: 1.125em; }
+.footer-link .rss-icon { width: 1em; height: 1em; }
 .main-footer .footer-link { flex: none; }
 .aggiornamenti-indirizzo { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 4px; }
 .aggiornamenti-indirizzo input { flex: 1 1 16em; min-width: 0; max-width: 100%; padding: 10px; font: inherit; font-size: 0.95em;
@@ -900,7 +904,52 @@ td { color: #212529; }
 .ultimo-fatto:target, .ultimo-fatto:focus { outline: 3px solid #2a78d6; outline-offset: 2px; }
 @media (max-width: 480px) {
     .main-footer { gap: 6px 9px; padding: 10px 6px; }
-    .footer-link { font-size: 0.95em; gap: 5px; }
+    .footer-link { font-size: 0.95em; gap: 5px; padding: 10px 0; margin: -10px 0; } /* area di tocco alta 44 px senza alzare il piede */
     .footer-corto { display: inline; }
     .footer-lungo { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
+
+/* --- CALENDARIO DEGLI EVENTI (eventi.html, js/calendario.js) ---
+   Griglia del mese sul computer, elenco dei giorni con eventi sul telefono: lo stesso HTML.
+   Fonte dell'evento: colore e tratto del bordo (pieno il Comune, a trattini le associazioni), mai il colore da solo.
+   Colori verificati con il validatore della skill dataviz (#0d5bb8 e #b35c00, tutti i controlli superati). */
+.cal-nav { display: flex; align-items: center; gap: 12px; margin: 8px 0 12px; }
+.cal-titolo { margin: 0; font-size: 1.25rem; flex: 1 1 auto; text-align: center; }
+.cal-titolo::first-letter { text-transform: uppercase; }
+.cal-freccia { min-width: 44px; min-height: 44px; font-size: 1.5rem; line-height: 1; border: 1px solid #8a8984; border-radius: 4px; background: #fff; color: #1f1f1d; cursor: pointer; }
+.cal-freccia:disabled { opacity: 0.35; cursor: default; }
+.cal-segno { display: inline-block; width: 4px; height: 1.1em; border-radius: 2px; background: #0d5bb8; }
+.cal-segno.cal-associazioni { width: 0; border-left: 4px dashed #b35c00; background: none; border-radius: 0; }
+.cal-lunghi h4 { margin: 0 0 6px; font-size: 1rem; }
+.cal-lunghi { margin-bottom: 16px; }
+.cal-elenco { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.cal-evento { display: block; padding: 4px 6px 4px 8px; border-left: 4px solid #0d5bb8; background: #f3f6fb; border-radius: 0 4px 4px 0; color: #1f1f1d; text-decoration: none; font-size: 0.875rem; line-height: 1.3; overflow-wrap: anywhere; }
+.cal-evento.cal-associazioni { border-left: 4px dashed #b35c00; background: #fbf5ef; }
+.cal-evento:hover .cal-cosa, .cal-evento:focus-visible .cal-cosa { text-decoration: underline; }
+.cal-ora { font-weight: 700; font-variant-numeric: tabular-nums; }
+.cal-cosa { font-weight: 600; }
+.cal-luogo { display: block; color: #52514e; font-size: 0.8125rem; }
+.cal-settimana, .cal-mese { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 2px; }
+.cal-settimana span { font-size: 0.8125rem; font-weight: 600; color: #52514e; text-align: center; padding: 4px 0; text-transform: capitalize; }
+.cal-mese { list-style: none; margin: 0; padding: 0; }
+.cal-giorno { min-height: 96px; padding: 4px; background: #fff; border: 1px solid #e4e3df; border-radius: 4px; min-width: 0; }
+.cal-fuori { background: transparent; border-color: transparent; }
+.cal-passato { background: #f6f6f4; }
+.cal-passato .cal-evento { opacity: 0.7; }
+.cal-oggi { border: 2px solid #1f1f1d; }
+.cal-data { margin: 0 0 4px; font-size: 0.875rem; font-weight: 600; }
+.cal-nome { display: none; }
+.cal-oggi .cal-numero::after { content: ' oggi'; font-weight: 400; color: #52514e; }
+.cal-vuoto:empty { display: none; }
+@media (max-width: 700px) {
+    .cal-settimana { display: none; }
+    .cal-mese { display: block; }
+    .cal-giorno { min-height: 0; margin-bottom: 8px; border: 0; border-bottom: 1px solid #e4e3df; border-radius: 0; padding: 0 0 8px; background: transparent; }
+    .cal-fuori, .cal-libero, .cal-mese-corrente .cal-passato { display: none; }
+    .cal-oggi { border: 0; border-bottom: 1px solid #e4e3df; }
+    .cal-numero { display: none; }
+    .cal-nome { display: inline; }
+    .cal-nome::first-letter { text-transform: uppercase; }
+    .cal-evento { font-size: 1rem; padding: 8px 10px; }
+    .cal-luogo { font-size: 0.875rem; }
 }

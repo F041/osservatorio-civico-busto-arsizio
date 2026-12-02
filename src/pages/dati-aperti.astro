@@ -223,6 +223,40 @@ import Base from '../layouts/Base.astro';
                 }
             },
             {
+                "@type": "Dataset",
+                "@id": "https://f041.github.io/osservatorio-civico-busto-arsizio/dati-aperti.html#calendario",
+                "name": "Calendario degli eventi a Busto Arsizio",
+                "description": "Eventi in città dal portale del Comune (bustoeventi.it) e dal Circolo Gagarin: giorni, ora, tipo di evento, luogo e link alla pagina dell'evento. Senza i titoli. Anche in formato iCalendar, da aggiungere al calendario del telefono.",
+                "url": "https://f041.github.io/osservatorio-civico-busto-arsizio/dati-aperti.html#calendario",
+                "license": "https://creativecommons.org/licenses/by/4.0/",
+                "creator": { "@type": "Person", "name": "Gabriele" },
+                "inLanguage": "it",
+                "keywords": ["Busto Arsizio", "eventi", "calendario", "cultura"],
+                "isAccessibleForFree": true,
+                "spatialCoverage": { "@id": "#busto-arsizio" },
+                "includedInDataCatalog": { "@id": "#catalogo" },
+                "distribution": [
+                    {
+                        "@type": "DataDownload",
+                        "name": "File JSON",
+                        "contentUrl": "https://f041.github.io/osservatorio-civico-busto-arsizio/data/calendario.json",
+                        "encodingFormat": "application/json"
+                    },
+                    {
+                        "@type": "DataDownload",
+                        "name": "File iCalendar",
+                        "contentUrl": "https://f041.github.io/osservatorio-civico-busto-arsizio/data/calendario.ics",
+                        "encodingFormat": "text/calendar"
+                    }
+                ],
+                "subjectOf": {
+                    "@type": "CreativeWork",
+                    "name": "JSON Schema di calendario.json",
+                    "url": "https://f041.github.io/osservatorio-civico-busto-arsizio/data/schemi/calendario.schema.json",
+                    "encodingFormat": "application/schema+json"
+                }
+            },
+            {
                 "@type": "DataCatalog",
                 "@id": "#catalogo",
                 "name": "Osservatorio civico Busto Arsizio",
@@ -259,6 +293,7 @@ import Base from '../layouts/Base.astro';
                     <tr><th scope="row"><a href="#studi">Fatti dalle notizie per gli studi, conteggi</a></th><td><a href="data/studi.json" download="studi_busto_arsizio.json">studi.json</a></td><td><span data-aggiornamento="studi">…</span></td></tr>
                     <tr><th scope="row"><a href="#manutenzione">Temi di manutenzione dalle notizie</a></th><td><a href="data/manutenzione.json" download="manutenzione_busto_arsizio.json">manutenzione.json</a></td><td><span data-aggiornamento="manutenzione">…</span></td></tr>
                     <tr><th scope="row"><a href="#incidenti">Incidenti stradali dalle notizie</a></th><td><a href="data/incidenti.json" download="incidenti_busto_arsizio.json">incidenti.json</a></td><td><span data-aggiornamento="incidenti">…</span></td></tr>
+                    <tr><th scope="row"><a href="#calendario">Calendario degli eventi</a></th><td><a href="data/calendario.json" download="calendario_busto_arsizio.json">calendario.json</a>, <a href="data/calendario.ics" download="calendario_busto_arsizio.ics">calendario.ics</a></td><td><span data-aggiornamento="calendario">…</span></td></tr>
                 </tbody>
             </table>
         </div>
@@ -377,6 +412,21 @@ import Base from '../layouts/Base.astro';
             <li>Schema per i programmi: <a href="data/schemi/incidenti.schema.json">incidenti.schema.json</a> (JSON Schema).</li>
         </ul>
         <div class="table-responsive-wrapper" data-schema="data/schemi/incidenti.schema.json" data-titolo="Campi di incidenti.json"></div>
+
+        <h3 id="calendario">Calendario degli eventi</h3>
+        <ul class="facts">
+            <li>Gli eventi in città del portale del Comune e del Circolo Gagarin: giorni, ora, tipo di evento, luogo e link
+                alla pagina dell'evento. Sono i dati della pagina <a href="eventi.html">Eventi</a>. Ci sono gli eventi futuri e
+                quelli finiti da non più di 30 giorni.</li>
+            <li>File: <a href="data/calendario.json" download="calendario_busto_arsizio.json">calendario.json</a> (JSON) e
+                <a href="data/calendario.ics" download="calendario_busto_arsizio.ics">calendario.ics</a> (iCalendar, solo da oggi in poi).</li>
+            <li>Aggiornamento: ogni mattina. Ultima lettura delle fonti: <span data-aggiornamento="calendario">…</span>.</li>
+            <li>Fonte: <a href="https://www.bustoeventi.it/" target="_blank" rel="noopener">bustoeventi.it</a> e
+                <a href="https://www.circologagarin.it/" target="_blank" rel="noopener">circologagarin.it</a>, letti in automatico
+                senza intelligenza artificiale. I titoli non ci sono, perché spesso contengono nomi di persone.</li>
+            <li>Schema per i programmi: <a href="data/schemi/calendario.schema.json">calendario.schema.json</a> (JSON Schema).</li>
+        </ul>
+        <div class="table-responsive-wrapper" data-schema="data/schemi/calendario.schema.json" data-titolo="Campi di calendario.json"></div>
 
         <h3 id="limiti">Limiti noti</h3>
         <p>Quello che i dati non dicono, o dicono solo in parte. Lo teniamo aggiornato quando un limite cambia.</p>

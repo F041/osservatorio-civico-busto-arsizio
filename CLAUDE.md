@@ -27,9 +27,17 @@ Lingua del sito e dei commit: italiano.
 - Fotovoltaico ed Eventi (decisione dell'utente del 01/12/2026): due voci del menu, `fotovoltaico.html` ed
   `eventi.html`, per ora vuote con l'avviso «Lavori in corso». Fotovoltaico seguirà il Service Design Document
   dell'utente (mappa dei tetti più grandi, filtri per proprietà, stato del tetto e potenza; dati Zornade,
-  OpenStreetMap, catasto, PVGIS). Eventi sarà un calendario con un primo filtro per chi organizza: patrocinati dal
-  Comune (bustoeventi.it), associazioni di promozione sociale, oratori, privati. Non c'entra con `data/eventi.json`
-  (le date sui grafici).
+  OpenStreetMap, catasto, PVGIS).
+- Eventi (issue #12, decisioni dell'utente del 02/12/2026): `eventi.html` è un calendario (`js/calendario.js`, griglia
+  del mese sul computer, elenco per giorno sul telefono, filtro «Chi organizza» e mese nell'indirizzo). Dati in
+  `data/calendario.json` e `data/calendario.ics`, nel repo perché pubblici, scritti ogni mattina da
+  `scripts/raccogli_eventi.py` (solo libreria standard, niente Firestore né Haiku) nel workflow `calendario.yml`, che
+  poi fa partire `pubblica.yml`. Fonti: il portale del Comune bustoeventi.it, etichetta «Comune e patrocinati» per
+  tutto il portale (le date solo nella pagina di ogni evento, che si apre una volta, con una pausa), e il Circolo
+  Gagarin, «Associazioni» (il giorno nel testo senza l'anno). Mai il titolo dell'evento, che ha nomi di artisti:
+  tipo, luogo e link. L'organizzatore solo se è un ente o un'associazione riconoscibile dal nome. Eventi futuri e
+  finiti da non più di 30 giorni. Dopo: oratori e privati con un modulo da approvare, mai leggendo i social.
+  Non c'entra con `data/eventi.json` (le date sui grafici).
 - Manutenzione (decisioni dell'utente del 30/11 e del 01/12/2026): sezione a sé nel menu, schede Mappa
   (`manutenzione.html`, `js/manutenzione.js`: solo i problemi segnalati, con il filtro dei tipi), Lavori e promesse
   (`promesse.html`, `js/promesse.js`: mappa dei lavori fatti e annunciati, poi gli annunci con scadenza), Proposte

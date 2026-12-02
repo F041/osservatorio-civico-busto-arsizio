@@ -1,0 +1,45 @@
+name: Aggiorna calendario eventi
+
+# Issue #12: data/calendario.json e data/calendario.ics dal portale del Comune (bustoeventi.it) e dal Circolo Gagarin.
+# Dati pubblici, nel repo; niente segreti, Firestore o modelli linguistici (scripts/raccogli_eventi.py).
+# Il commit con GITHUB_TOKEN non fa partire pubblica.yml con "push": lo fa partire workflow_run, come per i conteggi
+# di Sicurezza.
+on:
+  workflow_dispatch:
+  # 6:05 UTC, prima della pubblicazione delle 7:17 UTC
+  schedule:
+    - cron: '5 6 * * *'
+
+concurrency: calendario
+
+jobs:
+  calendario:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Configura Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+
+      - name: Leggi gli eventi
+        run: python3 scripts/raccogli_eventi.py data/calendario.json data/calendario.ics
+
+      - name: Committa e pusha il calendario
+        run: |
+          git config --local user.email "action@github.com"
+          git config --local user.name "GitHub Action"
+          git add data/calendario.json data/calendario.ics
+          if git diff --staged --quiet; then
+            echo "Calendario senza cambiamenti."
+          else
+            git commit -m "Aggiornamento automatico calendario eventi"
+            git pull --rebase
+            git push
+          fi
