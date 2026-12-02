@@ -1,6 +1,7 @@
 ---
 // Eventi (issue #12, decisioni dell'utente del 01-02/12/2026): calendario degli eventi in città da data/calendario.json
-// (scripts/raccogli_eventi.py, workflow calendario.yml), con il filtro «Chi organizza». Mai il titolo dell'evento, che
+// (scripts/raccogli_eventi.py, workflow calendario.yml), con il filtro «Chi organizza»; mostra da 10 giorni fa a 30
+// giorni avanti (decisione dell'utente del 02/12/2026), il file tiene lo storico. Mai il titolo dell'evento, che
 // ha spesso nomi di artisti: tipo, luogo e link alla pagina dell'evento. Codice in js/calendario.js.
 // Da non confondere con data/eventi.json e js/eventi.js, le date segnate sui grafici del tempo.
 import Base from '../layouts/Base.astro';
@@ -10,15 +11,16 @@ import Base from '../layouts/Base.astro';
         <div class="draft-banner">In prova: le date si leggono in automatico dalle pagine degli eventi. Prima di andare, controlla sulla pagina dell'evento.</div>
         <section class="safety-intro">
             <h2>Eventi a Busto Arsizio</h2>
-            <p>Gli eventi del portale del Comune e del Circolo Gagarin, mese per mese. Tocca un evento per titolo,
-                programma e orari sulla sua pagina.</p>
+            <p>Gli eventi del portale del Comune e del Circolo Gagarin nei prossimi 30 giorni. Tocca un evento per
+                titolo, programma e orari sulla sua pagina.</p>
         </section>
         <section class="dashboard-section" id="calendario">
             <p class="safety-muted" id="cal-stato">Caricamento del calendario…</p>
         </section>
         <section class="open-data" id="telefono">
             <h2>Nel calendario del telefono</h2>
-            <p>Gli eventi da oggi in poi compaiono da soli nel calendario del telefono e si aggiornano ogni giorno.</p>
+            <p>Gli eventi da oggi in poi compaiono da soli nel calendario del telefono e si aggiornano ogni giorno.
+                <span id="cal-quale">Tutti gli eventi. Per averne solo una parte, scegli prima «Chi organizza» sopra.</span></p>
             <ol class="facts aggiornamenti-passi">
                 <li><strong>Copia l'indirizzo:</strong>
                     <span class="aggiornamenti-indirizzo">
@@ -33,6 +35,8 @@ import Base from '../layouts/Base.astro';
                     calendari» scegli «+», poi <strong>Da URL</strong>. Incolla l'indirizzo: dopo qualche minuto gli
                     eventi compaiono anche sul telefono.</li>
             </ol>
+            <p>Per un evento solo, usa il pulsante «Aggiungi» accanto all'evento: scarica un file da aprire con il
+                calendario. Quell'evento però non si aggiorna se cambiano data o orario.</p>
         </section>
         <h2>Da sapere</h2>
         <ul class="facts">

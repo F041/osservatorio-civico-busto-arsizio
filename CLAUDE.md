@@ -35,8 +35,10 @@ Lingua del sito e dei commit: italiano.
   poi fa partire `pubblica.yml`. Fonti: il portale del Comune bustoeventi.it, etichetta «Comune e patrocinati» per
   tutto il portale (le date solo nella pagina di ogni evento, che si apre una volta, con una pausa), e il Circolo
   Gagarin, «Associazioni» (il giorno nel testo senza l'anno). Mai il titolo dell'evento, che ha nomi di artisti:
-  tipo, luogo e link. L'organizzatore solo se è un ente o un'associazione riconoscibile dal nome. Eventi futuri e
-  finiti da non più di 30 giorni. Dopo: oratori e privati con un modulo da approvare, mai leggendo i social.
+  tipo, luogo e link. L'organizzatore solo se è un ente o un'associazione riconoscibile dal nome (tagliato al
+  primo « - », dopo ci sono a volte nomi di persone). Il file tiene tutto lo storico, per le statistiche (`--storico`
+  rilegge l'archivio); la pagina mostra da 10 giorni fa a 30 giorni avanti e l'indirizzo .ics segue il filtro (un file
+  per fonte), decisioni dell'utente del 02/12/2026. Dopo: oratori e privati con un modulo da approvare, mai leggendo i social.
   Non c'entra con `data/eventi.json` (le date sui grafici).
 - Manutenzione (decisioni dell'utente del 30/11 e del 01/12/2026): sezione a sé nel menu, schede Mappa
   (`manutenzione.html`, `js/manutenzione.js`: solo i problemi segnalati, con il filtro dei tipi), Lavori e promesse

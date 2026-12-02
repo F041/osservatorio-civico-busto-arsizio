@@ -913,17 +913,22 @@ td { color: #212529; }
    Griglia del mese sul computer, elenco dei giorni con eventi sul telefono: lo stesso HTML.
    Fonte dell'evento: colore e tratto del bordo (pieno il Comune, a trattini le associazioni), mai il colore da solo.
    Colori verificati con il validatore della skill dataviz (#0d5bb8 e #b35c00, tutti i controlli superati). */
-.cal-nav { display: flex; align-items: center; gap: 12px; margin: 8px 0 12px; }
-.cal-titolo { margin: 0; font-size: 1.25rem; flex: 1 1 auto; text-align: center; }
-.cal-titolo::first-letter { text-transform: uppercase; }
-.cal-freccia { min-width: 44px; min-height: 44px; font-size: 1.5rem; line-height: 1; border: 1px solid #8a8984; border-radius: 4px; background: #fff; color: #1f1f1d; cursor: pointer; }
-.cal-freccia:disabled { opacity: 0.35; cursor: default; }
+.cal-titolo { margin: 8px 0 12px; font-size: 1.25rem; }
+/* Pulsante dei giorni passati: solo sul telefono, dove l'elenco parte da oggi */
+.cal-passati { display: none; min-height: 44px; margin: 0 0 12px; padding: 0 14px; font: inherit; border: 1px solid #8a8984; border-radius: 4px; background: #fff; color: #1f1f1d; cursor: pointer; }
 .cal-segno { display: inline-block; width: 4px; height: 1.1em; border-radius: 2px; background: #0d5bb8; }
 .cal-segno.cal-associazioni { width: 0; border-left: 4px dashed #b35c00; background: none; border-radius: 0; }
 .cal-lunghi h4 { margin: 0 0 6px; font-size: 1rem; }
 .cal-lunghi { margin-bottom: 16px; }
 .cal-elenco { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
 .cal-evento { display: block; padding: 4px 6px 4px 8px; border-left: 4px solid #0d5bb8; background: #f3f6fb; border-radius: 0 4px 4px 0; color: #1f1f1d; text-decoration: none; font-size: 0.875rem; line-height: 1.3; overflow-wrap: anywhere; }
+.cal-voce { display: flex; align-items: flex-start; gap: 2px; }
+.cal-voce .cal-evento { flex: 1 1 auto; min-width: 0; }
+/* «Aggiungi al calendario» di un evento solo: icona sul computer, icona e testo sul telefono */
+.cal-aggiungi { flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-width: 28px; min-height: 28px; padding: 0 4px; border: 1px solid #c9c8c3; border-radius: 4px; background: #fff; color: #1f1f1d; font: inherit; font-size: 0.875rem; cursor: pointer; }
+.cal-aggiungi:hover { border-color: #52514e; background: #f3f6fb; }
+.cal-aggiungi svg { flex: none; }
+.cal-aggiungi-testo { display: none; }
 .cal-evento.cal-associazioni { border-left: 4px dashed #b35c00; background: #fbf5ef; }
 .cal-evento:hover .cal-cosa, .cal-evento:focus-visible .cal-cosa { text-decoration: underline; }
 .cal-ora { font-weight: 700; font-variant-numeric: tabular-nums; }
@@ -945,11 +950,16 @@ td { color: #212529; }
     .cal-settimana { display: none; }
     .cal-mese { display: block; }
     .cal-giorno { min-height: 0; margin-bottom: 8px; border: 0; border-bottom: 1px solid #e4e3df; border-radius: 0; padding: 0 0 8px; background: transparent; }
-    .cal-fuori, .cal-libero, .cal-mese-corrente .cal-passato { display: none; }
+    .cal-fuori, .cal-libero, .cal-passato { display: none; }
+    .cal-passati:not([hidden]) { display: inline-block; }
+    .cal-passati-aperti .cal-passato:not(.cal-libero) { display: block; }
     .cal-oggi { border: 0; border-bottom: 1px solid #e4e3df; }
     .cal-numero { display: none; }
     .cal-nome { display: inline; }
     .cal-nome::first-letter { text-transform: uppercase; }
     .cal-evento { font-size: 1rem; padding: 8px 10px; }
+    .cal-voce { align-items: stretch; }
+    .cal-aggiungi { min-width: 44px; min-height: 44px; padding: 0 10px; }
+    .cal-aggiungi-testo { display: inline; }
     .cal-luogo { font-size: 0.875rem; }
 }

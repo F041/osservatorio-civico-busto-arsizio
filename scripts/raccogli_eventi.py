@@ -1,6 +1,10 @@
 """Calendario degli eventi a Busto Arsizio (issue #12): scrive data/calendario.json e data/calendario.ics.
 
-Uso: python scripts/raccogli_eventi.py data/calendario.json data/calendario.ics
+Uso: python scripts/raccogli_eventi.py data/calendario.json data/calendario.ics [--storico]
+     --storico rilegge tutto l'archivio delle fonti (il portale ha eventi dal 2024), non solo i cambiati
+
+Scrive anche un .ics per fonte (data/calendario-comune.ics, data/calendario-associazioni.ics): la pagina dà l'indirizzo
+di quello del filtro scelto.
 
 Gira una volta al giorno in calendario.yml, prima della pubblicazione. Solo libreria standard: niente Firestore e niente
 modelli linguistici, perché i dati arrivano già ordinati e sono pubblici (decisione dell'utente del 02/12/2026). Il file
@@ -19,7 +23,9 @@ Cosa si pubblica, per decisione dell'utente del 02/12/2026:
   il luogo e il link alla pagina dell'evento, dove c'è tutto.
 - L'organizzatore solo se è un ente o un'associazione riconoscibile dal nome (TIPI_ORGANIZZATORE). Gli altri, che
   possono essere persone, band o negozi, restano senza nome.
-- Gli eventi futuri e quelli finiti da non più di PASSATO_GIORNI.
+- Tutti gli eventi, anche passati: servono come serie storica per le statistiche (richiesta dell'utente del
+  02/12/2026, per capire se in città ci sono pochi eventi concentrati in alcuni mesi). La pagina ne mostra solo una
+  finestra (js/calendario.js); i .ics solo quelli da oggi in poi.
 """
 import html
 import json
@@ -34,7 +40,6 @@ from raccogli_notizie import scarica  # noqa: E402
 
 PORTALE = 'https://www.bustoeventi.it/wp-json/wp/v2'
 GAGARIN = 'https://www.circologagarin.it/wp-json/wp/v2'
-PASSATO_GIORNI = 30
 # Al primo giro, senza il file, si aprono le pagine degli eventi pubblicati negli ultimi PRIMO_GIRO_GIORNI: quelli più
 # vecchi sono finiti (il portale ha eventi dal 2024)
 PRIMO_GIRO_GIORNI = 240
@@ -129,10 +134,13 @@ def nomi(tassonomia):
     return {t['id']: testo(t['name']) for t in tutte_le_pagine(f'{PORTALE}/{tassonomia}?_fields=id,name')}
 
 
-def portale(vecchi, oggi):
-    """Eventi del portale cambiati dopo l'ultimo giro (o, al primo, pubblicati negli ultimi PRIMO_GIRO_GIORNI)."""
+def portale(vecchi, oggi, storico=False):
+    """Eventi del portale cambiati dopo l'ultimo giro (o, al primo, pubblicati negli ultimi PRIMO_GIRO_GIORNI; con
+    storico tutti)."""
     letto_fino = max((e['cambiato'] for e in vecchi.values() if e['fonte'] == 'comune'), default=None)
-    if letto_fino:
+    if storico:
+        filtro = 'after=2000-01-01T00:00:00'
+    elif letto_fino:
         # Un giorno di margine: il giro di ieri può aver letto la lista mentre il portale la cambiava
         filtro = 'modified_after=' + (datetime.fromisoformat(letto_fino) - timedelta(days=1)).isoformat()
     else:
@@ -194,8 +202,8 @@ def data_gagarin(contenuto, uscita):
     return None
 
 
-def gagarin(oggi):
-    da = (oggi - timedelta(days=GAGARIN_GIORNI)).isoformat() + 'T00:00:00'
+def gagarin(oggi, storico=False):
+    da = '2000-01-01T00:00:00' if storico else (oggi - timedelta(days=GAGARIN_GIORNI)).isoformat() + 'T00:00:00'
     categorie = ','.join(str(c) for c in GAGARIN_CATEGORIE)
     articoli = tutte_le_pagine(f'{GAGARIN}/posts?after={da}&categories={categorie}&_fields=id,date,link,categories,content')
     nuovi, senza_data = {}, 0
@@ -231,10 +239,10 @@ def riga_ics(chiave, valore):
     return b'\r\n '.join(righe).decode()
 
 
-def scrivi_ics(eventi, percorso, adesso):
+def scrivi_ics(eventi, percorso, adesso, nome='Eventi a Busto Arsizio'):
     timbro = adesso.strftime('%Y%m%dT%H%M%SZ')
     righe = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Osservatorio civico Busto Arsizio//Calendario//IT',
-             'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', riga_ics('X-WR-CALNAME', 'Eventi a Busto Arsizio'),
+             'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', riga_ics('X-WR-CALNAME', nome),
              'X-WR-TIMEZONE:Europe/Rome',
              # Fuso di Roma, con le regole europee dell'ora legale
              'BEGIN:VTIMEZONE', 'TZID:Europe/Rome',
@@ -259,34 +267,45 @@ def scrivi_ics(eventi, percorso, adesso):
     Path(percorso).write_bytes(('\r\n'.join(righe) + '\r\n').encode())
 
 
+FONTI = {
+    'comune': {'nome': 'Comune e patrocinati', 'sito': 'https://www.bustoeventi.it/'},
+    'associazioni': {'nome': 'Associazioni', 'sito': 'https://www.circologagarin.it/'},
+}
+
+
+def scrivi_json(dati, percorso):
+    """Un evento per riga: il file cresce con lo storico e così git mostra solo le righe cambiate."""
+    testa = {k: v for k, v in dati.items() if k != 'eventi'}
+    righe = [json.dumps(e, ensure_ascii=False) for e in dati['eventi']]
+    corpo = json.dumps(testa, ensure_ascii=False, indent=1)[:-2]
+    corpo += ',\n "eventi": [\n' + ',\n'.join(righe) + '\n ]\n}\n'
+    json.loads(corpo)  # deve restare JSON valido
+    Path(percorso).write_text(corpo, encoding='utf-8')
+
+
 def main():
-    if len(sys.argv) != 3:
-        sys.exit('Uso: python scripts/raccogli_eventi.py data/calendario.json data/calendario.ics')
-    percorso_json, percorso_ics = Path(sys.argv[1]), sys.argv[2]
+    argomenti = [a for a in sys.argv[1:] if a != '--storico']
+    if len(argomenti) != 2:
+        sys.exit('Uso: python scripts/raccogli_eventi.py data/calendario.json data/calendario.ics [--storico]')
+    storico = '--storico' in sys.argv
+    percorso_json, percorso_ics = Path(argomenti[0]), Path(argomenti[1])
     adesso = datetime.now(timezone.utc)
     oggi = adesso.date()
     vecchi = {}
     if percorso_json.exists():
         vecchi = {e['id']: e for e in json.loads(percorso_json.read_text(encoding='utf-8'))['eventi']}
     eventi = dict(vecchi)
-    eventi.update(portale(vecchi, oggi))
-    # Il Gagarin si rilegge tutto ogni giorno: sono poche decine di articoli e una richiesta sola
-    eventi = {k: v for k, v in eventi.items() if v['fonte'] != 'associazioni'}
-    eventi.update(gagarin(oggi))
-    limite = (oggi - timedelta(days=PASSATO_GIORNI)).isoformat()
-    tenuti = sorted((e for e in eventi.values() if e['al'] >= limite), key=lambda e: (e['dal'], e['al'], e['id']))
-    dati = {
-        'aggiornato': oggi.isoformat(),
-        'fonti': {
-            'comune': {'nome': 'Comune e patrocinati', 'sito': 'https://www.bustoeventi.it/'},
-            'associazioni': {'nome': 'Associazioni', 'sito': 'https://www.circologagarin.it/'},
-        },
-        'eventi': tenuti,
-    }
-    percorso_json.write_text(json.dumps(dati, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
-    scrivi_ics([e for e in tenuti if e['al'] >= oggi.isoformat()], percorso_ics, adesso)
-    print(f'{len(tenuti)} eventi nel calendario, {sum(e["al"] >= oggi.isoformat() for e in tenuti)} da oggi in poi',
-          flush=True)
+    eventi.update(portale(vecchi, oggi, storico))
+    # Il Gagarin si rilegge ogni giorno per gli ultimi GAGARIN_GIORNI (una richiesta sola): gli eventi più vecchi restano
+    eventi.update(gagarin(oggi, storico))
+    tenuti = sorted(eventi.values(), key=lambda e: (e['dal'], e['al'], e['id']))
+    scrivi_json({'aggiornato': oggi.isoformat(), 'fonti': FONTI, 'eventi': tenuti}, percorso_json)
+    futuri = [e for e in tenuti if e['al'] >= oggi.isoformat()]
+    scrivi_ics(futuri, percorso_ics, adesso)
+    for fonte, voce in FONTI.items():
+        scrivi_ics([e for e in futuri if e['fonte'] == fonte], percorso_ics.with_name(f'{percorso_ics.stem}-{fonte}.ics'),
+                   adesso, f'Eventi a Busto Arsizio: {voce["nome"]}')
+    print(f'{len(tenuti)} eventi nel calendario, {len(futuri)} da oggi in poi', flush=True)
 
 
 if __name__ == '__main__':

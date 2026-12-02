@@ -416,10 +416,12 @@ import Base from '../layouts/Base.astro';
         <h3 id="calendario">Calendario degli eventi</h3>
         <ul class="facts">
             <li>Gli eventi in città del portale del Comune e del Circolo Gagarin: giorni, ora, tipo di evento, luogo e link
-                alla pagina dell'evento. Sono i dati della pagina <a href="eventi.html">Eventi</a>. Ci sono gli eventi futuri e
-                quelli finiti da non più di 30 giorni.</li>
+                alla pagina dell'evento. Sono i dati della pagina <a href="eventi.html">Eventi</a>. Ci sono tutti gli eventi letti,
+                anche passati: il portale del Comune ne ha dal 2024.</li>
             <li>File: <a href="data/calendario.json" download="calendario_busto_arsizio.json">calendario.json</a> (JSON) e
-                <a href="data/calendario.ics" download="calendario_busto_arsizio.ics">calendario.ics</a> (iCalendar, solo da oggi in poi).</li>
+                <a href="data/calendario.ics" download="calendario_busto_arsizio.ics">calendario.ics</a> (iCalendar, solo da oggi in poi;
+                anche per fonte: <a href="data/calendario-comune.ics">calendario-comune.ics</a> e
+                <a href="data/calendario-associazioni.ics">calendario-associazioni.ics</a>).</li>
             <li>Aggiornamento: ogni mattina. Ultima lettura delle fonti: <span data-aggiornamento="calendario">…</span>.</li>
             <li>Fonte: <a href="https://www.bustoeventi.it/" target="_blank" rel="noopener">bustoeventi.it</a> e
                 <a href="https://www.circologagarin.it/" target="_blank" rel="noopener">circologagarin.it</a>, letti in automatico

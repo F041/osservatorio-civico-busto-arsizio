@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://f041.github.io/osservatorio-civico-busto-arsizio/data/schemi/calendario.schema.json",
   "title": "Calendario degli eventi a Busto Arsizio",
-  "description": "Struttura di data/calendario.json, scritto ogni mattina da scripts/raccogli_eventi.py dal portale del Comune (bustoeventi.it) e dal Circolo Gagarin. Gli eventi futuri e quelli finiti da non più di 30 giorni. Mai il titolo dell'evento, che spesso contiene nomi di artisti e relatori: il tipo, il luogo e il link alla pagina dell'evento. Lo stesso calendario, solo dagli eventi di oggi in poi, è in data/calendario.ics (iCalendar).",
+  "description": "Struttura di data/calendario.json, scritto ogni mattina da scripts/raccogli_eventi.py dal portale del Comune (bustoeventi.it) e dal Circolo Gagarin. Tutti gli eventi letti, anche passati, come serie storica (il portale ha eventi dal 2024). Mai il titolo dell'evento, che spesso contiene nomi di artisti e relatori: il tipo, il luogo e il link alla pagina dell'evento. Gli eventi da oggi in poi sono anche in data/calendario.ics (iCalendar), e per fonte in data/calendario-comune.ics e data/calendario-associazioni.ics.",
   "type": "object",
   "required": ["aggiornato", "fonti", "eventi"],
   "additionalProperties": false,
