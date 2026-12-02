@@ -29,6 +29,10 @@ CATEGORIE = ['furto', 'molestia', 'aggressione', 'vandalismo', 'spaccio', 'insic
 FASCE = ['mattina', 'pomeriggio', 'sera', 'notte']
 FATTORI = ['illuminazione', 'isolata', 'persone-moleste', 'degrado', 'trasporti', 'nessuno-intorno']
 
+# Il log delle Actions è pubblico: lì l'errore di Haiku non si stampa, perché può contenere pezzi della risposta
+# o dell'articolo
+PUBBLICO = bool(os.environ.get('GITHUB_ACTIONS'))
+
 
 def schema(vie):
     nomi = [v['nome'] for v in vie]
@@ -119,7 +123,7 @@ def main():
                 f.write(json.dumps(r, ensure_ascii=False) + '\n')
                 f.flush()
                 est = r['estrazione']
-                stato = ('filtrato' if est is None else 'ERRORE ' + est['errore'][:80] if 'errore' in est
+                stato = ('filtrato' if est is None else 'ERRORE ' + ('' if PUBBLICO else est['errore'][:80]) if 'errore' in est
                          else f"episodi={len(est['risposta']['episodi'])} in {est['secondi']}s")
                 print(f"{r['id']} {stato}", flush=True)
     except OSError:

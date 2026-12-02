@@ -16,6 +16,7 @@ Mai nomi, età o altri dettagli sulle persone: il riassunto è pubblico.
 """
 import argparse
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -205,7 +206,8 @@ def main():
         for (url, chiave, *_), risposta, errore in pool.map(uno, domande):
             if errore:
                 errori += 1
-                print(f'ERRORE {chiave}: {errore[:100]}', flush=True)
+                # Log delle Actions pubblico: il messaggio di Haiku può contenere pezzi del riassunto
+                print(f'ERRORE {chiave}: ' + ('' if os.environ.get('GITHUB_ACTIONS') else errore[:100]), flush=True)
                 continue
             memoria.setdefault((url, chiave), {}).update(risposta)
             f.write(json.dumps({'url': url, 'chiave': chiave, **risposta}, ensure_ascii=False) + '\n')

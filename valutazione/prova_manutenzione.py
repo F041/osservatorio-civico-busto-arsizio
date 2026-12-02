@@ -9,6 +9,7 @@ Tiene gli articoli dei mesi che nominano una via di Busto (lo stesso filtro dell
 lavori; riprende da dove era (gli id già nell'uscita si saltano) e riprova gli errori dopo un'ora, come prova_incidenti.py.
 """
 import json
+import os
 import re
 import sys
 import tempfile
@@ -126,7 +127,9 @@ def main():
         if vie:
             scelti.append((a, vie, pulito))
     cartella = tempfile.mkdtemp(prefix='prova-manutenzione-')
-    for giro in range(48):
+    # Sul PC si riprova per due giorni dopo gli errori (limite di uso dell'abbonamento); su Actions (analisi.yml) un giro
+    # solo, GIRI=1: gli articoli con errore restano da fare e li riprende il giro del giorno dopo
+    for giro in range(int(os.environ.get('GIRI', 48))):
         fatti = set()
         if uscita.exists():
             fatti = {r['id'] for r in map(json.loads, open(uscita, encoding='utf-8')) if 'errore' not in r['estrazione']}
@@ -144,7 +147,7 @@ def main():
                 f.flush()
                 est = r['estrazione']
                 errori += 'errore' in est
-                print(r['id'], 'ERRORE ' + est['errore'][:80] if 'errore' in est
+                print(r['id'], 'ERRORE ' + ('' if os.environ.get('GITHUB_ACTIONS') else est['errore'][:80]) if 'errore' in est
                       else f"episodi={len(est['risposta']['episodi'])}", flush=True)
         if not errori:
             break

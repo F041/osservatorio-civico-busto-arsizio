@@ -7,6 +7,7 @@ Dagli articoli dei mesi (uno, o dal primo all'ultimo compresi) tiene quelli che 
 incidente; a ognuno chiede gli incidenti avvenuti a Busto Arsizio. Riprende da dove era: gli id già nell'uscita si saltano.
 """
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -132,7 +133,9 @@ def main():
             scelti.append((a, vie, pulito))
     cartella = tempfile.mkdtemp(prefix='prova-incidenti-')
     # Con il limite delle 5 ore gli articoli in errore si riprovano dopo un'ora, finché non ne restano
-    for giro in range(48):
+    # Sul PC si riprova per due giorni dopo gli errori (limite di uso dell'abbonamento); su Actions (analisi.yml) un giro
+    # solo, GIRI=1: gli articoli con errore restano da fare e li riprende il giro del giorno dopo
+    for giro in range(int(os.environ.get('GIRI', 48))):
         fatti = set()
         if uscita.exists():
             fatti = {r['id'] for r in map(json.loads, open(uscita, encoding='utf-8')) if 'errore' not in r['estrazione']}
@@ -150,7 +153,7 @@ def main():
                 f.flush()
                 est = r['estrazione']
                 errori += 'errore' in est
-                print(r['id'], 'ERRORE ' + est['errore'][:80] if 'errore' in est
+                print(r['id'], 'ERRORE ' + ('' if os.environ.get('GITHUB_ACTIONS') else est['errore'][:80]) if 'errore' in est
                       else f"incidenti={len(est['risposta']['episodi'])}", flush=True)
         if not errori:
             break

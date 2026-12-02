@@ -5,6 +5,8 @@
 # UTC e a ogni push, li porta sul sito (pubblica.yml). Va lanciato dopo aver scaricato i testi nuovi, come l'analisi
 # delle notizie. Riprende da dove era: gli articoli già letti si saltano e i riassunti già riscritti si tengono.
 # Usa Haiku con l'abbonamento (`claude -p`), niente API a pagamento.
+# Dal 02/12/2026 gli articoli nuovi di ogni giorno li legge anche .github/workflows/analisi.yml: questo script serve
+# per l'archivio (recuperi) e il caricamento unisce i suoi articoli a quelli delle Actions, senza toglierli.
 # Uso, da Git Bash nella cartella del repo: bash valutazione/aggiorna_manutenzione.sh
 # Con i dati in un'altra cartella: DATI=/percorso/valutazione/dati bash valutazione/aggiorna_manutenzione.sh
 set -eu

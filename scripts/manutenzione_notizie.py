@@ -18,10 +18,13 @@ carica: un documento per mese di uscita degli articoli, con i soli articoli che 
   giorno, link e gli episodi con il riassunto riscritto. Mai titoli o testi. Il link c'è dal 01/12/2026 (decisione
   dell'utente: serve alla revisione e a chi legge, come nella mappa di Sicurezza). Un riassunto non ancora riscritto, o
   scartato dal controllo, non si carica. Si scrivono solo i mesi cambiati; i mesi oltre CONSERVAZIONE_GIORNI si tolgono.
+  Dal 02/12/2026 scrivono anche le Actions (scripts/analisi_giornaliera.py, articoli nuovi di ogni giorno): carica
+  unisce, non sostituisce (unisci).
 esporta: le righe nel formato dei file di Haiku, che scripts/build_manutenzione.py e scripts/build_incidenti.py leggono.
 """
 import hashlib
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -146,7 +149,8 @@ def riscrivi(manutenzione, incidenti, percorso_memoria):
         for gruppo, nuovi, errore in pool.map(uno, gruppi):
             if errore:
                 errori += 1
-                print('errore:', errore)
+                # Log delle Actions pubblico: il messaggio può contenere riassunti con nomi
+                print('errore:', '' if os.environ.get('GITHUB_ACTIONS') else errore)
                 continue
             for originale, nuovo in zip(gruppo, nuovi):
                 motivo = problema(nuovo)
@@ -202,15 +206,44 @@ def client():
     return firestore.Client(project=PROJECT_ID, credentials=Credentials(token))
 
 
-def carica(manutenzione, incidenti, percorso_memoria):
+def analizzati(*percorsi):
+    """Id degli articoli letti senza errore in tutti i file: per questi la lettura nuova vale più di quella salvata."""
+    ok, errori = set(), set()
+    for percorso in percorsi:
+        for a in leggi(percorso):
+            (errori if 'errore' in (a.get('estrazione') or {}) else ok).add(a['id'])
+    return ok - errori
+
+
+def unisci(raccolta, mesi, letti, solo_nuovi):
+    """Scrive i mesi uniti a quelli già su Firestore. Il PC e le Actions (analisi.yml, dal 02/12/2026) scrivono nella
+    stessa collezione, ognuno con i suoi articoli: nessuno dei due deve togliere quelli dell'altro.
+    - PC (solo_nuovi falso): per gli articoli che ha letto vale la lettura del PC, anche quando non trova più niente;
+      gli altri articoli salvati restano.
+    - Actions (solo_nuovi vero): si aggiungono solo gli articoli che non ci sono già. Un articolo già salvato l'ha letto
+      il PC, spesso con più contesto: una lettura nuova che non trova niente non deve toglierlo."""
     limite = (datetime.now(timezone.utc) - timedelta(days=CONSERVAZIONE_GIORNI)).date().isoformat()
-    mesi, mancanti = mesi_da_caricare(manutenzione, incidenti, leggi_memoria(percorso_memoria), limite)
-    if mancanti:
-        print(f'{mancanti} riassunti non ancora riscritti: vanno su senza riassunto. Lancia prima "riscrivi".')
-    raccolta = client().collection(COLLEZIONE)
     salvati = {d.id: d.to_dict() for d in raccolta.stream()}
-    operazioni = [('set', m, v) for m, v in mesi.items() if salvati.get(m) != v]
-    operazioni += [('delete', m, None) for m in salvati if m not in mesi]
+    operazioni, aggiunti = [], 0
+    for m in sorted(set(mesi) | set(salvati)):
+        remoti = (salvati.get(m) or {}).get('articoli', [])
+        locali = mesi.get(m, {}).get('articoli', [])
+        if solo_nuovi:
+            presenti = {a['id'] for a in remoti}
+            nuovi = [a for a in locali if a['id'] not in presenti]
+            tenuti = remoti + nuovi
+            aggiunti += len(nuovi)
+        else:
+            sostituiti = letti | {a['id'] for a in locali}
+            tenuti = [a for a in remoti if a['id'] not in sostituiti] + locali
+        tenuti = [a for a in tenuti if a['pubblicato'] >= limite]
+        tenuti.sort(key=lambda a: (a['pubblicato'], a['id']))
+        voce = {'articoli': tenuti}
+        if not tenuti:
+            if m in salvati:
+                operazioni.append(('delete', m, None))
+        elif salvati.get(m) != voce:
+            operazioni.append(('set', m, voce))
     for blocco in a_blocchi(operazioni):
         batch = raccolta._client.batch()
         for tipo, m, v in blocco:
@@ -220,8 +253,19 @@ def carica(manutenzione, incidenti, percorso_memoria):
                 batch.delete(raccolta.document(m))
         batch.commit()
     scritti = sum(t == 'set' for t, _, _ in operazioni)
-    print(f'{scritti} mesi scritti, {len(operazioni) - scritti} tolti, {len(mesi)} in collezione; '
-          f'{sum(len(v["articoli"]) for v in mesi.values())} articoli con episodi dal {limite}')
+    return scritti, len(operazioni) - scritti, aggiunti
+
+
+def carica(manutenzione, incidenti, percorso_memoria, db=None, solo_nuovi=False):
+    limite = (datetime.now(timezone.utc) - timedelta(days=CONSERVAZIONE_GIORNI)).date().isoformat()
+    mesi, mancanti = mesi_da_caricare(manutenzione, incidenti, leggi_memoria(percorso_memoria), limite)
+    if mancanti:
+        print(f'{mancanti} riassunti non ancora riscritti: vanno su senza riassunto. Lancia prima "riscrivi".')
+    raccolta = (db or client()).collection(COLLEZIONE)
+    scritti, tolti, aggiunti = unisci(raccolta, mesi, analizzati(manutenzione, incidenti), solo_nuovi)
+    print(f'{scritti} mesi scritti, {tolti} tolti; '
+          f'{sum(len(v["articoli"]) for v in mesi.values())} articoli letti con episodi dal {limite}'
+          + (f', {aggiunti} nuovi' if solo_nuovi else ''), flush=True)
 
 
 def esporta(manutenzione, incidenti):

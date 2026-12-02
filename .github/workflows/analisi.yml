@@ -1,8 +1,8 @@
 name: Analisi delle notizie
 
-# Issue #13 (decisioni dell'utente del 02/12/2026): i fatti di Sicurezza dalle notizie nuove, con Haiku e l'abbonamento
-# Pro dell'utente (segreto CLAUDE_CODE_OAUTH_TOKEN), niente API a pagamento. Per ora solo Sicurezza: la Manutenzione
-# resta sul PC. Vedi scripts/analisi_giornaliera.py.
+# Issue #13 (decisioni dell'utente del 02/12/2026): i fatti di Sicurezza, i temi della Manutenzione e gli incidenti
+# stradali dalle notizie nuove, con Haiku e l'abbonamento Pro dell'utente (segreto CLAUDE_CODE_OAUTH_TOKEN), niente API
+# a pagamento. I testi si scaricano una volta per tutte le letture. Vedi scripts/analisi_giornaliera.py.
 # Parte solo a orario o a mano, mai da issue o pull request: il token non deve arrivare a codice di altri.
 on:
   workflow_dispatch:
@@ -58,15 +58,30 @@ jobs:
         env:
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
         run: |
-          if [ ! -s "$CARTELLA/testi-giorno.jsonl" ]; then echo "Nessun articolo nuovo"; exit 0; fi
-          python3 valutazione/prova_claude.py "$CARTELLA/testi-giorno.jsonl" "$CARTELLA/risposte-giorno.jsonl" \
+          if [ ! -s "$CARTELLA/testi-sicurezza.jsonl" ]; then echo "Nessun articolo da leggere per la Sicurezza"; exit 0; fi
+          python3 valutazione/prova_claude.py "$CARTELLA/testi-sicurezza.jsonl" "$CARTELLA/risposte-giorno.jsonl" \
             --modello haiku --paralleli 2
 
-      - name: Carica i fatti su Firestore
+      # Temi e incidenti come sul PC (valutazione/aggiorna_manutenzione.sh), ma un giro solo (GIRI=1): gli articoli con
+      # un errore li riprende il giro di domani. Poi Haiku riscrive i riassunti senza nomi, ruoli o partiti
+      - name: Temi della manutenzione e incidenti con Haiku
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          GIRI: '1'
+        run: |
+          if [ ! -s "$CARTELLA/testi-manutenzione.jsonl" ]; then echo "Nessun articolo da leggere per la Manutenzione"; exit 0; fi
+          MESI="$(date -d "$(date +%Y-%m-01) -1 month" +%Y-%m):$(date +%Y-%m)"
+          python3 valutazione/prova_manutenzione.py "$CARTELLA/manutenzione-giorno.jsonl" "$MESI" "$CARTELLA/testi-manutenzione.jsonl"
+          python3 valutazione/prova_incidenti.py "$CARTELLA/incidenti-giorno.jsonl" "$MESI" "$CARTELLA/testi-manutenzione.jsonl"
+          touch "$CARTELLA/manutenzione-giorno.jsonl" "$CARTELLA/incidenti-giorno.jsonl"
+          python3 scripts/manutenzione_notizie.py riscrivi "$CARTELLA/manutenzione-giorno.jsonl" \
+            "$CARTELLA/incidenti-giorno.jsonl" "$CARTELLA/riassunti-manutenzione-giorno.jsonl"
+
+      - name: Carica fatti, temi e incidenti su Firestore
         env:
           FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
         run: |
-          if [ ! -s "$CARTELLA/risposte-giorno.jsonl" ]; then exit 0; fi
+          if [ ! -s "$CARTELLA/testi-giorno.jsonl" ]; then exit 0; fi
           trap 'rm -f "$RUNNER_TEMP/account.json"' EXIT
           echo "$FIREBASE_SERVICE_ACCOUNT" > "$RUNNER_TEMP/account.json"
           GOOGLE_APPLICATION_CREDENTIALS="$RUNNER_TEMP/account.json" python3 scripts/analisi_giornaliera.py carica "$CARTELLA"

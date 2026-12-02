@@ -268,12 +268,16 @@ Decisioni prese con l'utente a novembre 2026:
   costruisce il file. Gli episodi li carica dal PC `scripts/episodi_notizie.py carica`, perché l'analisi gira sul PC.
   Dal 02/12/2026 (issue #13, decisioni dell'utente) gli articoli nuovi li analizza `.github/workflows/analisi.yml`,
   ogni giorno alle 5:23 UTC, fra la raccolta e la pubblicazione: `scripts/analisi_giornaliera.py` sceglie gli
-  articoli usciti e raccolti negli ultimi giorni e non ancora analizzati (memoria nella collezione chiusa
-  `notizie_analizzate`, solo il giorno della raccolta, 30 giorni) e ne scarica i testi nella cartella temporanea del
-  runner, cancellata alla fine; Haiku con l'abbonamento (segreto `CLAUDE_CODE_OAUTH_TOKEN`, solo nei passi che lo
-  chiamano) trova i fatti con `valutazione/prova_claude.py`, poi `carica` e `scripts/riassunti_notizie.py`. Il log è
-  pubblico: solo numeri e testate. Per ora solo Sicurezza: la Manutenzione resta sul PC finché questo giro non va
-  bene da solo, poi passerà anche lei con le risposte di Haiku in una collezione chiusa.
+  articoli usciti e raccolti negli ultimi giorni con una lettura ancora da fare (memoria nella collezione chiusa
+  `notizie_analizzate`: giorno della raccolta e letture fatte, `sicurezza` e `manutenzione`, 30 giorni) e ne scarica
+  i testi una volta nella cartella temporanea del runner, cancellata alla fine; Haiku con l'abbonamento (segreto
+  `CLAUDE_CODE_OAUTH_TOKEN`, solo nei passi che lo chiamano) trova i fatti con `valutazione/prova_claude.py`, temi e
+  incidenti con `prova_manutenzione.py` e `prova_incidenti.py` (un giro solo, `GIRI=1`) e ne riscrive i riassunti;
+  poi `carica` e `scripts/riassunti_notizie.py`. Il log è pubblico: solo numeri e testate, e su Actions gli errori di
+  Haiku non si stampano. Fase 2 (Manutenzione e incidenti su Actions, decisione dell'utente del 02/12/2026): Actions
+  aggiunge a `manutenzione_mesi` solo gli articoli che non ci sono; `manutenzione_notizie.py carica` sul PC unisce e
+  non sostituisce più (vale per gli articoli che il PC ha letto, tiene gli altri). Il PC serve ancora per l'archivio
+  (recuperi di ilBustese).
 - Id dei fatti: dal primo articolo per link; un fatto già pubblicato o già nella revisione tiene il suo id anche se
   arriva un articolo che viene prima (per esempio dal recupero di ilBustese). Per questo `pubblica.yml` scarica il
   `data/notizie.json` pubblicato prima di costruire il nuovo e si ferma se non ci riesce (`build_notizie.primo_episodio`).
