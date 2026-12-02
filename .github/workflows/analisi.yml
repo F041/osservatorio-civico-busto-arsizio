@@ -1,0 +1,83 @@
+name: Analisi delle notizie
+
+# Issue #13 (decisioni dell'utente del 02/12/2026): i fatti di Sicurezza dalle notizie nuove, con Haiku e l'abbonamento
+# Pro dell'utente (segreto CLAUDE_CODE_OAUTH_TOKEN), niente API a pagamento. Per ora solo Sicurezza: la Manutenzione
+# resta sul PC. Vedi scripts/analisi_giornaliera.py.
+# Parte solo a orario o a mano, mai da issue o pull request: il token non deve arrivare a codice di altri.
+on:
+  workflow_dispatch:
+  # 5:23 UTC, le 6:23 italiane d'inverno: dopo la raccolta delle notizie (notizie.yml, 4:41 UTC) e prima della
+  # pubblicazione del sito (pubblica.yml, 7:17 UTC), lontano dalle ore in cui l'utente usa l'abbonamento
+  schedule:
+    - cron: '23 5 * * *'
+
+concurrency: analisi
+
+jobs:
+  analisi:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    permissions:
+      contents: read
+    env:
+      # Testi degli articoli solo qui, nella cartella temporanea del runner; l'ultimo passo la cancella
+      CARTELLA: ${{ runner.temp }}/analisi
+      MEMORIA: ${{ runner.temp }}/memoria-riassunti.jsonl
+      PYTHONIOENCODING: utf-8
+      PYTHONUNBUFFERED: '1'
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Configura Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+
+      - name: Installa i pacchetti
+        run: |
+          pip install google-cloud-firestore==2.34.1 trafilatura==2.4.0
+          npm install -g @anthropic-ai/claude-code@2.1.332
+
+      # Log pubblico: lo script stampa solo numeri e testate, mai link, titoli o testi
+      - name: Scegli gli articoli nuovi e scarica i testi
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: |
+          trap 'rm -f "$RUNNER_TEMP/account.json"' EXIT
+          echo "$FIREBASE_SERVICE_ACCOUNT" > "$RUNNER_TEMP/account.json"
+          GOOGLE_APPLICATION_CREDENTIALS="$RUNNER_TEMP/account.json" python3 scripts/analisi_giornaliera.py scegli-e-scarica "$CARTELLA"
+
+      # Haiku senza strumenti, impostazioni o server MCP (valutazione/prova_claude.py): legge solo il testo che riceve
+      - name: Trova i fatti con Haiku
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+        run: |
+          if [ ! -s "$CARTELLA/testi-giorno.jsonl" ]; then echo "Nessun articolo nuovo"; exit 0; fi
+          python3 valutazione/prova_claude.py "$CARTELLA/testi-giorno.jsonl" "$CARTELLA/risposte-giorno.jsonl" \
+            --modello haiku --paralleli 2
+
+      - name: Carica i fatti su Firestore
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: |
+          if [ ! -s "$CARTELLA/risposte-giorno.jsonl" ]; then exit 0; fi
+          trap 'rm -f "$RUNNER_TEMP/account.json"' EXIT
+          echo "$FIREBASE_SERVICE_ACCOUNT" > "$RUNNER_TEMP/account.json"
+          GOOGLE_APPLICATION_CREDENTIALS="$RUNNER_TEMP/account.json" python3 scripts/analisi_giornaliera.py carica "$CARTELLA"
+
+      # Riassunti pubblici: mai nomi, età, nazionalità o targhe (controllati da scripts/riassunti_notizie.py)
+      - name: Riassunti, sottotipi e segni con Haiku
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+        run: |
+          if [ ! -s "$CARTELLA/risposte-giorno.jsonl" ]; then exit 0; fi
+          trap 'rm -f "$RUNNER_TEMP/account.json"' EXIT
+          echo "$FIREBASE_SERVICE_ACCOUNT" > "$RUNNER_TEMP/account.json"
+          GOOGLE_APPLICATION_CREDENTIALS="$RUNNER_TEMP/account.json" python3 scripts/riassunti_notizie.py "$CARTELLA" "$MEMORIA"
+
+      - name: Cancella i testi
+        if: always()
+        run: rm -rf "$CARTELLA" "$MEMORIA" "$RUNNER_TEMP/account.json"
