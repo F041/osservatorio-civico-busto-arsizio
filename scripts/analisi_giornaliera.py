@@ -25,7 +25,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-from episodi_notizie import client  # noqa: E402
+from episodi_notizie import COLLEZIONE as EPISODI, client  # noqa: E402
 from raccogli_notizie import COLLEZIONE, a_blocchi, id_articolo, scarica_entro  # noqa: E402
 
 # Articoli raccolti negli ultimi GIORNI giorni: un giro saltato da GitHub si recupera il giorno dopo, e un articolo
@@ -64,10 +64,13 @@ def da_analizzare(db):
     raccolti = {d.id: d.to_dict() for q in (FieldFilter('pubblicato', '>=', uscita), FieldFilter('pubblicato', '==', None))
                 for d in articoli.where(filter=q).stream()}
     recenti = [a for a in raccolti.values() if a['visto'] >= da and (a.get('pubblicato') or a['visto'])[:10] >= uscita]
-    memoria = db.collection(MEMORIA)
+    # Saltati anche gli articoli che hanno già fatti in notizie_episodi, trovati dal PC: un'analisi nuova che non trova
+    # niente li toglierebbe (successo al primo giro del 02/12/2026, 2 articoli, nessuno sulla mappa)
     fatti = set()
-    for blocco in a_blocchi([memoria.document(id_articolo(a['url'])) for a in recenti]):
-        fatti |= {d.id for d in db.get_all(blocco, field_paths=['visto']) if d.exists}
+    for collezione in (MEMORIA, EPISODI):
+        raccolta = db.collection(collezione)
+        for blocco in a_blocchi([raccolta.document(id_articolo(a['url'])) for a in recenti]):
+            fatti |= {d.id for d in db.get_all(blocco, field_paths=['url']) if d.exists}
     scelti = [a for a in recenti if id_articolo(a['url']) not in fatti]
     print(f'{len(raccolti)} articoli letti, {len(recenti)} usciti e raccolti negli ultimi giorni, '
           f'{len(recenti) - len(scelti)} già analizzati, {len(scelti)} da analizzare', flush=True)
