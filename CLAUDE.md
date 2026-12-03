@@ -24,10 +24,16 @@ Lingua del sito e dei commit: italiano.
 ## Dove stanno le cose
 - Popolazione ha due schede dal 01/12/2026 (decisione dell'utente): Panoramica (`popolazione.html`) e Comitati di
   quartiere (`comitati.html`, per ora vuota con l'avviso «Lavori in corso»).
-- Fotovoltaico ed Eventi (decisione dell'utente del 01/12/2026): due voci del menu, `fotovoltaico.html` ed
-  `eventi.html`, per ora vuote con l'avviso «Lavori in corso». Fotovoltaico seguirà il Service Design Document
-  dell'utente (mappa dei tetti più grandi, filtri per proprietà, stato del tetto e potenza; dati Zornade,
-  OpenStreetMap, catasto, PVGIS).
+- Fotovoltaico (decisioni dell'utente del 01-03/12/2026): `fotovoltaico.html` (`js/fotovoltaico.js`), mappa e tabella
+  dei tetti degli edifici pubblici (Comune, ASST, Provincia, Agesp; ALER per ora senza edifici, punto aperto nel
+  backlog) con potenza ed energia stimate. Dati in `data/fotovoltaico.json`, scritto da `scripts/build_fotovoltaico.py`
+  (fonti, ipotesi e regole nella sua intestazione), schema in `data/schemi/fotovoltaico.schema.json`. Licenze: il file
+  è ODbL per le sagome di OpenStreetMap; l'elenco degli immobili del Comune trascritto in
+  `data/fotovoltaico/immobili-comune-2025.csv` è CC-BY 4.0 (note legali del sito del Comune, verificate il 03/12/2026).
+  Mai «libero»: «impianto presente» solo da OSM o da un certificato CENED, altrimenti «non sappiamo». Niente dati
+  Zornade, niente controlli a mano dei tetti. Nomi doppi distinti con l'indirizzo o «edificio 1 di N»; gli abbinamenti
+  a una sagoma vicina all'indirizzo sono «abbinamento approssimativo»; la Provincia per le superiori è dedotta dalla
+  legge 23/1996; per Agesp OSM dice chi gestisce, non per forza chi possiede. Workflow di aggiornamento: da fare.
 - Eventi (issue #12, decisioni dell'utente del 02/12/2026): `eventi.html` è un calendario (`js/calendario.js`, griglia
   del mese sul computer, elenco per giorno sul telefono, filtro «Chi organizza» e mese nell'indirizzo). Dati in
   `data/calendario.json` e `data/calendario.ics`, nel repo perché pubblici, scritti ogni mattina da
