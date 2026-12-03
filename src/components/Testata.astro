@@ -1,6 +1,7 @@
 ---
 // Testata con stemma, titolo, sottotitolo e menu delle sezioni; sotto, le schede della sezione se la pagina è una di quelle
 import { SEZIONI, SCHEDE } from '../sezioni.js';
+import { ICONE_SEZIONI } from '../icone-sezioni.js';
 
 interface Props {
     sottotitolo: string;
@@ -19,7 +20,7 @@ const conSchede = schede?.voci.some(v => v.href === pagina);
             <p class="sub-title">{sottotitolo}</p>
         </div>
         <nav class="header-nav" aria-label="Sezioni del sito">
-            {SEZIONI.map(s => <a href={s.href} aria-current={s.id === sezione ? 'true' : undefined}>{s.nome}</a>)}
+            {SEZIONI.map(s => <a href={s.href} aria-current={s.id === sezione ? 'true' : undefined}><svg class="nav-icona" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" set:html={ICONE_SEZIONI[s.id]} /><span>{s.nome}</span></a>)}
         </nav>
     </div>
 </header>

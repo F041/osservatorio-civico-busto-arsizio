@@ -81,6 +81,8 @@ html { scroll-padding-bottom: max(90px, 5em); }
     background-color: #495057;
     color: #fff;
 }
+/* Icone del menu (src/icone-sezioni.js): solo sugli schermi piccoli, accanto al nome, senza cambiare il testo */
+.header-nav .nav-icona { display: none; flex: none; }
 .header-nav a[aria-current] {
     background-color: #495057;
     color: #fff;
@@ -741,7 +743,8 @@ td { color: #212529; }
     .main-title { font-size: 1.7em; } /* Relativo al font-size del body (1rem) */
     .sub-title { font-size: 1.1em; }
     .header-nav { margin-left: 0; margin-top: 10px; width: 100%; justify-content: center; }
-    .header-nav a { font-size: 1rem; padding: 8px 12px; }
+    .header-nav a { font-size: 1rem; padding: 8px 12px; display: inline-flex; align-items: center; gap: 6px; }
+    .header-nav .nav-icona { display: block; }
     .text-size { margin-left: 0; }
 
     .page-controls-bar { flex-direction: column; align-items: stretch; }
