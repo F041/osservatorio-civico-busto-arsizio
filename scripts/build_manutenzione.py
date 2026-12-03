@@ -37,6 +37,16 @@ def link(articoli):
                   key=lambda x: (x['data'], x['fonte']), reverse=True)
 
 
+def tipo_di(e):
+    """Il tipo del tema. Un edificio di cui l'articolo dice che deve occuparsi un privato (l'ex Carrefour abbandonato di
+    via delle Allodole, ruderi, case vuote) non è un edificio pubblico: va in «Edifici privati» (segnalazione
+    dell'utente del 03/12/2026). Se nello stesso mese e nella stessa via c'è anche un episodio di competenza pubblica,
+    quello resta tra gli edifici pubblici."""
+    if e['tipo'] == 'edificio' and e.get('competenza') == 'privato':
+        return 'edificio_privato'
+    return e['tipo']
+
+
 def main(entrata, uscita):
     gruppi = defaultdict(list)
     for a in leggi(entrata):
@@ -47,7 +57,7 @@ def main(entrata, uscita):
             giorno = e.get('data') or pubblicato
             if not primo <= giorno <= pubblicato:
                 giorno = pubblicato
-            gruppi[(e['via'], e['tipo'], giorno[:7])].append((a, e, giorno))
+            gruppi[(e['via'], tipo_di(e), giorno[:7])].append((a, e, giorno))
 
     temi = []
     for (via, tipo, mese), voci in sorted(gruppi.items()):

@@ -82,12 +82,13 @@
               "acqua",
               "accessibilita",
               "edificio",
+              "edificio_privato",
               "arredo",
               "traffico",
               "progetto",
               "altro"
             ],
-            "description": "Di cosa parla: strade e asfalto, marciapiedi, illuminazione, verde e parchi, rifiuti e degrado (anche l'abbandono di rifiuti), segnaletica, acqua e fognature (anche gli allagamenti), barriere architettoniche, edifici pubblici, panchine giochi e fontanelle, traffico e viabilità, progetti e grandi opere, altro."
+            "description": "Di cosa parla: strade e asfalto, marciapiedi, illuminazione, verde e parchi, rifiuti e degrado (anche l'abbandono di rifiuti), segnaletica, acqua e fognature (anche gli allagamenti), barriere architettoniche, edifici pubblici, edifici privati (abbandonati o pericolanti, quando l'articolo dice che deve occuparsene il proprietario), panchine giochi e fontanelle, traffico e viabilità, progetti e grandi opere, altro."
           },
           "mese": {
             "type": "string",

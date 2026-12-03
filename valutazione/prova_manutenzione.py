@@ -45,7 +45,7 @@ Per ogni episodio, uno per via e per problema:
 - tipo: strada (buche, asfalto, dissesto), marciapiede, illuminazione (lampioni spenti o mancanti), verde (alberi,
   potature, aiuole, parchi), rifiuti (abbandono, sporcizia, degrado), segnaletica (cartelli, strisce, semafori),
   acqua (tombini, allagamenti, fognature), accessibilita (barriere per disabili, passeggini), edificio (scuole, palestre,
-  edifici comunali, cimiteri, monumenti), arredo (panchine, giochi, fontanelle, aree cani), traffico (code, deviazioni
+  edifici comunali, cimiteri, monumenti; anche edifici privati abbandonati o pericolanti, con competenza privato), arredo (panchine, giochi, fontanelle, aree cani), traffico (code, deviazioni
   e disagi per un cantiere o per la viabilità), progetto (grandi opere e piani urbanistici: torri, supermercati,
   ferrovie, aree da riqualificare), altro.
 - competenza: chi deve intervenire secondo l'articolo: comune, altro_ente (Ferrovie Nord, RFI, CAP, Provincia, Regione,
