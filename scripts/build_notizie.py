@@ -1,9 +1,11 @@
 """Dati pubblici della vista Notizie della mappa, dagli episodi già approvati nella revisione.
 
-Uso: python scripts/build_notizie.py episodi.jsonl data/notizie.json [revisione/notizie.tsv [precedente.json]]
+Uso: python scripts/build_notizie.py episodi.jsonl data/notizie.json [revisione/notizie.tsv [precedente.json
+         [incidenti.jsonl]]]
 
 `precedente.json` è data/notizie.json com'è pubblicato adesso: i fatti già pubblicati tengono il loro id (vedi
-primo_episodio).
+primo_episodio). `incidenti.jsonl` è l'export degli incidenti stradali (scripts/manutenzione_notizie.py esporta): serve
+a togliere i fatti «altro» che sono incidenti (e_incidente).
 
 `episodi.jsonl` ha una riga per articolo: fonte, url, pubblicato, episodi (categoria, data, fascia, via, incrocio,
 seguito) e, se ci sono, riassunti e sottotipi dei fatti (scripts/riassunti_notizie.py). Unisce gli episodi che raccontano lo stesso fatto (scripts/conciliazione.py) e scrive un fatto per riga:
@@ -20,7 +22,7 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-from conciliazione import aggancia_seguiti, carica_mappa, compatta, quadrati, raggruppa  # noqa: E402
+from conciliazione import aggancia_seguiti, carica_mappa, compatta, parole, quadrati, raggruppa  # noqa: E402
 from raccogli_notizie import CONSERVAZIONE_GIORNI  # noqa: E402
 
 # Decisioni dell'utente del 24/11/2026: soglia 2, perché i fatti nelle notizie sono pochi e sparsi su molte vie (le
@@ -127,6 +129,39 @@ def in_manutenzione(fatto):
     Dal 01/12/2026 li tolgono anche gli studi statistici (build_studi.py); per gli anni recuperati sul PC il sottotipo
     dei vandalismi lo dà valutazione/sottotipi_storico.py."""
     return fatto['tipo'] == 'allagamento' or (fatto['tipo'], fatto.get('sottotipo')) == ('vandalismo', 'rifiuti')
+
+
+def incidenti_stradali(percorso):
+    """Incidenti stradali letti negli articoli (export di scripts/manutenzione_notizie.py): {url: [(giorno, parole
+    della via)]}, con la via e l'incrocio. Vuoto se il file non c'è."""
+    out = {}
+    if not percorso or not Path(percorso).exists():
+        return out
+    with open(percorso, encoding='utf-8') as f:
+        for riga in f:
+            if not riga.strip():
+                continue
+            r = json.loads(riga)
+            pubblicato = (r.get('pubblicato') or '')[:10]
+            for e in ((r.get('estrazione') or {}).get('risposta') or {}).get('episodi') or []:
+                giorno = e.get('data') or pubblicato
+                for via in (e.get('via'), e.get('incrocio')):
+                    if r.get('url') and giorno and via:
+                        out.setdefault(r['url'], []).append((date.fromisoformat(giorno[:10]), parole(via)))
+    return out
+
+
+def e_incidente(fatto, incidenti):
+    """Un fatto «altro» che è un incidente stradale (decisione dell'utente del 03/12/2026: va nella Manutenzione, non
+    nella Sicurezza). Il prompt della Sicurezza esclude gli incidenti, ma Haiku a volte li legge come «altro»: se ogni
+    articolo del fatto racconta anche un incidente nella stessa via (o incrocio) a un giorno al massimo, il fatto è
+    quell'incidente, che sta già in data/incidenti.json. Solo «altro»: un furto finito con un incidente resta un furto."""
+    if fatto['tipo'] != 'altro' or not incidenti:
+        return False
+    via = parole(fatto['via'])
+    return bool(via) and all(
+        any(p == via and abs((g - date.fromisoformat(a['data'])).days) <= 1 for g, p in incidenti.get(a['url'], ()))
+        for a in fatto['articoli'])
 
 
 def revisione(percorso):
@@ -267,7 +302,7 @@ def costruisci(righe, mappa, adesso, noti=frozenset(), inizio=None):
 
 
 if __name__ == '__main__':
-    if len(sys.argv) not in (3, 4, 5):
+    if len(sys.argv) not in (3, 4, 5, 6):
         sys.exit(__doc__)
     with open(sys.argv[1], encoding='utf-8') as f:
         righe = [json.loads(r) for r in f if r.strip()]
@@ -285,6 +320,10 @@ if __name__ == '__main__':
     spostati = [f for f in dati['fatti'] if in_manutenzione(f)]
     dati['fatti'] = [f for f in dati['fatti'] if not in_manutenzione(f)]
     print(f'Allagamenti e abbandono di rifiuti, nella sezione Manutenzione: {len(spostati)} fatti tolti dalla mappa')
+    incidenti = incidenti_stradali(sys.argv[5] if len(sys.argv) > 5 else None)
+    stradali = [f for f in dati['fatti'] if e_incidente(f, incidenti)]
+    dati['fatti'] = [f for f in dati['fatti'] if not e_incidente(f, incidenti)]
+    print(f'Incidenti stradali letti come «altro», nella sezione Manutenzione: {len(stradali)} fatti tolti dalla mappa')
     with open(sys.argv[2], 'w', encoding='utf-8', newline='\n') as f:
         json.dump(dati, f, ensure_ascii=False, indent=1)
     print(f"Scritto {sys.argv[2]}: {len(dati['fatti'])} fatti dal {dati['da']} al {dati['a']}")

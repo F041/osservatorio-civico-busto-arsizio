@@ -252,7 +252,10 @@ Decisioni prese con l'utente a novembre 2026:
   "rifiuti". Categoria "Allagamento" solo per le notizie (sottopassi, strade o piazze allagate con pericolo o disagi);
   gli altri danni del maltempo, le buche e i guasti no. Dal 30/11/2026 (decisione dell'utente) allagamenti e
   abbandono di rifiuti non vanno sulla mappa di Sicurezza ma nella sezione Manutenzione (`build_notizie.in_manutenzione`):
-  il modello continua a riconoscerli proprio per toglierli. Nel dettaglio di una via e sulle icone
+  il modello continua a riconoscerli proprio per toglierli. Dal 03/12/2026 (decisione dell'utente) anche gli
+  incidenti stradali che Haiku legge come «altro» vanno solo nella Manutenzione: `build_notizie.e_incidente` toglie un
+  fatto «altro» se ogni suo articolo racconta anche un incidente nella stessa via o incrocio, a un giorno al massimo
+  (export degli incidenti, passato a build_notizie.py e a build_studi.py `--incidenti` in pubblica.yml). Nel dettaglio di una via e sulle icone
   compaiono tutti i tipi, anche con un fatto solo (stessa data).
 - Mappa: con le segnalazioni attive, selettore "Fonte" con due viste, una alla volta e mai sovrapposte: Segnalazioni
   con i quadrati, Notizie (`js/notizie.js`, `?vista=notizie`) con vie evidenziate e un punto per parchi e stazioni.
@@ -280,9 +283,11 @@ Decisioni prese con l'utente a novembre 2026:
   Sulla mappa: caselle «Solo i fatti con» sotto il filtro dei tipi e una riga nel dettaglio della via; negli studi
   le righe di data/studi.json hanno `segni`. Elenchi in `build_notizie.SEGNI` e `js/notizie.js` (SEGNI), da tenere uguali.
 - Doppioni: lo stesso fatto raccontato in giorni diversi, con la via scritta in due modi o letto come due tipi da uno
-  stesso articolo sfugge alla conciliazione. `scripts/doppioni_notizie.py` (sul PC, con il data/notizie.json costruito
-  in locale) cerca le coppie a non più di 21 giorni con la stessa via o quasi, un articolo in comune (solo se i tipi
-  sono diversi) o riassunti simili, e Haiku decide. Le risposte vanno in `revisione/doppioni.tsv` (tenuto, doppione,
+  stesso articolo sfugge alla conciliazione. `scripts/doppioni_notizie.py` gira ogni giorno in `analisi.yml`, dopo i
+  riassunti (dal 03/12/2026: niente più giri a mano), e salva `revisione/doppioni.tsv` nel repo. Cerca le coppie a non
+  più di 21 giorni con la stessa via o quasi, un articolo in comune (solo se i tipi sono diversi) o riassunti simili, e
+  quelle dello stesso tipo a non più di 3 giorni anche in vie diverse (ilBustese dà spesso un'altra via); guarda
+  riassunto e nota «Dubbio», e Haiku decide. Le risposte vanno in `revisione/doppioni.tsv` (tenuto, doppione,
   esito si/no, tipo), anche le `no`, così una coppia non si richiede; build_notizie.py e build_studi.py uniscono le
   `si` prima della revisione (`unisci_doppioni`): resta l'id del fatto già controllato a mano o del più vecchio. Per
   disfare un'unione basta cambiare l'esito in `no`.

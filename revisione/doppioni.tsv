@@ -52,3 +52,67 @@ a15aac905b88	842ec75f33b8	no		2026-09-30	Piazza San Giovanni	2026-10-02	Piazza S
 5ca63edf0d01	842ec75f33b8	no		2026-10-01	Piazza San Michele	2026-10-02	Piazza San Giovanni
 e8883b17582c	e11048b57c14	no		2026-10-24	Viale Duca d'Aosta	2026-11-13	Viale Duca d'Aosta
 edc36e330797	23528308138f	no		2026-11-08	Via Veroncora	2026-11-09	Via Veroncorella
+d0111a8b32b1	53fa5f044fc9	no		2024-12-11	Parco Campone	2024-12-12	Via cavalier Carlo Azimonti
+6d708f081561	d2b459047f44	no		2025-01-01	Piazza Garibaldi	2025-01-12	Piazza Garibaldi
+6d708f081561	2bd49c08d2ad	no		2025-01-01	Piazza Garibaldi	2025-01-17	Piazza Garibaldi
+5595cfc9d261	e93db7ce5ce3	no		2025-01-09	Piazzale Alcide De Gasperi	2025-01-08	Via Gioacchino Rossini
+d2b459047f44	2bd49c08d2ad	no		2025-01-12	Piazza Garibaldi	2025-01-17	Piazza Garibaldi
+82ac1244c174	2bd49c08d2ad	no		2025-01-15	Via Girolamo Miani	2025-01-17	Piazza Garibaldi
+dfd8e64bfac3	1fd6fe28d0d3	no		2025-01-17	Via Silvio Pellico	2025-01-19	Largo Gaetano Giardino
+3367bdcd1894	1fd6fe28d0d3	no		2025-01-17	Viale Luigi Pirandello	2025-01-19	Largo Gaetano Giardino
+2fa076e4608b	d3782b9f08dd	no		2025-01-28	Via Augusta	2025-01-31	Viale Duca d'Aosta
+d3782b9f08dd	79a06931595b	no		2025-01-31	Viale Duca d'Aosta	2025-02-01	Busto Arsizio Nord
+0e405d208120	e2758ff9f9a3	no		2025-02-07	Via Gioacchino Rossini	2025-02-07	Via Benvenuto Cellini
+00d938652ed3	0e405d208120	no		2025-02-07	Viale Luigi Cadorna	2025-02-07	Via Gioacchino Rossini
+334c5edd2d79	f201e15b536f	no		2025-04-02	Via Vincenzo Monti	2025-04-04	Piazza Garibaldi
+8435d6ea8801	284c1a014207	no		2025-08-09	Busto Arsizio Nord	2025-08-12	Via Dante Alighieri
+8435d6ea8801	b46f67d3ba20	no		2025-08-09	Busto Arsizio Nord	2025-08-12	Via Otto Martiri
+970023ae4bcb	c477e746644f	no		2025-09-06	Via Girolamo Miani	2025-09-07	Via Bernardino Luini
+c477e746644f	b0d578354229	no		2025-09-07	Via Bernardino Luini	2025-09-10	Via Tito Speri
+3251e10307e0	fa716024572d	no		2025-10-08	Via Carlo Porta	2025-10-08	Via Felice Cavallotti
+9453e30a1e5f	fa716024572d	no		2025-10-08	Via Girolamo Miani	2025-10-08	Via Felice Cavallotti
+f339f78764ed	fa716024572d	no		2025-10-08	Via delle Caserme	2025-10-08	Via Felice Cavallotti
+fa20e1c2918b	7da1125e2e63	si	furto	2025-11-08	Via delle Allodole	2025-11-12	Via Giovanni Amendola
+307b1fae8a75	538be7e076bd	si	vandalismo	2025-11-16	Piazza Venticinque Aprile	2025-11-17	Piazza Venticinque Aprile
+307b1fae8a75	a594a8a352f3	no		2025-11-16	Piazza Venticinque Aprile	2025-11-17	Via Goito
+592aeadaa366	40bb1ff2c938	no		2025-11-23	Via Vincenzo Monti	2025-11-25	Busto Arsizio FS
+19a477b67ca0	816b9b41b103	si	aggressione	2025-12-08	Stazione di Castellanza	2025-12-08	Stazione di Castellanza
+19a477b67ca0	54e1a6991615	no		2025-12-08	Stazione di Castellanza	2025-12-10	Piazza San Giovanni
+19a477b67ca0	d3806daaf0da	no		2025-12-08	Stazione di Castellanza	2025-12-10	Via Milano
+6937f40a88f2	54e1a6991615	no		2025-12-24	Piazza San Giovanni	2025-12-10	Piazza San Giovanni
+71be24b77657	85c9bbc6f258	no		2025-12-12	Via Stefano Ferrario	2025-12-12	Via Favana
+4e8e1a64c661	495262b4e873	no		2025-12-25	Via Ugo Foscolo	2025-12-29	Via Ugo Foscolo
+0f82fcdfa288	9144fa03f5b8	no		2026-01-19	Viale Stelvio	2026-01-19	Via Della Ricordanza
+9144fa03f5b8	7ce38ab28780	no		2026-01-19	Via Della Ricordanza	2026-01-20	Viale Duca d'Aosta
+0f82fcdfa288	b3f8fe68431f	no		2026-01-19	Viale Stelvio	2026-01-19	Via Ventiquattro Maggio
+b3f8fe68431f	7ce38ab28780	no		2026-01-19	Via Ventiquattro Maggio	2026-01-20	Viale Duca d'Aosta
+0f82fcdfa288	7ce38ab28780	no		2026-01-19	Viale Stelvio	2026-01-20	Viale Duca d'Aosta
+73cf9ee39485	4018c40e056a	no		2026-02-05	Via Della Ricordanza	2026-02-06	Corso Italia
+73cf9ee39485	b5d3dab8b66d	no		2026-02-05	Via Della Ricordanza	2026-02-07	Viale Giovanni Boccaccio
+4018c40e056a	b5d3dab8b66d	no		2026-02-06	Corso Italia	2026-02-07	Viale Giovanni Boccaccio
+4c89215b664e	8d2d98f155a2	no		2026-03-01	Via Girolamo Miani	2026-03-02	Corso Italia
+4c89215b664e	66a0a21aa860	no		2026-03-01	Via Girolamo Miani	2026-03-02	Piazza Trento e Trieste
+66a0a21aa860	8d2d98f155a2	no		2026-03-02	Piazza Trento e Trieste	2026-03-02	Corso Italia
+e5942da927aa	14129b626abb	no		2026-05-24	Via G. Redaelli	2026-05-27	Piazza Garibaldi
+e348464b4085	a2f3ee8ca40f	no		2026-06-01	Viale Luigi Pirandello	2026-06-03	Via Roma
+6e633dead935	1c36e28c2995	no		2026-07-01	Viale Giovanni Boccaccio	2026-07-03	Via Ca' Bianca
+abe6d5e89cb2	6e1635d4397f	no		2026-07-08	Via Roberto Culin	2026-07-10	Via Marco Polo
+49cc4057f896	edf9c804bf05	no		2026-07-22	Via Donato Bramante	2026-07-22	Via Dante Alighieri
+c117e980fede	e47e6e535ef6	no		2026-08-05	Via Felice Cavallotti	2026-08-06	Corso Sempione
+ecc413937b3b	fe989e214d98	no		2026-09-19	Via Monza	2026-09-20	Via dei Mille
+005c5d2e74f1	19c8767a1d7a	no		2026-09-23	Piazza San Michele	2026-09-24	Parco Milani
+005c5d2e74f1	a0ce33dc346b	no		2026-09-23	Piazza San Michele	2026-09-25	Viale Giovanni Boccaccio
+19c8767a1d7a	a0ce33dc346b	no		2026-09-24	Parco Milani	2026-09-25	Viale Giovanni Boccaccio
+4109c0049a52	a15aac905b88	no		2026-09-30	Piazza Santa Maria	2026-09-30	Piazza San Giovanni
+620a695f92e5	ec9c7fb77a76	no		2026-09-30	Via del lazzaretto	2026-09-30	Via delle Allodole
+620a695f92e5	f723420ea199	no		2026-09-30	Via del lazzaretto	2026-10-03	Piazza Lucio Flauto
+ec9c7fb77a76	f723420ea199	no		2026-09-30	Via delle Allodole	2026-10-03	Piazza Lucio Flauto
+a973b4672593	72784ba45e55	no		2026-10-17	Largo Gaetano Giardino	2026-10-19	Via Magenta
+edc36e330797	58b31cb91ee2	no		2026-11-08	Via Veroncora	2026-11-09	Via Filippo Meda
+edc36e330797	cef378bb19a9	no		2026-11-08	Via Veroncora	2026-11-10	Piazza Garibaldi
+58b31cb91ee2	cef378bb19a9	no		2026-11-09	Via Filippo Meda	2026-11-10	Piazza Garibaldi
+23528308138f	d8324f2be223	no		2026-11-09	Via Veroncorella	2026-11-11	Via Lonate Pozzolo
+e11048b57c14	ff0aa5d39fa0	no		2026-11-13	Viale Duca d'Aosta	2026-11-30	Viale Duca d'Aosta
+f0151d6d5245	58d0f08b136e	no		2026-11-18	Via Palestro	2026-11-19	Viale Luigi Pirandello
+3c2bf3a0540f	58d0f08b136e	no		2026-11-18	Viale della Repubblica	2026-11-19	Viale Luigi Pirandello
+dd33b8e6b435	f56e466a0d03	no		2026-11-29	Via Monte Rosa	2026-11-29	Via Busona

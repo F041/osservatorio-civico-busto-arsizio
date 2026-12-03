@@ -6,11 +6,16 @@ Uso: uv run --no-project --python 3.12 python -I scripts/doppioni_notizie.py <no
          revisione/doppioni.tsv [--paralleli 2] [--solo-elenco]
 
 1. Coppie candidate: fatti a non più di GIORNI giorni che hanno un articolo in comune, oppure la stessa via o quasi
-   (Azzimonti e Azimonti), oppure riassunti con molte parole in comune.
+   (Azzimonti e Azimonti), oppure riassunti con molte parole in comune; e fatti dello stesso tipo a non più di
+   GIORNI_TIPO giorni, anche in vie diverse (dal 03/12/2026: ilBustese dà spesso allo stesso fatto un'altra via).
+   Del fatto si guardano il riassunto e la nota «Dubbio», che per alcuni fatti è l'unico testo.
 2. Haiku (`claude -p`, abbonamento) legge i due riassunti con giorno, via, tipo e testate e dice se sono lo stesso
    fatto e quale dei due tipi gli va meglio.
 3. La risposta va in revisione/doppioni.tsv, anche quando i fatti sono diversi, così la coppia non si richiede.
    build_notizie.py e build_studi.py uniscono le coppie con esito `si`. Per disfare un'unione: esito `no` a mano.
+
+Gira ogni giorno in .github/workflows/analisi.yml, dopo i riassunti (richiesta dell'utente del 03/12/2026: niente più
+giri a mano), e salva revisione/doppioni.tsv nel repo.
 
 Il file dei fatti è quello costruito sul PC con i link (mai nel repo); revisione/doppioni.tsv ha solo id, giorni, vie
 e tipi, che sono già pubblici in data/notizie.json.
@@ -19,6 +24,7 @@ import argparse
 import csv
 import difflib
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -33,6 +39,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 from build_notizie import doppioni, revisione, unisci_doppioni  # noqa: E402
 
 GIORNI = 21
+GIORNI_TIPO = 3
 COLONNE = ('tenuto', 'doppione', 'esito', 'tipo', 'data_tenuto', 'via_tenuto', 'data_doppione', 'via_doppione')
 NOMI_TIPI = {'furto': 'furto', 'molestia': 'molestia', 'aggressione': 'aggressione', 'vandalismo': 'vandalismo o degrado',
              'spaccio': 'spaccio', 'insicurezza': 'problemi ricorrenti', 'allagamento': 'allagamento', 'altro': 'altro'}
@@ -74,6 +81,11 @@ def stessa_via(a, b):
     return min(len(ua), len(ub)) >= 5 and difflib.SequenceMatcher(None, ua, ub).ratio() >= 0.85
 
 
+def testo(f):
+    """Riassunto e nota «Dubbio» del fatto (build_notizie.separa_dubbio): un fatto può avere solo la nota."""
+    return ' '.join(x for x in (f.get('riassunto'), f.get('dubbio')) if x)
+
+
 def simili(a, b):
     """Motivo per cui due fatti vicini nel tempo potrebbero essere lo stesso, o None. Due fatti dello stesso tipo in
     due vie diverse dello stesso articolo (i furti di una notte in più vie, le strade allagate da un temporale) restano
@@ -82,9 +94,11 @@ def simili(a, b):
         return 'stessa via'
     if {x['url'] for x in a['articoli']} & {x['url'] for x in b['articoli']}:
         return 'articolo in comune' if a['tipo'] != b['tipo'] else None
-    pa, pb = parole(a.get('riassunto')), parole(b.get('riassunto'))
+    pa, pb = parole(testo(a)), parole(testo(b))
     if pa and pb and len(pa & pb) >= 4 and len(pa & pb) / len(pa | pb) >= 0.2:
         return 'riassunti simili'
+    if a['tipo'] == b['tipo'] and abs((date.fromisoformat(b['data']) - date.fromisoformat(a['data'])).days) <= GIORNI_TIPO:
+        return 'stesso tipo'
     return None
 
 
@@ -106,7 +120,8 @@ def candidate(fatti, gia):
 def descrivi(n, f):
     testate = ', '.join(sorted({x['fonte'] for x in f['articoli']}))
     return (f"Fatto {n}: {NOMI_TIPI.get(f['tipo'], f['tipo'])}, {f['via']}, {f['data']}, testate: {testate}\n"
-            f"Riassunto: {f.get('riassunto') or '(nessuno)'}")
+            f"Riassunto: {f.get('riassunto') or '(nessuno)'}"
+            + (f"\nNota di chi l'ha letto: {f['dubbio']}" if f.get('dubbio') else ''))
 
 
 def chiedi(a, b, cartella):
@@ -157,7 +172,9 @@ def main():
         for (a, b, motivo), (risposta, errore) in zip(lista, pool.map(lambda c: chiedi(c[0], c[1], cartella), lista)):
             if errore:
                 errori += 1
-                print(f"ERRORE {a['id']} {b['id']}: {errore[:100]}", flush=True)
+                # Log delle Actions pubblico: il messaggio di Haiku può contenere pezzi dei riassunti
+                print(f"ERRORE {a['id']} {b['id']}: " + ('' if os.environ.get('GITHUB_ACTIONS') else errore[:100]),
+                      flush=True)
                 continue
             # Resta il fatto già controllato a mano, poi il più vecchio: la revisione vale per id
             tenuto, doppione = sorted((a, b), key=lambda x: (x['id'] not in controllati, x['data'], x['id']))
