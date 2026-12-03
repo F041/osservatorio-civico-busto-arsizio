@@ -114,6 +114,8 @@ fbbd69d72dd0	ok	2025-11-15	aggressione	Via Cascina dei Poveri
 47c43e261946	ok	2025-11-27	furto	Via Vincenzo Monti		nessuno
 dbf1333a4faf	ok	2025-11-27	vandalismo	Busto Arsizio Nord	furto	nessuno
 2ea7875b3dc1	ok	2025-12-02	molestia	Busto Arsizio Nord		
+19a477b67ca0	ok	2025-12-08	molestia	Stazione di Castellanza		
+816b9b41b103	ok	2025-12-08	aggressione	Stazione di Castellanza		
 71be24b77657	ok	2025-12-12	furto	Via Stefano Ferrario		nessuno
 85c9bbc6f258	ok	2025-12-12	furto	Via Favana		pubblico
 e68eae43d15e	ok	2025-12-12	vandalismo	Via Favana	furto	nessuno
@@ -149,6 +151,7 @@ a2ea63dce640	ok	2026-02-22	vandalismo	Piazza Garibaldi		rifiuti
 45328b752672	ok	2026-03-11	furto	Piazza della chiesa		nessuno
 1278903ade5d	ok	2026-03-13	spaccio	Via Ugo Foscolo		
 4ca27895b0da	ok	2026-03-13	altro	Via Ugo Foscolo		
+5d021aa07602	ok	2026-03-17	vandalismo	Stazione di Castellanza		nessuno
 3eaf8667b40a	ok	2026-04-05	furto	Via della Concordia		nessuno
 bc6a97c76263	ok	2026-04-05	vandalismo	Via San Michele		rifiuti
 349ed56d398d	ok	2026-04-10	vandalismo	Via Luigi Morelli		rifiuti
