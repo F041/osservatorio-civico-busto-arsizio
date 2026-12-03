@@ -43,6 +43,8 @@ export const SCHEDE = {
             { href: 'manutenzione.html', nome: 'Mappa' },
             { href: 'promesse.html', nome: 'Lavori e promesse' },
             { href: 'proposte.html', nome: 'Proposte' },
+            // Dal 03/12/2026 (decisione dell'utente): lo stesso modulo di Sicurezza, con i tipi della manutenzione
+            { href: 'segnala-manutenzione.html', nome: 'Segnala' },
         ],
     },
     // Dal 01/12/2026 (decisione dell'utente): la pagina di prima è la Panoramica; i comitati per ora sono «Lavori in corso»

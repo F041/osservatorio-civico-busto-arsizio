@@ -80,8 +80,11 @@ Lingua del sito e dei commit: italiano.
   arriva al sito e niente si salva. Indirizzi pubblicati dalle testate per i lettori, verificati il 29/11/2026:
   redazione@ilbustese.it e redazione@varesenews.it (negli articoli), redazione@malpensa24.it (pagina Contatti),
   lettere@prealpina.it (rubrica delle lettere: il sito della Prealpina non si lascia leggere in automatico, un indirizzo di
-  cronaca va cercato a mano). In fondo il diario della segnalazione dell'utente al modulo «Segnala disservizio» del Comune
-  (11/11/2026 inviata, 12/11 presa in carico, poi nessuna risposta): solo fatti datati, da aggiornare se arriva risposta.
+  cronaca va cercato a mano). Dal 03/12/2026 (decisione dell'utente) il modulo è anche in Manutenzione
+  (`segnala-manutenzione.html`, con i tipi di `js/manutenzione-tipi.js` tranne i progetti, senza ora e forze dell'ordine):
+  il markup comune è `src/components/ModuloSegnala.astro`. In fondo alla pagina di Manutenzione il diario della
+  segnalazione dell'utente al modulo «Segnala disservizio» del Comune (11/11/2026 inviata, 12/11 presa in carico, poi
+  nessuna risposta): solo fatti datati, da aggiornare se arriva risposta.
   Le 4 segnalazioni già in Firestore restano fino ai 12 mesi; `sicurezza.yml` continua a contarle e cancellarle.
 - Accessibilità (richiesta dell'utente del 29/11/2026): `js/preferenze.js`, script classico nel `<head>` di ogni pagina,
   aggiunge nell'intestazione i pulsanti A− A A+ (100/115/130/150% sulla radice: il CSS usa rem ed em) e le scorciatoie di

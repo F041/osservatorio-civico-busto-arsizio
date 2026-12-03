@@ -1,0 +1,102 @@
+---
+// Il modulo di Segnala, in due pagine (decisione dell'utente del 03/12/2026): segnala.html in Sicurezza (fatti) e
+// segnala-manutenzione.html in Manutenzione (problemi della città). js/segnala.js legge data-sezione e sceglie i tipi.
+const { sezione } = Astro.props;
+const manutenzione = sezione === 'manutenzione';
+---
+<form id="segnala-form" class="report-form" data-sezione={sezione} novalidate>
+    <fieldset>
+        <legend>{manutenzione ? '1. Qual è il problema' : '1. Cosa è successo'}</legend>
+        <label class="field-label" for="s-tipo">{manutenzione ? 'Tipo di problema' : 'Tipo di fatto'}</label>
+        <select id="s-tipo" required>
+            <option value="">Scegli…</option>
+        </select>
+        <label class="field-label" for="s-descrizione">Racconta cosa hai visto</label>
+        {manutenzione
+            ? <p class="hint" id="s-descrizione-aiuto">Scrivi solo quello che hai visto tu: com'è il problema, da quanto
+                tempo c'è, se è pericoloso. Niente nomi, targhe o descrizioni di altre persone.</p>
+            : <p class="hint" id="s-descrizione-aiuto">Scrivi solo quello che hai visto tu. Niente nomi, targhe o descrizioni
+                di altre persone: le redazioni verificano prima di pubblicare.</p>}
+        <textarea id="s-descrizione" rows="6" required aria-describedby="s-descrizione-aiuto s-conta"></textarea>
+        <p class="hint" id="s-conta" aria-live="polite"></p>
+    </fieldset>
+
+    <fieldset>
+        <legend>2. Dove e quando</legend>
+        <label class="field-label" for="s-via">Via o piazza</label>
+        <input id="s-via" type="text" list="s-vie" autocomplete="off" required>
+        <datalist id="s-vie"></datalist>
+        <label class="field-label" for="s-vicino">Vicino a <span class="safety-muted">(facoltativo: numero civico, negozio, incrocio)</span></label>
+        <input id="s-vicino" type="text" autocomplete="off">
+        <div class="field-row segnala-quando">
+            <label for="s-giorno">{manutenzione ? "Giorno in cui l'hai visto" : 'Giorno'}</label>
+            <input id="s-giorno" type="date">
+            {!manutenzione && <>
+                <label for="s-fascia">Ora</label>
+                <select id="s-fascia">
+                    <option value="">Non so</option>
+                    <option value="mattina">Mattina (6-12)</option>
+                    <option value="pomeriggio">Pomeriggio (12-18)</option>
+                    <option value="sera">Sera (18-24)</option>
+                    <option value="notte">Notte (0-6)</option>
+                </select>
+            </>}
+        </div>
+        {!manutenzione && <>
+            <label class="field-label" for="s-avvisati">Le forze dell'ordine lo sanno? <span class="safety-muted">(facoltativo)</span></label>
+            <select id="s-avvisati">
+                <option value="">Non lo dico</option>
+                <option>sono intervenute sul posto</option>
+                <option>le ho chiamate io</option>
+                <option>ho fatto denuncia</option>
+                <option>non lo so</option>
+                <option>no</option>
+            </select>
+        </>}
+    </fieldset>
+
+    <fieldset>
+        <legend>3. Chi sei <span class="safety-muted">(facoltativo)</span></legend>
+        <p class="hint">Una redazione pubblica più volentieri se può richiamarti per verificare. Nome e telefono
+            finiscono solo nell'email, non sul nostro sito.</p>
+        <div class="field-row">
+            <label for="s-nome">Nome</label>
+            <input id="s-nome" type="text" autocomplete="name">
+        </div>
+        <div class="field-row">
+            <label for="s-telefono">Telefono</label>
+            <input id="s-telefono" type="tel" autocomplete="tel">
+        </div>
+    </fieldset>
+
+    <fieldset>
+        <legend>4. A chi mandarla</legend>
+        <div class="choice-list" id="s-destinatari"></div>
+        <p class="hint">Gli indirizzi sono quelli che le testate indicano ai lettori. La Prealpina non ne pubblica
+            uno per la cronaca: usiamo quello della rubrica delle lettere.</p>
+    </fieldset>
+
+    <fieldset>
+        <legend>5. Controlla e invia</legend>
+        <dl class="segnala-anteprima">
+            <dt>A</dt><dd id="s-anteprima-a"></dd>
+            <dt>Oggetto</dt><dd id="s-anteprima-oggetto"></dd>
+            <dt>Testo</dt><dd><pre id="s-anteprima-corpo"></pre></dd>
+        </dl>
+        <p id="s-stato" class="form-status" tabindex="-1" aria-live="polite"></p>
+        <div class="segnala-invio">
+            <a id="s-invia-app" class="cta-button" href="#">Apri la tua app di posta</a>
+            <a id="s-invia-gmail" class="segnala-secondario" href="#" target="_blank" rel="noopener">Apri in Gmail</a>
+            <a id="s-invia-outlook" class="segnala-secondario" href="#" target="_blank" rel="noopener">Apri in Outlook.com</a>
+        </div>
+        <p class="hint">Il primo pulsante apre l'app di posta del telefono o del computer, qualunque sia (Gmail,
+            Outlook, Libero Mail, Mail di iPhone). Se leggi la posta dal browser, per esempio su Libero o Virgilio,
+            copia i tre pezzi e incollali in una nuova email:</p>
+        <div class="segnala-invio">
+            <button type="button" id="s-copia-a" class="segnala-secondario">Copia gli indirizzi</button>
+            <button type="button" id="s-copia-oggetto" class="segnala-secondario">Copia l'oggetto</button>
+            <button type="button" id="s-copia-corpo" class="segnala-secondario">Copia il testo</button>
+        </div>
+        <p class="hint">Hai foto o video? Aggiungili come allegato nell'email: da qui non si possono allegare.</p>
+    </fieldset>
+</form>

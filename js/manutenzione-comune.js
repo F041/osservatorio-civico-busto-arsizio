@@ -7,22 +7,12 @@
 import { creaMappa, punti, altreRighe } from './mappa.js';
 import { TESTATE, icona, metaLinea, diradaIcone } from './notizie.js';
 import { formatDate } from './formato.js';
+import { TIPI, TIPI_BREVI } from './manutenzione-tipi.js';
 
-export { icona };
+export { icona, TIPI, TIPI_BREVI };
 
 const L = window.L;
 
-export const TIPI = {
-    strada: 'Strade e asfalto', marciapiede: 'Marciapiedi', illuminazione: 'Illuminazione', verde: 'Verde e parchi',
-    rifiuti: 'Rifiuti abbandonati e degrado', segnaletica: 'Segnaletica', acqua: 'Acqua, fognature e allagamenti',
-    accessibilita: 'Barriere architettoniche', edificio: 'Edifici pubblici',
-    edificio_privato: 'Edifici privati', arredo: 'Panchine, giochi e fontanelle',
-    traffico: 'Traffico e viabilità', progetto: 'Progetti e grandi opere', altro: 'Altro',
-};
-// Nomi brevi per i pulsanti del filtro, come TIPI_BREVI di Sicurezza; il nome intero resta nel suggerimento
-export const TIPI_BREVI = {
-    rifiuti: 'Rifiuti e degrado', acqua: 'Acqua e allagamenti', accessibilita: 'Barriere', arredo: 'Panchine e giochi',
-};
 export const GENERI = { segnalazione: 'Problemi segnalati', intervento: 'Lavori fatti o in corso', annuncio: 'Lavori annunciati' };
 export const MEZZI = { pedone: 'Pedoni', bici: 'Bici', monopattino: 'Monopattini', moto: 'Moto', auto: 'Auto', camion: 'Camion', autobus: 'Autobus' };
 export const TUTTA_LA_CITTA = 'Tutta la città';

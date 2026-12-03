@@ -1,0 +1,42 @@
+---
+import Base from '../layouts/Base.astro';
+import ModuloSegnala from '../components/ModuloSegnala.astro';
+---
+<Base titolo="Segnala un problema" descrizione="Buche, lampioni, rifiuti abbandonati a Busto Arsizio: il modulo del Comune e un'email pronta per le redazioni dei giornali locali. Quello che scrivi resta sul tuo dispositivo." sottotitolo="Manutenzione · Segnala" sezione="manutenzione" pagina="segnala-manutenzione.html">
+    <main id="contenuto" tabindex="-1" class="container page-content">
+        <section class="safety-intro">
+            <h2>Segnala un problema di manutenzione</h2>
+            <p>Una buca, un lampione spento, rifiuti abbandonati, un marciapiede rotto: a ripararli deve pensare il Comune,
+                che ha il modulo <a href="https://www.comune.bustoarsizio.va.it/it/new-issue" target="_blank" rel="noopener">Segnala disservizio</a>.
+                Chiede nome, telefono ed email. <a href="#comune">Come è andata la nostra prova</a>.</p>
+            <p>Se vuoi che se ne parli, o il Comune non risponde, qui prepari un'email per le redazioni di ilBustese,
+                Malpensa24, Prealpina e VareseNews, poi la mandi tu dalla tua posta. Se un giornale ne scrive, il problema
+                entra nella <a href="manutenzione.html">mappa della Manutenzione</a>.</p>
+            <p><strong>Quello che scrivi resta sul tuo telefono o computer:</strong> non arriva a noi e non viene salvato.
+                Lo ricevono solo le redazioni a cui lo mandi.</p>
+            <div class="emergency-note" role="note">
+                <strong>Se c'è un pericolo immediato, come un albero caduto o un tombino aperto, chiama il 112.</strong>
+            </div>
+        </section>
+
+        <ModuloSegnala sezione="manutenzione" />
+
+        <section class="privacy-text segnala-comune" id="comune">
+            <h2>La nostra prova con il Comune</h2>
+            <p>Abbiamo provato il modulo Segnala disservizio con una segnalazione su via dei Villini. Ecco cosa è successo
+                finora:</p>
+            <table class="zone-table segnala-diario">
+                <caption>La nostra segnalazione al Comune</caption>
+                <thead><tr><th scope="col">Giorno</th><th scope="col">Cosa è successo</th></tr></thead>
+                <tbody>
+                    <tr><td>11 novembre 2026</td><td>Inviata con il modulo Segnala disservizio</td></tr>
+                    <tr><td>12 novembre 2026</td><td>Il Comune la segna come presa in carico</td></tr>
+                    <tr><td>29 novembre 2026</td><td>Nessun'altra risposta</td></tr>
+                </tbody>
+            </table>
+            <p class="safety-muted">Aggiorniamo la tabella quando arriva una risposta. Gli altri contatti utili sono in
+                <a href="a-chi-rivolgersi.html">A chi rivolgersi</a>.</p>
+        </section>
+    </main>
+    <script slot="fine" is:inline type="module" src="js/segnala.js"></script>
+</Base>

@@ -2,11 +2,17 @@
 // l'utente manda dalla sua posta. Tutto resta nel browser: niente arriva al sito e niente si salva.
 // Il vecchio modulo anonimo su Firestore è chiuso; il suo codice è nella storia di git (prima del 29/11/2026).
 import { TIPI } from './notizie.js';
+import { TIPI as TIPI_MANUTENZIONE } from './manutenzione-tipi.js';
 
-// Tipi del modulo (decisione dell'utente del 01/12/2026): quelli di Sicurezza, che dal 01/12/2026 ha anche gli incidenti
-// stradali, senza gli allagamenti, che sono stato della città (sezione Manutenzione)
-const TIPI_SEGNALA = { ...Object.fromEntries(Object.entries(TIPI).filter(([id]) => id !== 'allagamento' && id !== 'altro')),
-    incidente: 'Incidente stradale', altro: TIPI.altro };
+// Dal 03/12/2026 (decisione dell'utente) il modulo è in due pagine: segnala.html in Sicurezza e segnala-manutenzione.html
+// in Manutenzione (src/components/ModuloSegnala.astro, che scrive la sezione in data-sezione)
+const MANUTENZIONE = document.getElementById('segnala-form').dataset.sezione === 'manutenzione';
+// Tipi di Sicurezza (decisione dell'utente del 01/12/2026): anche gli incidenti stradali, senza gli allagamenti, che sono
+// stato della città. Tipi di Manutenzione: tutti tranne i progetti, che non sono un problema da segnalare
+const TIPI_SEGNALA = MANUTENZIONE
+    ? Object.fromEntries(Object.entries(TIPI_MANUTENZIONE).filter(([id]) => id !== 'progetto'))
+    : { ...Object.fromEntries(Object.entries(TIPI).filter(([id]) => id !== 'allagamento' && id !== 'altro')),
+        incidente: 'Incidente stradale', altro: TIPI.altro };
 
 // Indirizzi pubblicati dalle testate per i lettori (verificati il 29/11/2026: CLAUDE.md, sezione Segnala)
 export const REDAZIONI = [
@@ -33,16 +39,18 @@ function giornoScritto(iso) {
     return new Date(a, m - 1, g).toLocaleDateString('it-IT', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
 }
 
-const valori = () => Object.fromEntries(campi.map(c => [c, $(`s-${c}`).value.trim()]));
+// La pagina di Manutenzione non ha l'ora né le forze dell'ordine
+const valori = () => Object.fromEntries(campi.map(c => [c, $(`s-${c}`)?.value.trim() ?? '']));
 const destinatari = () => REDAZIONI.filter(r => $(`s-dest-${r.id}`).checked);
 
 function componi() {
     const v = valori();
-    const tipo = v.tipo ? TIPI_SEGNALA[v.tipo] : 'Fatto';
+    const tipo = v.tipo ? TIPI_SEGNALA[v.tipo] : MANUTENZIONE ? 'Problema' : 'Fatto';
     const dove = [v.via, v.vicino].filter(Boolean).join(', ');
-    const righe = ['Buongiorno,', '', 'vi segnalo un fatto successo a Busto Arsizio.', '', `Cosa: ${tipo}`];
+    const apertura = MANUTENZIONE ? 'vi segnalo un problema di manutenzione a Busto Arsizio.' : 'vi segnalo un fatto successo a Busto Arsizio.';
+    const righe = ['Buongiorno,', '', apertura, '', `Cosa: ${tipo}`];
     if (dove) righe.push(`Dove: ${dove}`);
-    if (v.giorno) righe.push(`Quando: ${giornoScritto(v.giorno)}${v.fascia ? `, ${FASCE[v.fascia]}` : ''}`);
+    if (v.giorno) righe.push(`${MANUTENZIONE ? "Visto il" : 'Quando'}: ${giornoScritto(v.giorno)}${v.fascia ? `, ${FASCE[v.fascia]}` : ''}`);
     if (v.avvisati) righe.push(`Forze dell'ordine: ${v.avvisati}`);
     righe.push('');
     if (v.descrizione) righe.push(v.descrizione, '');
@@ -69,7 +77,7 @@ function link({ a, oggetto, corpo }) {
 
 function mancanti() {
     const v = valori();
-    return [[!v.tipo, 'cosa è successo'], [!v.via, 'la via'], [!v.descrizione, 'la descrizione'],
+    return [[!v.tipo, MANUTENZIONE ? 'il tipo di problema' : 'cosa è successo'], [!v.via, 'la via'], [!v.descrizione, 'la descrizione'],
         [!destinatari().length, 'almeno una redazione']].filter(([manca]) => manca).map(([, nome]) => nome);
 }
 
