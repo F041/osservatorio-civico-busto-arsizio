@@ -376,6 +376,8 @@ kbd { display: inline-block; padding: 1px 6px; border: 1px solid #8a8984; border
 .segnala-comune { max-width: 760px; margin-top: 24px; }
 .segnala-diario { margin: 8px 0; }
 .draft-banner { background: #fff8e1; border: 1px dashed #f0ad4e; border-radius: 4px; padding: 8px 12px; margin-bottom: 15px; font-weight: 600; }
+.draft-banner-icona { display: flex; align-items: center; gap: 8px; }
+.draft-banner-icona svg { flex: none; }
 /* Mappe (js/mappa.js): sfondo fuori dal comune, nomi di vie e luoghi */
 /* Leaflet usa z-index fino a 1000: il contesto proprio lo tiene sotto il footer fisso (z-index 100) */
 .leaflet-container { font-family: inherit; background: #ecebe6; isolation: isolate; z-index: 0; }
