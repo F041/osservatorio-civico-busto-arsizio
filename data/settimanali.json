@@ -1,0 +1,52 @@
+{
+ "controllato": "2026-12-03",
+ "appuntamenti": [
+  {
+   "id": "aa-busto",
+   "titolo": "Alcolisti Anonimi, gruppo di Busto Arsizio",
+   "giorni": [
+    "martedi",
+    "venerdi"
+   ],
+   "dalle": "21:00",
+   "alle": null,
+   "luogo": "Via Stoppani 4, Centro Sociale Sant'Anna",
+   "nota": "Incontri in presenza, in italiano.",
+   "fonte": "https://www.aa-arealombardia.it/cerca-gruppi/",
+   "controllo": {
+    "url": "https://www.aa-arealombardia.it/wp-admin/admin-ajax.php",
+    "dati": {
+     "action": "aa",
+     "search": "busto",
+     "paged": "1",
+     "provincia": "varese"
+    },
+    "cerca": [
+     "Via Stoppani, 4",
+     "martedi - 21:00",
+     "venerdi - 21:00"
+    ]
+   }
+  },
+  {
+   "id": "marco-riva-sportello",
+   "titolo": "Sportello di ascolto della Comunità Marco Riva",
+   "giorni": [
+    "sabato"
+   ],
+   "dalle": "9:30",
+   "alle": "12:30",
+   "luogo": "Via Pozzi 7, Caritas della parrocchia di San Giovanni Battista",
+   "nota": "Meglio prendere appuntamento.",
+   "fonte": "https://comunitamarcoriva.org/sportello-di-ascolto/",
+   "controllo": {
+    "url": "https://comunitamarcoriva.org/sportello-di-ascolto/",
+    "dati": null,
+    "cerca": [
+     "sabato mattina dalle 9,30 alle 12,30",
+     "via Pozzi 7"
+    ]
+   }
+  }
+ ]
+}

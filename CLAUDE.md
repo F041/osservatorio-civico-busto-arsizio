@@ -155,6 +155,12 @@ Lingua del sito e dei commit: italiano.
   nella collezione Firestore `notizie_articoli`, chiusa al sito: solo testata, link e date. Mai nel repo, che è
   pubblico: i link contengono i titoli, con nomi di persone. Ogni elenco letto deve coprire più di un giorno.
 
+- Eventi, «Ogni settimana» (decisione dell'utente del 03/12/2026, sopra il calendario): appuntamenti fissi in
+  `data/settimanali.json`, scritti a mano (per ora Alcolisti Anonimi di Busto e lo sportello della Comunità Marco
+  Riva), messi nella pagina durante la build. `settimanali.yml` il 1° del mese lancia
+  `scripts/controlla_settimanali.py`: rilegge ogni fonte e cerca le frasi di `controllo.cerca`; se ci sono aggiorna
+  `controllato`, se no apre la issue «Appuntamenti fissi da ricontrollare». Mai email o telefoni nel file. Non stanno
+  nei file .ics.
 - Popolazione: `popolazione.html`, `js/popolazione.js`, dati in `data/popolazione.json` da `scripts/build_popolazione.py`
   (elettori per sezione dai file XML dell'Ufficio elettorale, residenti dal servizio del bilancio mensile ISTAT, tutto
   scaricato a ogni esecuzione). Dati pubblici e aggregati: stanno nel repo, non su Firestore, così git ne tiene la storia.

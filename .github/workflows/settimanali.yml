@@ -1,0 +1,60 @@
+name: Controlla appuntamenti fissi
+
+# Riquadro «Ogni settimana» della pagina Eventi (decisione dell'utente del 03/12/2026): una volta al mese rilegge le
+# pagine delle fonti (scripts/controlla_settimanali.py). Se giorni, orari e indirizzi ci sono ancora, aggiorna la data
+# del controllo in data/settimanali.json; se no apre una issue (o la aggiorna) per ricontrollare a mano.
+# Il commit con GITHUB_TOKEN non fa partire pubblica.yml: la data nuova arriva sul sito con la pubblicazione delle 7:17 UTC.
+on:
+  workflow_dispatch:
+  # Il 1° del mese alle 5:40 UTC, prima della pubblicazione delle 7:17 UTC
+  schedule:
+    - cron: '40 5 1 * *'
+
+concurrency: settimanali
+
+jobs:
+  controlla:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      issues: write
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Configura Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+
+      - name: Controlla le fonti
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TITOLO: Appuntamenti fissi da ricontrollare
+        run: |
+          python3 scripts/controlla_settimanali.py data/settimanali.json "$RUNNER_TEMP/avviso.md" | tee "$RUNNER_TEMP/esito.txt"
+          N=$(tail -n 1 "$RUNNER_TEMP/esito.txt")
+          APERTA=$(gh issue list --state open --author "app/github-actions" --search "\"$TITOLO\" in:title" --json number -q '.[0].number')
+          if [ "$N" = "0" ]; then
+            [ -z "$APERTA" ] || gh issue close "$APERTA" --comment "Al controllo di questo mese tutti gli appuntamenti fissi tornano."
+          elif [ -z "$APERTA" ]; then
+            gh issue create --title "$TITOLO" --body-file "$RUNNER_TEMP/avviso.md"
+          else
+            gh issue edit "$APERTA" --body-file "$RUNNER_TEMP/avviso.md"
+            gh issue comment "$APERTA" --body "Anche il controllo di questo mese non torna."
+          fi
+
+      - name: Committa la data del controllo
+        run: |
+          git config --local user.email "action@github.com"
+          git config --local user.name "GitHub Action"
+          git add data/settimanali.json
+          if git diff --staged --quiet; then
+            echo "Nessun cambiamento."
+          else
+            git commit -m "Controllo mensile degli appuntamenti fissi"
+            git pull --rebase
+            git push
+          fi

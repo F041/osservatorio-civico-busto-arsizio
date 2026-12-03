@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://f041.github.io/osservatorio-civico-busto-arsizio/data/schemi/settimanali.schema.json",
+  "title": "Appuntamenti fissi della settimana a Busto Arsizio",
+  "description": "Struttura di data/settimanali.json: gli appuntamenti che si ripetono ogni settimana, mostrati nel riquadro «Ogni settimana» della pagina Eventi. L'elenco è scritto a mano; scripts/controlla_settimanali.py lo ricontrolla ogni mese sulla pagina della fonte.",
+  "type": "object",
+  "required": ["controllato", "appuntamenti"],
+  "additionalProperties": false,
+  "properties": {
+    "controllato": { "type": "string", "format": "date", "description": "Ultimo giorno in cui tutte le fonti dicevano ancora giorno, ora e indirizzo scritti qui." },
+    "appuntamenti": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "titolo", "giorni", "dalle", "alle", "luogo", "nota", "fonte", "controllo"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "description": "Codice dell'appuntamento, stabile." },
+          "titolo": { "type": "string", "description": "Chi organizza e che cosa è. Mai nomi di persone." },
+          "giorni": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "enum": ["lunedi", "martedi", "mercoledi", "giovedi", "venerdi", "sabato", "domenica"] },
+            "description": "Giorni della settimana."
+          },
+          "dalle": { "type": "string", "pattern": "^[0-9]{1,2}:[0-9]{2}$", "description": "Ora di inizio, ora di Roma." },
+          "alle": { "type": ["string", "null"], "pattern": "^[0-9]{1,2}:[0-9]{2}$", "description": "Ora di fine, null se la fonte non la dice." },
+          "luogo": { "type": "string", "description": "Indirizzo e sede." },
+          "nota": { "type": ["string", "null"], "description": "Cosa sapere prima di andare, per esempio se serve un appuntamento. Mai email o numeri di telefono: stanno sulla pagina della fonte." },
+          "fonte": { "type": "string", "format": "uri", "description": "Pagina della fonte da cui vengono giorni, ora e indirizzo." },
+          "controllo": {
+            "type": "object",
+            "description": "Come si ricontrolla ogni mese.",
+            "required": ["url", "dati", "cerca"],
+            "additionalProperties": false,
+            "properties": {
+              "url": { "type": "string", "format": "uri", "description": "Indirizzo da leggere: la pagina, o il servizio di ricerca del sito della fonte." },
+              "dati": { "type": ["object", "null"], "description": "Campi da mandare con una richiesta POST, come il modulo di ricerca del sito; null per una pagina normale." },
+              "cerca": { "type": "array", "minItems": 1, "items": { "type": "string" }, "description": "Frasi che devono esserci nella pagina, come le scrive la fonte (maiuscole e spazi non contano)." }
+            }
+          }
+        }
+      }
+    }
+  }
+}

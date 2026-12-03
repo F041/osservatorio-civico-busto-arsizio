@@ -4,7 +4,21 @@
 // giorni avanti (decisione dell'utente del 02/12/2026), il file tiene lo storico. Titolo e inizio della descrizione
 // dalla fonte; toccando un evento si apre il dettaglio con il link alla sua pagina. Codice in js/calendario.js.
 // Da non confondere con data/eventi.json e js/eventi.js, le date segnate sui grafici del tempo.
+// «Ogni settimana» (decisione dell'utente del 03/12/2026, sopra il calendario): gli appuntamenti fissi di
+// data/settimanali.json, scritti a mano e ricontrollati ogni mese sulla fonte (settimanali.yml). Si scrivono qui,
+// durante la build: la pagina non li carica a parte.
 import Base from '../layouts/Base.astro';
+import settimanali from '../../data/settimanali.json';
+
+const GIORNI = { lunedi: 'lunedì', martedi: 'martedì', mercoledi: 'mercoledì', giovedi: 'giovedì', venerdi: 'venerdì',
+    sabato: 'sabato', domenica: 'domenica' };
+const elenco = parole => parole.length > 1 ? `${parole.slice(0, -1).join(', ')} e ${parole.at(-1)}` : parole[0];
+const quando = a => {
+    const giorni = elenco(a.giorni.map(g => GIORNI[g]));
+    return `${giorni[0].toUpperCase()}${giorni.slice(1)}, ${a.alle ? `dalle ${a.dalle} alle ${a.alle}` : `alle ${a.dalle}`}`;
+};
+const controllato = new Intl.DateTimeFormat('it-IT', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
+    .format(new Date(`${settimanali.controllato}T00:00:00Z`));
 ---
 <Base titolo="Eventi" descrizione="Il calendario degli eventi a Busto Arsizio dal portale del Comune e dalle associazioni, da aggiungere al calendario del telefono." sottotitolo="Eventi" sezione="eventi" pagina="eventi.html">
     <main id="contenuto" tabindex="-1" class="container page-content">
@@ -13,6 +27,20 @@ import Base from '../layouts/Base.astro';
             <h2>Eventi a Busto Arsizio</h2>
             <p>Gli eventi del portale del Comune e del Circolo Gagarin nei prossimi 30 giorni. Tocca un evento per
                 i dettagli e il link alla sua pagina.</p>
+        </section>
+        <section class="settimanali" id="ogni-settimana" aria-labelledby="settimanali-titolo">
+            <h2 id="settimanali-titolo">Ogni settimana</h2>
+            <ul class="settimanali-lista">
+                {settimanali.appuntamenti.map(a => (
+                    <li>
+                        <span class="settimanali-quando">{quando(a)}</span>
+                        <span class="settimanali-cosa">{a.titolo}</span>
+                        <span class="safety-muted">{a.luogo}.{a.nota && ` ${a.nota}`} <a href={a.fonte} target="_blank" rel="noopener">Pagina della fonte</a></span>
+                    </li>
+                ))}
+            </ul>
+            <p class="safety-muted settimanali-nota">Appuntamenti fissi, scritti a mano. Ogni mese controlliamo che giorno,
+                ora e indirizzo siano ancora quelli della fonte: l'ultima volta il {controllato}.</p>
         </section>
         <section class="dashboard-section" id="calendario">
             <p class="safety-muted" id="cal-stato">Caricamento del calendario…</p>
@@ -49,6 +77,8 @@ import Base from '../layouts/Base.astro';
                 telefono. Programma e orari completi sono sulla pagina dell'evento.</li>
             <li>Mostre e rassegne di una settimana o più sono le barre in cima alla settimana.</li>
             <li>L'organizzatore compare solo quando è un ente o un'associazione.</li>
+            <li>«Ogni settimana» ha gli appuntamenti che si ripetono sempre uguali, come gruppi di aiuto e sportelli. Non
+                sono nel calendario del telefono.</li>
             <li id="cal-aggiornato">Il calendario si aggiorna ogni mattina.</li>
         </ul>
     </main>
