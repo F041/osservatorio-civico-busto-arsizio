@@ -872,6 +872,15 @@ td { color: #212529; }
 .studio-asse { stroke: #c3c2b7; stroke-width: 1; }
 .studio-etichetta { font-size: 12px; fill: #52514e; }
 .studio-etichetta-anno { font-weight: 600; fill: #333; }
+/* Sicurezza o manutenzione (studio-argomenti.html): due linee; colori controllati con il validatore di dataviz */
+.argomenti-linea { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.argomenti-linea.argomenti-sicurezza { stroke: #dc4c1c; }
+.argomenti-linea.argomenti-manutenzione { stroke: #0d5bb8; }
+.argomenti-punto { stroke: #fff; stroke-width: 2; }
+.argomenti-punto.argomenti-sicurezza, .chart-swatch.argomenti-sicurezza { fill: #dc4c1c; background: #dc4c1c; }
+.argomenti-punto.argomenti-manutenzione, .chart-swatch.argomenti-manutenzione { fill: #0d5bb8; background: #0d5bb8; }
+.argomenti-guida { stroke: #8a8984; stroke-width: 1; stroke-dasharray: 3 3; }
+.argomenti-nome { font-size: 12px; font-weight: 600; fill: #333; }
 #spiegazione-numeri p { margin: 6px 0; max-width: 72ch; }
 .dictionary-table { font-size: 0.92em; margin-top: 4px; }
 .dictionary-table caption { text-align: left; font-weight: 600; padding: 6px 0; caption-side: top; }

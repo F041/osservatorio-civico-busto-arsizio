@@ -99,6 +99,12 @@ Lingua del sito e dei commit: italiano.
   aggiunge nell'intestazione i pulsanti A− A A+ (100/115/130/150% sulla radice: il CSS usa rem ed em) e le scorciatoie di
   un tasto (? elenco, c contenuto, / ricerca, m mappa, + e −), spegnibili dall'elenco (WCAG 2.1.4). Scelte in
   localStorage. Niente barre «tuttofare» né modalità daltonici: i colori si verificano con il validatore di dataviz.
+- `studio-argomenti.html` (richiesta dell'utente del 03/12/2026, «Di cosa scrivono i giornali su Busto: sicurezza o
+  manutenzione?»): conta gli articoli, non fatti e temi, che non si confrontano. Un articolo conta per la Sicurezza se
+  ha almeno un fatto in data/notizie.json, per la Manutenzione se ha almeno un tema in data/manutenzione.json (o solo un
+  problema segnalato, a scelta); tutti e due i file si creano alla pubblicazione, il conto si fa nel browser
+  (`js/studio-argomenti.js`), sui soli mesi interi coperti da entrambi. Solo 24 mesi: per gli anni prima servirebbe
+  la Manutenzione dell'archivio.
 - Statistiche e studi (richieste dell'utente del 28/11/2026): `studio-tendenza.html` (fatti per mese o anno, retta dei
   minimi quadrati sui soli periodi interi, R² e valore p; `js/studio-tendenza.js`), `studio-testate.html` (fatti per
   testata, filtri tipo e anno; `js/studio-testate.js`), `studio-telecamere.html` (ancora solo l'avviso). Codice in
