@@ -1,12 +1,25 @@
 ---
 import Base from '../layouts/Base.astro';
 ---
-<Base titolo="Rimani aggiornato" descrizione="Come ricevere sul telefono i fatti nuovi segnati sulla mappa dell'Osservatorio civico Busto Arsizio, senza iscriversi e senza lasciare l'email." sottotitolo="Rimani aggiornato" pagina="aggiornamenti.html">
-    <link slot="head" rel="alternate" type="application/rss+xml" title="Fatti nelle notizie" href="feed.xml">
+<Base titolo="Rimani aggiornato" descrizione="Come ricevere sul telefono le novità di Sicurezza e Manutenzione dell'Osservatorio civico Busto Arsizio, senza iscriversi e senza lasciare l'email." sottotitolo="Rimani aggiornato" pagina="aggiornamenti.html">
+    <link slot="head" rel="alternate" type="application/rss+xml" title="Sicurezza: fatti nelle notizie" href="feed.xml">
+    <link slot="head" rel="alternate" type="application/rss+xml" title="Manutenzione" href="feed-manutenzione.xml">
     <main id="contenuto" tabindex="-1" class="container page-content open-data">
         <h2>Rimani aggiornato</h2>
-        <p>Quando segniamo sulla <a href="index.html">mappa</a> un fatto nuovo, lo aggiungiamo anche a un elenco che si
-            chiama feed RSS. Lo puoi ricevere in due modi: con un'email al giorno oppure con un'app sul telefono.</p>
+        <p>Le novità di due sezioni del sito finiscono anche in un elenco che si chiama feed RSS, uno per sezione. Lo puoi
+            ricevere in due modi: con un'email al giorno oppure con un'app sul telefono. Gli eventi hanno il loro calendario
+            da aggiungere al telefono, nella pagina <a href="eventi.html">Eventi</a>.</p>
+
+        <fieldset class="feed-scelta">
+            <legend>Cosa vuoi ricevere?</legend>
+            <div class="choice-list">
+                <label><input type="radio" name="feed" value="feed.xml" checked>
+                    <span>Sicurezza<span class="choice-desc">Furti, aggressioni, vandalismi e altri fatti, controllati a mano</span></span></label>
+                <label><input type="radio" name="feed" value="feed-manutenzione.xml">
+                    <span>Manutenzione<span class="choice-desc">Buche, lampioni, verde, rifiuti e lavori, letti in automatico</span></span></label>
+            </div>
+            <p class="safety-muted">Li vuoi tutti e due? Ripeti i passi qui sotto con l'altra scelta.</p>
+        </fieldset>
 
         <h3 id="email">Con un'email al giorno</h3>
         <ol class="facts aggiornamenti-passi">
@@ -15,7 +28,7 @@ import Base from '../layouts/Base.astro';
                 <span class="aggiornamenti-indirizzo">
                     <a class="cta-button" href="mailto:add@rssby.email?body=https%3A%2F%2Ff041.github.io%2Fosservatorio-civico-busto-arsizio%2Ffeed.xml">Iscriviti per email</a>
                 </span></li>
-            <li><strong>Aspetta l'email di conferma.</strong> Da lì in poi ricevi un'email al giorno con i fatti nuovi.
+            <li><strong>Aspetta l'email di conferma.</strong> Da lì in poi ricevi un'email al giorno con le novità.
                 Ogni tanto il servizio ti chiede di toccare un link per confermare che le email ti servono ancora.</li>
         </ol>
         <p>Per smettere: <a href="mailto:unsubscribe@rssby.email?body=https%3A%2F%2Ff041.github.io%2Fosservatorio-civico-busto-arsizio%2Ffeed.xml">manda
@@ -24,7 +37,7 @@ import Base from '../layouts/Base.astro';
             scrive che tiene il tuo indirizzo email finché non ti disiscrivi, e nient'altro. Noi il tuo indirizzo non lo vediamo.</p>
 
         <h3 id="come">Con un'app, in tre passi</h3>
-        <p>Con un'app non serve lasciare l'email. Aggregator News però non manda notifiche: i fatti nuovi li vedi quando apri l'app.</p>
+        <p>Con un'app non serve lasciare l'email. Aggregator News però non manda notifiche: le novità le vedi quando apri l'app.</p>
         <ol class="facts aggiornamenti-passi">
             <li><strong>Installa un'app gratuita che legge i feed.</strong> Su Android, per esempio,
                 <a href="https://play.google.com/store/apps/details?id=com.and96.aggregator_news" target="_blank" rel="noopener">Aggregator News - RSS Reader</a>.
@@ -48,12 +61,21 @@ import Base from '../layouts/Base.astro';
         <p class="safety-muted">Se apri l'indirizzo nel browser vedi un testo pieno di simboli: è normale, è scritto per le app.</p>
 
         <h3 id="cosa">Cosa arriva</h3>
+        <h4>Sicurezza (<a href="feed.xml">feed.xml</a>)</h4>
         <ul class="facts">
             <li>Gli ultimi 30 fatti già controllati a mano: tipo di fatto, via, giorno, un breve riassunto e quali giornali ne
                 hanno scritto.</li>
             <li>Mai nomi o età delle persone coinvolte.</li>
             <li>Toccando una voce si apre la pagina <a href="ultimi-fatti.html">Ultimi fatti</a>, con i link agli articoli dei giornali.</li>
             <li>Un fatto entra nel feed solo dopo che lo abbiamo controllato, quindi può arrivare qualche giorno dopo l'articolo.</li>
+        </ul>
+        <h4>Manutenzione (<a href="feed-manutenzione.xml">feed-manutenzione.xml</a>)</h4>
+        <ul class="facts">
+            <li>Gli ultimi 30 temi: problemi segnalati e lavori fatti o annunciati, con tipo, via, giorno, un breve riassunto
+                e quali giornali ne hanno scritto.</li>
+            <li>Li legge in automatico un modello linguistico, senza un controllo a mano: può sbagliare la via o il tipo.</li>
+            <li>Toccando una voce si apre la <a href="manutenzione.html">Mappa</a> o la pagina
+                <a href="promesse.html">Lavori e promesse</a>, con i link agli articoli.</li>
         </ul>
         <p>Cosa raccogliamo e cosa no lo spieghiamo nella pagina <a href="privacy.html">Privacy</a>.</p>
     </main>

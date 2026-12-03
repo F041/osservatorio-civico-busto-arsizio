@@ -893,6 +893,10 @@ td { color: #212529; }
 .aggiornamenti-indirizzo input { flex: 1 1 16em; min-width: 0; max-width: 100%; padding: 10px; font: inherit; font-size: 0.95em;
     border: 1px solid #6c757d; border-radius: 4px; background: #fff; }
 .aggiornamenti-passi li { margin-bottom: 12px; }
+/* Scelta del feed (Sicurezza o Manutenzione) in cima a Rimani aggiornato */
+.feed-scelta { border: 1px solid #e3e3e3; border-radius: 4px; background: #fff; padding: 12px 16px; margin: 0 0 16px; }
+.feed-scelta legend { font-weight: 600; padding: 0 4px; }
+.feed-scelta .safety-muted { margin: 8px 0 0; }
 .aggiornamenti-sottopassi { list-style: lower-alpha; margin: 6px 0; padding-left: 1.5em; }
 .aggiornamenti-sottopassi li { margin-bottom: 2px; }
 .footer-corto { display: none; }
