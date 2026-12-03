@@ -11,6 +11,7 @@ repo (.gitignore): si costruisce durante la pubblicazione.
 """
 import hashlib
 import json
+import re
 import sys
 from collections import defaultdict
 from datetime import date, datetime, timedelta, timezone
@@ -37,18 +38,30 @@ def link(articoli):
                   key=lambda x: (x['data'], x['fonte']), reverse=True)
 
 
-def tipo_di(e):
+# Un edificio abbandonato o dismesso: «ex Cral Enel», «ex fonderia», «ruderi», «fatiscente»
+ABBANDONATO = re.compile(r'\bex\b|abbandon|dismess|ruder|fatiscent', re.I)
+
+
+def tipo_di(e, pubblico):
     """Il tipo del tema. Un edificio di cui l'articolo dice che deve occuparsi un privato (l'ex Carrefour abbandonato di
     via delle Allodole, ruderi, case vuote) non è un edificio pubblico: va in «Edifici privati» (segnalazione
-    dell'utente del 03/12/2026). Se nello stesso mese e nella stessa via c'è anche un episodio di competenza pubblica,
-    quello resta tra gli edifici pubblici."""
-    if e['tipo'] == 'edificio' and e.get('competenza') == 'privato':
+    dell'utente del 03/12/2026). Ci va anche l'edificio abbandonato o dismesso segnalato senza dire di chi è (l'ex Cral
+    Enel di via dei Mille, l'ex fonderia di via Sorrento: segnalazione dell'utente del 03/12/2026), perché un edificio
+    pubblico abbandonato gli articoli lo dicono del Comune o di un ente. `pubblico` è vero se nella stessa via e nello
+    stesso mese c'è un episodio su un edificio di competenza del Comune o di un ente: allora resta tutto tra gli edifici
+    pubblici (il Conventino, l'e-Work Arena)."""
+    if e['tipo'] != 'edificio':
+        return e['tipo']
+    if e.get('competenza') == 'privato':
         return 'edificio_privato'
-    return e['tipo']
+    if (not pubblico and e.get('competenza') == 'non_chiaro' and e.get('genere') == 'segnalazione'
+            and ABBANDONATO.search(e.get('riassunto') or '')):
+        return 'edificio_privato'
+    return 'edificio'
 
 
 def main(entrata, uscita):
-    gruppi = defaultdict(list)
+    episodi = []
     for a in leggi(entrata):
         risposta = (a.get('estrazione') or {}).get('risposta') or {}
         pubblicato = a['pubblicato'][:10]
@@ -57,7 +70,12 @@ def main(entrata, uscita):
             giorno = e.get('data') or pubblicato
             if not primo <= giorno <= pubblicato:
                 giorno = pubblicato
-            gruppi[(e['via'], tipo_di(e), giorno[:7])].append((a, e, giorno))
+            episodi.append((a, e, giorno))
+    pubblici = {(e['via'], giorno[:7]) for _, e, giorno in episodi
+                if e['tipo'] == 'edificio' and e.get('competenza') in ('comune', 'altro_ente')}
+    gruppi = defaultdict(list)
+    for a, e, giorno in episodi:
+        gruppi[(e['via'], tipo_di(e, (e['via'], giorno[:7]) in pubblici), giorno[:7])].append((a, e, giorno))
 
     temi = []
     for (via, tipo, mese), voci in sorted(gruppi.items()):
