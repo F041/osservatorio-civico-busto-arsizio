@@ -1,17 +1,21 @@
 // Calendario degli eventi (eventi.html, issue #12): da DIETRO giorni fa a AVANTI giorni da oggi (decisione dell'utente
-// del 02/12/2026), a settimane sul computer, come elenco dei giorni con eventi sul telefono (lo stesso HTML, cambia il
-// CSS). Filtro «Chi organizza» nell'indirizzo (?chi=comune), e l'indirizzo .ics da copiare segue il filtro.
+// del 02/12/2026). Sul computer settimane a caselle; sul telefono l'elenco dei giorni con eventi (lo stesso HTML, cambia
+// il CSS). Le settimane già finite si aprono con il pulsante dei giorni passati. Filtro «Chi organizza» nell'indirizzo
+// (?chi=comune), e l'indirizzo .ics da copiare segue il filtro.
 // Dati: data/calendario.json, scritto ogni mattina da scripts/raccogli_eventi.py, con tutto lo storico (serve alle
-// statistiche): qui se ne mostra solo la finestra. Gli eventi che durano LUNGO giorni o più (mostre, rassegne) stanno
-// in una riga a parte sopra la griglia: nelle caselle coprirebbero tutte le settimane.
-// Mai il titolo dell'evento (decisione dell'utente del 02/12/2026): tipo, ora, luogo e link alla pagina dell'evento.
-// Ogni evento ha il pulsante «Aggiungi al calendario» (richiesta dell'utente del 02/12/2026): scarica un .ics con solo
-// quell'evento, fatto qui nel browser, scritto come lo scrive scripts/raccogli_eventi.py (stesso UID, così il calendario
-// non lo doppia se si è anche abbonati).
+// statistiche): qui se ne mostra solo la finestra.
+// Gli eventi di LUNGO giorni o più (mostre, rassegne) sono barre in cima alla settimana, come in Google Calendar (sul
+// telefono una riga «In corso in questa settimana»); quelli più corti stanno nelle caselle dei loro giorni.
+// Nella casella ora, titolo e luogo; toccando un evento si apre la finestra di dettaglio con descrizione, link alla
+// pagina dell'evento e «Aggiungi al calendario», che scarica un .ics con solo quell'evento, fatto qui nel browser come
+// lo scrive lo script (stesso UID, così il calendario non lo doppia se si è anche abbonati). Proposta del subagente
+// UI/UX e richieste dell'utente del 02/12/2026.
 
 const DIETRO = 10;
 const AVANTI = 30;
 const LUNGO = 7;
+const CORSIE_MAX = 3;   // barre per settimana prima di «Altri N in corso»
+const PER_GIORNO = 4;   // eventi per casella sul computer prima di «Altri N»
 const MESI = ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre',
     'novembre', 'dicembre'];
 const GIORNI = ['lunedì', 'martedì', 'mercoledì', 'giovedì', 'venerdì', 'sabato', 'domenica'];
@@ -30,10 +34,14 @@ const num = iso => Math.round(Date.parse(iso) / GIORNO);
 const iso = n => new Date(n * GIORNO).toISOString().slice(0, 10);
 const oggi = () => new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Rome' });
 const nomeGiorno = d => `${Number(d.slice(8, 10))} ${MESI[Number(d.slice(5, 7)) - 1]}`;
+const conAnno = d => `${nomeGiorno(d)} ${d.slice(0, 4)}`;
+// «dall'8», «dall'11», «dal 3»: davanti a una vocale l'articolo si apostrofa
+const dal = testo => (/^(8|11)/.test(testo) ? `dall'${testo}` : `dal ${testo}`);
 const giornoSettimana = d => (new Date(`${d}T12:00:00Z`).getUTCDay() + 6) % 7;
 const riga = figlio => { const li = crea('li'); li.append(figlio); return li; };
 const lungo = e => num(e.al) - num(e.dal) + 1 >= LUNGO;
 const contaEventi = n => (n === 1 ? '1 evento' : `${n} eventi`);
+const titoloDi = e => e.titolo || e.cosa;
 
 // --- Un evento solo come file .ics (RFC 5545), come scrivi_ics in scripts/raccogli_eventi.py
 const FUSO_ROMA = ['BEGIN:VTIMEZONE', 'TZID:Europe/Rome',
@@ -63,9 +71,9 @@ function fileEvento(e) {
         'BEGIN:VEVENT', `UID:${e.id}@osservatorio-civico-busto-arsizio`, `DTSTAMP:${timbro}`];
     if (e.ora) righe.push(`DTSTART;TZID=Europe/Rome:${dataIcs(num(e.dal))}T${e.ora.replace(':', '')}00`);
     else righe.push(`DTSTART;VALUE=DATE:${dataIcs(num(e.dal))}`, `DTEND;VALUE=DATE:${dataIcs(num(e.al) + 1)}`);
-    righe.push(rigaIcs('SUMMARY', [e.cosa, e.luogo].filter(Boolean).join(' · ')));
+    righe.push(rigaIcs('SUMMARY', e.titolo || [e.cosa, e.luogo].filter(Boolean).join(' · ')));
     if (e.luogo) righe.push(rigaIcs('LOCATION', `${e.luogo}, Busto Arsizio`));
-    righe.push(rigaIcs('DESCRIPTION', `Titolo, programma e orari sulla pagina dell'evento: ${e.link}`),
+    righe.push(rigaIcs('DESCRIPTION', `${e.descrizione ? `${e.descrizione}\n\n` : ''}Programma e orari sulla pagina dell'evento: ${e.link}`),
         rigaIcs('URL', e.link), 'END:VEVENT', 'END:VCALENDAR');
     return `${righe.join('\r\n')}\r\n`;
 }
@@ -79,49 +87,126 @@ function scaricaEvento(e) {
     a.remove();
     setTimeout(() => URL.revokeObjectURL(indirizzo), 10000);
 }
-const ICONA_AGGIUNGI = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" '
+const ICONA_AGGIUNGI = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" fill="none" '
     + 'stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" '
     + 'height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18M12 13v6M9 16h6"/></svg>';
-function pulsanteAggiungi(e) {
-    const b = crea('button', 'cal-aggiungi');
+
+// --- Finestra di dettaglio: una sola, riempita con l'evento toccato
+function creaDettaglio(fonti) {
+    const finestra = crea('dialog', 'shortcut-dialog cal-dettaglio');
+    finestra.setAttribute('aria-labelledby', 'cal-dett-titolo');
+    const modulo = crea('form');
+    modulo.method = 'dialog';
+    const chiudi = crea('button', 'cal-chiudi', '×');
+    chiudi.setAttribute('aria-label', 'Chiudi');
+    modulo.append(chiudi);
+    const tipo = crea('p', 'cal-dett-tipo');
+    const titolo = crea('h2');
+    titolo.id = 'cal-dett-titolo';
+    titolo.tabIndex = -1;
+    const dati = crea('dl', 'cal-dett-dati');
+    const descrizione = crea('p', 'cal-dett-descr');
+    const apri = crea('a', 'cta-button');
+    apri.target = '_blank';
+    apri.rel = 'noopener';
+    apri.append('Apri la pagina dell\'evento', crea('span', 'visually-hidden', ' (si apre in un\'altra scheda)'));
+    const aggiungi = crea('button', 'cal-aggiungi');
+    aggiungi.type = 'button';
+    aggiungi.innerHTML = ICONA_AGGIUNGI;
+    aggiungi.append('Aggiungi al calendario');
+    const azioni = crea('div', 'cal-dett-azioni');
+    azioni.append(apri, aggiungi);
+    const stato = crea('p', 'safety-muted cal-dett-stato');
+    stato.setAttribute('role', 'status');
+    finestra.append(modulo, tipo, titolo, dati, descrizione, azioni, stato);
+
+    let evento = null;
+    let daChi = null;
+    aggiungi.addEventListener('click', () => {
+        scaricaEvento(evento);
+        stato.textContent = 'File scaricato: aprilo per aggiungere l\'evento al calendario.';
+    });
+    // Un clic fuori dalla finestra (sullo sfondo) la chiude; Esc la chiude da sé
+    finestra.addEventListener('click', ev => {
+        const r = finestra.getBoundingClientRect();
+        if (ev.target === finestra && (ev.clientX < r.left || ev.clientX > r.right || ev.clientY < r.top || ev.clientY > r.bottom)) {
+            finestra.close();
+        }
+    });
+    finestra.addEventListener('close', () => daChi?.focus());
+
+    function apriEvento(e, da) {
+        const adesso = oggi();
+        evento = e;
+        daChi = da;
+        const segno = crea('span', `cal-segno cal-${e.fonte}`);
+        segno.setAttribute('aria-hidden', 'true');
+        tipo.replaceChildren(segno, [e.cosa, fonti[e.fonte]?.nome].filter(Boolean).join(' · '));
+        titolo.textContent = titoloDi(e);
+        const quando = e.dal === e.al
+            ? `${GIORNI[giornoSettimana(e.dal)]} ${conAnno(e.dal)}${e.ora ? `, alle ${e.ora}` : ''}`
+            : `${dal(conAnno(e.dal))} al ${conAnno(e.al)}${e.al < adesso ? ', finito' : e.dal <= adesso ? ', in corso' : ''}`;
+        dati.replaceChildren();
+        for (const [nome, valore] of [['Quando', quando], ['Dove', e.luogo], ['Organizza', e.organizzatore]]) {
+            if (valore) dati.append(crea('dt', '', nome), crea('dd', '', valore));
+        }
+        descrizione.textContent = e.descrizione ?? '';
+        descrizione.hidden = !e.descrizione;
+        apri.href = e.link;
+        aggiungi.hidden = e.al < adesso;  // per un evento finito non serve
+        stato.textContent = '';
+        finestra.showModal();
+        titolo.focus();
+    }
+    return { finestra, apriEvento };
+}
+
+function voceEvento(e, fonti, apri) {
+    const b = crea('button', `cal-evento cal-${e.fonte}`);
     b.type = 'button';
-    b.innerHTML = ICONA_AGGIUNGI;
-    b.append(crea('span', 'cal-aggiungi-testo', 'Aggiungi'));
-    b.title = 'Aggiungi al calendario';
-    b.setAttribute('aria-label', `Aggiungi al calendario: ${e.cosa}, ${nomeGiorno(e.dal)}${e.ora ? ` alle ${e.ora}` : ''}`);
-    b.addEventListener('click', () => scaricaEvento(e));
+    b.setAttribute('aria-haspopup', 'dialog');
+    const titolo = crea('span', 'cal-titolo-ev');
+    if (e.ora) titolo.append(crea('span', 'cal-ora', e.ora), ' ');
+    titolo.append(titoloDi(e));
+    b.append(titolo);
+    if (e.luogo) b.append(crea('span', 'cal-luogo', e.luogo));
+    b.append(crea('span', 'visually-hidden', `, ${fonti[e.fonte]?.nome ?? ''}`));
+    b.addEventListener('click', () => apri(e, b));
     return b;
 }
 
-function voce(e, fonti, opzioni) {
-    const div = crea('div', 'cal-voce');
-    div.append(voceEvento(e, fonti, opzioni));
-    if (e.al >= oggi()) div.append(pulsanteAggiungi(e));  // per un evento finito non serve
-    return div;
+function barraEvento(e, fonti, apri, primaDellaSettimana, dopoLaSettimana) {
+    const b = crea('button', `cal-barra cal-${e.fonte}`);
+    b.type = 'button';
+    b.setAttribute('aria-haspopup', 'dialog');
+    const freccia = testo => { const s = crea('span', 'cal-freccia', testo); s.setAttribute('aria-hidden', 'true'); return s; };
+    if (primaDellaSettimana) b.append(freccia('‹'));
+    b.append(crea('span', 'cal-barra-titolo', titoloDi(e)),
+        crea('span', 'cal-barra-date', `${dal(nomeGiorno(e.dal))} al ${nomeGiorno(e.al)}`));
+    if (dopoLaSettimana) b.append(freccia('›'));
+    b.append(crea('span', 'visually-hidden', `, ${fonti[e.fonte]?.nome ?? ''}`));
+    b.addEventListener('click', () => apri(e, b));
+    return b;
 }
 
-function voceEvento(e, fonti, { conDate = false } = {}) {
-    const a = crea('a', `cal-evento cal-${e.fonte}`);
-    a.href = e.link;
-    a.target = '_blank';
-    a.rel = 'noopener';
-    const quando = conDate
-        ? (e.dal === e.al ? nomeGiorno(e.dal) : `dal ${nomeGiorno(e.dal)} al ${nomeGiorno(e.al)}`)
-        : e.ora;
-    if (quando) a.append(crea('span', 'cal-ora', quando), ' ');
-    a.append(crea('span', 'cal-cosa', e.cosa));
-    const dettagli = [e.luogo, e.organizzatore].filter(Boolean).join(' · ');
-    if (dettagli) a.append(crea('span', 'cal-luogo', dettagli));
-    a.setAttribute('aria-label', [quando, e.cosa, dettagli, fonti[e.fonte]?.nome,
-        'apre la pagina dell\'evento in un\'altra scheda'].filter(Boolean).join(', '));
-    return a;
+function pulsanteAltri(n, inPiu, dove, classe) {
+    const b = crea('button', 'cal-altri', inPiu);
+    b.type = 'button';
+    b.setAttribute('aria-expanded', 'false');
+    b.addEventListener('click', () => {
+        const aperto = dove.classList.toggle(classe);
+        b.setAttribute('aria-expanded', String(aperto));
+        b.textContent = aperto ? 'Mostra meno' : inPiu;
+    });
+    return b;
 }
 
 function avvia(dati) {
     const contenitore = document.getElementById('calendario');
     const adesso = oggi();
-    const inizio = num(adesso) - DIETRO;
-    const fine = num(adesso) + AVANTI;
+    const nOggi = num(adesso);
+    const inizio = nOggi - DIETRO;
+    const fine = nOggi + AVANTI;
     const nellaFinestra = dati.eventi.filter(e => num(e.dal) <= fine && num(e.al) >= inizio);
     let chi = new URLSearchParams(location.search).get('chi') ?? '';
     if (!CHI.some(([v]) => v === chi)) chi = '';
@@ -151,7 +236,7 @@ function avvia(dati) {
 
     const titolo = crea('h3', 'cal-titolo');
     titolo.setAttribute('aria-live', 'polite');
-    // Sul telefono i giorni passati sono chiusi: l'elenco parte da oggi
+    // I giorni passati sono chiusi: sul computer le settimane finite, sul telefono anche i giorni prima di oggi
     const passati = crea('button', 'cal-passati');
     passati.type = 'button';
     passati.setAttribute('aria-expanded', 'false');
@@ -160,13 +245,13 @@ function avvia(dati) {
         passati.setAttribute('aria-expanded', String(aperti));
         disegnaPulsante();
     });
-    const lunghi = crea('div', 'cal-lunghi');
     const intestazione = crea('div', 'cal-settimana');
     intestazione.setAttribute('aria-hidden', 'true');
     for (const g of GIORNI_BREVI) intestazione.append(crea('span', '', g));
     const griglia = crea('ol', 'cal-mese');
     const vuoto = crea('p', 'safety-muted cal-vuoto');
-    contenitore.replaceChildren(filtro, titolo, lunghi, passati, intestazione, griglia, vuoto);
+    const { finestra, apriEvento } = creaDettaglio(dati.fonti);
+    contenitore.replaceChildren(filtro, titolo, passati, intestazione, griglia, vuoto, finestra);
 
     let nPassati = 0;
     function disegnaPulsante() {
@@ -179,52 +264,112 @@ function avvia(dati) {
     function disegna() {
         const scelti = nellaFinestra.filter(e => !chi || e.fonte === chi);
         const brevi = scelti.filter(e => !lungo(e));
+        // Ordine fisso: ogni evento lungo tende a restare sulla stessa corsia da una settimana all'altra
+        const lunghi = scelti.filter(lungo)
+            .sort((a, b) => a.dal.localeCompare(b.dal) || b.al.localeCompare(a.al) || a.id.localeCompare(b.id));
         titolo.textContent = `Dal ${nomeGiorno(iso(inizio))} al ${nomeGiorno(iso(fine))}: ${contaEventi(scelti.length)}`;
 
-        const lunghiScelti = scelti.filter(lungo);
-        lunghi.replaceChildren();
-        if (lunghiScelti.length) {
-            lunghi.append(crea('h4', '', 'Mostre e rassegne di più giorni'));
-            const elenco = crea('ul', 'cal-elenco');
-            for (const e of lunghiScelti) elenco.append(riga(voce(e, dati.fonti, { conDate: true })));
-            lunghi.append(elenco);
-        }
-
         griglia.replaceChildren();
+        nPassati = scelti.filter(e => num(e.al) < nOggi).length;
         // Settimane intere da lunedì a domenica; i giorni fuori dalla finestra restano caselle vuote
         const primoLunedi = inizio - giornoSettimana(iso(inizio));
-        const ultimaDomenica = fine + 6 - giornoSettimana(iso(fine));
-        nPassati = 0;
-        for (let n = primoLunedi; n <= ultimaDomenica; n++) {
-            if (n < inizio || n > fine) {
-                griglia.append(crea('li', 'cal-giorno cal-fuori'));
-                continue;
+        for (let lun = primoLunedi; lun <= fine; lun += 7) {
+            const dom = lun + 6;
+            const da = Math.max(lun, inizio);
+            const a = Math.min(dom, fine);
+            const settimana = crea('li', 'cal-sett');
+            const testa = crea('h4', 'cal-sett-titolo', `Settimana ${dal(nomeGiorno(iso(da)))} al ${nomeGiorno(iso(a))}`);
+            testa.id = `cal-sett-${iso(lun)}`;
+            settimana.setAttribute('aria-labelledby', testa.id);
+            settimana.append(testa);
+            if (dom < nOggi) settimana.classList.add('cal-sett-passata');
+
+            // Barre degli eventi lunghi: colonne dal primo all'ultimo giorno nella settimana, prima corsia libera
+            const corsieFine = [];
+            const barre = [];
+            for (const e of lunghi.filter(x => num(x.dal) <= a && num(x.al) >= da)) {
+                const c0 = Math.max(num(e.dal), da) - lun + 1;
+                const c1 = Math.min(num(e.al), a) - lun + 2;
+                let k = corsieFine.findIndex(f => f <= c0);
+                if (k < 0) { k = corsieFine.length; corsieFine.push(0); }
+                corsieFine[k] = c1;
+                barre.push({ e, c0, c1, k });
             }
-            const d = iso(n);
-            const delGiorno = brevi.filter(e => num(e.dal) <= n && num(e.al) >= n)
-                .sort((a, b) => (a.ora ?? '99').localeCompare(b.ora ?? '99'));
-            const casella = crea('li', 'cal-giorno');
-            if (d < adesso) {
-                casella.classList.add('cal-passato');
-                nPassati += delGiorno.length;
+            const nCorsie = corsieFine.length;
+            const visibili = nCorsie > CORSIE_MAX ? CORSIE_MAX - 1 : nCorsie;
+            settimana.style.setProperty('--corsie', String(Math.min(nCorsie, CORSIE_MAX)));
+            if (barre.length) {
+                const etichettaCorsie = crea('p', 'cal-corsie-etichetta', 'In corso in questa settimana');
+                etichettaCorsie.id = `cal-corsie-${iso(lun)}`;
+                const corsie = crea('ul', 'cal-corsie');
+                corsie.setAttribute('aria-labelledby', etichettaCorsie.id);
+                for (const { e, c0, c1, k } of barre) {
+                    const li = crea('li', k >= visibili ? 'cal-corsia-in-piu' : '');
+                    li.style.gridColumn = `${c0} / ${c1}`;
+                    li.style.gridRow = String(k + 1);
+                    li.append(barraEvento(e, dati.fonti, apriEvento, num(e.dal) < da, num(e.al) > a));
+                    corsie.append(li);
+                }
+                if (nCorsie > CORSIE_MAX) {
+                    const nascoste = barre.filter(x => x.k >= visibili).length;
+                    const li = crea('li', 'cal-altre-corsie');
+                    li.style.gridColumn = '1 / 8';
+                    li.style.gridRow = String(visibili + 1);
+                    const b = pulsanteAltri(nascoste, `Altri ${nascoste} in corso`, settimana, 'cal-sett-tutte');
+                    b.addEventListener('click', () => {
+                        const tutte = settimana.classList.contains('cal-sett-tutte');
+                        settimana.style.setProperty('--corsie', String(tutte ? nCorsie + 1 : CORSIE_MAX));
+                        li.style.gridRow = String((tutte ? nCorsie : visibili) + 1);
+                    });
+                    li.append(b);
+                    corsie.append(li);
+                }
+                settimana.append(etichettaCorsie, corsie);
             }
-            if (d === adesso) casella.classList.add('cal-oggi');
-            if (!delGiorno.length) casella.classList.add('cal-libero');
-            const testa = crea('h4', 'cal-data');
-            // Sul computer il numero del giorno, e il mese al primo giorno del mese e al primo della finestra
-            const numero = n === inizio || d.endsWith('-01') ? nomeGiorno(d) : String(Number(d.slice(8, 10)));
-            testa.append(crea('span', 'cal-numero', numero),
-                crea('span', 'cal-nome', `${GIORNI[giornoSettimana(d)]} ${nomeGiorno(d)}${d === adesso ? ', oggi' : ''}`));
-            casella.append(testa);
-            if (delGiorno.length) {
-                const elenco = crea('ul', 'cal-elenco');
-                for (const e of delGiorno) elenco.append(riga(voce(e, dati.fonti)));
-                casella.append(elenco);
+
+            const giorni = crea('ol', 'cal-giorni');
+            let nella = barre.length;
+            for (let n = lun; n <= dom; n++) {
+                if (n < inizio || n > fine) {
+                    giorni.append(crea('li', 'cal-giorno cal-fuori'));
+                    continue;
+                }
+                const d = iso(n);
+                const delGiorno = brevi.filter(e => num(e.dal) <= n && num(e.al) >= n)
+                    .sort((x, y) => (x.ora ?? '99').localeCompare(y.ora ?? '99'));
+                nella += delGiorno.length;
+                const casella = crea('li', 'cal-giorno');
+                if (n < nOggi) casella.classList.add('cal-passato');
+                if (n === nOggi) casella.classList.add('cal-oggi');
+                if (!delGiorno.length) casella.classList.add('cal-libero');
+                const data = crea('h5', 'cal-data');
+                // Sul computer il numero del giorno, e il mese al primo giorno del mese e al primo della finestra
+                const numero = n === inizio || d.endsWith('-01') ? nomeGiorno(d) : String(Number(d.slice(8, 10)));
+                data.append(crea('span', 'cal-numero', numero),
+                    crea('span', 'cal-nome', `${GIORNI[giornoSettimana(d)]} ${nomeGiorno(d)}${n === nOggi ? ', oggi' : ''}`));
+                casella.append(data);
+                if (n === nOggi && !delGiorno.length) casella.append(crea('p', 'safety-muted cal-nessuno', 'Nessun evento oggi.'));
+                if (delGiorno.length) {
+                    const elenco = crea('ul', 'cal-elenco');
+                    delGiorno.forEach((e, i) => {
+                        const li = riga(voceEvento(e, dati.fonti, apriEvento));
+                        if (i >= PER_GIORNO && delGiorno.length > PER_GIORNO + 1) li.className = 'cal-in-piu';
+                        elenco.append(li);
+                    });
+                    casella.append(elenco);
+                    if (delGiorno.length > PER_GIORNO + 1) {  // «Altri 1» non serve: si mostra e basta
+                        const altri = delGiorno.length - PER_GIORNO;
+                        casella.append(pulsanteAltri(altri, `Altri ${altri}`, casella, 'cal-aperta'));
+                    }
+                }
+                giorni.append(casella);
             }
-            griglia.append(casella);
+            if (!nella && !(lun <= nOggi && nOggi <= dom)) settimana.classList.add('cal-sett-vuota');
+            settimana.append(giorni);
+            griglia.append(settimana);
         }
         disegnaPulsante();
-        const prossimi = brevi.filter(e => e.al >= adesso).length;
+        const prossimi = scelti.filter(e => e.al >= adesso).length;
         vuoto.textContent = !scelti.length ? 'Nessun evento in queste settimane.'
             : !prossimi ? `Nessun evento nei prossimi ${AVANTI} giorni.` : '';
 

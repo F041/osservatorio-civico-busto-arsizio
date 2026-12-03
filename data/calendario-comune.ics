@@ -1,0 +1,450 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Osservatorio civico Busto Arsizio//Calendario//IT
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Eventi a Busto Arsizio: Comune e patrocinati
+X-WR-TIMEZONE:Europe/Rome
+BEGIN:VTIMEZONE
+TZID:Europe/Rome
+BEGIN:DAYLIGHT
+TZOFFSETFROM:+0100
+TZOFFSETTO:+0200
+TZNAME:CEST
+DTSTART:19700329T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:+0200
+TZOFFSETTO:+0100
+TZNAME:CET
+DTSTART:19701025T030000
+RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:comune-7256@osservatorio-civico-busto-arsizio
+DTSTAMP:20261203T141859Z
+DTSTART;VALUE=DATE:20260108
+DTEND;VALUE=DATE:20261220
+SUMMARY:GAMING ZONE 2026
+LOCATION:Sala BIBA Teen Biblioteca comunale\, Busto Arsizio
+DESCRIPTION:La nostra Gaming Zone è ufficialmente aperta Ecco a voi il cal
+ endario completo! La BiBA e gli Edugamers for kids 4.0 vi aspettano per gi
+ ocare insieme Sala BiBA Teen (ingresso da via Marliani\, 7)\n\nProgramma e
+  orari sulla pagina dell'evento: https://www.bustoeventi.it/evento/gaming-
+ zone-2026/
+URL:https://www.bustoeventi.it/evento/gaming-zone-2026/
+END:VEVENT
+BEGIN:VEVENT
+UID:comune-7375@osservatorio-civico-busto-arsizio
+DTSTAMP:20261203T141859Z
+DTSTART;VALUE=DATE:20260221
+DTEND;VALUE=DATE:20261213
+SUMMARY:12 mesi insieme alla BiBA
+LOCATION:Sala BiBa Kids Biblioteca comunale\, Busto Arsizio
+DESCRIPTION:Biblioteca Comunale di Busto Arsizio “G. B. Roggia” In BiBA
+ \, le storie crescono insieme ai bambini! Per tutto l’anno\, la Sala BiB
+ A Kids si riempie di voci\, suoni\, immagini ed emozioni con un ricco…\n
+ \nProgramma e orari sulla pagina dell'evento: https://www.bustoeventi.it/e
+ vento/%f0%9d%9f%ad%f0%9d%9f%ae-%f0%9d%97%ba%f0%9d%97%b2%f0%9d%98%80%f0%9d%
+ 97%b6-%f0%9d%97%b6%f0%9d%97%bb%f0%9d%98%80%f0%9d%97%b6%f0%9d%97%b2%f0%9d%9
+ 7%ba%f0%9d%97%b2-%f0%9d%97%ae%f0%9d%97%b9%f0%9d%97%b9/
+URL:https://www.bustoeventi.it/evento/%f0%9d%9f%ad%f0%9d%9f%ae-%f0%9d%97%ba
+ %f0%9d%97%b2%f0%9d%98%80%f0%9d%97%b6-%f0%9d%97%b6%f0%9d%97%bb%f0%9d%98%80%
+ f0%9d%97%b6%f0%9d%97%b2%f0%9d%97%ba%f0%9d%97%b2-%f0%9d%97%ae%f0%9d%97%b9%f
+ 0%9d%97%b9/
+END:VEVENT
+BEGIN:VEVENT
+UID:comune-7379@osservatorio-civico-busto-arsizio
+DTSTAMP:20261203T141859Z
+DTSTART;VALUE=DATE:20260315
+DTEND;VALUE=DATE:20261221
+SUMMARY:Crescere coi libri
+LOCATION:Sala BiBa Kids Biblioteca comunale\, Busto Arsizio
+DESCRIPTION:Biblioteca Comunale di Busto Arsizio “G. B. Roggia” In BiBA
+ \, le storie crescono insieme ai bambini! Per tutto l’anno\, la Sala BiB
+ A Kids si riempie di voci\, suoni\, immagini ed emozioni con un ricco…\n
+ \nProgramma e orari sulla pagina dell'evento: https://www.bustoeventi.it/e
+ vento/%f0%9d%97%96%f0%9d%97%bf%f0%9d%97%b2%f0%9d%98%80%f0%9d%97%b0%f0%9d%9
+ 7%b2%f0%9d%97%bf%f0%9d%97%b2-%f0%9d%97%b0%f0%9d%97%bc%f0%9d%97%b6-%f0%9d%9
+ 7%b9%f0%9d%97%b6%f0%9d%97%af%f0%9d%97%bf%f0%9d%97%b6/
+URL:https://www.bustoeventi.it/evento/%f0%9d%97%96%f0%9d%97%bf%f0%9d%97%b2%
+ f0%9d%98%80%f0%9d%97%b0%f0%9d%97%b2%f0%9d%97%bf%f0%9d%97%b2-%f0%9d%97%b0%f
+ 0%9d%97%bc%f0%9d%97%b6-%f0%9d%97%b9%f0%9d%97%b6%f0%9d%97%af%f0%9d%97%bf%f0
+ %9d%97%b6/
+END:VEVENT
+BEGIN:VEVENT
+UID:comune-7733@osservatorio-civico-busto-arsizio
+DTSTAMP:20261203T141859Z
+DTSTART;VALUE=DATE:20260418
+DTEND;VALUE=DATE:20261209
+SUMMARY:XV edizione degli Incontri Chitarristici e Mandolinistici Bustesi 
+ – 41° Festival Chitarristico Internazionale Bustese
+DESCRIPTION:Presentati la XV edizione degli Incontri Chitarristici e Mandol
+ inistici Bustesi e il 41° Festival Chitarristico Internazionale Bustese\,
+  a cura dei Mandolinisti Bustesi in collaborazione con…\n\nProgramma e o
+ rari sulla pagina dell'evento: https://www.bustoeventi.it/evento/xv-edizio
+ ne-degli-incontri-chitarristici-e-mandolinistici-bustesi-41-festival-chita
+ rristico-internazionale-bustese/
+URL:https://www.bustoeventi.it/evento/xv-edizione-degli-incontri-chitarrist
+ ici-e-mandolinistici-bustesi-41-festival-chitarristico-internazionale-bust
+ ese/
+END:VEVENT
+BEGIN:VEVENT
+UID:comune-8888@osservatorio-civico-busto-arsizio
+DTSTAMP:20261203T141859Z
+DTSTART;VALUE=DATE:20261120
+DTEND;VALUE=DATE:20261206
+SUMMARY:Mostra “mezzobusto” di Davide Caforio
+LOCATION:Ex Carceri austriache\, Busto Arsizio
+DESCRIPTION:Il fotografo Davide Caforio inaugura il 20 novembre all’ex ca
+ rcere asburgico il risultato dei suoi scatti a bustocchi eccellenti: tutti
+  a mezzo busto e in bianco e nero Saranno esposte anche le foto…\n\nProg
+ ramma e orari sulla pagina dell'evento: https://www.bustoeventi.it/evento/
+ mostra-mezzobusto-di-davide-caforio/
+URL:https://www.bustoeventi.it/evento/mostra-mezzobusto-di-davide-caforio/
+END:VEVENT
+BEGIN:VEVENT
+UID:comune-8689@osservatorio-civico-busto-arsizio
+DTSTAMP:20261203T141859Z
+DTSTART;VALUE=DATE:20261120
+DTEND;VALUE=DATE:20270402
+SUMMARY:Cinema&Teatro Manzoni APPUNTAMENTI STAGIONE TEATRALE 2026/2027
+LOCATION:Cinema Teatro Manzoni\, Busto Arsizio
+DESCRIPTION:Ecco gli appuntamenti della stagione teatrale 2026/2027 “LASC
+ IATI SORPRENDERE”! Presentazione ufficiale domenica 27 Settembre 2026 al
+ le ore 20.45 presso il teatro con ingresso libero. Rinnovo…\n\nProgramma
+  e orari sulla pagina dell'evento: https://www.bustoeventi.it/evento/cinem
+ ateatro-manzoni-appuntamenti-stagione-teatrale-2026-2027/
+URL:https://www.bustoeventi.it/evento/cinemateatro-manzoni-appuntamenti-sta
+ gione-teatrale-2026-2027/
+END:VEVENT
+BEGIN:VEVENT
+UID:comune-8971@osservatorio-civico-busto-arsizio
+DTSTAMP:20261203T141859Z
+DTSTART;TZID=Europe/Rome:20261203T210000
+SUMMARY:BA teatro: DILF! La paternità spiegata malissimo
+LOCATION:Cinema Teatro Manzoni\, Busto Arsizio
+DESCRIPTION:Pierpaolo Spollon porta in scena La paternità spiegata malissi
+ mo\, un monologo ironico e pungente che racconta la figura del padre conte
+ mporaneo attraverso comicità\, autoironia e riflessione.Al centro…\n\nP
+ rogramma e orari sulla pagina dell'evento: https://www.bustoeventi.it/even
+ to/ba-teatro-dilf-la-paternita-spiegata-malissimo/
+URL:https://www.bustoeventi.it/evento/ba-teatro-dilf-la-paternita-spiegata-
+ malissimo/
+END:VEVENT
+BEGIN:VEVENT
+UID:comune-8978@osservatorio-civico-busto-arsizio
+DTSTAMP:20261203T141859Z
+DTSTART;TZID=Europe/Rome:20261203T210000
+SUMMARY:Incontro con Giovanni Rosotti
+LOCATION:Molini Marzoli sala Tramogge\, Busto Arsizio
+DESCRIPTION:Arriva a Busto Arsizio E uscimmo a riveder le stelle\, un incon
+ tro organizzato dal Centro Culturale Synesis che vedrà come relatore Giov
+ anni Rosotti (professore associato di Astrofisica all’Università…\n\n
+ Programma e orari sulla pagina dell'evento: https://www.bustoeventi.it/eve
+ nto/incontro-con-giovanni-rosotti/
+URL:https://www.bustoeventi.it/evento/incontro-con-giovanni-rosotti/
+END:VEVENT
+BEGIN:VEVENT
+UID:comune-8960@osservatorio-civico-busto-arsizio
+DTSTAMP:20261203T141859Z
+DTSTART;TZID=Europe/Rome:20261204T210000
+SUMMARY:BA teatro: Spettacolo “Let’s Twist Again”
+LOCATION:Teatro Sociale Busto Arsizio\, Busto Arsizio
+DESCRIPTION:Let’s Twist Again! è il secondo\, attesissimo show dei Black
+  Blues Brothers\, cinque acrobati kenioti reduci da un tour mondiale che l
+ i ha visti superare le 1.000 repliche per più di 650.000…\n\nProgramma 
+ e orari sulla pagina dell'evento: https://www.bustoeventi.it/evento/ba-tea
+ tro-spettacolo-lets-twist-again/
+URL:https://www.bustoeventi.it/evento/ba-teatro-spettacolo-lets-twist-again
+ /
+END:VEVENT
+BEGIN:VEVENT
+UID:comune-8962@osservatorio-civico-busto-arsizio
+DTSTAMP:20261203T141859Z
+DTSTART;TZID=Europe/Rome:20261205T100000
+SUMMARY:Busto Arsizio da scoprire: “il Natale di una volta a Busto Arsizi
+ o”
+LOCATION:Sala Monaco Biblioteca Comunale\, Busto Arsizio
+DESCRIPTION:Incontro tematico alla scoperta delle tradizioni bustocche lega
+ te al Natale\, tra ricordi\, curiosità\, riti golosi e leggende che ci po
+ rteranno indietro nel tempo\, alla (ri)scoperta delle usanze che…\n\nPro
+ gramma e orari sulla pagina dell'evento: https://www.bustoeventi.it/evento
+ /busto-arsizio-da-scoprire-il-natale-di-una-volta-a-busto-arsizio/
+URL:https://www.bustoeventi.it/evento/busto-arsizio-da-scoprire-il-natale-d
+ i-una-volta-a-busto-arsizio/
+END:VEVENT
+BEGIN:VEVENT
+UID:comune-8964@osservatorio-civico-busto-arsizio
+DTSTAMP:20261203T141859Z
+DTSTART;TZID=Europe/Rome:20261205T190000
+SUMMARY:BA teatro: Spettacolo “KPOP MANIA”
+LOCATION:Teatro Sociale Busto Arsizio\, Busto Arsizio
+DESCRIPTION:Arriva a teatro il fenomeno record di streaming che sta spopola
+ ndo in tutto il mondo\, con uno spettacolo che ripercorre le più famose h
+ it mondiali del film Kpop – Demon Hunters e dei più popolari…\n\nProg
+ ramma e orari sulla pagina dell'evento: https://www.bustoeventi.it/evento/
+ ba-teatro-spettacolo-kpop-mania/
+URL:https://www.bustoeventi.it/evento/ba-teatro-spettacolo-kpop-mania/
+END:VEVENT
+BEGIN:VEVENT
+UID:comune-8966@osservatorio-civico-busto-arsizio
+DTSTAMP:20261203T141859Z
+DTSTART;TZID=Europe/Rome:20261205T204500
+SUMMARY:BA musica: spettacolo “Chopin Mon Amour”
+LOCATION:Cinema Teatro Fratello Sole\, Busto Arsizio
+DESCRIPTION:L’ultimo appuntamento di “Musica al Sole” sarà un recita
+ l pianistico interamente dedicato a Fryderyk Chopin\, la sera di sabato 5 
+ dicembre 2026 alle ore 20.45. Al pianoforte ci sarà il M.° Alberto…\n\
+ nProgramma e orari sulla pagina dell'evento: https://www.bustoeventi.it/ev
+ ento/ba-musica-spettacolo-chopin-mon-amour/
+URL:https://www.bustoeventi.it/evento/ba-musica-spettacolo-chopin-mon-amour
+ /
+END:VEVENT
+BEGIN:VEVENT
+UID:comune-8980@osservatorio-civico-busto-arsizio
+DTSTAMP:20261203T141859Z
+DTSTART;VALUE=DATE:20261205
+DTEND;VALUE=DATE:20261207
+SUMMARY:SO FARE “Mostra mercato artiginale”
+LOCATION:Museo del Tessile e della Tradizione industriale\, Busto Arsizio
+DESCRIPTION:Nell’ambito di BA Natale\, il 5 e il 6 dicembre dalle 9.30 al
+ le 18.30 le Sale Gemelle del Museo del Tessile ospiteranno So Fare\, una m
+ ostra interamente al femminile dedicata alla creatività\, alla…\n\nProg
+ ramma e orari sulla pagina dell'evento: https://www.bustoeventi.it/evento/
+ so-fare-mostra-mercato-artiginale/
+URL:https://www.bustoeventi.it/evento/so-fare-mostra-mercato-artiginale/
+END:VEVENT
+BEGIN:VEVENT
+UID:comune-8916@osservatorio-civico-busto-arsizio
+DTSTAMP:20261203T141859Z
+DTSTART;TZID=Europe/Rome:20261206T170000
+SUMMARY:Concerto di Natale VI° edizione
+LOCATION:Teatro Sociale Busto Arsizio\, Busto Arsizio
+DESCRIPTION:BERSAGLIERI = SOLIDARIETA! Continua l’impegno dei Bersaglieri
+  a favore di Telethon e della ricerca scientifica\, con una nuova iniziati
+ va musicale organizzata dalla Sezione A.N.B. di Lonate Pozzolo…\n\nProgr
+ amma e orari sulla pagina dell'evento: https://www.bustoeventi.it/evento/c
+ oncerto-di-natale-vi-edizione/
+URL:https://www.bustoeventi.it/evento/concerto-di-natale-vi-edizione/
+END:VEVENT
+BEGIN:VEVENT
+UID:comune-8919@osservatorio-civico-busto-arsizio
+DTSTAMP:20261203T141859Z
+DTSTART;TZID=Europe/Rome:20261207T210000
+SUMMARY:Concerto di Sant’Ambrogio XII° edizione
+LOCATION:Basilica San Giovanni\, Busto Arsizio
+DESCRIPTION:Concerto classico/moderno. A cura di corpo musicale Ana La Bald
+ oria in collaborazione con coro Ana Monterosa. Sul palco si esibiranno: Fa
+ nfara ANA La Baldoria\, con il suo repertorio solenne e…\n\nProgramma e 
+ orari sulla pagina dell'evento: https://www.bustoeventi.it/evento/concerto
+ -di-santambrogio-xii-edizione/
+URL:https://www.bustoeventi.it/evento/concerto-di-santambrogio-xii-edizione
+ /
+END:VEVENT
+BEGIN:VEVENT
+UID:comune-8920@osservatorio-civico-busto-arsizio
+DTSTAMP:20261203T141859Z
+DTSTART;TZID=Europe/Rome:20261208T160000
+SUMMARY:Pive nelle vie del centro
+LOCATION:Centro Cittadino\, Busto Arsizio
+DESCRIPTION:Concerto classico. Inaugurazione presepe del gruppo Alpini in p
+ iazza San Giovanni. A cura di corpo musicale Ana La Baldoria\n\nProgramma 
+ e orari sulla pagina dell'evento: https://www.bustoeventi.it/evento/pive-n
+ elle-vie-del-centro/
+URL:https://www.bustoeventi.it/evento/pive-nelle-vie-del-centro/
+END:VEVENT
+BEGIN:VEVENT
+UID:comune-8921@osservatorio-civico-busto-arsizio
+DTSTAMP:20261203T141859Z
+DTSTART;TZID=Europe/Rome:20261208T173000
+SUMMARY:Concerto dell’Immacolata
+LOCATION:Santuario di Santa Maria\, Busto Arsizio
+DESCRIPTION:appuntamento che dal 2012 accompagna il periodo natalizio e rap
+ presenta uno dei momenti più significativi della stagione concertistica d
+ ell’associazione. L’evento conclude il ciclo annuale degli…\n\nProgr
+ amma e orari sulla pagina dell'evento: https://www.bustoeventi.it/evento/c
+ oncerto-dellimmacolata-2/
+URL:https://www.bustoeventi.it/evento/concerto-dellimmacolata-2/
+END:VEVENT
+BEGIN:VEVENT
+UID:comune-8970@osservatorio-civico-busto-arsizio
+DTSTAMP:20261203T141859Z
+DTSTART;TZID=Europe/Rome:20261208T103000
+SUMMARY:Festa della Madonna in Prato
+LOCATION:Piazza San Michele\, Busto Arsizio
+DESCRIPTION:si svolge a Busto Arsizio l’8 dicembre 2026\, con il tradizio
+ nale appuntamento religioso che anima il centro cittadino intorno a piazza
+  San Michele. La manifestazione è organizzata dalla Parrocchia…\n\nProg
+ ramma e orari sulla pagina dell'evento: https://www.bustoeventi.it/evento/
+ festa-della-madonna-in-prato-3/
+URL:https://www.bustoeventi.it/evento/festa-della-madonna-in-prato-3/
+END:VEVENT
+BEGIN:VEVENT
+UID:comune-8982@osservatorio-civico-busto-arsizio
+DTSTAMP:20261203T141859Z
+DTSTART;VALUE=DATE:20261209
+DTEND;VALUE=DATE:20261211
+SUMMARY:BA teatro prosa: “La Reginetta di Leenane”
+LOCATION:Teatro Sociale Busto Arsizio\, Busto Arsizio
+DESCRIPTION:Martin McDonagh\, maestro del teatro contemporaneo e del grotte
+ sco\, è noto per il suo stile crudo\, ironico e spietatamente realistico.
+  Acclamato per opere teatrali quali La trilogia di Leenane e film…\n\nPr
+ ogramma e orari sulla pagina dell'evento: https://www.bustoeventi.it/event
+ o/ba-teatro-prosa-la-reginetta-di-leenane/
+URL:https://www.bustoeventi.it/evento/ba-teatro-prosa-la-reginetta-di-leena
+ ne/
+END:VEVENT
+BEGIN:VEVENT
+UID:comune-8922@osservatorio-civico-busto-arsizio
+DTSTAMP:20261203T141859Z
+DTSTART;TZID=Europe/Rome:20261211T210000
+SUMMARY:Concerto di gala
+LOCATION:Sala Pro Busto\, Busto Arsizio
+DESCRIPTION:Concerto classico/moderno\n\nProgramma e orari sulla pagina del
+ l'evento: https://www.bustoeventi.it/evento/concerto-di-gala-2/
+URL:https://www.bustoeventi.it/evento/concerto-di-gala-2/
+END:VEVENT
+BEGIN:VEVENT
+UID:comune-8984@osservatorio-civico-busto-arsizio
+DTSTAMP:20261203T141859Z
+DTSTART;TZID=Europe/Rome:20261211T210000
+SUMMARY:BA teatro: spettacolo “Outsider” di e con BAZ (Marco Bazzoni)
+LOCATION:Teatro Sociale Busto Arsizio\, Busto Arsizio
+DESCRIPTION:BAZ ha fatto di tutto: radio\, libri\, stand-up comedy\, musica
+ l… eppure\, in ogni campo\, continua a essere considerato un outsider! F
+ orse è una maledizione\, forse un superpotere\, o forse semplicemente è
+ …\n\nProgramma e orari sulla pagina dell'evento: https://www.bustoeventi
+ .it/evento/ba-teatro-spettacolo-outsider-di-e-con-baz-marco-bazzoni/
+URL:https://www.bustoeventi.it/evento/ba-teatro-spettacolo-outsider-di-e-co
+ n-baz-marco-bazzoni/
+END:VEVENT
+BEGIN:VEVENT
+UID:comune-8923@osservatorio-civico-busto-arsizio
+DTSTAMP:20261203T141859Z
+DTSTART;TZID=Europe/Rome:20261213T210000
+SUMMARY:Concerto di Natale 2026
+LOCATION:Teatro Aurora Borsano\, Busto Arsizio
+DESCRIPTION:Banda e Coro di nuovo assieme per il Concerto Natalizio di Bors
+ ound1919. Una serata speciale di musica dal vivo per scambiare auguri e im
+ mergersi nella magia delle feste. Appuntamento fissato per…\n\nProgramma
+  e orari sulla pagina dell'evento: https://www.bustoeventi.it/evento/conce
+ rto-di-natale-2026/
+URL:https://www.bustoeventi.it/evento/concerto-di-natale-2026/
+END:VEVENT
+BEGIN:VEVENT
+UID:comune-8924@osservatorio-civico-busto-arsizio
+DTSTAMP:20261203T141859Z
+DTSTART;TZID=Europe/Rome:20261216T150000
+SUMMARY:Concerto di Natale – Oltre il palcoscenico
+LOCATION:Istituto La Provvidenza\, via S. Giovanni Bosco 3\, Busto Arsizio\
+ , Busto Arsizio
+DESCRIPTION:Il Ninfa Ensemble nasce dall’incontro di musicisti accomunati
+  da una profonda affinità artistica e dalla passione per il repertorio ba
+ rocco e rinascimentale. Il nome “Ninfa” evoca una musicalità…\n\nPr
+ ogramma e orari sulla pagina dell'evento: https://www.bustoeventi.it/event
+ o/concerto-di-natale-oltre-il-palcoscenico/
+URL:https://www.bustoeventi.it/evento/concerto-di-natale-oltre-il-palcoscen
+ ico/
+END:VEVENT
+BEGIN:VEVENT
+UID:comune-8925@osservatorio-civico-busto-arsizio
+DTSTAMP:20261203T141859Z
+DTSTART;TZID=Europe/Rome:20261216T190000
+SUMMARY:Natale in musica
+LOCATION:Villa Ottolini - Tosi\, Busto Arsizio
+DESCRIPTION:Esibizione degli studenti dei corsi di Musica\, Classico\, Jazz
+ \, Pop & Rock. A cura di Associazione musicale G. Rossini ETS\n\nProgramma
+  e orari sulla pagina dell'evento: https://www.bustoeventi.it/evento/natal
+ e-in-musica/
+URL:https://www.bustoeventi.it/evento/natale-in-musica/
+END:VEVENT
+BEGIN:VEVENT
+UID:comune-8926@osservatorio-civico-busto-arsizio
+DTSTAMP:20261203T141859Z
+DTSTART;TZID=Europe/Rome:20261217T210000
+SUMMARY:BA è Natale – Concerto di Natale della città di Busto Arsizio
+LOCATION:Basilica San Giovanni\, Busto Arsizio
+DESCRIPTION:Torna giovedì 17 dicembre alle ore 21.00 il tradizionale appun
+ tamento con il Concerto di Natale della Città di Busto Arsizio. Il concer
+ to si svolgerà in Basilica San Giovanni e vedrà come…\n\nProgramma e o
+ rari sulla pagina dell'evento: https://www.bustoeventi.it/evento/ba-e-nata
+ le-concerto-di-natale-della-citta-di-busto-arsizio/
+URL:https://www.bustoeventi.it/evento/ba-e-natale-concerto-di-natale-della-
+ citta-di-busto-arsizio/
+END:VEVENT
+BEGIN:VEVENT
+UID:comune-8927@osservatorio-civico-busto-arsizio
+DTSTAMP:20261203T141859Z
+DTSTART;TZID=Europe/Rome:20261218T190000
+SUMMARY:Natale in musica
+LOCATION:Villa Ottolini - Tosi\, Busto Arsizio
+DESCRIPTION:Esibizione degli studenti dei corsi di Musica\, Classico\, Jazz
+ \, Pop & Rock\n\nProgramma e orari sulla pagina dell'evento: https://www.b
+ ustoeventi.it/evento/natale-in-musica-2/
+URL:https://www.bustoeventi.it/evento/natale-in-musica-2/
+END:VEVENT
+BEGIN:VEVENT
+UID:comune-8928@osservatorio-civico-busto-arsizio
+DTSTAMP:20261203T141859Z
+DTSTART;TZID=Europe/Rome:20261218T204500
+SUMMARY:Natale in cascina
+LOCATION:Oratorio San Bernardino\, Busto Arsizio
+DESCRIPTION:Coro con accompagnamento strumentale con Gallazzi and Friends\n
+ \nProgramma e orari sulla pagina dell'evento: https://www.bustoeventi.it/e
+ vento/natale-in-cascina/
+URL:https://www.bustoeventi.it/evento/natale-in-cascina/
+END:VEVENT
+BEGIN:VEVENT
+UID:comune-8929@osservatorio-civico-busto-arsizio
+DTSTAMP:20261203T141859Z
+DTSTART;VALUE=DATE:20261219
+DTEND;VALUE=DATE:20261221
+SUMMARY:Fuori dal coro
+LOCATION:Teatro Lux\, Busto Arsizio
+DESCRIPTION:Concerto con coro e recitazione. In collaborazione con El Grill
+ o Performing Choir. Biglietti gratuiti disponibili presso: – Cartoleria 
+ Ul Cartè\, via P.R.Giuliani 5 Busto Arsizio – Cartoleria…\n\nProgramm
+ a e orari sulla pagina dell'evento: https://www.bustoeventi.it/evento/fuor
+ i-dal-coro/
+URL:https://www.bustoeventi.it/evento/fuori-dal-coro/
+END:VEVENT
+BEGIN:VEVENT
+UID:comune-8930@osservatorio-civico-busto-arsizio
+DTSTAMP:20261203T141859Z
+DTSTART;TZID=Europe/Rome:20261220T160000
+SUMMARY:Fermati! Cantiamo il Natale!
+LOCATION:Santuario di Santa Maria\, Busto Arsizio
+DESCRIPTION:Canti natalizi della tradizione (con Francesco\, al Presepe di 
+ Greccio)\n\nProgramma e orari sulla pagina dell'evento: https://www.bustoe
+ venti.it/evento/fermati-cantiamo-il-natale-2/
+URL:https://www.bustoeventi.it/evento/fermati-cantiamo-il-natale-2/
+END:VEVENT
+BEGIN:VEVENT
+UID:comune-8931@osservatorio-civico-busto-arsizio
+DTSTAMP:20261203T141859Z
+DTSTART;TZID=Europe/Rome:20261222T210000
+SUMMARY:Tradizionale concerto Gospel con i Soulgift
+LOCATION:Teatro Fratello Sole\, Busto Arsizio
+DESCRIPTION:Partecipazione dei bambini della scuola Chicca Gallazzi Diretto
+ re Ornella Gobbi. A cura di APS Amici della Nuova Busto Musica\n\nProgramm
+ a e orari sulla pagina dell'evento: https://www.bustoeventi.it/evento/trad
+ izionale-concerto-gospel-con-i-soulgift/
+URL:https://www.bustoeventi.it/evento/tradizionale-concerto-gospel-con-i-so
+ ulgift/
+END:VEVENT
+BEGIN:VEVENT
+UID:comune-8932@osservatorio-civico-busto-arsizio
+DTSTAMP:20261203T141859Z
+DTSTART;TZID=Europe/Rome:20261224T183000
+SUMMARY:Messa al campo
+LOCATION:Villa Ottolini - Tosi\, Busto Arsizio
+DESCRIPTION:Organizzata dal Gruppo Alpini di Busto Arsizio presso il Parco 
+ della villa Ottolini-Tosi. A cura di corpo musicale Ana La Baldoria\n\nPro
+ gramma e orari sulla pagina dell'evento: https://www.bustoeventi.it/evento
+ /messa-al-campo/
+URL:https://www.bustoeventi.it/evento/messa-al-campo/
+END:VEVENT
+END:VCALENDAR

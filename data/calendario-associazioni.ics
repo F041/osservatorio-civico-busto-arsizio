@@ -1,0 +1,139 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Osservatorio civico Busto Arsizio//Calendario//IT
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Eventi a Busto Arsizio: Associazioni
+X-WR-TIMEZONE:Europe/Rome
+BEGIN:VTIMEZONE
+TZID:Europe/Rome
+BEGIN:DAYLIGHT
+TZOFFSETFROM:+0100
+TZOFFSETTO:+0200
+TZNAME:CEST
+DTSTART:19700329T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:+0200
+TZOFFSETTO:+0100
+TZNAME:CET
+DTSTART:19701025T030000
+RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:gagarin-5414@osservatorio-civico-busto-arsizio
+DTSTAMP:20261203T141859Z
+DTSTART;TZID=Europe/Rome:20261204T213000
+SUMMARY:Kallax Club | The Pier + Verogna
+DESCRIPTION:Venerdì 4 dicembre\, dalle 21:30 The Pier + Verogna | Kallax C
+ lub Ingresso 5€ alla porta\, 5€ + ddp su Dice Riservato soc* ARCI. Por
+ te aperte dalle 18:00 the pier – math rock from puglia Dopo 6 anni…\n\
+ nProgramma e orari sulla pagina dell'evento: https://www.circologagarin.it
+ /concerti/kallax-club-the-pier-verogna/
+URL:https://www.circologagarin.it/concerti/kallax-club-the-pier-verogna/
+END:VEVENT
+BEGIN:VEVENT
+UID:gagarin-5419@osservatorio-civico-busto-arsizio
+DTSTAMP:20261203T141859Z
+DTSTART;TZID=Europe/Rome:20261205T213000
+SUMMARY:Materia Oscura | BOLOGNA VIOLENTA + Hate & Merda + Golden Heir Sun 
+ | Live al Circolo
+DESCRIPTION:Ingresso 12€ alla porta\, 12€ + ddp su Dice Riservato soc* 
+ ARCI Porte aperte dalle 18:00 bologna violenta – experimental grindcore 
+ from treviso BOLOGNA VIOLENTA è un progetto nato nel 2005 da un’idea…
+ \n\nProgramma e orari sulla pagina dell'evento: https://www.circologagarin
+ .it/concerti/materia-oscura-bologna-violenta-hate-merda-golden-heir-sun-li
+ ve-al-circolo/
+URL:https://www.circologagarin.it/concerti/materia-oscura-bologna-violenta-
+ hate-merda-golden-heir-sun-live-al-circolo/
+END:VEVENT
+BEGIN:VEVENT
+UID:gagarin-5436@osservatorio-civico-busto-arsizio
+DTSTAMP:20261203T141859Z
+DTSTART;TZID=Europe/Rome:20261212T213000
+SUMMARY:Guesan + LaClass + Killmibitch | Suburban Beats
+DESCRIPTION:🎟️ Ingresso 8€ alla porta\, 7€ + ddp su Dice 🔴 Rise
+ rvato soc* ARCI. 🍻Bar attivo dalle 18:00\, cucina dalle 19:30 guesan è
+  un rapper di Genova. Fa parte della Wild Bandana\, collettivo storico fon
+ dato…\n\nProgramma e orari sulla pagina dell'evento: https://www.circolo
+ gagarin.it/concerti/guesan-laclass-killmibitch-suburban-beats/
+URL:https://www.circologagarin.it/concerti/guesan-laclass-killmibitch-subur
+ ban-beats/
+END:VEVENT
+BEGIN:VEVENT
+UID:gagarin-5429@osservatorio-civico-busto-arsizio
+DTSTAMP:20261203T141859Z
+DTSTART;TZID=Europe/Rome:20261213T160000
+SUMMARY:SubUrban Fair di Natale!
+DESCRIPTION:Dalle 16:00 – Suburban Fair con artigianato\, creatività\, i
+ llustrazioni e second hand Dalle 16:30 – Workshop “SANTA FANZINA” di
+  Studio Fon Fon Dalle 19:30 – Booktalk “Non ho niente da dire” (Eris
+  ed.)…\n\nProgramma e orari sulla pagina dell'evento: https://www.circol
+ ogagarin.it/eventi/suburban-fair-di-natale/
+URL:https://www.circologagarin.it/eventi/suburban-fair-di-natale/
+END:VEVENT
+BEGIN:VEVENT
+UID:gagarin-5443@osservatorio-civico-busto-arsizio
+DTSTAMP:20261203T141859Z
+DTSTART;TZID=Europe/Rome:20261218T213000
+SUMMARY:Sogliæ | Blue 2147 meets Teona Lomsadze + Lo Spettro
+DESCRIPTION:🎟 Ingresso 7€ alla porta\, 7€ + ddp su Dice. 🔴 Riserv
+ ato soc* ARCI 🍻Porte aperte dalle 19:30 è una rassegna di concerti e 
+ performance all’intersezione tra jazz\, elettronica\, elettroacustica\, 
+ folk e…\n\nProgramma e orari sulla pagina dell'evento: https://www.circo
+ logagarin.it/concerti/sogliae-blue-2147-meets-teona-lomsadze-lo-spettro/
+URL:https://www.circologagarin.it/concerti/sogliae-blue-2147-meets-teona-lo
+ msadze-lo-spettro/
+END:VEVENT
+BEGIN:VEVENT
+UID:gagarin-5452@osservatorio-civico-busto-arsizio
+DTSTAMP:20261203T141859Z
+DTSTART;TZID=Europe/Rome:20261219T183000
+SUMMARY:Big Band Borsound 1919 | Jazz Legs + Pesca dei Regali Trash
+DESCRIPTION:Sabato 19 dicembre Dalle 18:30 | Ballo Libero Dalle 21:00 | Big
+  Band Borsound 1919 Dalle 00:00 | Tradizionale Pesca dei Regali Trash Ingr
+ esso riservato soc* ARCI\, facci sapere se ci sei su Dice!…\n\nProgramma
+  e orari sulla pagina dell'evento: https://www.circologagarin.it/concerti/
+ big-band-borsound-1919-jazz-legs-pesca-dei-regali-trash/
+URL:https://www.circologagarin.it/concerti/big-band-borsound-1919-jazz-legs
+ -pesca-dei-regali-trash/
+END:VEVENT
+BEGIN:VEVENT
+UID:gagarin-5455@osservatorio-civico-busto-arsizio
+DTSTAMP:20261203T141859Z
+DTSTART;TZID=Europe/Rome:20261220T190000
+SUMMARY:Downtown Boys | Gagarin Matinée
+DESCRIPTION:🎟 Ingresso 12€ in cassa\, 12€ + ddp su Dice 🔴 Riserva
+ to soc* ARCI 🍻 Porte aperte e bar attivo dalle 18:00\, cucina dalle 19:
+ 30 📀 È con grandissimo piacere che Circolo Gagarin riabbraccia i Downt
+ own…\n\nProgramma e orari sulla pagina dell'evento: https://www.circolog
+ agarin.it/concerti/downtown-boys-gagarin-matinee/
+URL:https://www.circologagarin.it/concerti/downtown-boys-gagarin-matinee/
+END:VEVENT
+BEGIN:VEVENT
+UID:gagarin-5466@osservatorio-civico-busto-arsizio
+DTSTAMP:20261203T141859Z
+DTSTART;TZID=Europe/Rome:20261222T213000
+SUMMARY:Hambone | Live al Circolo
+DESCRIPTION:Ingresso Up to You riservato soc* ARCI\, facci sapere se ci sei
+  su Dice Porte aperte\, bar e cucina attivi dalle 19:30 hambone Il progett
+ o HAMBONE nasce nel 2021 quasi casualmente\, da tre musicisti…\n\nProgra
+ mma e orari sulla pagina dell'evento: https://www.circologagarin.it/concer
+ ti/hambone-live-al-circolo/
+URL:https://www.circologagarin.it/concerti/hambone-live-al-circolo/
+END:VEVENT
+BEGIN:VEVENT
+UID:gagarin-5463@osservatorio-civico-busto-arsizio
+DTSTAMP:20261203T141859Z
+DTSTART;TZID=Europe/Rome:20270122T213000
+SUMMARY:Zu | Live al Circolo
+DESCRIPTION:Ingresso 18€ in cassa\, 15€ + ddp su Dice Riservato soc* AR
+ CI Porte aperte\, bar e cucina attivi 19:30 Zu Unici\, di culto\, una stra
+ na bestia. Gli epiteti da dare agli ZU sono infiniti e cangianti come…\n
+ \nProgramma e orari sulla pagina dell'evento: https://www.circologagarin.i
+ t/concerti/zu-live-al-circolo/
+URL:https://www.circologagarin.it/concerti/zu-live-al-circolo/
+END:VEVENT
+END:VCALENDAR

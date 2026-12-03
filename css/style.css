@@ -910,56 +910,106 @@ td { color: #212529; }
 }
 
 /* --- CALENDARIO DEGLI EVENTI (eventi.html, js/calendario.js) ---
-   Griglia del mese sul computer, elenco dei giorni con eventi sul telefono: lo stesso HTML.
+   Sul computer settimane a caselle, con gli eventi di 7 giorni o più come barre in cima alla settimana (come Google
+   Calendar); sul telefono l'elenco dei giorni con eventi, e gli eventi lunghi in una riga «In corso in questa
+   settimana». Lo stesso HTML. Toccando un evento si apre la finestra di dettaglio (dialog). Proposta del subagente
+   UI/UX del 02/12/2026.
    Fonte dell'evento: colore e tratto del bordo (pieno il Comune, a trattini le associazioni), mai il colore da solo.
-   Colori verificati con il validatore della skill dataviz (#0d5bb8 e #b35c00, tutti i controlli superati). */
+   Colori verificati con il validatore della skill dataviz (#0d5bb8 e #b35c00 su #f3f6fb e #fbf5ef, tutti superati). */
 .cal-titolo { margin: 8px 0 12px; font-size: 1.25rem; }
-/* Pulsante dei giorni passati: solo sul telefono, dove l'elenco parte da oggi */
-.cal-passati { display: none; min-height: 44px; margin: 0 0 12px; padding: 0 14px; font: inherit; border: 1px solid #8a8984; border-radius: 4px; background: #fff; color: #1f1f1d; cursor: pointer; }
-.cal-segno { display: inline-block; width: 4px; height: 1.1em; border-radius: 2px; background: #0d5bb8; }
+.cal-passati { min-height: 44px; margin: 0 0 12px; padding: 0 14px; font: inherit; border: 1px solid #8a8984; border-radius: 4px; background: #fff; color: #1f1f1d; cursor: pointer; }
+.cal-passati[hidden] { display: none; }
+.cal-segno { display: inline-block; flex: none; width: 4px; height: 1.1em; border-radius: 2px; background: #0d5bb8; }
 .cal-segno.cal-associazioni { width: 0; border-left: 4px dashed #b35c00; background: none; border-radius: 0; }
-.cal-lunghi h4 { margin: 0 0 6px; font-size: 1rem; }
-.cal-lunghi { margin-bottom: 16px; }
 .cal-elenco { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
-.cal-evento { display: block; padding: 4px 6px 4px 8px; border-left: 4px solid #0d5bb8; background: #f3f6fb; border-radius: 0 4px 4px 0; color: #1f1f1d; text-decoration: none; font-size: 0.875rem; line-height: 1.3; overflow-wrap: anywhere; }
-.cal-voce { display: flex; align-items: flex-start; gap: 2px; }
-.cal-voce .cal-evento { flex: 1 1 auto; min-width: 0; }
-/* «Aggiungi al calendario» di un evento solo: icona sul computer, icona e testo sul telefono */
-.cal-aggiungi { flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-width: 28px; min-height: 28px; padding: 0 4px; border: 1px solid #c9c8c3; border-radius: 4px; background: #fff; color: #1f1f1d; font: inherit; font-size: 0.875rem; cursor: pointer; }
-.cal-aggiungi:hover { border-color: #52514e; background: #f3f6fb; }
-.cal-aggiungi svg { flex: none; }
-.cal-aggiungi-testo { display: none; }
+.cal-evento { display: block; width: 100%; padding: 4px 6px 4px 8px; border: 0; border-left: 4px solid #0d5bb8; background: #f3f6fb; border-radius: 0 4px 4px 0; color: #1f1f1d; font: inherit; font-size: 0.875rem; line-height: 1.3; text-align: left; overflow-wrap: anywhere; cursor: pointer; }
 .cal-evento.cal-associazioni { border-left: 4px dashed #b35c00; background: #fbf5ef; }
-.cal-evento:hover .cal-cosa, .cal-evento:focus-visible .cal-cosa { text-decoration: underline; }
+.cal-titolo-ev { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; font-weight: 600; }
+.cal-evento:hover .cal-titolo-ev, .cal-evento:focus-visible .cal-titolo-ev,
+.cal-barra:hover .cal-barra-titolo, .cal-barra:focus-visible .cal-barra-titolo { text-decoration: underline; }
+.cal-evento:focus-visible, .cal-barra:focus-visible { outline: 2px solid #0d5bb8; outline-offset: 2px; }
 .cal-ora { font-weight: 700; font-variant-numeric: tabular-nums; }
-.cal-cosa { font-weight: 600; }
-.cal-luogo { display: block; color: #52514e; font-size: 0.8125rem; }
-.cal-settimana, .cal-mese { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 2px; }
+.cal-luogo { display: block; color: #52514e; font-size: 0.8125rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cal-settimana, .cal-giorni { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 2px; }
 .cal-settimana span { font-size: 0.8125rem; font-weight: 600; color: #52514e; text-align: center; padding: 4px 0; text-transform: capitalize; }
-.cal-mese { list-style: none; margin: 0; padding: 0; }
-.cal-giorno { min-height: 96px; padding: 4px; background: #fff; border: 1px solid #e4e3df; border-radius: 4px; min-width: 0; }
+.cal-mese { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+.cal-sett { position: relative; --corsie: 0; }
+.cal-giorni { list-style: none; margin: 0; padding: 0; }
+.cal-sett-titolo, .cal-corsie-etichetta, .cal-barra-date { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+/* Le settimane finite si aprono con il pulsante dei giorni passati */
+.cal-sett-passata { display: none; }
+.cal-passati-aperti .cal-sett-passata { display: block; }
+/* Barre degli eventi lunghi, sopra le caselle: le caselle lasciano 26 px per corsia */
+.cal-corsie { list-style: none; margin: 0; padding: 0; position: absolute; top: 29px; left: 0; right: 0; z-index: 1; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); grid-auto-rows: 24px; gap: 2px; pointer-events: none; }
+.cal-corsie > li { pointer-events: auto; min-width: 0; padding: 0 4px; }
+.cal-corsia-in-piu { display: none; }
+.cal-sett-tutte .cal-corsia-in-piu { display: block; }
+.cal-barra { display: flex; align-items: center; gap: 4px; width: 100%; height: 24px; padding: 0 6px; border: 0; border-left: 4px solid #0d5bb8; border-radius: 0 4px 4px 0; background: #f3f6fb; color: #1f1f1d; font: inherit; font-size: 0.8125rem; font-weight: 600; line-height: 1.2; text-align: left; white-space: nowrap; cursor: pointer; }
+.cal-barra.cal-associazioni { border-left: 4px dashed #b35c00; background: #fbf5ef; }
+.cal-barra-titolo { min-width: 0; margin-right: auto; overflow: hidden; text-overflow: ellipsis; }
+.cal-freccia { flex: none; color: #52514e; }
+
+.cal-altri { min-height: 24px; padding: 0 8px; border: 1px solid #c9c8c3; border-radius: 4px; background: #fff; color: #1f1f1d; font: inherit; font-size: 0.8125rem; cursor: pointer; }
+.cal-altri:hover { border-color: #52514e; }
+.cal-in-piu { display: none; }
+.cal-aperta .cal-in-piu { display: block; }
+.cal-giorno { min-height: calc(96px + var(--corsie) * 26px); padding: 4px; background: #fff; border: 1px solid #e4e3df; border-radius: 4px; min-width: 0; }
+.cal-giorno > .cal-elenco { margin-top: calc(var(--corsie) * 26px); }
+.cal-giorno > .cal-altri { margin-top: 4px; }
 .cal-fuori { background: transparent; border-color: transparent; }
 .cal-passato { background: #f6f6f4; }
-.cal-passato .cal-evento { opacity: 0.7; }
 .cal-oggi { border: 2px solid #1f1f1d; }
-.cal-data { margin: 0 0 4px; font-size: 0.875rem; font-weight: 600; }
+.cal-data { margin: 0 0 4px; font-size: 0.875rem; font-weight: 600; line-height: 20px; }
 .cal-nome { display: none; }
 .cal-oggi .cal-numero::after { content: ' oggi'; font-weight: 400; color: #52514e; }
+.cal-nessuno { display: none; margin: 0; }
 .cal-vuoto:empty { display: none; }
+/* Finestra di dettaglio */
+.cal-dettaglio { max-width: min(520px, calc(100% - 32px)); }
+.cal-chiudi { position: absolute; top: 8px; right: 8px; width: 44px; height: 44px; border: 0; border-radius: 4px; background: none; color: #1f1f1d; font: inherit; font-size: 1.75rem; line-height: 1; cursor: pointer; }
+.cal-chiudi:hover { background: #f0efeb; }
+.cal-dett-tipo { display: flex; align-items: center; gap: 6px; margin: 0 48px 6px 0; font-size: 0.875rem; color: #52514e; }
+.cal-dettaglio h2 { margin: 0 48px 12px 0; overflow-wrap: anywhere; }
+.cal-dettaglio h2:focus { outline: none; }
+.cal-dett-dati { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; margin: 0 0 12px; }
+.cal-dett-dati dt { font-weight: 600; color: #52514e; }
+.cal-dett-dati dd { margin: 0; }
+.cal-dett-descr { margin: 0; }
+.cal-dett-azioni { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.cal-dett-azioni > * { min-height: 44px; }
+.cal-dett-azioni .cta-button { display: inline-flex; align-items: center; margin: 0; }
+.cal-aggiungi { display: inline-flex; align-items: center; gap: 8px; padding: 0 16px; border: 1px solid #8a8984; border-radius: 4px; background: #fff; color: #1f1f1d; font: inherit; font-weight: 600; cursor: pointer; }
+.cal-aggiungi:hover { background: #f3f6fb; }
+.cal-aggiungi[hidden] { display: none; }
+.cal-dett-stato { margin: 8px 0 0; }
+.cal-dett-stato:empty { display: none; }
+html:has(.cal-dettaglio[open]) { overflow: hidden; }
 @media (max-width: 700px) {
     .cal-settimana { display: none; }
-    .cal-mese { display: block; }
+    .cal-giorni { display: block; }
+    .cal-sett-titolo { position: static; width: auto; height: auto; margin: 16px 0 6px; clip: auto; overflow: visible; white-space: normal; font-size: 1rem; }
+    .cal-corsie-etichetta { position: static; width: auto; height: auto; margin: 0 0 4px; clip: auto; overflow: visible; white-space: normal; font-size: 0.875rem; color: #52514e; }
+    .cal-corsie { position: static; display: flex; flex-direction: column; gap: 4px; margin: 0 0 12px; pointer-events: auto; }
+    .cal-corsie > li { padding: 0; }
+    .cal-barra { flex-wrap: wrap; height: auto; min-height: 44px; padding: 8px 10px; font-size: 1rem; white-space: normal; }
+    .cal-barra-date { position: static; flex-basis: 100%; width: auto; height: auto; margin: 0; clip: auto; overflow: visible; white-space: normal; font-weight: 400; font-size: 0.875rem; color: #52514e; }
+    .cal-freccia { display: none; }
+    .cal-altri { min-height: 44px; padding: 0 14px; font-size: 1rem; }
     .cal-giorno { min-height: 0; margin-bottom: 8px; border: 0; border-bottom: 1px solid #e4e3df; border-radius: 0; padding: 0 0 8px; background: transparent; }
-    .cal-fuori, .cal-libero, .cal-passato { display: none; }
-    .cal-passati:not([hidden]) { display: inline-block; }
+    .cal-giorno > .cal-elenco { margin-top: 0; }
+    .cal-in-piu { display: block; }
+    .cal-giorno > .cal-altri { display: none; }
+    .cal-fuori, .cal-libero, .cal-passato, .cal-sett-vuota { display: none; }
+    .cal-oggi.cal-libero, .cal-nessuno { display: block; }
     .cal-passati-aperti .cal-passato:not(.cal-libero) { display: block; }
+    .cal-passati-aperti .cal-sett-vuota { display: none; }
     .cal-oggi { border: 0; border-bottom: 1px solid #e4e3df; }
     .cal-numero { display: none; }
     .cal-nome { display: inline; }
     .cal-nome::first-letter { text-transform: uppercase; }
-    .cal-evento { font-size: 1rem; padding: 8px 10px; }
-    .cal-voce { align-items: stretch; }
-    .cal-aggiungi { min-width: 44px; min-height: 44px; padding: 0 10px; }
-    .cal-aggiungi-testo { display: inline; }
-    .cal-luogo { font-size: 0.875rem; }
+    .cal-evento { min-height: 44px; font-size: 1rem; padding: 8px 10px; }
+    .cal-titolo-ev { -webkit-line-clamp: 4; line-clamp: 4; }
+    .cal-luogo { font-size: 0.875rem; white-space: normal; }
+    .cal-dettaglio { box-sizing: border-box; width: 100%; max-width: 100%; max-height: 85vh; margin: auto 0 0; padding: 16px; border-radius: 12px 12px 0 0; }
+    #calendario .news-filter-options label > span { min-height: 44px; }
 }

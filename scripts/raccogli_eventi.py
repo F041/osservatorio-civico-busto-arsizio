@@ -19,8 +19,9 @@ Fonti (verificate il 02/12/2026, robots.txt aperto per entrambe):
   l'anno: l'anno è quello, dopo la data dell'articolo, in cui quel giorno cade in quel giorno della settimana.
 
 Cosa si pubblica, per decisione dell'utente del 02/12/2026:
-- Mai il titolo dell'evento: spesso ha i nomi di artisti e relatori. Al suo posto il tipo (la categoria della fonte),
-  il luogo e il link alla pagina dell'evento, dove c'è tutto.
+- Il titolo e l'inizio del testo dell'evento, come li scrive la fonte (decisione dell'utente del 02/12/2026, che
+  sostituisce quella di non mostrare mai il titolo: «BA Teatro · luogo» non comunicava). Dal testo si tolgono sempre
+  email, numeri di telefono e nomi di profili social («@nome», spesso di persone).
 - L'organizzatore solo se è un ente o un'associazione riconoscibile dal nome (TIPI_ORGANIZZATORE). Gli altri, che
   possono essere persone, band o negozi, restano senza nome.
 - Tutti gli eventi, anche passati: servono come serie storica per le statistiche (richiesta dell'utente del
@@ -32,6 +33,7 @@ import json
 import re
 import sys
 import time
+import unicodedata
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
@@ -63,7 +65,44 @@ GIORNI = ['lunedì', 'martedì', 'mercoledì', 'giovedì', 'venerdì', 'sabato',
 
 
 def testo(s):
-    return ' '.join(html.unescape(re.sub(r'<[^>]+>', ' ', s or '')).split())
+    return ' '.join(lettere_normali(html.unescape(re.sub(r'<[^>]+>', ' ', s or ''))).split())
+
+
+def lettere_normali(s):
+    """Le lettere «grassetto» e «corsivo» dei post social (𝗚𝗮𝗺𝗶𝗻𝗴) sono simboli matematici Unicode: gli screen reader le
+    leggono male e la ricerca non le trova. Tornano lettere normali; il resto del testo (anche i «…») resta com'è."""
+    return re.sub('[𝐀-𝟿]', lambda m: unicodedata.normalize('NFKC', m.group()), s)
+
+
+# Nomi di profili social nel testo («a cura di @nome»), spesso di persone: mai sul sito. Si toglie anche la «@» rimasta
+# sola («dell'@ Assessorato»). Va usato dopo EMAIL, che toglie gli indirizzi interi.
+PROFILO = re.compile(r'(?<![\w.])@(?:[\w.]*\w)?')
+
+
+def senza_profili(t):
+    t = re.sub(r"([’'])@\s*", r'\1', t)
+    t = ' '.join(PROFILO.sub('', t).split())
+    return re.sub(r'\s+([,.;:!?…])', r'\1', t)
+
+
+DESCRIZIONE_MAX = 200
+# Contatti nella descrizione (spesso di una persona): mai sul sito
+EMAIL = re.compile(r'[\w.+-]+@[\w-]+(?:\.[\w-]+)+')
+# Numeri di telefono: almeno 9 cifre, con spazi, punti o trattini (non «/», per non toccare le date)
+TELEFONO = re.compile(r'(?:\+39[\s.]?)?\b[03]\d(?:[\s.-]?\d){7,10}\b')
+
+
+def descrizione_breve(contenuto, titolo):
+    """L'inizio del testo dell'evento, al massimo DESCRIZIONE_MAX caratteri tagliati a fine parola, senza il titolo
+    ripetuto in testa e senza email e numeri di telefono. Il resto è sulla pagina dell'evento (link)."""
+    t = senza_profili(TELEFONO.sub('…', EMAIL.sub('…', testo(contenuto))))
+    i = t.lower().find(titolo.lower()) if titolo and len(titolo.lower()) == len(titolo) else -1
+    if 0 <= i < 150:
+        t = t[i + len(titolo):]
+    t = ' '.join(t.strip(' .,:;|-').split())
+    if len(t) > DESCRIZIONE_MAX:
+        t = t[:DESCRIZIONE_MAX].rsplit(' ', 1)[0].rstrip(' .,:;|-') + '…'
+    return t or None
 
 
 def json_da(url):
@@ -145,7 +184,7 @@ def portale(vecchi, oggi, storico=False):
         filtro = 'modified_after=' + (datetime.fromisoformat(letto_fino) - timedelta(days=1)).isoformat()
     else:
         filtro = 'after=' + (oggi - timedelta(days=PRIMO_GIRO_GIORNI)).isoformat() + 'T00:00:00'
-    campi = 'id,link,modified_gmt,location-evento,categoria-evento,tema-evento,organizzatore-evento'
+    campi = 'id,link,modified_gmt,title,content,location-evento,categoria-evento,tema-evento,organizzatore-evento'
     cambiati = tutte_le_pagine(f'{PORTALE}/evento?{filtro}&orderby=modified&order=asc&_fields={campi}')
     print(f'portale: {len(cambiati)} eventi nuovi o cambiati', flush=True)
     if not cambiati:
@@ -156,7 +195,13 @@ def portale(vecchi, oggi, storico=False):
     for e in cambiati:
         id_evento = f'comune-{e["id"]}'
         vecchio = vecchi.get(id_evento)
+        titolo = senza_profili(testo(e['title']['rendered'])) or None
+        descrizione = descrizione_breve(e['content']['rendered'], titolo)
         if vecchio and vecchio['cambiato'] == e['modified_gmt']:
+            # Titolo e descrizione vengono dalla lista, senza aprire la pagina: si aggiornano anche quando cambia solo
+            # il modo di pulirli
+            if (vecchio.get('titolo'), vecchio.get('descrizione')) != (titolo, descrizione):
+                nuovi[id_evento] = {**vecchio, 'titolo': titolo, 'descrizione': descrizione}
             continue
         try:
             date_evento = date_portale(scarica(e['link']).decode('utf-8', errors='replace'))
@@ -176,7 +221,7 @@ def portale(vecchi, oggi, storico=False):
         org = [o for o in org if o[0]]
         nuovi[id_evento] = {
             'id': id_evento, 'fonte': 'comune', 'dal': dal.isoformat(), 'al': al.isoformat(), 'ora': ora,
-            'cosa': cosa[0] if cosa else 'Evento',
+            'titolo': titolo, 'descrizione': descrizione, 'cosa': cosa[0] if cosa else 'Evento',
             'luogo': next((luoghi[x] for x in e['location-evento'] if x in luoghi), None),
             'organizzatore': org[0][1] if org else None, 'tipo_organizzatore': org[0][0] if org else None,
             'link': e['link'], 'cambiato': e['modified_gmt'],
@@ -205,7 +250,7 @@ def data_gagarin(contenuto, uscita):
 def gagarin(oggi, storico=False):
     da = '2000-01-01T00:00:00' if storico else (oggi - timedelta(days=GAGARIN_GIORNI)).isoformat() + 'T00:00:00'
     categorie = ','.join(str(c) for c in GAGARIN_CATEGORIE)
-    articoli = tutte_le_pagine(f'{GAGARIN}/posts?after={da}&categories={categorie}&_fields=id,date,link,categories,content')
+    articoli = tutte_le_pagine(f'{GAGARIN}/posts?after={da}&categories={categorie}&_fields=id,date,link,title,categories,content')
     nuovi, senza_data = {}, 0
     for a in articoli:
         contenuto = testo(a['content']['rendered'])
@@ -215,9 +260,11 @@ def gagarin(oggi, storico=False):
             continue
         cosa = next((GAGARIN_CATEGORIE[c] for c in a['categories'] if c in GAGARIN_CATEGORIE), 'Evento')
         id_evento = f'gagarin-{a["id"]}'
+        titolo = senza_profili(testo(a['title']['rendered'])) or None
         nuovi[id_evento] = {
             'id': id_evento, 'fonte': 'associazioni', 'dal': giorno.isoformat(), 'al': giorno.isoformat(),
-            'ora': ora_da(contenuto), 'cosa': cosa, 'luogo': None,
+            'ora': ora_da(contenuto), 'titolo': titolo,
+            'descrizione': descrizione_breve(a['content']['rendered'], titolo), 'cosa': cosa, 'luogo': None,
             'organizzatore': 'Circolo Gagarin', 'tipo_organizzatore': 'Associazione',
             'link': a['link'], 'cambiato': a['date'],
         }
@@ -258,10 +305,11 @@ def scrivi_ics(eventi, percorso, adesso, nome='Eventi a Busto Arsizio'):
         else:
             righe += [f'DTSTART;VALUE=DATE:{dal.strftime("%Y%m%d")}',
                       f'DTEND;VALUE=DATE:{(al + timedelta(days=1)).strftime("%Y%m%d")}']
-        righe.append(riga_ics('SUMMARY', ' · '.join(x for x in (e['cosa'], e['luogo']) if x)))
+        righe.append(riga_ics('SUMMARY', e.get('titolo') or ' · '.join(x for x in (e['cosa'], e['luogo']) if x)))
         if e['luogo']:
             righe.append(riga_ics('LOCATION', e['luogo'] + ', Busto Arsizio'))
-        righe += [riga_ics('DESCRIPTION', f'Titolo, programma e orari sulla pagina dell\'evento: {e["link"]}'),
+        righe += [riga_ics('DESCRIPTION', ''.join(x + '\n\n' for x in [e.get('descrizione')] if x)
+                           + f'Programma e orari sulla pagina dell\'evento: {e["link"]}'),
                   riga_ics('URL', e['link']), 'END:VEVENT']
     righe.append('END:VCALENDAR')
     Path(percorso).write_bytes(('\r\n'.join(righe) + '\r\n').encode())

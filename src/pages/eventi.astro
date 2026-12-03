@@ -1,8 +1,8 @@
 ---
 // Eventi (issue #12, decisioni dell'utente del 01-02/12/2026): calendario degli eventi in città da data/calendario.json
 // (scripts/raccogli_eventi.py, workflow calendario.yml), con il filtro «Chi organizza»; mostra da 10 giorni fa a 30
-// giorni avanti (decisione dell'utente del 02/12/2026), il file tiene lo storico. Mai il titolo dell'evento, che
-// ha spesso nomi di artisti: tipo, luogo e link alla pagina dell'evento. Codice in js/calendario.js.
+// giorni avanti (decisione dell'utente del 02/12/2026), il file tiene lo storico. Titolo e inizio della descrizione
+// dalla fonte; toccando un evento si apre il dettaglio con il link alla sua pagina. Codice in js/calendario.js.
 // Da non confondere con data/eventi.json e js/eventi.js, le date segnate sui grafici del tempo.
 import Base from '../layouts/Base.astro';
 ---
@@ -12,7 +12,7 @@ import Base from '../layouts/Base.astro';
         <section class="safety-intro">
             <h2>Eventi a Busto Arsizio</h2>
             <p>Gli eventi del portale del Comune e del Circolo Gagarin nei prossimi 30 giorni. Tocca un evento per
-                titolo, programma e orari sulla sua pagina.</p>
+                i dettagli e il link alla sua pagina.</p>
         </section>
         <section class="dashboard-section" id="calendario">
             <p class="safety-muted" id="cal-stato">Caricamento del calendario…</p>
@@ -35,7 +35,7 @@ import Base from '../layouts/Base.astro';
                     calendari» scegli «+», poi <strong>Da URL</strong>. Incolla l'indirizzo: dopo qualche minuto gli
                     eventi compaiono anche sul telefono.</li>
             </ol>
-            <p>Per un evento solo, usa il pulsante «Aggiungi» accanto all'evento: scarica un file da aprire con il
+            <p>Per un evento solo, toccalo e scegli «Aggiungi al calendario»: scarica un file da aprire con il
                 calendario. Quell'evento però non si aggiorna se cambiano data o orario.</p>
         </section>
         <h2>Da sapere</h2>
@@ -45,8 +45,9 @@ import Base from '../layouts/Base.astro';
                 organizzano associazioni, scuole o negozi, non il Comune.</li>
             <li>«Associazioni» per ora è solo il <a href="https://www.circologagarin.it/" target="_blank" rel="noopener">Circolo Gagarin</a>.
                 Oratori e privati arriveranno più avanti.</li>
-            <li>Qui non c'è il titolo dell'evento, perché spesso contiene nomi di artisti e relatori. Ci sono il tipo di
-                evento, come lo chiama la fonte, e il luogo.</li>
+            <li>Titolo e descrizione sono quelli della fonte, la descrizione accorciata e senza email né numeri di
+                telefono. Programma e orari completi sono sulla pagina dell'evento.</li>
+            <li>Mostre e rassegne di una settimana o più sono le barre in cima alla settimana.</li>
             <li>L'organizzatore compare solo quando è un ente o un'associazione.</li>
             <li id="cal-aggiornato">Il calendario si aggiorna ogni mattina.</li>
         </ul>
