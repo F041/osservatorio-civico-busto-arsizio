@@ -14,6 +14,7 @@ Non pubblica titoli, testi, nomi o età. I conteggi non si sommano mai a quelli 
 import csv
 import hashlib
 import json
+import re
 import sys
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
@@ -88,6 +89,22 @@ def noti(precedente, esiti):
         with open(precedente, encoding='utf-8') as f:
             ids |= {fatto['id'] for fatto in json.load(f)['fatti']}
     return frozenset(ids)
+
+
+# Haiku scrive «Dubbio: …» quando l'articolo non torna con il fatto, anche a metà riassunto
+DUBBIO = re.compile(r'\bDubbio\b')
+
+
+def separa_dubbio(testo):
+    """Il riassunto per i lettori e la nota «Dubbio», che è per la revisione (decisione dell'utente del 03/12/2026: le
+    note non vanno nel testo pubblico, solo in revisione.html). Un riassunto che è tutto un dubbio non ha parte
+    pubblica."""
+    if not testo:
+        return None, None
+    m = DUBBIO.search(testo)
+    if not m:
+        return testo, None
+    return testo[:m.start()].strip() or None, testo[m.start():].strip()
 
 
 def chiave_riassunto(categoria, via, giorno):
@@ -184,12 +201,15 @@ def unisci_doppioni(fatti, coppie):
         sottotipo = (a if tipo == a['tipo'] else b).get('sottotipo') or (b if tipo == b['tipo'] else a).get('sottotipo')
         articoli = {x['url']: x for x in b['articoli'] + a['articoli']}
         segni = sorted(set(a.get('segni', [])) | set(b.get('segni', [])))
-        unito = {k: v for k, v in a.items() if k not in ('sottotipo', 'segni', 'riassunto')}
+        unito = {k: v for k, v in a.items() if k not in ('sottotipo', 'segni', 'riassunto', 'dubbio')}
+        # Riassunto e dubbio dello stesso fatto, per non mescolare due testi
+        testi = a if a.get('riassunto') or a.get('dubbio') else b
         unito.update({
             'data': min(a['data'], b['data']), 'tipo': tipo,
             **({'sottotipo': sottotipo} if sottotipo in SOTTOTIPI.get(tipo, ()) else {}),
             **({'segni': segni} if segni else {}),
-            **({'riassunto': a.get('riassunto') or b.get('riassunto')} if a.get('riassunto') or b.get('riassunto') else {}),
+            **({'riassunto': testi['riassunto']} if testi.get('riassunto') else {}),
+            **({'dubbio': testi['dubbio']} if testi.get('dubbio') else {}),
             'articoli': sorted(articoli.values(), key=lambda x: (x['data'], x['fonte'], x['url']), reverse=True),
         })
         per_id[tenuto] = unito
@@ -216,7 +236,7 @@ def costruisci(righe, mappa, adesso, noti=frozenset(), inizio=None):
         i, primo, giorno, via_primo = primo_episodio(gruppo, noti)
         tipo = gruppo[0]['categoria']
         chiave = chiave_riassunto(tipo, via_primo, giorno)
-        riassunto = riassunti.get(primo, {}).get(chiave)
+        riassunto, dubbio = separa_dubbio(riassunti.get(primo, {}).get(chiave))
         sottotipo = sottotipi.get(primo, {}).get(chiave)
         segni_fatto = [s for s in SEGNI if s in (segni.get(primo, {}).get(chiave) or ())]
         articoli ={e['articolo']: {'fonte': e['fonte'], 'data': e['data'], 'url': e['articolo']} for e in gruppo}
@@ -228,6 +248,7 @@ def costruisci(righe, mappa, adesso, noti=frozenset(), inizio=None):
             **({'sottotipo': sottotipo} if sottotipo in SOTTOTIPI.get(tipo, ()) else {}),
             **({'segni': segni_fatto} if segni_fatto else {}),
             **({'riassunto': riassunto} if riassunto else {}),
+            **({'dubbio': dubbio} if dubbio else {}),
             'articoli': sorted(articoli.values(), key=lambda a: (a['data'], a['fonte'], a['url']), reverse=True),
         })
     fatti.sort(key=lambda f: (f['data'], f['via'], f['id']))

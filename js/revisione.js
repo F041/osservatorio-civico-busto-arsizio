@@ -116,17 +116,18 @@ function cella(riga, etichetta, testo) {
 
 function riassunto(cellaTesto, f) {
     cellaTesto.className = 'review-summary';
-    if (!f.riassunto) {
+    if (!f.riassunto && !f.dubbio) {
         cellaTesto.textContent = 'Riassunto non ancora pronto: apri l\'articolo.';
         cellaTesto.classList.add('review-missing');
-    } else if (f.riassunto.includes('Dubbio')) {
-        // Haiku scrive "Dubbio:" quando l'articolo non torna con il fatto, anche a metà riassunto
-        const inizio = f.riassunto.indexOf('Dubbio');
+        return;
+    }
+    if (f.riassunto) cellaTesto.append(f.riassunto);
+    // La nota «Dubbio» di Haiku (quando l'articolo non torna con il fatto) è nel campo dubbio, separata dal riassunto
+    // pubblico da scripts/build_notizie.py (decisione dell'utente del 03/12/2026)
+    if (f.dubbio) {
         const forte = document.createElement('strong');
         forte.textContent = 'Dubbio';
-        cellaTesto.append(f.riassunto.slice(0, inizio), forte, f.riassunto.slice(inizio + 'Dubbio'.length));
-    } else {
-        cellaTesto.textContent = f.riassunto;
+        cellaTesto.append(f.riassunto ? ' ' : '', forte, f.dubbio.replace(/^Dubbio/, ''));
     }
 }
 
