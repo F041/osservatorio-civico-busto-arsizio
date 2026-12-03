@@ -370,13 +370,15 @@ import Base from '../layouts/Base.astro';
 
         <h3 id="popolazione">Residenti stimati per quartiere</h3>
         <ul class="facts">
-            <li>Elettori di ogni sezione elettorale, residenti del Comune secondo ISTAT e la stima dei residenti per quartiere.
+            <li>Elettori di ogni sezione elettorale, residenti e famiglie del Comune secondo ISTAT e la stima dei residenti per quartiere.
                 Il metodo è spiegato nella pagina <a href="popolazione.html">Popolazione</a>.</li>
             <li>File: <a href="data/popolazione.json" download="popolazione_busto_arsizio.json">popolazione.json</a> (JSON).</li>
             <li>Aggiornamento: lo rigeneriamo a mano con
                 <a href="https://github.com/F041/osservatorio-civico-busto-arsizio/blob/main/scripts/build_popolazione.py" target="_blank" rel="noopener">scripts/build_popolazione.py</a>,
-                che scarica di nuovo le due fonti. Ultima volta: <span data-aggiornamento="popolazione">…</span>.</li>
+                che scarica di nuovo le fonti. Ultima volta: <span data-aggiornamento="popolazione">…</span>.</li>
             <li>Residenti: ISTAT, <a href="https://demo.istat.it/app/?i=D7B&amp;l=it" target="_blank" rel="noopener">bilancio demografico mensile</a>.
+                Famiglie: ISTAT, <a href="https://demo.istat.it/app/?i=P02&amp;l=it" target="_blank" rel="noopener">bilancio demografico annuale</a>,
+                al 31 dicembre dell'ultimo anno che le ha.
                 Le <a href="https://www.istat.it/note-legali/" target="_blank" rel="noopener">note legali ISTAT</a>, a cui rimanda anche demo.istat.it,
                 danno la licenza CC BY 4.0 ai contenuti pubblicati, salvo diversa indicazione.</li>
             <li>Elettori: Comune di Busto Arsizio, Ufficio elettorale, dati ufficiosi del referendum del 22 e 23 marzo 2026

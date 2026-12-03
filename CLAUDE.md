@@ -158,6 +158,9 @@ Lingua del sito e dei commit: italiano.
 - Popolazione: `popolazione.html`, `js/popolazione.js`, dati in `data/popolazione.json` da `scripts/build_popolazione.py`
   (elettori per sezione dai file XML dell'Ufficio elettorale, residenti dal servizio del bilancio mensile ISTAT, tutto
   scaricato a ogni esecuzione). Dati pubblici e aggregati: stanno nel repo, non su Firestore, così git ne tiene la storia.
+  Dal 03/12/2026 (richiesta dell'utente) anche le famiglie al 31 dicembre dal bilancio annuale ISTAT (tavola P02,
+  categoria P23): arrivano un anno dopo i residenti. Il Fotovoltaico le legge per dire che quota delle famiglie
+  di Busto consuma quanto i tetti producono.
   Metodo dal foglio dell'utente (novembre 2026). Dal 01/12/2026 (issue #23, decisioni dell'utente) i quartieri sono 12:
   gli 11 di una mappa che circola in città più il Redentore, che il Comune (incontri del PUMS 2023), Agesp e
   OpenStreetMap trattano come quartiere a sé; prima erano 8 gruppi. Ogni scuola ha in `PLESSI` criterio e fonte; le due
