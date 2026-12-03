@@ -58,7 +58,7 @@ def episodi_validi(righe, mappa, inizio, oggi):
             giorno = e.get('data') or pubblicato
             if giorno and inizio <= date.fromisoformat(giorno) <= oggi and quadrati(e, mappa):
                 out.append({**e, 'data': giorno, 'senza_data': not e.get('data'), 'articolo': r['url'],
-                            'fonte': r['fonte']})
+                            'fonte': r['fonte'], 'uscita': pubblicato or giorno})
     return out
 
 
@@ -239,7 +239,9 @@ def costruisci(righe, mappa, adesso, noti=frozenset(), inizio=None):
         riassunto, dubbio = separa_dubbio(riassunti.get(primo, {}).get(chiave))
         sottotipo = sottotipi.get(primo, {}).get(chiave)
         segni_fatto = [s for s in SEGNI if s in (segni.get(primo, {}).get(chiave) or ())]
-        articoli ={e['articolo']: {'fonte': e['fonte'], 'data': e['data'], 'url': e['articolo']} for e in gruppo}
+        # `data` è il giorno del fatto secondo quell'articolo, `uscita` il giorno in cui è uscito (studio-argomenti.html)
+        articoli = {e['articolo']: {'fonte': e['fonte'], 'data': e['data'], 'uscita': e.get('uscita') or e['data'],
+                                    'url': e['articolo']} for e in gruppo}
         fatti.append({
             'id': i,
             'data': min(e['data'] for e in gruppo),

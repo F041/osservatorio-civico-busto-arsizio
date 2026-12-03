@@ -1,0 +1,54 @@
+---
+// Studio chiesto dall'utente il 03/12/2026: nella tendenza della Sicurezza i fatti sono meno della metà dei temi della
+// Manutenzione. Fatti e temi non si confrontano (un tema è una via, un tipo e un mese), gli articoli sì: qui un
+// articolo conta se ha almeno un fatto della mappa di Sicurezza, o almeno un tema della Manutenzione. Dati letti nel
+// browser da data/notizie.json e data/manutenzione.json, che si creano alla pubblicazione (js/studio-argomenti.js).
+import Base from '../layouts/Base.astro';
+---
+<Base titolo="Di cosa scrivono i giornali su Busto: sicurezza o manutenzione? - Statistiche e studi" descrizione="Quanti articoli dei giornali locali raccontano fatti di sicurezza e quanti buche, lampioni, rifiuti e lavori a Busto Arsizio, mese per mese." sottotitolo="Statistiche e studi" sezione="studi" pagina="studio-argomenti.html">
+    <main id="contenuto" tabindex="-1" class="container page-content open-data studio">
+        <nav class="breadcrumb" aria-label="Percorso"><a href="studi.html">Statistiche e studi</a> ›</nav>
+        <h2>Di cosa scrivono i giornali su Busto: sicurezza o manutenzione?</h2>
+        <p>Contiamo gli articoli dei giornali locali su Busto Arsizio: quelli che raccontano un fatto della
+            <a href="index.html">mappa di Sicurezza</a> e quelli che raccontano un tema della
+            <a href="manutenzione.html">Manutenzione</a>, come buche, lampioni, rifiuti e lavori. Fatti e temi non si
+            possono confrontare tra loro, gli articoli sì.</p>
+        <div class="studio-filtri">
+            <fieldset class="studio-scelte" id="manutenzione">
+                <legend>Manutenzione</legend>
+                <label><input type="radio" name="manutenzione" value="tutti" checked> Tutti i temi</label>
+                <label><input type="radio" name="manutenzione" value="problemi"> Solo problemi segnalati</label>
+            </fieldset>
+            <fieldset class="studio-scelte" id="testate"><legend>Testate</legend></fieldset>
+        </div>
+        <p id="stato" class="studio-sintesi" role="status">Caricamento dei dati…</p>
+        <div class="population-figures" id="cifre" hidden></div>
+        <ul class="chart-legend" id="legenda" hidden>
+            <li><span class="chart-swatch argomenti-sicurezza"></span>Sicurezza</li>
+            <li><span class="chart-swatch argomenti-manutenzione"></span><span id="legenda-manutenzione">Manutenzione</span></li>
+        </ul>
+        <div class="studio-grafico" id="grafico"></div>
+        <details class="chart-table" id="tabella" hidden>
+            <summary>Vedi i numeri, mese per mese</summary>
+            <table class="summary-table"><thead></thead><tbody></tbody></table>
+        </details>
+        <h3>Per testata</h3>
+        <div class="table-responsive-wrapper"><table class="summary-table" id="per-testata"><thead></thead><tbody></tbody></table></div>
+        <h3>Da sapere</h3>
+        <ul class="facts">
+            <li>Un articolo conta se racconta almeno un fatto di Sicurezza, o almeno un tema della Manutenzione, in una via
+                o in un luogo preciso di Busto. Un articolo che parla di tutte e due conta in tutte e due le linee.</li>
+            <li>Ogni articolo conta nel mese in cui è uscito, anche quando racconta un fatto di qualche giorno prima.</li>
+            <li>I fatti di Sicurezza passano dalla revisione a mano; i temi della Manutenzione no: li legge un modello
+                linguistico, che può sbagliare e contare un articolo che non c'entra.</li>
+            <li>Allagamenti e abbandono di rifiuti contano nella Manutenzione. Gli incidenti stradali non contano da nessuna
+                parte.</li>
+            <li>Ci sono solo i mesi interi degli ultimi 24: gli articoli più vecchi li cancelliamo, come scritto nella
+                <a href="privacy.html">privacy</a>. Per gli anni prima servirebbe rileggere l'archivio dei giornali.</li>
+            <li>Più articoli non vuol dire più problemi in città: dice di cosa scrivono i giornali. Un cantiere lungo, per
+                esempio, può avere molti articoli.</li>
+        </ul>
+        <p class="safety-muted" id="aggiornato"></p>
+    </main>
+    <script slot="fine" is:inline type="module" src="js/studio-argomenti.js"></script>
+</Base>
