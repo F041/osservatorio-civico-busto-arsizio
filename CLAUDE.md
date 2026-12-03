@@ -105,6 +105,10 @@ Lingua del sito e dei commit: italiano.
   comune in `js/studi.js`. Nella tendenza partono spenti insicurezza e altro (decisione dell'utente) e
   ilBustese, finché il suo recupero non è finito: contarlo solo negli ultimi mesi farebbe salire la linea per finta.
   Togliere lo spegnimento di ilBustese (`TESTATE_SPENTE`) e le frasi «in recupero» delle pagine quando è completo.
+  Il 03/12/2026 finito il recupero dei 24 mesi (8825 articoli, 195 con fatti caricati in `notizie_episodi`): sulla
+  mappa c'è da dicembre 2024, negli studi dal 2025 (dicembre 2024 è un mese tenuto dal file di prima). Mancano il suo
+  2024 (in corso, `riprendi_2024.sh`) e il suo 2023: aggiungendo il 2024 con --aggiungi, coprire anche i giorni fino al
+  2 dicembre 2024, che la finestra di Firestore non ha più.
 - `feed.xml` (feed RSS, richiesta dell'utente del 29/11/2026): lo scrive `scripts/build_feed.py` dentro `pubblica.yml`
   da data/notizie.json, mai nel repo. Ultimi 30 fatti già controllati in revisione (una voce arrivata in un lettore non
   si ritira), link alla vista Notizie e mai agli articoli. Link in index.html (testo e `<link rel="alternate">`) e privacy.
