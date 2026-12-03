@@ -902,6 +902,14 @@ td { color: #212529; }
 .feed-scelta { border: 1px solid #e3e3e3; border-radius: 4px; background: #fff; padding: 12px 16px; margin: 0 0 16px; }
 .feed-scelta legend { font-weight: 600; padding: 0 4px; }
 .feed-scelta .safety-muted { margin: 8px 0 0; }
+/* Eventi: riquadro «Ogni settimana» sopra il calendario */
+.settimanali { border: 1px solid #e3e3e3; border-radius: 4px; background: #fff; padding: 12px 16px; margin: 0 0 20px; }
+.settimanali h2 { margin: 0 0 8px; font-size: 1.15em; }
+.settimanali-lista { list-style: none; margin: 0; padding: 0; }
+.settimanali-lista li { display: flex; flex-direction: column; gap: 2px; padding: 8px 0; border-top: 1px solid #eee; }
+.settimanali-lista li:first-child { border-top: 0; padding-top: 0; }
+.settimanali-quando { font-weight: 600; }
+.settimanali-nota { margin: 8px 0 0; font-size: 0.9em; }
 .aggiornamenti-sottopassi { list-style: lower-alpha; margin: 6px 0; padding-left: 1.5em; }
 .aggiornamenti-sottopassi li { margin-bottom: 2px; }
 .footer-corto { display: none; }

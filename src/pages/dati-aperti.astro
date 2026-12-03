@@ -226,7 +226,7 @@ import Base from '../layouts/Base.astro';
                 "@type": "Dataset",
                 "@id": "https://f041.github.io/osservatorio-civico-busto-arsizio/dati-aperti.html#calendario",
                 "name": "Calendario degli eventi a Busto Arsizio",
-                "description": "Eventi in città dal portale del Comune (bustoeventi.it) e dal Circolo Gagarin: giorni, ora, tipo di evento, luogo e link alla pagina dell'evento. Senza i titoli. Anche in formato iCalendar, da aggiungere al calendario del telefono.",
+                "description": "Eventi in città dal portale del Comune (bustoeventi.it) e dal Circolo Gagarin: giorni, ora, tipo di evento, titolo, inizio della descrizione, luogo e link alla pagina dell'evento. Anche in formato iCalendar, da aggiungere al calendario del telefono.",
                 "url": "https://f041.github.io/osservatorio-civico-busto-arsizio/dati-aperti.html#calendario",
                 "license": "https://creativecommons.org/licenses/by/4.0/",
                 "creator": { "@type": "Person", "name": "Gabriele" },
@@ -253,6 +253,34 @@ import Base from '../layouts/Base.astro';
                     "@type": "CreativeWork",
                     "name": "JSON Schema di calendario.json",
                     "url": "https://f041.github.io/osservatorio-civico-busto-arsizio/data/schemi/calendario.schema.json",
+                    "encodingFormat": "application/schema+json"
+                }
+            },
+            {
+                "@type": "Dataset",
+                "@id": "https://f041.github.io/osservatorio-civico-busto-arsizio/dati-aperti.html#settimanali",
+                "name": "Appuntamenti fissi della settimana a Busto Arsizio",
+                "description": "Appuntamenti che si ripetono ogni settimana, come gruppi di aiuto e sportelli: giorni, ora, luogo e pagina della fonte. Scritti a mano e ricontrollati ogni mese sulla fonte.",
+                "url": "https://f041.github.io/osservatorio-civico-busto-arsizio/dati-aperti.html#settimanali",
+                "license": "https://creativecommons.org/licenses/by/4.0/",
+                "creator": { "@type": "Person", "name": "Gabriele" },
+                "inLanguage": "it",
+                "keywords": ["Busto Arsizio", "appuntamenti", "sportelli", "gruppi di aiuto"],
+                "isAccessibleForFree": true,
+                "spatialCoverage": { "@id": "#busto-arsizio" },
+                "includedInDataCatalog": { "@id": "#catalogo" },
+                "distribution": [
+                    {
+                        "@type": "DataDownload",
+                        "name": "File JSON",
+                        "contentUrl": "https://f041.github.io/osservatorio-civico-busto-arsizio/data/settimanali.json",
+                        "encodingFormat": "application/json"
+                    }
+                ],
+                "subjectOf": {
+                    "@type": "CreativeWork",
+                    "name": "JSON Schema di settimanali.json",
+                    "url": "https://f041.github.io/osservatorio-civico-busto-arsizio/data/schemi/settimanali.schema.json",
                     "encodingFormat": "application/schema+json"
                 }
             },
@@ -322,6 +350,7 @@ import Base from '../layouts/Base.astro';
                     <tr><th scope="row"><a href="#manutenzione">Temi di manutenzione dalle notizie</a></th><td><a href="data/manutenzione.json" download="manutenzione_busto_arsizio.json">manutenzione.json</a></td><td><span data-aggiornamento="manutenzione">…</span></td></tr>
                     <tr><th scope="row"><a href="#incidenti">Incidenti stradali dalle notizie</a></th><td><a href="data/incidenti.json" download="incidenti_busto_arsizio.json">incidenti.json</a></td><td><span data-aggiornamento="incidenti">…</span></td></tr>
                     <tr><th scope="row"><a href="#calendario">Calendario degli eventi</a></th><td><a href="data/calendario.json" download="calendario_busto_arsizio.json">calendario.json</a>, <a href="data/calendario.ics" download="calendario_busto_arsizio.ics">calendario.ics</a></td><td><span data-aggiornamento="calendario">…</span></td></tr>
+                    <tr><th scope="row"><a href="#settimanali">Appuntamenti fissi della settimana</a></th><td><a href="data/settimanali.json" download="settimanali_busto_arsizio.json">settimanali.json</a></td><td><span data-aggiornamento="settimanali">…</span></td></tr>
                     <tr><th scope="row"><a href="#fotovoltaico">Tetti e fotovoltaico, edifici pubblici</a></th><td><a href="data/fotovoltaico.json" download="fotovoltaico_busto_arsizio.json">fotovoltaico.json</a></td><td><span data-aggiornamento="fotovoltaico">…</span></td></tr>
                 </tbody>
             </table>
@@ -456,10 +485,25 @@ import Base from '../layouts/Base.astro';
             <li>Aggiornamento: ogni mattina. Ultima lettura delle fonti: <span data-aggiornamento="calendario">…</span>.</li>
             <li>Fonte: <a href="https://www.bustoeventi.it/" target="_blank" rel="noopener">bustoeventi.it</a> e
                 <a href="https://www.circologagarin.it/" target="_blank" rel="noopener">circologagarin.it</a>, letti in automatico
-                senza intelligenza artificiale. I titoli non ci sono, perché spesso contengono nomi di persone.</li>
+                senza intelligenza artificiale. Titolo e inizio della descrizione sono quelli della fonte, senza email,
+                numeri di telefono e profili social.</li>
             <li>Schema per i programmi: <a href="data/schemi/calendario.schema.json">calendario.schema.json</a> (JSON Schema).</li>
         </ul>
         <div class="table-responsive-wrapper" data-schema="data/schemi/calendario.schema.json" data-titolo="Campi di calendario.json"></div>
+
+        <h3 id="settimanali">Appuntamenti fissi della settimana</h3>
+        <ul class="facts">
+            <li>Gli appuntamenti che si ripetono ogni settimana, come gruppi di aiuto e sportelli: giorni, ora, luogo e
+                pagina della fonte. Sono il riquadro «Ogni settimana» della pagina <a href="eventi.html">Eventi</a>.</li>
+            <li>File: <a href="data/settimanali.json" download="settimanali_busto_arsizio.json">settimanali.json</a> (JSON).</li>
+            <li>Aggiornamento: l'elenco è scritto a mano. Ogni mese
+                <a href="https://github.com/F041/osservatorio-civico-busto-arsizio/blob/main/scripts/controlla_settimanali.py" target="_blank" rel="noopener">scripts/controlla_settimanali.py</a>
+                rilegge le fonti: se giorno, ora o indirizzo cambiano, apre una issue per ricontrollare. Ultimo controllo
+                riuscito: <span data-aggiornamento="settimanali">…</span>.</li>
+            <li>Fonti: le pagine delle associazioni, una per appuntamento (campo <code>fonte</code>).</li>
+            <li>Schema per i programmi: <a href="data/schemi/settimanali.schema.json">settimanali.schema.json</a> (JSON Schema).</li>
+        </ul>
+        <div class="table-responsive-wrapper" data-schema="data/schemi/settimanali.schema.json" data-titolo="Campi di settimanali.json"></div>
 
         <h3 id="fotovoltaico">Tetti e fotovoltaico, edifici pubblici</h3>
         <ul class="facts">
