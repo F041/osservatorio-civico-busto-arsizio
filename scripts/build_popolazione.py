@@ -5,7 +5,9 @@ Uso: python scripts/build_popolazione.py data/popolazione.json
 Fonti, tutte pubbliche e lette a ogni esecuzione:
 - elettori per sezione e totale del Comune, dalle pagine dei risultati dell'ultima consultazione (dati ufficiosi
   dell'Ufficio elettorale, rilevazione finale);
-- residenti dell'ultimo mese disponibile, dal bilancio demografico mensile ISTAT (dati provvisori).
+- residenti dell'ultimo mese disponibile, dal bilancio demografico mensile ISTAT (dati provvisori);
+- famiglie al 31 dicembre dell'ultimo anno che le ha, dal bilancio demografico annuale ISTAT (richiesta dell'utente del
+  03/12/2026, per la pagina Fotovoltaico: le famiglie arrivano un anno dopo i residenti).
 
 Metodo (foglio di calcolo preparato dall'utente a novembre 2026): ogni sezione vale per il quartiere della scuola dove
 si vota. I residenti di un quartiere sono i suoi elettori per K, con K = residenti del Comune / elettori del Comune.
@@ -40,6 +42,7 @@ ISTAT = {
     'servizio': 'https://demo.istat.it/app/RPCCerca.php',
     'pagina': 'https://demo.istat.it/app/?i=D7B&l=it',
     'comune': '012026', 'provincia': '012', 'regione': '03', 'ripartizione': '1',
+    'pagina_annuale': 'https://demo.istat.it/app/?i=P02&l=it',
 }
 USER_AGENT = 'osservatorio-civico-busto/1.0 (+https://github.com/F041/osservatorio-civico-busto-arsizio)'
 
@@ -146,6 +149,30 @@ def leggi_istat():
     raise RuntimeError('ISTAT: nessun mese pubblicato')
 
 
+def numero_istat(testo):
+    """I numeri del bilancio annuale arrivano come testo all'italiana: "38.036", "2,2"."""
+    return float(testo.replace('.', '').replace(',', '.'))
+
+
+def leggi_famiglie():
+    """Famiglie al 31 dicembre, dal bilancio demografico annuale (tavola P02): l'anno più recente che le ha. ISTAT le
+    pubblica dopo i residenti: a dicembre 2026 il 2025 ha i residenti ma non ancora le famiglie."""
+    for anno in range(date.today().year - 1, date.today().year - 4, -1):
+        dati = '&'.join(f'{k}={v}' for k, v in {
+            'a': anno, 'ripartizione': ISTAT['ripartizione'], 'regione': ISTAT['regione'],
+            'provincia': ISTAT['provincia'], 'comune': ISTAT['comune'], 'hid-i': 'P02', 'hid-a': anno, 'hid-l': 'it',
+            'hid-cat': 'P23', 'hid-dati': 'dati-form-0', 'hid-tavola': 'tavola-form-0'}.items())
+        righe = {r['Fiancata']: r for r in (json.loads(scarica(ISTAT['servizio'], dati)).get('datatable') or {}).get('data', [])}
+        famiglie = righe.get('Numero di famiglie al 31 dicembre')
+        if famiglie and famiglie.get('T'):
+            componenti = righe.get('Numero medio di componenti per famiglia al 31 dicembre') or {}
+            return {'anno': anno, 'valore': int(numero_istat(famiglie['T'])),
+                    'componenti_medi': numero_istat(componenti['T']) if componenti.get('T') else None,
+                    'provvisorio': famiglie.get('flag') == 'p',
+                    'fonte': 'ISTAT, bilancio demografico annuale', 'link': ISTAT['pagina_annuale']}
+    raise RuntimeError('ISTAT: nessun anno con il numero di famiglie')
+
+
 def arrotonda(valori, totale):
     """Arrotonda a interi che sommano esattamente `totale` (resti maggiori)."""
     interi = [int(v) for v in valori]
@@ -154,7 +181,7 @@ def arrotonda(valori, totale):
     return interi
 
 
-def costruisci(sezioni, comune, data_consultazione, aggiornamento, mesi, adesso):
+def costruisci(sezioni, comune, data_consultazione, aggiornamento, mesi, famiglie, adesso):
     if sum(s['elettori'] for s in sezioni) != comune['elettori']:
         raise ValueError('La somma degli elettori delle sezioni non coincide con il totale del Comune')
     numeri = [s['numero'] for s in sezioni]
@@ -192,6 +219,7 @@ def costruisci(sezioni, comune, data_consultazione, aggiornamento, mesi, adesso)
             'fonte': 'ISTAT, bilancio demografico mensile', 'link': ISTAT['pagina'],
             'mesi': mesi,
         },
+        'famiglie': famiglie,
         'consultazione': {
             'nome': CONSULTAZIONE['nome'], 'data': data_consultazione.isoformat(), 'aggiornamento': aggiornamento,
             'fonte': 'Comune di Busto Arsizio, Ufficio elettorale (dati ufficiosi)',
@@ -209,10 +237,11 @@ def costruisci(sezioni, comune, data_consultazione, aggiornamento, mesi, adesso)
 if __name__ == '__main__':
     if len(sys.argv) != 2:
         sys.exit('Uso: python scripts/build_popolazione.py data/popolazione.json')
-    dati = costruisci(*leggi_consultazione(), leggi_istat(), datetime.now(timezone.utc))
+    dati = costruisci(*leggi_consultazione(), leggi_istat(), leggi_famiglie(), datetime.now(timezone.utc))
     with open(sys.argv[1], 'w', encoding='utf-8', newline='\n') as f:
         json.dump(dati, f, ensure_ascii=False, indent=1)
         f.write('\n')
     r = dati['residenti']
     print(f"Scritto {sys.argv[1]}: {r['valore']} residenti a {r['mese']}, "
+          f"{dati['famiglie']['valore']} famiglie a fine {dati['famiglie']['anno']}, "
           f"{dati['consultazione']['elettori']} elettori, K = {dati['k']:.4f}")

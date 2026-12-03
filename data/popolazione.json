@@ -1,5 +1,5 @@
 {
- "generato": "2026-12-01T20:31:49Z",
+ "generato": "2026-12-03T19:39:25Z",
  "residenti": {
   "mese": "2026-08",
   "valore": 84828,
@@ -48,6 +48,14 @@
     "provvisorio": true
    }
   ]
+ },
+ "famiglie": {
+  "anno": 2024,
+  "valore": 38036,
+  "componenti_medi": 2.2,
+  "provvisorio": false,
+  "fonte": "ISTAT, bilancio demografico annuale",
+  "link": "https://demo.istat.it/app/?i=P02&l=it"
  },
  "consultazione": {
   "nome": "Referendum costituzionale del 22 e 23 marzo 2026",

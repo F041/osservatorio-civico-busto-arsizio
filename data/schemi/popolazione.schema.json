@@ -4,7 +4,7 @@
   "title": "Residenti stimati per quartiere",
   "description": "Struttura di data/popolazione.json, scritto da scripts/build_popolazione.py. Gli elettori di ogni sezione vengono dall'Ufficio elettorale del Comune, i residenti dal bilancio demografico mensile ISTAT. I residenti di un quartiere sono una stima: elettori del quartiere per k. I quartieri sono 12: gli 11 di una mappa che circola in città più il Redentore. Il Comune non pubblica un elenco ufficiale né i confini.",
   "type": "object",
-  "required": ["generato", "residenti", "consultazione", "k", "gruppi", "plessi", "sezioni"],
+  "required": ["generato", "residenti", "famiglie", "consultazione", "k", "gruppi", "plessi", "sezioni"],
   "additionalProperties": false,
   "properties": {
     "generato": { "type": "string", "format": "date-time", "description": "Momento in cui il file è stato scritto, in UTC." },
@@ -33,6 +33,20 @@
             }
           }
         }
+      }
+    },
+    "famiglie": {
+      "type": "object",
+      "description": "Famiglie di tutto il Comune al 31 dicembre, secondo ISTAT. Arrivano circa un anno dopo i residenti, quindi l'anno può essere più vecchio del mese dei residenti.",
+      "required": ["anno", "valore", "componenti_medi", "provvisorio", "fonte", "link"],
+      "additionalProperties": false,
+      "properties": {
+        "anno": { "type": "integer", "description": "Anno del bilancio demografico annuale più recente che ha le famiglie." },
+        "valore": { "type": "integer", "x-unita": "famiglie", "description": "Famiglie residenti al 31 dicembre dell'anno. Una famiglia può essere anche una persona sola; chi vive in una convivenza (per esempio un istituto) non conta." },
+        "componenti_medi": { "type": ["number", "null"], "x-unita": "persone", "description": "Persone per famiglia in media, come le arrotonda ISTAT (una cifra decimale)." },
+        "provvisorio": { "type": "boolean", "description": "true se ISTAT indica il dato come provvisorio." },
+        "fonte": { "type": "string", "description": "Nome della fonte." },
+        "link": { "type": "string", "format": "uri", "description": "Pagina della fonte." }
       }
     },
     "consultazione": {

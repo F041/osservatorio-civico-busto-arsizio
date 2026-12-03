@@ -1,6 +1,7 @@
 // Pagina Popolazione: residenti stimati per gruppo di quartieri, da data/popolazione.json (scripts/build_popolazione.py)
 import { integer, formatDate } from './formato.js';
 const decimale = new Intl.NumberFormat('it-IT', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const decimale1 = new Intl.NumberFormat('it-IT', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 const percento = new Intl.NumberFormat('it-IT', { style: 'percent', minimumFractionDigits: 1, maximumFractionDigits: 1 });
 const nomeMese = new Intl.DateTimeFormat('it-IT', { month: 'long', year: 'numeric', timeZone: 'UTC' });
 const fineMese = mese => nomeMese.format(new Date(`${mese}-01T00:00:00Z`));
@@ -66,6 +67,8 @@ function mostra(d) {
     const provvisorio = r.provvisorio ? ', dato provvisorio' : '';
     document.getElementById('population-figures').append(
         cifra(integer.format(r.valore), 'residenti a Busto', `ISTAT, fine ${fineMese(r.mese)}${provvisorio}`),
+        ...(d.famiglie ? [cifra(integer.format(d.famiglie.valore), 'famiglie',
+            `ISTAT, 31 dicembre ${d.famiglie.anno}${d.famiglie.componenti_medi ? `, ${decimale1.format(d.famiglie.componenti_medi)} persone per famiglia` : ''}`)] : []),
         cifra(integer.format(c.elettori), 'elettori', `${c.nome}`),
         cifra(decimale.format(d.k), 'residenti per elettore', 'il rapporto usato per la stima'),
     );
@@ -112,6 +115,12 @@ function mostra(d) {
     voce('Elettori: ', link(c.link_sezioni, 'dettaglio per sezione'), ' e ', link(c.link_comune, 'totale del Comune'),
         `, dati ufficiosi dell’Ufficio elettorale, rilevazione del ${c.aggiornamento.slice(0, 10)}. Residenti: `,
         link(r.link, 'bilancio demografico mensile ISTAT'), `${provvisorio}, rivisto da ISTAT nel bilancio definitivo dell’anno.`);
+    if (d.famiglie) {
+        voce('Famiglie: ', link(d.famiglie.link, 'bilancio demografico annuale ISTAT'),
+            `, al 31 dicembre ${d.famiglie.anno}. ISTAT le pubblica circa un anno dopo i residenti. Una persona che vive `,
+            'da sola è una famiglia; chi vive in una convivenza, per esempio una casa di riposo, non conta. Per ora non le ',
+            'dividiamo per quartiere.');
+    }
     voce(`Aggiornato il ${formatDate(d.generato)}.`);
 }
 

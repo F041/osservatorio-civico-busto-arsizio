@@ -38,6 +38,8 @@ const ICONA_IMPIANTO = '<svg viewBox="0 0 20 20" width="20" height="20" aria-hid
 const numero = new Intl.NumberFormat('it-IT', { maximumFractionDigits: 0, useGrouping: 'always' });
 const decimale = new Intl.NumberFormat('it-IT', { maximumFractionDigits: 1, useGrouping: 'always' });
 const due = new Intl.NumberFormat('it-IT', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+// Percentuale senza articolo davanti (l'8%, il 12%): sotto il 10% con una cifra decimale, sopra intera
+const quotaPercento = q => `${(q < 0.1 ? decimale : numero).format(q * 100)}%`;
 const kwp = v => `${(v >= 100 ? numero : decimale).format(v)} kWp`;
 const mwh = kwh => `${(kwh >= 100000 ? numero : decimale).format(kwh / 1000)} MWh`;
 const MESI = ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre',
@@ -138,7 +140,8 @@ function cifra(valore, etichetta) {
     return box;
 }
 
-function avvia(mappa, dati) {
+// famiglieBusto: data/popolazione.json, campo famiglie (ISTAT), oppure null se il file non si legge
+function avvia(mappa, dati, famiglieBusto) {
     const edifici = dati.edifici.filter(e => Array.isArray(e.centro) && e.centro.length === 2)
         .map(e => ({ ...e, imp: impianto(e) }));
     const contenitore = document.getElementById('fv-mappa');
@@ -251,14 +254,18 @@ function avvia(mappa, dati) {
         const potenza = scelti.reduce((s, e) => s + e.potenza_kwp, 0);
         const energia = scelti.reduce((s, e) => s + e.produzione_kwh_anno, 0);
         const famiglie = Math.round(energia / KWH_FAMIGLIA / 10) * 10;
+        // Quota delle famiglie di Busto (richiesta dell'utente del 03/12/2026), sul numero non arrotondato
+        const quota = famiglieBusto?.valore && famiglie ? energia / KWH_FAMIGLIA / famiglieBusto.valore : 0;
         cifre.replaceChildren(
             cifra(numero.format(scelti.length), scelti.length === 1 ? 'edificio' : 'edifici'),
             cifra(kwp(potenza), 'di pannelli che ci starebbero'),
             cifra(mwh(energia), 'di energia in un anno'),
-            cifra(famiglie ? `circa ${numero.format(famiglie)}` : energia ? 'meno di 10' : '0', 'famiglie consumano altrettanto in un anno'),
+            cifra(famiglie ? `circa ${numero.format(famiglie)}` : energia ? 'meno di 10' : '0',
+                quota ? `famiglie consumano altrettanto in un anno (${quotaPercento(quota)} di quelle di Busto)` : 'famiglie consumano altrettanto in un anno'),
         );
         const conImpianto = scelti.filter(e => e.imp === 'presente').length;
-        notaCifre.textContent = `Una famiglia consuma circa ${numero.format(KWH_FAMIGLIA)} kWh in un anno. ` +
+        notaCifre.textContent = `Una famiglia consuma circa ${numero.format(KWH_FAMIGLIA)} kWh in un anno` +
+            (famiglieBusto?.valore ? `; a Busto le famiglie sono ${numero.format(famiglieBusto.valore)} (ISTAT, 31 dicembre ${famiglieBusto.anno}). ` : '. ') +
             (conImpianto
                 ? `${conImpianto === 1 ? '1 di questi edifici ha' : `${numero.format(conImpianto)} di questi edifici hanno`} già un impianto, secondo OpenStreetMap o un certificato energetico.`
                 : 'Per nessuno di questi edifici OpenStreetMap o un certificato energetico segnano un impianto.');
@@ -570,10 +577,11 @@ function metodo(dati) {
 
 const leggi = url => fetch(url, { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error(`${url}: HTTP ${r.status}`); return r.json(); });
 
-Promise.all([caricaMappa(), leggi('data/fotovoltaico.json')])
-    .then(([mappa, dati]) => {
+Promise.all([caricaMappa(), leggi('data/fotovoltaico.json'),
+    leggi('data/popolazione.json').then(p => p.famiglie ?? null).catch(() => null)])
+    .then(([mappa, dati, famiglieBusto]) => {
         metodo(dati);
-        avvia(mappa, dati);
+        avvia(mappa, dati, famiglieBusto);
     })
     .catch(err => {
         console.error(err);
