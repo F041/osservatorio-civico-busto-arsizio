@@ -131,12 +131,15 @@ def main(out_path):
         dentro = sorted(((m, v) for v, m in lunghezze[id_cella].items()), reverse=True)
         return [v for _, v in dentro[:quante]]
 
+    # La stazione di Castellanza è dentro il confine di Busto, ma col solo nome del comune sembra un altro comune
+    # (segnalazione dell'utente del 03/12/2026: le notizie lì venivano scartate)
+    NOMI_LUOGHI = {"Castellanza": "Stazione di Castellanza"}
     luoghi = []
     for e in luoghi_els:
         lat, lon = (e["lat"], e["lon"]) if e["type"] == "node" else (e["center"]["lat"], e["center"]["lon"])
         id_cella = cella_di(lon, lat)
         if id_cella in valide and confine.contains(Point(lon, lat)):
-            luoghi.append({"n": e["tags"]["name"], "c": id_cella, "p": flat([(lon, lat)])})
+            luoghi.append({"n": NOMI_LUOGHI.get(e["tags"]["name"], e["tags"]["name"]), "c": id_cella, "p": flat([(lon, lat)])})
     luoghi.sort(key=lambda l: l["n"])
 
     data = {

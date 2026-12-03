@@ -35,7 +35,7 @@ PROMPT = """Leggi un articolo di una testata locale e trova gli incidenti strada
 Un incidente stradale è uno scontro fra veicoli, un veicolo che investe un pedone o un ciclista, un veicolo che esce di
 strada o si ribalta, una caduta da moto, bici o monopattino in strada.
 Non sono incidenti stradali: infortuni sul lavoro, persone investite da un treno, malori senza scontro, liti fra
-automobilisti senza incidente, controlli e multe, incidenti in altri comuni (Gallarate, Castellanza, Legnano, Olgiate
+automobilisti senza incidente, controlli e multe, incidenti in altri comuni (Gallarate, Castellanza tranne la sua stazione, che è nel territorio di Busto, Legnano, Olgiate
 Olona e gli altri), statistiche o bilanci di un anno.
 
 Per ogni incidente:

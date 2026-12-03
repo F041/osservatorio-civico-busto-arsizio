@@ -40,6 +40,7 @@ DA_CHI = ['residenti', 'comitato', 'consiglio', 'comune', 'giornale', 'altro']
 PROMPT = """Leggi un articolo di una testata locale e trova i problemi di manutenzione pubblica, i lavori pubblici e gli
 annunci di lavori nel comune di Busto Arsizio (frazioni comprese: Sacconago, Borsano, Beata Giuliana, Madonna in Campagna
 e le altre). Non interessano altri comuni (Gallarate, Castellanza, Legnano, Olgiate Olona e gli altri).
+Eccezione: la stazione di Castellanza delle Ferrovienord è nel territorio di Busto Arsizio (nello stradario è «Stazione di Castellanza»): i fatti nella stazione, sui binari, nel sottopasso o nel suo parcheggio contano.
 
 Per ogni episodio, uno per via e per problema:
 - tipo: strada (buche, asfalto, dissesto), marciapiede, illuminazione (lampioni spenti o mancanti), verde (alberi,

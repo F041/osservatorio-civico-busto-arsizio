@@ -33,12 +33,18 @@ CERCA_PREFISSO = re.compile(r'\b(' + '|'.join(re.escape(p) for p in sorted(PREFI
                             re.I)
 # Busto o un suo quartiere nominati da qualche parte: senza, le vie trovate sono quasi sempre di un altro comune
 BUSTO = re.compile(r"\b(busto|bustocc|bustes|sacconago|borsano|beata giuliana|sant.anna|redentore|veroncora|"
-                   r"madonna regina|santi apostoli|sant.edoardo|san michele)", re.I)
+                   r"madonna regina|santi apostoli|sant.edoardo|san michele|"
+                   r"stazione (?:ferroviaria |fnm |fn |ferrovienord |delle nord |nord )?di castellanza)", re.I)
 PAROLA = re.compile(r"[^\W_]+(?:['’][^\W_]+)?")
 # Stazioni, ospedale e parchi: il nome del luogo, o un modo comune di chiamarlo. L'ospedale entra dalla verifica del
 # 25/11/2026: l'aggressione al pronto soccorso era raccontata senza via
 ALIAS_LUOGHI = {'Busto Arsizio FS': ['stazione fs', 'stazione centrale', 'stazione delle fs', 'stazione ferroviaria'],
                 'Busto Arsizio Nord': ['stazione nord', 'stazione delle nord', 'ferrovienord', 'ferrovie nord'],
+                # Dentro il confine di Busto (segnalazione dell'utente del 03/12/2026)
+                'Stazione di Castellanza': ['stazione di castellanza', 'stazione ferroviaria di castellanza',
+                                            'stazione fnm di castellanza', 'stazione fn di castellanza',
+                                            'stazione ferrovienord di castellanza', 'stazione delle nord di castellanza',
+                                            'stazione nord di castellanza'],
                 'ASST Valle Olona': ['pronto soccorso di busto', 'pronto soccorso dell ospedale di busto',
                                      'ospedale di busto', 'ospedale di circolo di busto', 'ospedale bustocco']}
 

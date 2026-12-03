@@ -16,7 +16,7 @@ Categorie:
 - `altro`: un fatto che rende un luogo pericoloso e non rientra nelle altre.
 
 ## Cosa non conta
-- Fatti in altri comuni, anche vicini (Castellanza, Gallarate, Legnano, Olgiate Olona, Fagnano Olona, Cassano Magnago, Castano Primo, Lonate Pozzolo). Lo stradario è solo di Busto, ma una "via Roma" nel testo può essere di un altro comune: controlla dove è avvenuto il fatto.
+- Fatti in altri comuni, anche vicini (Castellanza, Gallarate, Legnano, Olgiate Olona, Fagnano Olona, Cassano Magnago, Castano Primo, Lonate Pozzolo). Eccezione: la stazione di Castellanza delle Ferrovienord è nel territorio di Busto Arsizio (nello stradario è «Stazione di Castellanza»): i fatti nella stazione, sui binari, nel sottopasso o nel suo parcheggio contano. Lo stradario è solo di Busto, ma una "via Roma" nel testo può essere di un altro comune: controlla dove è avvenuto il fatto.
 - Busto citata solo come sede del tribunale, della procura, del carcere, dell'ospedale, del commissariato o della polizia che ha operato altrove.
 - Incidenti stradali, truffe (anche il finto carabiniere), violenza in famiglia o tra partner, incendi accidentali, malori, suicidi e tentati suicidi, infortuni sul lavoro, fatti dentro il carcere.
 - Restauri, lavori e riqualificazioni di un luogo, anche se l'articolo ricorda che era rovinato o abbandonato. Crolli e guasti di edifici o strutture.

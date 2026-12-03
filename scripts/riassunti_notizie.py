@@ -53,7 +53,7 @@ in un giorno diverso da quello indicato, segnalalo con "Dubbio: ".
 "due ragazzi", "una donna". Niente targhe e niente numeri civici.
 - Niente citazioni e niente frasi copiate dall'articolo: usa parole tue.
 - Se l'articolo non racconta quel fatto, o lo colloca fuori da Busto Arsizio, scrivi "Dubbio: " e il motivo in poche \
-parole."""
+parole. La stazione di Castellanza delle Ferrovienord è nel territorio di Busto Arsizio: un fatto lì non è un dubbio."""
 # Decisioni dell'utente del 28/11/2026: nel furto in casa entrano anche box, cantine e parti comuni dei condomini;
 # negozio, edificio pubblico e politica aggiunti lo stesso giorno
 REGOLE_SOTTOTIPO = {
