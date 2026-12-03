@@ -335,7 +335,8 @@ kbd { display: inline-block; padding: 1px 6px; border: 1px solid #8a8984; border
 .report-form legend .safety-muted { font-size: 0.8em; font-weight: 400; }
 .report-form .hint { color: #52514e; font-size: 0.875em; margin: 0 0 8px; }
 .report-form fieldset .hint:last-child { margin-bottom: 0; }
-.report-form .field-label { font-weight: 600; margin: 16px 0 4px; }
+/* Etichetta sopra il campo: da elemento in linea i margini non valevano e la riga scorreva accanto ai campi */
+.report-form .field-label { display: block; font-weight: 600; margin: 16px 0 4px; }
 .report-form .field-label .safety-muted { font-size: 0.875em; font-weight: 400; }
 .report-form .form-note { margin: 4px 0 12px; }
 /* Margine negativo: il pallino resta allineato al testo della scheda, lo sfondo al passaggio del mouse no */
