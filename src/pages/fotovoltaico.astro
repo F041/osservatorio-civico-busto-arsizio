@@ -1,17 +1,82 @@
 ---
-// Fotovoltaico (decisione dell'utente del 01/12/2026): per ora solo la pagina con l'avviso «Lavori in corso».
-// La specifica è il Service Design Document su Drive dell'utente: mappa dei tetti più grandi di Busto (al massimo
-// 3.000), filtri per proprietà pubblica, privata o mista, stato del tetto e potenza; dati Zornade, OpenStreetMap,
-// catasto e PVGIS, aggiornati una volta al mese.
+// Fotovoltaico (decisioni dell'utente del 01-02/12/2026): i tetti degli edifici pubblici di Busto (Comune, ALER, ASST,
+// Provincia, Agesp; ALER per ora senza edifici, issue di backlog) con la potenza fotovoltaica che ci starebbe e l'energia di un anno. Prima versione, solo edifici
+// pubblici. Dati in data/fotovoltaico.json (schema in data/schemi/fotovoltaico.schema.json); codice della pagina in
+// js/fotovoltaico.js. «Impianto presente» solo quando una fonte automatica lo dice (OpenStreetMap o CENED), altrimenti
+// «Non sappiamo»: mai scrivere che un tetto è libero o vuoto. La mappa usa la base disegnata da data/mappa.json, senza
+// tessere né foto aeree da server esterni; la foto del tetto si apre sul Geoportale della Lombardia, in un'altra scheda.
 import Base from '../layouts/Base.astro';
 ---
-<Base titolo="Fotovoltaico" descrizione="La mappa dei tetti di Busto Arsizio adatti ai pannelli solari: pagina in preparazione." sottotitolo="Fotovoltaico" sezione="fotovoltaico" pagina="fotovoltaico.html">
+<Base titolo="Fotovoltaico" descrizione="I tetti degli edifici pubblici di Busto Arsizio: quanti pannelli solari ci starebbero e quanta energia darebbero in un anno. Stime automatiche." sottotitolo="Fotovoltaico" sezione="fotovoltaico" pagina="fotovoltaico.html" fogli={["vendor/leaflet/leaflet.css"]}>
     <main id="contenuto" tabindex="-1" class="container page-content">
-        <div class="draft-banner">Lavori in corso: la pagina è in preparazione.</div>
+        <div class="draft-banner">In prova: stime automatiche, non progetti.</div>
         <section class="safety-intro">
-            <h2>Tetti adatti al fotovoltaico</h2>
-            <p>Qui ci sarà una mappa dei tetti di Busto Arsizio con più spazio per i pannelli solari: pubblici, privati
-                e misti, con la potenza che si potrebbe installare e l'energia che produrrebbe in un anno.</p>
+            <h2>I tetti degli edifici pubblici</h2>
+            <p>Quanti pannelli solari starebbero sui tetti degli edifici pubblici di Busto Arsizio (Comune, ASST,
+                Provincia e Agesp) e quanta energia darebbero in un anno. Le stime le calcola un programma dalle sagome
+                dei tetti: prima di un progetto serve un sopralluogo.</p>
         </section>
+        <section class="dashboard-section fv" id="fv-mappa">
+            <p class="safety-muted" id="fv-stato" role="status">Caricamento dei tetti…</p>
+        </section>
+        <section class="fv-elenco" id="fv-elenco" aria-labelledby="fv-elenco-titolo" hidden>
+            <h2 id="fv-elenco-titolo">Edificio per edificio</h2>
+            <p class="safety-muted">Tocca il nome di un edificio per vederlo sulla mappa.</p>
+            <div id="fv-tabella"></div>
+        </section>
+        <section class="open-data" id="come-lo-calcoliamo">
+            <h2>Come lo calcoliamo</h2>
+            <h3>Fonti</h3>
+            <ul class="facts">
+                <li id="fv-fonte-immobili">L'elenco degli immobili del Comune al 31/12/2025 (licenza CC-BY 4.0): dice quali edifici sono del Comune.</li>
+                <li id="fv-fonte-osm"><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>
+                    (licenza ODbL): le sagome degli edifici, i proprietari diversi dal Comune e i pannelli solari già
+                    segnati sulla mappa.</li>
+                <li id="fv-fonte-cened" hidden>I certificati energetici CENED della Regione Lombardia: dicono se un
+                    edificio ha un impianto fotovoltaico.</li>
+                <li id="fv-fonte-pvgis"><a href="https://re.jrc.ec.europa.eu/pvg_tools/it/" target="_blank" rel="noopener">PVGIS</a>,
+                    il servizio della Commissione europea che calcola quanta energia dà un pannello solare in un luogo.</li>
+            </ul>
+            <h3>Ipotesi</h3>
+            <ul class="facts" id="fv-ipotesi">
+                <li>Del tetto contiamo solo una parte: togliamo una fascia lungo il bordo e lo spazio per passare.</li>
+                <li>Su ogni metro quadrato utile contiamo una potenza fissa, diversa per i tetti piani e per quelli a falde.</li>
+                <li>L'energia di un anno è la potenza per la resa che PVGIS dà a Busto Arsizio.</li>
+                <li>Per le famiglie contiamo 2.700 kWh all'anno per famiglia.</li>
+            </ul>
+            <h3>Limiti</h3>
+            <ul class="facts">
+                <li>È una stima, non un progetto: non dice quanti pannelli si possono montare davvero, né quanto costano.</li>
+                <li>Non vediamo i vincoli (edifici storici, paesaggio), le ombre di alberi e palazzi vicini, l'amianto,
+                    né se il tetto regge il peso dei pannelli.</li>
+                <li>«Impianto presente» vuol dire che OpenStreetMap segna dei pannelli su quel tetto, o che un
+                    certificato energetico della Regione (CENED) dichiara un impianto fotovoltaico a quell'indirizzo.
+                    Gli impianti non mappati e senza certificato non li conosciamo: per questo negli altri casi
+                    scriviamo «Non sappiamo».</li>
+                <li>I tetti con un impianto presente restano nei totali con tutta la loro stima.</li>
+                <li>Le scuole superiori statali le attribuiamo alla Provincia perché la legge ne affida gli edifici
+                    alle Province. Un elenco degli immobili della Provincia non l'abbiamo: la proprietà è dedotta.</li>
+                <li>Gli edifici di ASST e di Agesp li riconosciamo da OpenStreetMap. Per Agesp OpenStreetMap dice chi
+                    gestisce l'edificio, che non per forza ne è il proprietario.</li>
+                <li>Alcuni immobili del Comune li abbiamo abbinati alla sagoma più vicina all'indirizzo, non a quella che
+                    lo contiene: nella scheda c'è scritto «abbinamento approssimativo» e la stima ha affidabilità bassa.</li>
+                <li>Quando più edifici hanno lo stesso nome, come i padiglioni dell'ospedale, li distinguiamo con
+                    l'indirizzo o con «edificio 1 di N», dal più grande.</li>
+                <li>Non sempre sappiamo se un tetto è piano o a falde. La colonna «Affidabilità» dice quanto fidarsi
+                    della stima; il perché è nella scheda dell'edificio.</li>
+            </ul>
+            <div id="fv-non-abbinati"></div>
+        </section>
+        <h2>Da sapere</h2>
+        <ul class="facts">
+            <li>«Guarda il tetto dall'alto» apre la foto aerea sul
+                <a href="https://www.geoportale.regione.lombardia.it/" target="_blank" rel="noopener">Geoportale della Lombardia</a>,
+                in un'altra scheda. Questa pagina non carica foto aeree né mappe da altri siti.</li>
+            <li>I dati si scaricano dalla pagina <a href="dati-aperti.html#fotovoltaico">Dati aperti</a>.</li>
+            <li id="fv-aggiornato">Per ora ci sono solo gli edifici pubblici.</li>
+            <li>Mancano gli edifici di ALER: non li abbiamo trovati né nell'elenco del Comune né su OpenStreetMap.</li>
+        </ul>
     </main>
+    <script slot="fine" is:inline src="vendor/leaflet/leaflet.js"></script>
+    <script slot="fine" is:inline type="module" src="js/fotovoltaico.js"></script>
 </Base>

@@ -1,0 +1,177 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://f041.github.io/osservatorio-civico-busto-arsizio/data/schemi/fotovoltaico.schema.json",
+  "title": "Fotovoltaico sui tetti pubblici di Busto Arsizio",
+  "description": "Struttura di data/fotovoltaico.json, scritto da scripts/build_fotovoltaico.py. Solo edifici pubblici: quelli dell'elenco degli immobili del Comune abbinati a una sagoma di OpenStreetMap, gli edifici dell'ospedale (ASST), quelli che OpenStreetMap attribuisce a un ente pubblico e le scuole superiori statali (Provincia, proprietà dedotta). Per ogni tetto una stima della potenza fotovoltaica installabile e della produzione, calcolata dalla pianta della sagoma con la resa di PVGIS. Lo stato dell'impianto viene solo da fonti automatiche (OpenStreetMap, certificati energetici CENED): «non noto» non vuol dire libero. Sagome © OpenStreetMap contributors, licenza ODbL.",
+  "type": "object",
+  "required": ["generato", "fonti", "ipotesi", "conteggi", "non_abbinati", "edifici"],
+  "additionalProperties": false,
+  "properties": {
+    "generato": { "type": "string", "format": "date", "description": "Giorno in cui lo script ha scritto il file." },
+    "fonti": {
+      "type": "object",
+      "description": "Le fonti usate, da citare nella pagina.",
+      "required": ["immobili", "osm", "pvgis", "cened"],
+      "additionalProperties": false,
+      "properties": {
+        "immobili": {
+          "type": "object",
+          "description": "Elenco ufficiale degli immobili di proprietà o in possesso del Comune.",
+          "required": ["nome", "url", "data"],
+          "additionalProperties": false,
+          "properties": {
+            "nome": { "type": "string", "description": "Titolo dell'elenco." },
+            "url": { "type": "string", "format": "uri", "description": "Pagina di Amministrazione trasparente del Comune da cui si scarica il PDF." },
+            "data": { "type": "string", "format": "date", "description": "Data a cui l'elenco si riferisce (31/12/2025)." }
+          }
+        },
+        "osm": {
+          "type": "object",
+          "description": "OpenStreetMap, da cui vengono sagome, indirizzi, aree delle scuole e impianti solari.",
+          "required": ["nome", "licenza", "letto"],
+          "additionalProperties": false,
+          "properties": {
+            "nome": { "const": "OpenStreetMap", "description": "Nome della fonte." },
+            "licenza": { "const": "ODbL", "description": "Licenza dei dati di OpenStreetMap, da citare con «© OpenStreetMap contributors»." },
+            "letto": { "type": "string", "format": "date", "description": "Giorno dei dati di OpenStreetMap letti (data della base dati di Overpass)." }
+          }
+        },
+        "pvgis": {
+          "type": "object",
+          "description": "Resa annua di un impianto da 1 kWp al centro di Busto, da PVGIS (Centro comune di ricerca della Commissione europea).",
+          "required": ["versione", "resa_piano_kwh_kwp", "resa_falde_kwh_kwp"],
+          "additionalProperties": false,
+          "properties": {
+            "versione": { "type": "string", "description": "Versione di PVGIS, banca dati della radiazione e perdite di sistema usate." },
+            "resa_piano_kwh_kwp": { "type": "number", "description": "kWh all'anno per kWp su tetto piano, con moduli all'inclinazione e all'orientamento migliori." },
+            "resa_falde_kwh_kwp": { "type": "number", "description": "kWh all'anno per kWp su una falda inclinata di inclinazione_falde_gradi verso sud." },
+            "inclinazione_piano_gradi": { "type": "number", "description": "Inclinazione ottimale dei moduli sul tetto piano trovata da PVGIS, in gradi." },
+            "inclinazione_falde_gradi": { "type": "number", "description": "Inclinazione delle falde usata per la resa dei tetti a falde, in gradi." }
+          }
+        },
+        "cened": {
+          "type": "object",
+          "description": "Certificati di prestazione energetica della Regione Lombardia (CENED+2), usati solo per sapere se un impianto fotovoltaico è dichiarato.",
+          "required": ["nome", "url", "licenza", "letto", "certificati_dal"],
+          "additionalProperties": false,
+          "properties": {
+            "nome": { "type": "string", "description": "Nome della fonte." },
+            "url": { "type": "string", "format": "uri", "description": "Pagina del dataset sul portale dati.lombardia.it." },
+            "licenza": { "const": "CC0", "description": "Licenza del dataset." },
+            "letto": { "type": "string", "format": "date", "description": "Giorno in cui il dataset è stato letto." },
+            "certificati_dal": { "type": "string", "format": "date", "description": "Si usano solo i certificati emessi da questo giorno in poi." }
+          }
+        }
+      }
+    },
+    "ipotesi": {
+      "type": "object",
+      "description": "Numeri usati nel calcolo, uguali per tutti gli edifici. Superficie utile = (pianta - perimetro × margine_m + 4 × margine_m²) × coefficiente; potenza = superficie utile × kWp/m²; produzione = potenza × resa PVGIS.",
+      "required": ["kwp_m2_piano", "kwp_m2_falde", "coeff_piano", "coeff_falde", "coeff_prudente", "margine_m", "min_utile_m2"],
+      "additionalProperties": false,
+      "properties": {
+        "kwp_m2_piano": { "type": "number", "description": "kWp per m² di superficie utile su tetto piano (file di moduli distanziate)." },
+        "kwp_m2_falde": { "type": "number", "description": "kWp per m² di superficie utile su tetto a falde (moduli appoggiati)." },
+        "coeff_piano": { "type": "number", "description": "Quota della superficie netta usabile su un tetto piano (resto: file, distanze, impianti)." },
+        "coeff_falde": { "type": "number", "description": "Quota della superficie netta usabile su un tetto a falde (solo le falde esposte bene)." },
+        "coeff_prudente": { "type": "number", "description": "Quota usata quando il tetto non è noto e l'edificio non è scuola, impianto sportivo o capannone; con i kWp/m² del piano e la resa delle falde." },
+        "margine_m": { "type": "number", "description": "Fascia lungo il bordo del tetto lasciata libera, in metri." },
+        "min_utile_m2": { "type": "number", "description": "Tetti con superficie utile più piccola di questa non entrano nel file." }
+      }
+    },
+    "conteggi": {
+      "type": "object",
+      "description": "Numeri del giro di abbinamento, per controllo.",
+      "required": ["righe_elenco", "escluse", "tenute", "abbinate", "abbinate_per_indirizzo", "abbinate_per_nome", "tetti_troppo_piccoli", "cened_certificati_fv", "cened_abbinati"],
+      "additionalProperties": false,
+      "properties": {
+        "righe_elenco": { "type": "integer", "description": "Righe dell'elenco degli immobili del Comune." },
+        "escluse": { "type": "object", "additionalProperties": { "type": "integer" }, "description": "Righe tolte, per motivo: terreno o area, cimitero, fuori Busto, alloggi in condominio, chiosco, posti auto, cabina elettrica." },
+        "tenute": { "type": "integer", "description": "Righe rimaste dopo le esclusioni." },
+        "abbinate": { "type": "integer", "description": "Righe tenute che hanno trovato almeno una sagoma." },
+        "abbinate_per_indirizzo": { "type": "integer", "description": "Righe abbinate per via e numero civico." },
+        "abbinate_per_nome": { "type": "integer", "description": "Righe abbinate per nome a un'area di OpenStreetMap (scuole, impianti sportivi)." },
+        "tetti_troppo_piccoli": { "type": "integer", "description": "Sagome abbinate ma lasciate fuori perché la superficie utile è sotto min_utile_m2." },
+        "cened_certificati_fv": { "type": "integer", "description": "Certificati CENED di Busto con fotovoltaico, dal certificati_dal, dell'intero edificio o di un edificio pubblico." },
+        "cened_abbinati": { "type": "integer", "description": "Di questi, quelli abbinati con sicurezza a una sola sagoma del file." }
+      }
+    },
+    "non_abbinati": {
+      "type": "object",
+      "description": "Righe tenute dell'elenco del Comune che non hanno trovato una sagoma: non sono sulla mappa. Nome e indirizzo sono quelli del PDF del Comune, già pubblici.",
+      "required": ["numero", "elenco"],
+      "additionalProperties": false,
+      "properties": {
+        "numero": { "type": "integer", "description": "Quante sono." },
+        "elenco": {
+          "type": "array",
+          "description": "Le righe, nell'ordine dell'elenco del Comune.",
+          "items": {
+            "type": "object",
+            "required": ["nome", "indirizzo", "motivo"],
+            "additionalProperties": false,
+            "properties": {
+              "nome": { "type": "string", "description": "Nome dell'immobile nell'elenco, con le iniziali maiuscole." },
+              "indirizzo": { "type": "string", "description": "Indirizzo come scritto nell'elenco." },
+              "motivo": { "enum": ["indirizzo non trovato in OSM", "senza numero civico, nome non trovato in OSM", "indirizzo senza via"], "description": "Perché non c'è una sagoma." }
+            }
+          }
+        }
+      }
+    },
+    "edifici": {
+      "type": "array",
+      "description": "Gli edifici, in ordine di potenza installabile decrescente.",
+      "items": {
+        "type": "object",
+        "required": ["id", "nome", "indirizzo", "proprietario", "funzione", "fonte_proprieta", "tetto", "calcolo", "superficie_m2", "superficie_utile_m2", "potenza_kwp", "produzione_kwh_anno", "impianto", "fonte_impianto", "impianto_dal", "impianto_kw", "affidabilita", "motivi", "centro", "sagoma"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "pattern": "^osm-(way|relation)-\\d+$", "description": "Tipo e numero dell'oggetto di OpenStreetMap che disegna la sagoma." },
+          "nome": { "type": "string", "description": "Nome dall'elenco del Comune, o da OpenStreetMap (edificio o area) per gli altri enti. Se più sagome hanno lo stesso nome si aggiunge l'indirizzo, o «edificio 1 di N» dalla più grande. Mai nomi di persone private." },
+          "indirizzo": { "type": ["string", "null"], "description": "Indirizzo dall'elenco del Comune, o da OpenStreetMap se l'edificio lo ha; null se non c'è." },
+          "proprietario": { "enum": ["Comune", "ALER", "ASST", "Provincia", "Agesp"], "description": "Ente pubblico a cui è attribuito l'edificio." },
+          "funzione": { "enum": ["Scuola", "Sport", "Uffici", "Cultura", "Sociale", "Case popolari", "Sicurezza", "Servizi", "Altro"], "description": "Uso dell'edificio, dal nome e dalla funzione nell'elenco; per l'ospedale «Sociale»." },
+          "fonte_proprieta": { "enum": ["elenco-comune", "osm"], "description": "Da dove viene l'attribuzione: l'elenco del Comune o OpenStreetMap (area dell'ospedale, operator o owner, scuola superiore statale)." },
+          "tetto": { "enum": ["piano", "falde", "non noto"], "description": "Forma del tetto da roof:shape di OpenStreetMap." },
+          "calcolo": { "enum": ["piano", "falde", "prudente"], "description": "Ipotesi usata per i numeri: per un tetto non noto «piano» se è scuola, impianto sportivo o capannone, altrimenti «prudente»." },
+          "superficie_m2": { "type": "integer", "description": "Pianta della sagoma in m²." },
+          "superficie_utile_m2": { "type": "integer", "description": "Superficie stimata per i moduli, in m² (vedi ipotesi)." },
+          "potenza_kwp": { "type": "number", "description": "Potenza installabile stimata, in kWp, con un decimale." },
+          "produzione_kwh_anno": { "type": "integer", "description": "Produzione annua stimata, in kWh." },
+          "impianto": { "enum": ["presente", "non noto"], "description": "«presente» se OpenStreetMap o un certificato CENED lo dichiara; «non noto» altrimenti, che non vuol dire tetto libero." },
+          "fonte_impianto": { "enum": ["osm", "cened", "osm+cened", null], "description": "Fonte che dichiara l'impianto; null se l'impianto non è noto." },
+          "impianto_dal": { "type": ["string", "null"], "format": "date", "description": "Per i certificati CENED: data del certificato più vecchio che dichiara il fotovoltaico («presente almeno dal»). null altrimenti." },
+          "impianto_kw": { "type": ["number", "null"], "description": "Potenza dell'impianto dichiarata nel certificato CENED più recente, in kW; null se non c'è." },
+          "affidabilita": { "enum": ["alta", "media", "bassa"], "description": "Alta senza dubbi in motivi, media con uno, bassa con due o più o con proprietà dedotta." },
+          "motivi": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "Dubbi sull'abbinamento o sul calcolo, per esempio «tetto non noto», «abbinato per nome», «indirizzo vicino alla sagoma, non dentro», «numero civico senza la lettera», «via non trovata in OSM», «ente che gestisce, non per forza proprietario», «proprietà dedotta: ...». Una voce «nella stessa sagoma anche: ...» elenca le altre righe dell'elenco cadute sulla stessa sagoma e non conta come dubbio."
+          },
+          "centro": {
+            "type": "array",
+            "prefixItems": [
+              { "type": "number", "description": "Latitudine." },
+              { "type": "number", "description": "Longitudine." }
+            ],
+            "items": false,
+            "minItems": 2,
+            "description": "Baricentro della sagoma, [lat, lon] con 5 decimali."
+          },
+          "sagoma": {
+            "type": "array",
+            "minItems": 4,
+            "items": {
+              "type": "array",
+              "prefixItems": [{ "type": "number" }, { "type": "number" }],
+              "items": false,
+              "minItems": 2
+            },
+            "description": "Contorno esterno semplificato (circa 0,7 m), anello chiuso di [lat, lon] con 5 decimali. Per gli edifici con più parti, la parte più grande."
+          }
+        }
+      }
+    }
+  }
+}

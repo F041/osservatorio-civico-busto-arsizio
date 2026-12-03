@@ -1014,3 +1014,77 @@ html:has(.cal-dettaglio[open]) { overflow: hidden; }
     .cal-dettaglio { box-sizing: border-box; width: 100%; max-width: 100%; max-height: 85vh; margin: auto 0 0; padding: 16px; border-radius: 12px 12px 0 0; }
     #calendario .news-filter-options label > span { min-height: 44px; }
 }
+
+/* --- FOTOVOLTAICO (fotovoltaico.html, js/fotovoltaico.js) ---
+   Totali con i riquadri di Popolazione, filtri come gli Eventi, mappa e scheda dell'edificio, tabella che sul telefono
+   diventa una scheda per riga. Potenza: scala arancione di una tinta (#f0a072, #eb6834, #c04a1a, #82300c), verificata
+   con il validatore della skill dataviz (--mode light --ordinal: tutti i controlli superati). L'impianto presente ha
+   un segno a forma di pannello, mai solo un colore. */
+.fv-cifre-titolo { font-weight: 600; margin: 8px 0 0; }
+.fv .population-figures { margin: 8px 0 4px; }
+.fv-cifre-nota { margin: 0 0 16px; max-width: 760px; }
+.fv-filtri .map-source-label { min-width: 7em; }
+/* Pulsanti dei filtri alti 44 px anche sul telefono (aree di tocco), un po' più dei filtri di Sicurezza */
+.fv-filtri .news-filter-options label > span { min-height: 44px; }
+.fv-filtri .news-filter .map-source-label { line-height: 44px; }
+.fv-filtri .news-filter-options svg, .fv-legenda svg, .fv-impianto svg { flex: none; }
+.fv-legenda { align-items: center; }
+.fv-campione { width: 14px; height: 14px; box-shadow: 0 0 0 1px #4a4945; }
+.fv-segno svg { display: block; filter: drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff); }
+.fv-nota-mappa { margin: -4px 0 8px; }
+.fv-vuoto { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin: 0 0 12px; padding: 10px 12px;
+    background: #fff8e1; border: 1px solid #f0ad4e; border-radius: 4px; }
+.fv-vuoto p { margin: 0; font-weight: 600; }
+.fv-vuoto .cta-button { padding: 10px 18px; min-height: 44px; }
+.fv-scheda { border-left-color: #c04a1a; padding: 12px 15px; margin-bottom: 24px; }
+.fv-scheda h3 { margin: 0 0 8px; font-size: 1.15em; }
+.fv-scheda h3:focus { outline: none; }
+.fv-dati { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 4px 16px; margin: 0 0 12px; }
+.fv-dati dt { font-weight: 600; }
+.fv-dati dd { margin: 0; overflow-wrap: anywhere; }
+.fv-tetto { min-height: 44px; box-sizing: border-box; padding: 11px 18px; }
+.fv-elenco { margin-bottom: 28px; }
+.fv-elenco h2 { font-size: 1.25em; margin: 0 0 4px; }
+.fv-ordina { display: none; }
+.fv-ordina select { font: inherit; min-height: 44px; padding: 6px 8px; border: 1px solid #8a8984; border-radius: 4px; background: #fff; max-width: 100%; }
+.fv-table caption { text-align: left; font-weight: 600; padding: 6px 0; caption-side: top; }
+.fv-table .num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.fv-table thead th { vertical-align: middle; }
+.fv-table td[data-etichetta="Impianto"] { white-space: nowrap; }
+.fv-table thead th.num .sort-button { text-align: right; }
+.fv-table .sort-button { min-height: 44px; }
+.fv-table tbody th { background: #fff; font-weight: 400; min-width: 14em; }
+.fv-table tbody tr { cursor: pointer; }
+.fv-table tbody tr:hover > * { background: #faf6f2; }
+.fv-table tbody tr.fv-riga-scelta > * { background: #fbeee6; }
+.fv-table tbody tr.fv-riga-scelta th { box-shadow: inset 4px 0 0 #1f1f1d; }
+.fv-nome { display: block; min-height: 44px; font-weight: 600; padding: 2px 0; }
+.fv-indirizzo { display: block; color: #52514e; font-size: 0.9em; margin-top: -8px; }
+.fv-unita { display: none; }
+.fv-impianto { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.fv-altri { min-height: 44px; margin-top: 4px; }
+.fv-non-abbinati summary { cursor: pointer; font-weight: 600; padding: 10px 0; }
+@media (max-width: 700px) {
+    .fv-ordina { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin: 4px 0 8px; }
+    .fv-ordina label { font-weight: 600; }
+    .fv-wrapper { overflow-x: visible; }
+    .fv-table, .fv-table tbody, .fv-table tr, .fv-table th, .fv-table td { display: block; }
+    .fv-table { border: 0; background: none; }
+    .fv-table caption { display: block; }
+    .fv-table thead { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    .fv-table tbody tr { background: #fff; border: 1px solid #e3e3e3; border-radius: 4px; padding: 6px 12px 10px; margin-bottom: 10px; }
+    .fv-table tbody tr > * { border: 0; padding: 2px 0; }
+    .fv-table tbody th { min-width: 0; }
+    .fv-table tbody tr:hover > *, .fv-table tbody tr.fv-riga-scelta > * { background: none; }
+    .fv-table tbody tr.fv-riga-scelta { background: #fbeee6; border: 2px solid #1f1f1d; }
+    .fv-table tbody tr.fv-riga-scelta th { box-shadow: none; }
+    .fv-table td { display: flex; justify-content: space-between; gap: 12px; text-align: right; }
+    .fv-table td.num { text-align: right; }
+    .fv-table td::before { content: attr(data-etichetta); color: #52514e; text-align: left; font-weight: 400; }
+    .fv-unita { display: inline; }
+    .fv-indirizzo { margin: -6px 0 4px; }
+    .fv-dati { grid-template-columns: minmax(0, 1fr); gap: 0; }
+    .fv-dati dd { margin-bottom: 6px; }
+    .fv-filtri .map-source-label { min-width: 0; }
+    .fv-filtri .news-filter .map-source-label { line-height: 1.4; }
+}

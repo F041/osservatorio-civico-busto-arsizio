@@ -257,6 +257,34 @@ import Base from '../layouts/Base.astro';
                 }
             },
             {
+                "@type": "Dataset",
+                "@id": "https://f041.github.io/osservatorio-civico-busto-arsizio/dati-aperti.html#fotovoltaico",
+                "name": "Tetti degli edifici pubblici di Busto Arsizio e potenza fotovoltaica stimata",
+                "description": "Edifici pubblici di Busto Arsizio (Comune, ASST, Provincia, Agesp) con sagoma del tetto, superficie utile, potenza fotovoltaica installabile stimata, energia in un anno e impianto già segnato su OpenStreetMap o nei certificati energetici CENED. Stime automatiche, non progetti.",
+                "url": "https://f041.github.io/osservatorio-civico-busto-arsizio/dati-aperti.html#fotovoltaico",
+                "license": "https://opendatacommons.org/licenses/odbl/",
+                "creator": { "@type": "Person", "name": "Gabriele" },
+                "inLanguage": "it",
+                "keywords": ["Busto Arsizio", "fotovoltaico", "tetti", "edifici pubblici", "energia solare"],
+                "isAccessibleForFree": true,
+                "spatialCoverage": { "@id": "#busto-arsizio" },
+                "includedInDataCatalog": { "@id": "#catalogo" },
+                "distribution": [
+                    {
+                        "@type": "DataDownload",
+                        "name": "File JSON",
+                        "contentUrl": "https://f041.github.io/osservatorio-civico-busto-arsizio/data/fotovoltaico.json",
+                        "encodingFormat": "application/json"
+                    }
+                ],
+                "subjectOf": {
+                    "@type": "CreativeWork",
+                    "name": "JSON Schema di fotovoltaico.json",
+                    "url": "https://f041.github.io/osservatorio-civico-busto-arsizio/data/schemi/fotovoltaico.schema.json",
+                    "encodingFormat": "application/schema+json"
+                }
+            },
+            {
                 "@type": "DataCatalog",
                 "@id": "#catalogo",
                 "name": "Osservatorio civico Busto Arsizio",
@@ -294,6 +322,7 @@ import Base from '../layouts/Base.astro';
                     <tr><th scope="row"><a href="#manutenzione">Temi di manutenzione dalle notizie</a></th><td><a href="data/manutenzione.json" download="manutenzione_busto_arsizio.json">manutenzione.json</a></td><td><span data-aggiornamento="manutenzione">…</span></td></tr>
                     <tr><th scope="row"><a href="#incidenti">Incidenti stradali dalle notizie</a></th><td><a href="data/incidenti.json" download="incidenti_busto_arsizio.json">incidenti.json</a></td><td><span data-aggiornamento="incidenti">…</span></td></tr>
                     <tr><th scope="row"><a href="#calendario">Calendario degli eventi</a></th><td><a href="data/calendario.json" download="calendario_busto_arsizio.json">calendario.json</a>, <a href="data/calendario.ics" download="calendario_busto_arsizio.ics">calendario.ics</a></td><td><span data-aggiornamento="calendario">…</span></td></tr>
+                    <tr><th scope="row"><a href="#fotovoltaico">Tetti e fotovoltaico, edifici pubblici</a></th><td><a href="data/fotovoltaico.json" download="fotovoltaico_busto_arsizio.json">fotovoltaico.json</a></td><td><span data-aggiornamento="fotovoltaico">…</span></td></tr>
                 </tbody>
             </table>
         </div>
@@ -430,6 +459,29 @@ import Base from '../layouts/Base.astro';
         </ul>
         <div class="table-responsive-wrapper" data-schema="data/schemi/calendario.schema.json" data-titolo="Campi di calendario.json"></div>
 
+        <h3 id="fotovoltaico">Tetti e fotovoltaico, edifici pubblici</h3>
+        <ul class="facts">
+            <li>Gli edifici pubblici di Busto Arsizio (Comune, ASST, Provincia, Agesp) con la sagoma del tetto, la
+                superficie utile, la potenza fotovoltaica che ci starebbe e l'energia di un anno. Sono i dati della pagina
+                <a href="fotovoltaico.html">Fotovoltaico</a>. Sono stime automatiche, non progetti.</li>
+            <li>File: <a href="data/fotovoltaico.json" download="fotovoltaico_busto_arsizio.json">fotovoltaico.json</a> (JSON).</li>
+            <li>Ultimo calcolo: <span data-aggiornamento="fotovoltaico">…</span>.</li>
+            <li>Fonti: l'elenco degli immobili del Comune al 31/12/2025, le sagome e i proprietari di
+                <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>, i certificati
+                energetici <a href="https://www.dati.lombardia.it/d/bbky-sde5" target="_blank" rel="noopener">CENED+2</a> della
+                Regione Lombardia e le rese di
+                <a href="https://re.jrc.ec.europa.eu/pvg_tools/it/" target="_blank" rel="noopener">PVGIS</a> della Commissione europea.
+                Ipotesi e limiti sono nella pagina, sotto <a href="fotovoltaico.html#come-lo-calcoliamo">Come lo calcoliamo</a>.</li>
+            <li>Licenza: <a href="https://opendatacommons.org/licenses/odbl/" target="_blank" rel="noopener">ODbL</a>, come
+                OpenStreetMap, perché il file contiene le sue sagome. Citare «© OpenStreetMap contributors».</li>
+            <li>L'elenco degli immobili del Comune, trascritto dal PDF:
+                <a href="data/fotovoltaico/immobili-comune-2025.csv" download="immobili_comune_busto_arsizio_2025.csv">immobili-comune-2025.csv</a>
+                (CSV). Licenza <a href="https://creativecommons.org/licenses/by/4.0/deed.it" target="_blank" rel="noopener">CC-BY 4.0</a>,
+                come i dati del sito del Comune: citare «Comune di Busto Arsizio».</li>
+            <li>Schema per i programmi: <a href="data/schemi/fotovoltaico.schema.json">fotovoltaico.schema.json</a> (JSON Schema).</li>
+        </ul>
+        <div class="table-responsive-wrapper" data-schema="data/schemi/fotovoltaico.schema.json" data-titolo="Campi di fotovoltaico.json"></div>
+
         <h3 id="limiti">Limiti noti</h3>
         <p>Quello che i dati non dicono, o dicono solo in parte. Lo teniamo aggiornato quando un limite cambia.</p>
         <ul class="facts">
@@ -449,6 +501,10 @@ import Base from '../layouts/Base.astro';
             <li>Manutenzione e incidenti: sono i temi e gli incidenti che arrivano sui giornali, non tutti quelli della città
                 (gli incidenti senza feriti spesso mancano). Li legge un modello di intelligenza artificiale, che può sbagliare
                 tipo, via o mese, e non c'è ancora una revisione a mano.</li>
+            <li>Fotovoltaico: sono stime fatte da un programma, non progetti. Non vediamo vincoli, ombre, amianto e
+                struttura del tetto. «Impianto presente» c'è solo dove OpenStreetMap segna dei pannelli o un certificato
+                energetico CENED dichiara un impianto: gli altri impianti non li conosciamo. Alcuni immobili del Comune non si trovano fra le sagome di
+                OpenStreetMap e mancano.</li>
         </ul>
 
         <h3 id="licenza">Licenza</h3>
@@ -456,7 +512,8 @@ import Base from '../layouts/Base.astro';
             <a href="https://creativecommons.org/licenses/by/4.0/deed.it" target="_blank" rel="noopener">Creative Commons Attribuzione 4.0</a> (CC BY 4.0):
             puoi copiarli, modificarli e usarli anche per scopi commerciali, se citi la fonte.
             Per esempio: «Fonte: Osservatorio civico Busto Arsizio, f041.github.io/osservatorio-civico-busto-arsizio».</p>
-        <p>Due eccezioni. La mappa dei quadrati, <code>data/mappa.json</code>, viene da OpenStreetMap e resta con la sua
+        <p>Due eccezioni. La mappa dei quadrati, <code>data/mappa.json</code>, e i tetti del fotovoltaico,
+            <code>data/fotovoltaico.json</code>, vengono da OpenStreetMap e restano con la sua
             licenza <a href="https://opendatacommons.org/licenses/odbl/" target="_blank" rel="noopener">ODbL</a>.
             Per i dati delle fonti (Comune, ISTAT, risultati elettorali) valgono le condizioni scritte sopra, sezione per sezione.</p>
         <p>Il codice del sito ha una licenza diversa, MIT: è nel <a href="https://github.com/F041/osservatorio-civico-busto-arsizio/blob/main/LICENSE" target="_blank" rel="noopener">file LICENSE</a> del repository.</p>
