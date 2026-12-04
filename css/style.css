@@ -916,10 +916,14 @@ td { color: #212529; }
 /* Eventi: riquadro «Ogni settimana» sopra il calendario */
 .settimanali { border: 1px solid #e3e3e3; border-radius: 4px; background: #fff; padding: 12px 16px; margin: 0 0 20px; }
 .settimanali h2 { margin: 0 0 8px; font-size: 1.15em; }
-.settimanali-lista { list-style: none; margin: 0; padding: 0; }
-.settimanali-lista li { display: flex; flex-direction: column; gap: 2px; padding: 8px 0; border-top: 1px solid #eee; }
-.settimanali-lista li:first-child { border-top: 0; padding-top: 0; }
-.settimanali-quando { font-weight: 600; }
+/* La settimana a caselle con le classi del calendario (.cal-giorni, .cal-giorno, .cal-evento): qui il nome del giorno
+   si vede anche sul computer, e gli appuntamenti fissi hanno un bordo grigio, né del Comune né delle associazioni */
+.settimanali-giorni { --corsie: 0; }
+.settimanali-giorni .cal-giorno { min-height: 72px; }
+.settimanali .cal-nome { display: inline-block; }
+.settimanali .cal-nome::first-letter { text-transform: uppercase; }
+.cal-evento.cal-fisso { border-left: 4px solid #52514e; background: #f4f4f2; }
+.cal-segno.cal-fisso { background: #52514e; }
 .settimanali-nota { margin: 8px 0 0; font-size: 0.9em; }
 .aggiornamenti-sottopassi { list-style: lower-alpha; margin: 6px 0; padding-left: 1.5em; }
 .aggiornamenti-sottopassi li { margin-bottom: 2px; }

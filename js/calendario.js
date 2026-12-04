@@ -92,9 +92,10 @@ const ICONA_AGGIUNGI = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hid
     + 'height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18M12 13v6M9 16h6"/></svg>';
 
 // --- Finestra di dettaglio: una sola, riempita con l'evento toccato
-function creaDettaglio(fonti) {
+// Serve anche agli appuntamenti di «Ogni settimana» (e.fisso), con una finestra sua: idTitolo diverso
+function creaDettaglio(fonti, idTitolo = 'cal-dett-titolo') {
     const finestra = crea('dialog', 'shortcut-dialog cal-dettaglio');
-    finestra.setAttribute('aria-labelledby', 'cal-dett-titolo');
+    finestra.setAttribute('aria-labelledby', idTitolo);
     const modulo = crea('form');
     modulo.method = 'dialog';
     const chiudi = crea('button', 'cal-chiudi', '×');
@@ -102,14 +103,15 @@ function creaDettaglio(fonti) {
     modulo.append(chiudi);
     const tipo = crea('p', 'cal-dett-tipo');
     const titolo = crea('h2');
-    titolo.id = 'cal-dett-titolo';
+    titolo.id = idTitolo;
     titolo.tabIndex = -1;
     const dati = crea('dl', 'cal-dett-dati');
     const descrizione = crea('p', 'cal-dett-descr');
     const apri = crea('a', 'cta-button');
     apri.target = '_blank';
     apri.rel = 'noopener';
-    apri.append('Apri la pagina dell\'evento', crea('span', 'visually-hidden', ' (si apre in un\'altra scheda)'));
+    const apriTesto = crea('span');
+    apri.append(apriTesto, crea('span', 'visually-hidden', ' (si apre in un\'altra scheda)'));
     const aggiungi = crea('button', 'cal-aggiungi');
     aggiungi.type = 'button';
     aggiungi.innerHTML = ICONA_AGGIUNGI;
@@ -141,9 +143,9 @@ function creaDettaglio(fonti) {
         daChi = da;
         const segno = crea('span', `cal-segno cal-${e.fonte}`);
         segno.setAttribute('aria-hidden', 'true');
-        tipo.replaceChildren(segno, [e.cosa, fonti[e.fonte]?.nome].filter(Boolean).join(' · '));
+        tipo.replaceChildren(segno, e.fisso ? 'Ogni settimana' : [e.cosa, fonti[e.fonte]?.nome].filter(Boolean).join(' · '));
         titolo.textContent = titoloDi(e);
-        const quando = e.dal === e.al
+        const quando = e.fisso ? e.quando : e.dal === e.al
             ? `${GIORNI[giornoSettimana(e.dal)]} ${conAnno(e.dal)}${e.ora ? `, alle ${e.ora}` : ''}`
             : `${dal(conAnno(e.dal))} al ${conAnno(e.al)}${e.al < adesso ? ', finito' : e.dal <= adesso ? ', in corso' : ''}`;
         dati.replaceChildren();
@@ -153,7 +155,8 @@ function creaDettaglio(fonti) {
         descrizione.textContent = e.descrizione ?? '';
         descrizione.hidden = !e.descrizione;
         apri.href = e.link;
-        aggiungi.hidden = e.al < adesso;  // per un evento finito non serve
+        apriTesto.textContent = e.fisso ? 'Apri la pagina della fonte' : 'Apri la pagina dell\'evento';
+        aggiungi.hidden = e.fisso || e.al < adesso;  // per un evento finito non serve
         stato.textContent = '';
         finestra.showModal();
         titolo.focus();
@@ -404,6 +407,22 @@ document.getElementById('cal-copia').addEventListener('click', async () => {
         statoCopia.textContent = 'Non riesco a copiarlo da qui: l\'indirizzo è selezionato, copialo tenendoci il dito sopra o con Ctrl e C.';
     }
 });
+
+// «Ogni settimana» (src/pages/eventi.astro): le caselle sono già nella pagina, qui solo la finestra di dettaglio, che
+// funziona anche se il calendario non si carica. I dati arrivano dalla build in #settimanali-dati
+const datiFissi = document.getElementById('settimanali-dati');
+if (datiFissi) {
+    const fissi = JSON.parse(datiFissi.textContent);
+    const { finestra, apriEvento } = creaDettaglio({}, 'sett-dett-titolo');
+    datiFissi.after(finestra);
+    for (const b of document.querySelectorAll('[data-settimanale]')) {
+        const a = fissi.find(x => x.id === b.dataset.settimanale);
+        if (a) {
+            b.addEventListener('click', () => apriEvento({ fisso: true, fonte: 'fisso', titolo: a.titolo, quando: a.quando,
+                luogo: a.luogo, descrizione: a.nota, link: a.fonte }, b));
+        }
+    }
+}
 
 fetch('data/calendario.json', { cache: 'no-cache' })
     .then(r => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); })

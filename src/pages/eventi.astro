@@ -17,6 +17,14 @@ const quando = a => {
     const giorni = elenco(a.giorni.map(g => GIORNI[g]));
     return `${giorni[0].toUpperCase()}${giorni.slice(1)}, ${a.alle ? `dalle ${a.dalle} alle ${a.alle}` : `alle ${a.dalle}`}`;
 };
+// La settimana a caselle, da lunedì a domenica (decisione dell'utente del 04/12/2026), con le stesse classi del
+// calendario sotto: sul telefono resta l'elenco dei soli giorni con un appuntamento. Toccando un appuntamento si apre la
+// finestra di dettaglio di js/calendario.js
+const ore = t => t.padStart(5, '0');
+const settimana = Object.keys(GIORNI).map(giorno => ({
+    giorno,
+    voci: settimanali.appuntamenti.filter(a => a.giorni.includes(giorno)).sort((x, y) => ore(x.dalle).localeCompare(ore(y.dalle))),
+}));
 const controllato = new Intl.DateTimeFormat('it-IT', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
     .format(new Date(`${settimanali.controllato}T00:00:00Z`));
 ---
@@ -30,15 +38,27 @@ const controllato = new Intl.DateTimeFormat('it-IT', { day: 'numeric', month: 'l
         </section>
         <section class="settimanali" id="ogni-settimana" aria-labelledby="settimanali-titolo">
             <h2 id="settimanali-titolo">Ogni settimana</h2>
-            <ul class="settimanali-lista">
-                {settimanali.appuntamenti.map(a => (
-                    <li>
-                        <span class="settimanali-quando">{quando(a)}</span>
-                        <span class="settimanali-cosa">{a.titolo}</span>
-                        <span class="safety-muted">{a.luogo}.{a.nota && ` ${a.nota}`} <a href={a.fonte} target="_blank" rel="noopener">Pagina della fonte</a></span>
+            <ol class="cal-giorni settimanali-giorni">
+                {settimana.map(({ giorno, voci }) => (
+                    <li class={`cal-giorno${voci.length ? '' : ' cal-libero'}`}>
+                        <h3 class="cal-data"><span class="cal-nome">{GIORNI[giorno]}</span></h3>
+                        {voci.length > 0 && (
+                            <ul class="cal-elenco">
+                                {voci.map(a => (
+                                    <li>
+                                        <button type="button" class="cal-evento cal-fisso" data-settimanale={a.id} aria-haspopup="dialog">
+                                            <span class="cal-titolo-ev"><span class="cal-ora">{a.alle ? `${a.dalle}-${a.alle}` : a.dalle}</span> {a.titolo}</span>
+                                            <span class="cal-luogo">{a.luogo}</span>
+                                        </button>
+                                    </li>
+                                ))}
+                            </ul>
+                        )}
                     </li>
                 ))}
-            </ul>
+            </ol>
+            <script type="application/json" id="settimanali-dati" set:html={JSON.stringify(settimanali.appuntamenti.map(a => ({
+                id: a.id, titolo: a.titolo, quando: quando(a), luogo: a.luogo, nota: a.nota, fonte: a.fonte })))} />
             <p class="safety-muted settimanali-nota">Appuntamenti fissi, scritti a mano. Ogni mese controlliamo che giorno,
                 ora e indirizzo siano ancora quelli della fonte: l'ultima volta il {controllato}.</p>
         </section>
