@@ -3,7 +3,7 @@
 // una scadenza, e se dopo l'annuncio i giornali raccontano lavori nella stessa via e dello stesso tipo. Solo quello che
 // dicono gli articoli: niente giudizi.
 import { altreRighe, caricaMappa } from './mappa.js';
-import { TIPI, TUTTA_LA_CITTA, caricaJson, crea, fonti, integer, nomeMese } from './manutenzione-comune.js';
+import { TIPI, TUTTA_LA_CITTA, avvisoProva, caricaJson, crea, fonti, integer, nomeMese } from './manutenzione-comune.js';
 import { vistaTemi } from './vista-temi.js';
 
 const stato = document.getElementById('pro-stato');
@@ -14,7 +14,9 @@ const PRIME = 20;
 
 Promise.all([caricaMappa(), caricaJson('data/manutenzione.json')]).then(([mappa, dati]) => {
     const temi = dati.temi;
-    vistaTemi(document.getElementById('lav-mappa'), mappa, temi.filter(t => t.generi.some(g => LAVORI.includes(g))), {
+    const lavori = temi.filter(t => t.generi.some(g => LAVORI.includes(g)));
+    avvisoProva(document.getElementById('pro-prova'), lavori, 'temi');
+    vistaTemi(document.getElementById('lav-mappa'), mappa, lavori, {
         generi: LAVORI, titoloScelta: 'Quali lavori', etichetta: 'Mappa delle vie con lavori pubblici',
     });
     statoMappa.remove();

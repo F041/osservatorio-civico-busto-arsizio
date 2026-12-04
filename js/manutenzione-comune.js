@@ -37,6 +37,15 @@ export function crea(tag, classe, testo) {
     return el;
 }
 
+// Il riquadro «In prova» delle pagine dei temi: dice quanti sono controllati a mano (revisione-manutenzione.html) e
+// sparisce quando lo sono tutti, come in incidenti.html
+export function avvisoProva(avviso, temi, nome) {
+    if (!avviso || !temi.length) return;
+    const controllati = temi.filter(t => t.controllato).length;
+    if (controllati === temi.length) avviso.hidden = true;
+    else if (controllati) avviso.textContent = `In prova: ${integer.format(controllati)} ${nome} su ${integer.format(temi.length)} sono controllati a mano.`;
+}
+
 export async function caricaJson(url) {
     const r = await fetch(url, { cache: 'no-cache' });
     if (!r.ok) throw new Error(`${url}: HTTP ${r.status}`);

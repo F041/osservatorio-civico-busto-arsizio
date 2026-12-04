@@ -54,7 +54,8 @@ jobs:
           GOOGLE_APPLICATION_CREDENTIALS="$RUNNER_TEMP/account.json" python3 scripts/manutenzione_notizie.py esporta \
             "$RUNNER_TEMP/manutenzione.jsonl" "$RUNNER_TEMP/incidenti.jsonl"
           rm "$RUNNER_TEMP/account.json"
-          python3 scripts/build_manutenzione.py "$RUNNER_TEMP/manutenzione.jsonl" data/manutenzione.json
+          # La revisione a mano (revisione-manutenzione.html) toglie i temi sbagliati e corregge tipo e generi
+          python3 scripts/build_manutenzione.py "$RUNNER_TEMP/manutenzione.jsonl" data/manutenzione.json revisione/manutenzione.tsv
           # Feed RSS della Manutenzione (richiesta dell'utente del 03/12/2026), senza link agli articoli come feed.xml
           python3 scripts/build_feed_manutenzione.py data/manutenzione.json feed-manutenzione.xml
           python3 scripts/build_incidenti.py "$RUNNER_TEMP/incidenti.jsonl" data/incidenti.json revisione/incidenti.tsv

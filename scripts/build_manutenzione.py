@@ -1,20 +1,33 @@
 """Temi della manutenzione per la sezione Manutenzione (manutenzione.html, promesse.html, proposte.html), dagli episodi
 estratti dagli articoli con valutazione/prova_manutenzione.py.
 
-Uso: python -I scripts/build_manutenzione.py manutenzione.jsonl data/manutenzione.json
+Uso: python -I scripts/build_manutenzione.py manutenzione.jsonl data/manutenzione.json [revisione/manutenzione.tsv]
 
 `manutenzione.jsonl` viene da `scripts/manutenzione_notizie.py esporta` (in pubblica.yml), con i riassunti già
 riscritti senza nomi, ruoli o partiti; sul PC si può usare anche il file di Haiku. Un tema è una via, un tipo e un
 mese: gli articoli che raccontano la stessa cosa nello stesso mese diventano una riga. Del singolo articolo restano
 testata, giorno e link (dal 01/12/2026, decisione dell'utente), mai il titolo. data/manutenzione.json non va mai nel
 repo (.gitignore): si costruisce durante la pubblicazione.
+
+Revisione (revisione-manutenzione.html, .github/workflows/revisione.yml, scripts/applica_revisione_manutenzione.py;
+issue #14, 04/12/2026): revisione/manutenzione.tsv ha una riga per tema controllato, con il suo id. Esito `no` lo
+toglie; tipo_giusto e generi_giusti, se ci sono, correggono tipo e generi. Un tema corretto tiene il suo id; se con il
+tipo nuovo cade su un tema che c'è già (stessa via e stesso mese), i due diventano uno, con l'id di quello che c'era. La
+colonna articoli dice quanti articoli aveva il tema quando è stato controllato: se ne arrivano altri, il tema torna da
+controllare (e torna sul sito anche se era stato tolto).
 """
+import csv
 import hashlib
 import json
 import re
 import sys
 from collections import defaultdict
 from datetime import date, datetime, timedelta, timezone
+
+# I tipi e i generi di un tema, come in js/manutenzione-tipi.js e js/manutenzione-comune.js (GENERI) e nello schema
+TIPI = ('strada', 'marciapiede', 'illuminazione', 'verde', 'rifiuti', 'segnaletica', 'acqua', 'accessibilita', 'edificio',
+        'edificio_privato', 'arredo', 'traffico', 'progetto', 'altro')
+GENERI = ('segnalazione', 'intervento', 'annuncio')
 
 # Un episodio con una data di più di un mese prima dell'articolo è un fatto ricordato: conta il giorno dell'articolo
 RICORDO_GIORNI = 31
@@ -60,7 +73,94 @@ def tipo_di(e, pubblico):
     return 'edificio'
 
 
-def main(entrata, uscita):
+def codice(via, tipo, mese):
+    """Id del tema: lo stesso finché non cambiano via, tipo e mese."""
+    return hashlib.sha1(f'{via}|{tipo}|{mese}'.encode()).hexdigest()[:10]
+
+
+def revisione(percorso):
+    """Righe di revisione/manutenzione.tsv per id; il file non c'è finché non arriva la prima revisione."""
+    if not percorso:
+        return {}
+    try:
+        with open(percorso, encoding='utf-8', newline='') as f:
+            return {r['id']: r for r in csv.DictReader(f, delimiter='\t')}
+    except FileNotFoundError:
+        return {}
+
+
+def generi_giusti(valore):
+    """I generi scelti nella revisione («segnalazione+intervento»), solo quelli validi; vuoto se non ce ne sono."""
+    return sorted({g for g in (valore or '').split('+') if g in GENERI})
+
+
+def applica(temi, esiti):
+    """Toglie i temi con esito `no`, corregge tipo e generi, segna `controllato`. Un tema con più articoli di quando è
+    stato controllato torna da controllare: se era tolto torna, così com'è; se era corretto resta corretto."""
+    tenuti, conti = [], {'tolti': 0, 'corretti': 0, 'riaperti': 0}
+    for t in temi:
+        r = esiti.get(t['id'])
+        if not r:
+            tenuti.append({'id': t['id'], 'controllato': False, **t})
+            continue
+        visti = int(r['articoli']) if (r.get('articoli') or '').strip().isdigit() else None
+        nuovi = visti is not None and t['articoli'] > visti
+        conti['riaperti'] += nuovi
+        esito = (r.get('esito') or '').strip().lower()
+        if esito == 'no' and not nuovi:
+            conti['tolti'] += 1
+            continue
+        t = {'id': t['id'], 'controllato': esito == 'ok' and not nuovi, **t}
+        if esito != 'no':
+            tipo, generi = (r.get('tipo_giusto') or '').strip(), generi_giusti(r.get('generi_giusti'))
+            corretto = False
+            if tipo in TIPI and tipo != t['tipo']:
+                t['tipo'], corretto = tipo, True
+            if generi and generi != t['generi']:
+                t['generi'], corretto = generi, True
+            conti['corretti'] += corretto
+        tenuti.append(t)
+    return unisci(tenuti), conti
+
+
+def unisci(temi):
+    """Due temi con la stessa via, lo stesso tipo e lo stesso mese (succede quando la revisione corregge il tipo) diventano
+    uno, con l'id che il tema avrebbe senza correzioni; è controllato solo se lo erano tutti e due."""
+    gruppi = defaultdict(list)
+    for t in temi:
+        gruppi[(t['via'], t['tipo'], t['mese'])].append(t)
+    out = []
+    for chiave, voci in sorted(gruppi.items()):
+        if len(voci) == 1:
+            out.append(voci[0])
+            continue
+        naturale = codice(*chiave)
+        voci.sort(key=lambda t: t['id'] != naturale)
+        primo = voci[0]
+        url = {x['url']: x for t in voci for x in t['link']}
+        riassunti = []
+        for t in voci:
+            riassunti += [r for r in t['riassunti'] if r not in riassunti]
+        out.append({
+            **primo,
+            'controllato': all(t['controllato'] for t in voci),
+            'giorni': sorted({g for t in voci for g in t['giorni']}),
+            'generi': sorted({g for t in voci for g in t['generi']}),
+            'competenze': sorted({c for t in voci for c in t['competenze']}),
+            'da_chi': sorted({c for t in voci for c in t['da_chi']}),
+            'ripetuto': any(t['ripetuto'] for t in voci),
+            'scadenze': sorted({s for t in voci for s in t['scadenze']}),
+            'costo_euro': max((t['costo_euro'] for t in voci if t['costo_euro']), default=None),
+            'riassunti': riassunti[:3],
+            'testate': sorted({x for t in voci for x in t['testate']}),
+            # Lo stesso articolo può stare in tutti e due i temi: si conta una volta, per link
+            'articoli': sum(t['articoli'] for t in voci) - (sum(len(t['link']) for t in voci) - len(url)),
+            'link': sorted(url.values(), key=lambda x: (x['data'], x['fonte']), reverse=True),
+        })
+    return out
+
+
+def main(entrata, uscita, tsv=None):
     episodi = []
     for a in leggi(entrata):
         risposta = (a.get('estrazione') or {}).get('risposta') or {}
@@ -84,7 +184,7 @@ def main(entrata, uscita):
             if e['riassunto'] and e['riassunto'] not in riassunti:
                 riassunti.append(e['riassunto'])
         temi.append({
-            'id': hashlib.sha1(f'{via}|{tipo}|{mese}'.encode()).hexdigest()[:10],
+            'id': codice(via, tipo, mese),
             'via': via,
             'tipo': tipo,
             'mese': mese,
@@ -100,6 +200,7 @@ def main(entrata, uscita):
             'articoli': len({a['id'] for a, _, _ in voci}),
             'link': link(a for a, _, _ in voci),
         })
+    temi, conti = applica(temi, revisione(tsv))
 
     mesi = [t['mese'] for t in temi]
     out = {
@@ -112,10 +213,12 @@ def main(entrata, uscita):
         testa = json.dumps({k: v for k, v in out.items() if k != 'temi'}, ensure_ascii=False)[:-1]
         f.write(testa + ',\n "temi": [\n' + ',\n'.join('  ' + json.dumps(t, ensure_ascii=False) for t in temi) + '\n ]\n}\n')
     episodi = sum(len(v) for v in gruppi.values())
-    print(f'Scritto {uscita}: {len(temi)} temi da {episodi} episodi, {len({t["via"] for t in temi})} vie')
+    print(f'Scritto {uscita}: {len(temi)} temi da {episodi} episodi, {len({t["via"] for t in temi})} vie; revisione: '
+          f'{sum(t["controllato"] for t in temi)} controllati, {conti["tolti"]} tolti, {conti["corretti"]} corretti, '
+          f'{conti["riaperti"]} di nuovo da controllare per articoli nuovi')
 
 
 if __name__ == '__main__':
-    if len(sys.argv) != 3:
+    if len(sys.argv) not in (3, 4):
         sys.exit(__doc__)
     main(*sys.argv[1:])

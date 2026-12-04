@@ -1,9 +1,11 @@
 name: Applica la revisione delle notizie
 
 # revisione.html prepara una issue con i fatti controllati e quelli sbagliati («Revisione notizie»),
-# revisione-incidenti.html una con gli incidenti («Revisione incidenti»). Quando il proprietario del repo la crea,
-# questo workflow aggiorna revisione/notizie.tsv o revisione/incidenti.tsv su main, chiude la issue e ripubblica il
-# sito (pubblica.yml): i fatti e gli incidenti sbagliati spariscono. Le issue di altre persone non fanno niente.
+# revisione-incidenti.html una con gli incidenti («Revisione incidenti»), revisione-manutenzione.html una con i temi
+# della Manutenzione («Controllo temi di manutenzione», issue #14). Quando il proprietario del repo la crea, questo
+# workflow aggiorna revisione/notizie.tsv, revisione/incidenti.tsv o revisione/manutenzione.tsv su main, chiude la issue
+# e ripubblica il sito (pubblica.yml): i fatti, gli incidenti e i temi sbagliati spariscono. Le issue di altre persone
+# non fanno niente. Il log è pubblico: si stampano solo numeri, mai link, titoli o testi degli articoli.
 on:
   issues:
     types: [opened]
@@ -15,11 +17,12 @@ concurrency:
 jobs:
   applica:
     if: >-
-      (startsWith(github.event.issue.title, 'Revisione notizie') || startsWith(github.event.issue.title, 'Revisione incidenti'))
+      (startsWith(github.event.issue.title, 'Revisione notizie') || startsWith(github.event.issue.title, 'Revisione incidenti')
+       || startsWith(github.event.issue.title, 'Controllo temi di manutenzione'))
       && github.event.issue.user.login == github.repository_owner
     runs-on: ubuntu-latest
     permissions:
-      contents: write   # commit di revisione/notizie.tsv o revisione/incidenti.tsv
+      contents: write   # commit di revisione/notizie.tsv, revisione/incidenti.tsv o revisione/manutenzione.tsv
       issues: write     # commento e chiusura della issue
       actions: write    # avvio di pubblica.yml
     steps:
@@ -38,6 +41,7 @@ jobs:
           printf '%s' "$CORPO" > "$RUNNER_TEMP/corpo.txt"
           case "$TITOLO" in
             "Revisione incidenti"*) NOME=incidenti; SCRIPT=scripts/applica_revisione_incidenti.py ;;
+            "Controllo temi di manutenzione"*) NOME=manutenzione; SCRIPT=scripts/applica_revisione_manutenzione.py ;;
             *) NOME=notizie; SCRIPT=scripts/applica_revisione.py ;;
           esac
           curl -sfL "https://f041.github.io/osservatorio-civico-busto-arsizio/data/$NOME.json" -o "$RUNNER_TEMP/$NOME.json"

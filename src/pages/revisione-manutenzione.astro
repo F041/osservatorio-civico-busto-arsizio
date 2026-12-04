@@ -1,0 +1,57 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base titolo="Controllo dei temi di manutenzione" sottotitolo="Manutenzione · Controllo dei temi" sezione="manutenzione" pagina="revisione-manutenzione.html">
+    {/* Pagina di lavoro per il controllo a mano dei temi della Manutenzione (issue #14, 04/12/2026), come
+        revisione-incidenti.html: non va nei motori di ricerca e non è nei menu */}
+    <meta slot="head" name="robots" content="noindex, nofollow">
+    <main id="contenuto" tabindex="-1" class="container page-content">
+        <div class="privacy-text">
+            <h2 id="titolo">Temi da controllare</h2>
+            <p>Ogni riga è un tema della <a href="manutenzione.html">Mappa</a> o di <a href="promesse.html">Lavori e
+                promesse</a>: una via, un tipo e un mese. Leggi il riassunto e, se hai dubbi, gli articoli. Poi decidi:
+                <strong>Giusto</strong>; <strong>Togli</strong> se il tema non c'è, è fuori Busto, è nella via sbagliata o
+                non riguarda la manutenzione della città; <strong>Correggi</strong> se sono sbagliati il tipo o cosa
+                raccontano gli articoli (un problema, lavori fatti, lavori annunciati). La riga sparisce e passi alla
+                successiva.</p>
+            <p>Controlla solo i fatti: non serve capire chi ha ragione.</p>
+            <p>Quando vuoi, premi <strong>Invia</strong>: si apre GitHub con il messaggio già scritto e basta premere
+                <strong>Create</strong>. Partono solo i temi già decisi; gli altri restano qui per la volta dopo.
+                Le decisioni non ancora inviate restano salvate in questo browser.</p>
+            <p id="stato" role="status">Caricamento dei temi…</p>
+            <fieldset class="review-views">
+                <legend>Mostra</legend>
+                <label><input type="radio" name="vista" value="da-decidere" checked> Da decidere <span data-quanti="da-decidere"></span></label>
+                <label><input type="radio" name="vista" value="decisi"> Decisi, da inviare <span data-quanti="decisi"></span></label>
+                <label><input type="radio" name="vista" value="inviati"> Già inviati <span data-quanti="inviati"></span></label>
+            </fieldset>
+            <fieldset class="review-views">
+                <legend>Quali temi</legend>
+                <label><input type="radio" name="genere" value="" checked> Tutti</label>
+                <label><input type="radio" name="genere" value="segnalazione"> Problemi segnalati</label>
+                <label><input type="radio" name="genere" value="intervento"> Lavori fatti o in corso</label>
+                <label><input type="radio" name="genere" value="annuncio"> Lavori annunciati</label>
+            </fieldset>
+        </div>
+        <div class="table-responsive-wrapper review-wrapper">
+            <table class="review-table" id="fatti" hidden>
+                <thead>
+                    <tr><th scope="col">Mese</th><th scope="col">Tipo</th><th scope="col">Cosa raccontano</th><th scope="col">Via o luogo</th><th scope="col">Articoli</th><th scope="col">Esito</th></tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+        <p><button type="button" class="link-button" id="altri" hidden>Mostra altri</button></p>
+        <div class="review-bar" id="barra" hidden>
+            <div class="review-bar-text">
+                <p id="conteggio"></p>
+                <p id="ultima" aria-live="polite"></p>
+            </div>
+            <div class="review-bar-actions">
+                <button type="button" class="link-button" id="annulla" hidden>Annulla l'ultima scelta</button>
+                <a id="invia" class="download-button" href="#" target="_blank" rel="noopener">Invia</a>
+            </div>
+        </div>
+    </main>
+    <script slot="fine" is:inline type="module" src="js/revisione-manutenzione.js"></script>
+</Base>

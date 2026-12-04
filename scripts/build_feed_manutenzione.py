@@ -4,8 +4,8 @@ Uso: python scripts/build_feed_manutenzione.py data/manutenzione.json feed-manut
 
 Richiesta dell'utente del 03/12/2026: un feed per sezione (Sicurezza in feed.xml, Manutenzione qui; in futuro
 Statistiche e studi; gli Eventi hanno già i loro .ics). Gli ultimi N temi per giorno dell'articolo più recente: buche,
-lampioni, rifiuti, lavori fatti o annunciati. A differenza dei fatti di Sicurezza i temi non passano da una revisione
-a mano: li legge un modello linguistico e il feed lo dice. Ogni voce ha tipo, via, giorno, riassunto e testate e porta
+lampioni, rifiuti, lavori fatti o annunciati. I temi li legge un modello linguistico e arrivano nel feed
+prima del controllo a mano (revisione-manutenzione.html, dal 04/12/2026), e il feed lo dice. Ogni voce ha tipo, via, giorno, riassunto e testate e porta
 alla Mappa (problemi segnalati) o a Lavori e promesse; niente link agli articoli, come in feed.xml, perché nel sito
 restano 24 mesi e nei lettori resterebbero per sempre. Come data/manutenzione.json si crea durante la pubblicazione e
 non sta nel repo.
@@ -73,7 +73,7 @@ def main(argv):
     ET.SubElement(canale, 'link').text = SITO + 'manutenzione.html'
     ET.SubElement(canale, 'description').text = (
         'Buche, lampioni, verde, rifiuti abbandonati e lavori in una via di Busto Arsizio, raccontati dalle testate '
-        'locali. Li legge in automatico un modello linguistico, senza controllo a mano: può sbagliare via o tipo.')
+        'locali. Li legge in automatico un modello linguistico, prima del controllo a mano: può sbagliare via o tipo.')
     ET.SubElement(canale, 'language').text = 'it'
     ET.SubElement(canale, 'lastBuildDate').text = format_datetime(datetime.now(timezone.utc))
     ET.SubElement(canale, '{http://www.w3.org/2005/Atom}link', href=SITO + 'feed-manutenzione.xml', rel='self',

@@ -543,6 +543,12 @@ a.news-event-label { color: #0056b3; }
 .review-numbers { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
 .review-number { display: inline-flex; align-items: center; gap: 4px; }
 .review-number input { width: 4.5em; min-height: 36px; padding: 4px 6px; font: inherit; }
+/* Controllo dei temi della Manutenzione: tipo e generi da correggere, gli altri riassunti del tema */
+.review-genres { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin: 0; padding: 0; border: 0; }
+.review-genres legend { float: left; margin-right: 4px; padding: 0; font-weight: 600; }
+.review-error { flex-basis: 100%; margin: 0; color: #b3261e; font-weight: 600; }
+.review-error:empty { display: none; }
+.review-more { display: block; margin-top: 6px; }
 .review-button { min-height: 36px; padding: 4px 12px; font: inherit; font-weight: 600; border-radius: 4px; cursor: pointer;
     background: #fff; border: 1.5px solid; }
 .review-giusto { color: #0f6b3a; border-color: #0f6b3a; }
@@ -572,7 +578,10 @@ a.news-event-label { color: #0056b3; }
     .review-table tr { margin-bottom: 12px; padding: 8px 12px; border: 1px solid #8a8984; border-radius: 6px; background: #fff; }
     .review-table td { padding: 4px 0; border: none; }
     /* Giorno e tipo in testa alla scheda, sulla stessa riga; etichette solo dove il contenuto non basta */
-    .review-table td[data-label="Giorno"], .review-table td[data-label="Tipo"] { display: inline; width: auto; font-weight: 600; }
+    .review-table td[data-label="Giorno"], .review-table td[data-label="Mese"], .review-table td[data-label="Tipo"] {
+        display: inline; width: auto; font-weight: 600; }
+    .review-table td[data-label="Tipo"] .review-subtype { display: inline; font-weight: 400; }
+    .review-table td[data-label="Tipo"] .review-subtype::before { content: " · "; }
     .review-table td[data-label="Tipo"]::before { content: " · "; }
     .review-table td[data-label="Via o luogo"]::before, .review-table td[data-label="Articoli"]::before {
         content: attr(data-label) ": "; font-size: 0.85em; font-weight: 600; color: #5f5e5a; }

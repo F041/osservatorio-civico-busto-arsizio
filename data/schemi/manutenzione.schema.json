@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://f041.github.io/osservatorio-civico-busto-arsizio/data/schemi/manutenzione.schema.json",
   "title": "Temi di manutenzione dalle notizie locali",
-  "description": "Struttura di data/manutenzione.json, costruito da scripts/build_manutenzione.py a ogni pubblicazione del sito. Un tema è una via, un tipo e un mese: più articoli sulla stessa cosa nello stesso mese contano una volta. Degli articoli ci sono testata, giorno e link, mai il titolo.",
+  "description": "Struttura di data/manutenzione.json, costruito da scripts/build_manutenzione.py a ogni pubblicazione del sito. Un tema è una via, un tipo e un mese: più articoli sulla stessa cosa nello stesso mese contano una volta. I temi tolti dalla revisione a mano non ci sono. Degli articoli ci sono testata, giorno e link, mai il titolo.",
   "type": "object",
   "required": [
     "generato",
@@ -45,6 +45,7 @@
         "additionalProperties": false,
         "required": [
           "id",
+          "controllato",
           "via",
           "tipo",
           "mese",
@@ -64,7 +65,11 @@
           "id": {
             "type": "string",
             "pattern": "^[0-9a-f]{10}$",
-            "description": "Codice del tema, lo stesso finché non cambiano via, tipo e mese."
+            "description": "Codice del tema, lo stesso finché non cambiano via, tipo e mese. Un tema corretto dalla revisione a mano tiene il codice che aveva prima."
+          },
+          "controllato": {
+            "type": "boolean",
+            "description": "Vero se il tema è stato controllato a mano sugli articoli; tipo e generi possono essere stati corretti. Torna falso se arrivano articoli nuovi."
           },
           "via": {
             "type": "string",

@@ -457,7 +457,9 @@ import Base from '../layouts/Base.astro';
             <li>File: <a href="data/manutenzione.json" download="manutenzione_busto_arsizio.json">manutenzione.json</a> (JSON).</li>
             <li>Aggiornamento: a ogni pubblicazione del sito. Ultimo calcolo: <span data-aggiornamento="manutenzione">…</span>.</li>
             <li>Fonte: articoli di ilBustese, Malpensa24, Prealpina e VareseNews, letti con un modello di intelligenza
-                artificiale. I riassunti sono riscritti senza nomi, ruoli di persone o partiti; non ci sono link né titoli.</li>
+                artificiale e poi controllati a mano, un po' alla volta: il campo <code>controllato</code> dice quali; i
+                temi sbagliati controllati non ci sono più. I riassunti sono riscritti senza nomi, ruoli di persone o
+                partiti; degli articoli ci sono testata, giorno e link, mai il titolo.</li>
             <li>Schema per i programmi: <a href="data/schemi/manutenzione.schema.json">manutenzione.schema.json</a> (JSON Schema).</li>
         </ul>
         <div class="table-responsive-wrapper" data-schema="data/schemi/manutenzione.schema.json" data-titolo="Campi di manutenzione.json"></div>
@@ -547,7 +549,7 @@ import Base from '../layouts/Base.astro';
                 (alcol, gelosia). Di Prealpina e VareseNews manca il 1° gennaio 2023.</li>
             <li>Manutenzione e incidenti: sono i temi e gli incidenti che arrivano sui giornali, non tutti quelli della città
                 (gli incidenti senza feriti spesso mancano). Li legge un modello di intelligenza artificiale, che può sbagliare
-                tipo, via o mese, e non c'è ancora una revisione a mano.</li>
+                tipo, via o mese. La revisione a mano li corregge un po' alla volta.</li>
             <li>Fotovoltaico: sono stime fatte da un programma, non progetti. Non vediamo vincoli, ombre, amianto e
                 struttura del tetto. «Impianto presente» c'è solo dove OpenStreetMap segna dei pannelli o un certificato
                 energetico CENED dichiara un impianto: gli altri impianti non li conosciamo. Alcuni immobili del Comune non si trovano fra le sagome di

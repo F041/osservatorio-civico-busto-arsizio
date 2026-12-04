@@ -79,7 +79,18 @@ Lingua del sito e dei commit: italiano.
   Correggi i numeri (feriti e morti), Invia apre una issue «Revisione incidenti» che `revisione.yml` applica con
   `scripts/applica_revisione_incidenti.py` a `revisione/incidenti.tsv`; build_incidenti.py toglie i `no`, corregge i
   numeri e segna `controllato`. L'id di un incidente è giorno e via. Il riquadro «In prova» di incidenti.html dice
-  quanti sono controllati e sparisce quando lo sono tutti. La revisione dei temi verrà dopo, in una pagina sua.
+  quanti sono controllati e sparisce quando lo sono tutti.
+  Revisione dei temi (issue #14, 04/12/2026): `revisione-manutenzione.html` (`js/revisione-manutenzione.js`, fuori dai
+  menu, noindex), con i link agli articoli, il filtro «Quali temi» (problemi, lavori fatti, lavori annunciati) e 50 righe
+  alla volta. Giusto, Togli o Correggi (tipo e generi; la via sbagliata è Togli). Invia apre una issue che si chiama
+  «Controllo temi di manutenzione» (mai «Revisione notizie» o «Revisione incidenti»), con solo id e codici; `revisione.yml`
+  la applica con `scripts/applica_revisione_manutenzione.py` a `revisione/manutenzione.tsv` (id, esito, mese, tipo, via,
+  articoli, tipo_giusto, generi_giusti; mai link, titoli o riassunti) e il log stampa solo numeri.
+  `build_manutenzione.py` (terzo argomento in pubblica.yml) toglie i `no`, corregge tipo e generi e segna `controllato`.
+  Un tema corretto tiene il suo id; se cade su un tema con stessa via, tipo e mese i due si uniscono con l'id di quello
+  che c'era. Se arrivano articoli dopo il controllo (colonna articoli) il tema torna da controllare, anche se era tolto.
+  I riquadri «In prova» di manutenzione.html e promesse.html dicono quanti temi sono controllati e spariscono quando lo
+  sono tutti. La revisione non tocca `build_notizie.e_tema` né gli studi, che leggono l'export, non data/manutenzione.json.
 - Sicurezza: `index.html` (panoramica), `segnala.html`, `a-chi-rivolgersi.html` (prima `prossimi-passi.html`, che ora rimanda lì), `privacy.html`;
   codice in `js/sicurezza.js`, `js/segnala.js`, `js/mappa.js`, elenchi in `js/sicurezza-config.js`.
   La panoramica mostra solo le notizie, senza il selettore della fonte (`SEGNALAZIONI_ATTIVE = false` in `js/sicurezza.js`).
