@@ -73,6 +73,7 @@ d8b2bded49e3	ok	2025-05-17	aggressione	Piazza Santa Maria	vandalismo	nessuno
 b89ccba80579	ok	2025-06-06	aggressione	Via dei Sassi		
 f8be62ee62a5	ok	2025-06-15	furto	Via Luciano Manara		pubblico
 3cd67947d9a3	ok	2025-06-25	aggressione	Via Milano		
+a328bf580a0e	ok	2025-06-25	altro	Corso Italia	molestia	
 efd33acd6522	ok	2025-06-28	molestia	Via Vercelli		
 dc2f7f4eae0d	ok	2025-06-30	furto	Viale Luigi Pirandello		nessuno
 7849fbd35730	ok	2025-07-02	insicurezza	Via Ca' Bianca		
@@ -127,7 +128,7 @@ fa20e1c2918b	ok	2025-11-08	vandalismo	Via delle Allodole	furto	nessuno
 7da1125e2e63	ok	2025-11-12	furto	Via Giovanni Amendola		negozio
 c71c32118470	ok	2025-11-12	altro	Via delle Allodole	furto	nessuno
 fbbd69d72dd0	ok	2025-11-15	aggressione	Via Cascina dei Poveri		
-307b1fae8a75	ok	2025-11-16	altro	Piazza Venticinque Aprile		
+307b1fae8a75	ok	2025-11-16	altro	Piazza Venticinque Aprile		nessuno
 538be7e076bd	ok	2025-11-17	vandalismo	Piazza Venticinque Aprile		nessuno
 a594a8a352f3	ok	2025-11-17	vandalismo	Via Goito		nessuno
 592aeadaa366	ok	2025-11-23	molestia	Via Vincenzo Monti		
@@ -295,4 +296,6 @@ f0151d6d5245	ok	2026-11-18	furto	Via Palestro		negozio
 f90e20e39777	ok	2026-11-20	vandalismo	Via Pontida		nessuno
 dd33b8e6b435	ok	2026-11-29	altro	Via Monte Rosa	aggressione	
 f56e466a0d03	ok	2026-11-29	altro	Via Busona	aggressione	
+1afea7c875fb	ok	2026-11-30	vandalismo	Via Quintino Sella		nessuno
 ff0aa5d39fa0	ok	2026-11-30	vandalismo	Viale Duca d'Aosta		politica
+f1b4e772a306	ok	2026-12-02	aggressione	Piazza Trento e Trieste	altro	
