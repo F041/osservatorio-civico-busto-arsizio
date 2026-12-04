@@ -182,7 +182,8 @@ Lingua del sito e dei commit: italiano.
   OpenStreetMap trattano come quartiere a sé; prima erano 8 gruppi. Ogni scuola ha in `PLESSI` criterio e fonte; le due
   attribuzioni "secondo la traccia" del foglio sono superate. Scuole a cavallo: Marco Polo al Redentore, Pontida a San
   Michele, Candiani e De Amicis al Centro per indirizzo. Lo stradario elettorale (vie per sezione) non è pubblico: si
-  può chiedere all'Ufficio elettorale con un accesso civico; servirebbe a dividere le sezioni a cavallo. Confini dei quartieri: il Comune non li pubblica; le zone OMI dell'Agenzia
+  può chiedere all'Ufficio elettorale con un accesso civico; servirebbe a dividere le sezioni a cavallo. Confini dei quartieri: dal 03/12/2026 vengono dal PGT vigente (tavola B2 del Piano dei servizi, 9 quartieri,
+  `scripts/confini_quartieri.py`); non cercarli altrove. Le zone OMI dell'Agenzia
   delle Entrate sono fasce di mercato (centro, semicentro, periferia), non quartieri; quelle di immobiliare.it sono di un
   portale commerciale e non si riusano.
 
@@ -255,7 +256,12 @@ Decisioni prese con l'utente a novembre 2026:
   il modello continua a riconoscerli proprio per toglierli. Dal 03/12/2026 (decisione dell'utente) anche gli
   incidenti stradali che Haiku legge come «altro» vanno solo nella Manutenzione: `build_notizie.e_incidente` toglie un
   fatto «altro» se ogni suo articolo racconta anche un incidente nella stessa via o incrocio, a un giorno al massimo
-  (export degli incidenti, passato a build_notizie.py e a build_studi.py `--incidenti` in pubblica.yml). Nel dettaglio di una via e sulle icone
+  (export degli incidenti, passato a build_notizie.py e a build_studi.py `--incidenti` in pubblica.yml). Dal 04/12/2026
+  (decisione dell'utente) `build_notizie.e_tema` toglie anche i fatti «altro» o «insicurezza» i cui articoli sono tutti
+  temi della Manutenzione nella stessa via (edifici abbandonati; per «altro» anche segnaletica e traffico, come le auto
+  contromano): export della manutenzione, passato a build_notizie.py e a build_studi.py `--manutenzione`. Il prompt di
+  estrazione esclude già guida pericolosa senza incidente, edifici abbandonati senza un reato preciso e persone agitate
+  accompagnate al pronto soccorso. Nel dettaglio di una via e sulle icone
   compaiono tutti i tipi, anche con un fatto solo (stessa data).
 - Mappa: con le segnalazioni attive, selettore "Fonte" con due viste, una alla volta e mai sovrapposte: Segnalazioni
   con i quadrati, Notizie (`js/notizie.js`, `?vista=notizie`) con vie evidenziate e un punto per parchi e stazioni.
@@ -291,8 +297,11 @@ Decisioni prese con l'utente a novembre 2026:
   esito si/no, tipo), anche le `no`, così una coppia non si richiede; build_notizie.py e build_studi.py uniscono le
   `si` prima della revisione (`unisci_doppioni`): resta l'id del fatto già controllato a mano o del più vecchio. Per
   disfare un'unione basta cambiare l'esito in `no`.
-- Quartieri: `scripts/build_quartieri.py` scrive `data/quartieri.json` da OpenStreetMap, che ha solo i punti (i confini
-  mancano, verificato il 25/11/2026). La mappa mostra i nomi, mai confini stimati. Icone dei tipi: Lucide (ISC), nel filtro, nelle tabelle e
+- Quartieri: `scripts/build_quartieri.py` scrive in `data/quartieri.json` i nomi da OpenStreetMap (solo punti);
+  `scripts/confini_quartieri.py` aggiunge i confini dei 9 quartieri del PGT (tavola B2, adattata al confine OSM, si ferma
+  se la sovrapposizione scende sotto il 98%). Decisione dell'utente del 04/12/2026: la mappa disegna i confini del PGT
+  (tratteggio, senza riempimento) e i 9 nomi; le località OSM fuori dal PGT (Frati, San Giuseppe, Redentore) solo da
+  vicino e in corsivo. Icone dei tipi: Lucide (ISC), nel filtro, nelle tabelle e
   sulla mappa (una per tipo, affiancate sulla stessa via; quelle che si accavallano si nascondono, prima le vie con più fatti).
 - Dati della vista: `scripts/conciliazione.py` unisce gli episodi, `scripts/build_notizie.py` scrive i fatti
   (via, giorno, tipo, link) degli ultimi 24 mesi, quanti ne tiene la raccolta (CONSERVAZIONE_GIORNI in raccogli_notizie.py). Il navigatore del periodo sotto la

@@ -26,7 +26,8 @@ import prova_incidenti  # noqa: E402
 MAX_TESTO = 8000
 PAROLE = re.compile(r'\bbuch[ea]\b|asfalt|marciapied|dissest|lampion|illuminazione|al buio|potatur|alber[oi]|'
                     r'rifiuti|degrado|sporciz|segnaletica|strisce pedonali|tombin|allagat|manutenzion|cantier|'
-                    r'riqualific|ristruttur|barriere architettoniche|parco giochi|panchin|lavori (in|di|per|sulla|nella)',
+                    r'riqualific|ristruttur|barriere architettoniche|parco giochi|panchin|lavori (in|di|per|sulla|nella)|'
+                    r'contromano|senso vietato|senso unico',
                     re.I)
 TIPI = ['strada', 'marciapiede', 'illuminazione', 'verde', 'rifiuti', 'segnaletica', 'acqua', 'accessibilita',
         'edificio', 'arredo', 'traffico', 'progetto', 'altro']
@@ -44,7 +45,8 @@ Eccezione: la stazione di Castellanza delle Ferrovienord è nel territorio di Bu
 
 Per ogni episodio, uno per via e per problema:
 - tipo: strada (buche, asfalto, dissesto), marciapiede, illuminazione (lampioni spenti o mancanti), verde (alberi,
-  potature, aiuole, parchi), rifiuti (abbandono, sporcizia, degrado), segnaletica (cartelli, strisce, semafori),
+  potature, aiuole, parchi), rifiuti (abbandono, sporcizia, degrado), segnaletica (cartelli, strisce, semafori; anche
+  auto che entrano contromano o in senso vietato, perché i cartelli non si vedono o non si capiscono),
   acqua (tombini, allagamenti, fognature), accessibilita (barriere per disabili, passeggini), edificio (scuole, palestre,
   edifici comunali, cimiteri, monumenti; anche edifici privati abbandonati o pericolanti, con competenza privato), arredo (panchine, giochi, fontanelle, aree cani), traffico (code, deviazioni
   e disagi per un cantiere o per la viabilità), progetto (grandi opere e piani urbanistici: torri, supermercati,

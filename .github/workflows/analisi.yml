@@ -114,7 +114,7 @@ jobs:
           python3 scripts/manutenzione_notizie.py esporta "$CARTELLA/manutenzione.jsonl" "$CARTELLA/incidenti.jsonl"
           rm -f "$RUNNER_TEMP/account.json"
           curl -sfL --retry 3 https://f041.github.io/osservatorio-civico-busto-arsizio/data/notizie.json -o "$CARTELLA/precedente.json"
-          python3 scripts/build_notizie.py "$CARTELLA/episodi.jsonl" "$CARTELLA/fatti.json" revisione/notizie.tsv "$CARTELLA/precedente.json" "$CARTELLA/incidenti.jsonl"
+          python3 scripts/build_notizie.py "$CARTELLA/episodi.jsonl" "$CARTELLA/fatti.json" revisione/notizie.tsv "$CARTELLA/precedente.json" "$CARTELLA/incidenti.jsonl" "$CARTELLA/manutenzione.jsonl"
           python3 scripts/doppioni_notizie.py "$CARTELLA/fatti.json" revisione/doppioni.tsv --paralleli 2
 
       # Solo id, giorni, vie e tipi, già pubblici. La pubblicazione delle 7:17 UTC unisce le coppie con esito «si»

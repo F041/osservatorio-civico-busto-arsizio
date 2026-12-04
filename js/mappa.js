@@ -75,8 +75,10 @@ function etichetta(latlng, testo, classe, pane = 'markerPane') {
     });
 }
 
-// Nomi dei quartieri (data/quartieri.json, da OpenStreetMap: solo i punti, i confini non esistono). Stanno sopra il
-// fondo ma sotto le linee e i quadrati, così non coprono i dati; spariscono da vicino, dove servono i nomi delle vie
+// Quartieri (data/quartieri.json). Confini e nomi dei 9 quartieri dal PGT del Comune (scripts/confini_quartieri.py,
+// decisione dell'utente del 04/12/2026); i nomi che il PGT non ha (Frati, San Giuseppe, Redentore, le cascine) da
+// OpenStreetMap, come località minori. Stanno sopra il fondo ma sotto le linee e i quadrati, così non coprono i dati; i
+// nomi spariscono da vicino, dove servono quelli delle vie
 function aggiungiQuartieri(map, g) {
     const pane = map.createPane('quartieri');
     pane.style.zIndex = 350;
@@ -85,11 +87,22 @@ function aggiungiQuartieri(map, g) {
         .then(response => (response.ok ? response.json() : null))
         .then(dati => {
             if (!dati) return;
-            // Le località minori (neighbourhood, le cascine) solo da più vicino: da lontano si sovrappongono ai quartieri
-            const gruppo = tipo => L.layerGroup(dati.quartieri.filter(q => (q.tipo === 'suburb') === (tipo === 'suburb'))
-                .map(q => etichetta(punti(g, q.p)[0], q.n, 'map-label-quartiere', 'quartieri')));
-            const quartieri = gruppo('suburb');
-            const localita = gruppo('neighbourhood');
+            const confini = dati.confini || [];
+            if (confini.length) {
+                const renderer = L.canvas({ padding: 0.5, pane: 'quartieri' });
+                for (const c of confini) {
+                    L.polygon(punti(g, c.g), { renderer, color: '#8c7a5b', weight: 1.5, dashArray: '6 4', fill: false,
+                        interactive: false }).addTo(map);
+                }
+                map.attributionControl.addAttribution(`Quartieri: <a href="${dati.link_confini}" target="_blank" rel="noopener">PGT del Comune</a>`);
+            }
+            const nomiPgt = new Set(confini.map(c => c.n));
+            const etichette = (elenco, classe) => L.layerGroup(elenco.map(q => etichetta(punti(g, q.p)[0], q.n, classe, 'quartieri')));
+            // Senza confini (file vecchio) i quartieri sono i punti suburb di OpenStreetMap, come prima
+            const quartieri = etichette(confini.length ? confini : dati.quartieri.filter(q => q.tipo === 'suburb'), 'map-label-quartiere');
+            // Le località minori solo da più vicino: da lontano si sovrappongono ai quartieri
+            const localita = etichette(dati.quartieri.filter(q => (confini.length ? !nomiPgt.has(q.n) : q.tipo !== 'suburb')),
+                'map-label-localita');
             const aggiorna = () => {
                 const zoom = map.getZoom();
                 if (zoom < 15.5) quartieri.addTo(map); else quartieri.remove();

@@ -447,6 +447,8 @@ kbd { display: inline-block; padding: 1px 6px; border: 1px solid #8a8984; border
 .news-pin .news-icon { width: 14px; height: 14px; }
 .news-type-table button[aria-pressed="true"] { font-weight: 700; }
 .map-label-quartiere span { font-size: 13px; font-weight: 600; font-style: italic; color: #6b6a66; }
+/* Località che il PGT non conta come quartieri (Frati, San Giuseppe, le cascine): più leggere dei quartieri */
+.map-label-localita span { font-size: 11px; font-style: italic; color: #6b6a66; }
 .safety-card-wide { grid-column: 1 / -1; }
 .map-filter { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
 .map-filter[hidden] { display: none; }

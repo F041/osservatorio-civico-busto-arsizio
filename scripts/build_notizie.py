@@ -1,11 +1,12 @@
 """Dati pubblici della vista Notizie della mappa, dagli episodi già approvati nella revisione.
 
 Uso: python scripts/build_notizie.py episodi.jsonl data/notizie.json [revisione/notizie.tsv [precedente.json
-         [incidenti.jsonl]]]
+         [incidenti.jsonl [manutenzione.jsonl]]]]
 
 `precedente.json` è data/notizie.json com'è pubblicato adesso: i fatti già pubblicati tengono il loro id (vedi
 primo_episodio). `incidenti.jsonl` è l'export degli incidenti stradali (scripts/manutenzione_notizie.py esporta): serve
-a togliere i fatti «altro» che sono incidenti (e_incidente).
+a togliere i fatti «altro» che sono incidenti (e_incidente). `manutenzione.jsonl`, dallo stesso export, toglie i fatti
+che sono un tema della Manutenzione (e_tema).
 
 `episodi.jsonl` ha una riga per articolo: fonte, url, pubblicato, episodi (categoria, data, fascia, via, incrocio,
 seguito) e, se ci sono, riassunti e sottotipi dei fatti (scripts/riassunti_notizie.py). Unisce gli episodi che raccontano lo stesso fatto (scripts/conciliazione.py) e scrive un fatto per riga:
@@ -164,6 +165,39 @@ def e_incidente(fatto, incidenti):
         for a in fatto['articoli'])
 
 
+# Decisione dell'utente del 04/12/2026, dopo la revisione dei fatti di ilBustese: edifici abbandonati o pericolanti
+# (intrusioni, rischio di crollo) e guida pericolosa senza incidente (contromano) sono temi della Manutenzione. Un fatto
+# di questi tipi di Sicurezza esce dalla mappa se ogni suo articolo ha, nella stessa via, un tema di questi tipi
+TEMI_FUORI_SICUREZZA = {'altro': ('edificio', 'segnaletica', 'traffico'), 'insicurezza': ('edificio',)}
+
+
+def temi_manutenzione(percorso):
+    """Temi della Manutenzione letti negli articoli (export di scripts/manutenzione_notizie.py): {url: [(tipo, parole
+    della via)]}. Vuoto se il file non c'è."""
+    out = {}
+    if not percorso or not Path(percorso).exists():
+        return out
+    with open(percorso, encoding='utf-8') as f:
+        for riga in f:
+            if not riga.strip():
+                continue
+            r = json.loads(riga)
+            for e in ((r.get('estrazione') or {}).get('risposta') or {}).get('episodi') or []:
+                if r.get('url') and e.get('via') and e.get('tipo'):
+                    out.setdefault(r['url'], []).append((e['tipo'], parole(e['via'])))
+    return out
+
+
+def e_tema(fatto, temi):
+    """Un fatto di Sicurezza che è un tema della Manutenzione (TEMI_FUORI_SICUREZZA): ogni articolo del fatto ha, nella
+    stessa via, un tema di uno di quei tipi. Il tema sta già in data/manutenzione.json."""
+    ammessi = TEMI_FUORI_SICUREZZA.get(fatto['tipo'])
+    if not ammessi or not temi:
+        return False
+    via = parole(fatto['via'])
+    return bool(via) and all(any(t in ammessi and p == via for t, p in temi.get(a['url'], ())) for a in fatto['articoli'])
+
+
 def revisione(percorso):
     """Esiti della revisione per id: colonna esito (`no` toglie il fatto), tipo_giusto (corregge il tipo) e
     sottotipo_giusto (corregge il sottotipo; `nessuno` lo toglie)."""
@@ -302,7 +336,7 @@ def costruisci(righe, mappa, adesso, noti=frozenset(), inizio=None):
 
 
 if __name__ == '__main__':
-    if len(sys.argv) not in (3, 4, 5, 6):
+    if len(sys.argv) not in (3, 4, 5, 6, 7):
         sys.exit(__doc__)
     with open(sys.argv[1], encoding='utf-8') as f:
         righe = [json.loads(r) for r in f if r.strip()]
@@ -324,6 +358,10 @@ if __name__ == '__main__':
     stradali = [f for f in dati['fatti'] if e_incidente(f, incidenti)]
     dati['fatti'] = [f for f in dati['fatti'] if not e_incidente(f, incidenti)]
     print(f'Incidenti stradali letti come «altro», nella sezione Manutenzione: {len(stradali)} fatti tolti dalla mappa')
+    temi = temi_manutenzione(sys.argv[6] if len(sys.argv) > 6 else None)
+    di_manutenzione = [f for f in dati['fatti'] if e_tema(f, temi)]
+    dati['fatti'] = [f for f in dati['fatti'] if not e_tema(f, temi)]
+    print(f'Edifici abbandonati e contromano, temi della Manutenzione: {len(di_manutenzione)} fatti tolti dalla mappa')
     with open(sys.argv[2], 'w', encoding='utf-8', newline='\n') as f:
         json.dump(dati, f, ensure_ascii=False, indent=1)
     print(f"Scritto {sys.argv[2]}: {len(dati['fatti'])} fatti dal {dati['da']} al {dati['a']}")

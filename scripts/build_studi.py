@@ -2,7 +2,7 @@
 raccontano. Solo numeri: data/studi.json è pubblico e sta nel repo, quindi niente link, vie, giorni o id.
 
 Uso: python scripts/build_studi.py episodi.jsonl data/notizie.json revisione/notizie.tsv data/studi.json \\
-         [--aggiungi altri.jsonl:2024-01-01:2024-11-27 ...] [--incidenti incidenti.jsonl]
+         [--aggiungi altri.jsonl:2024-01-01:2024-11-27 ...] [--incidenti incidenti.jsonl] [--manutenzione manutenzione.jsonl]
 
 - episodi.jsonl: l'export di Firestore (scripts/episodi_notizie.py esporta), cioè la finestra della raccolta.
 - data/notizie.json: i fatti appena costruiti da build_notizie.py. Servono i loro id: la revisione vale per id, e un
@@ -11,7 +11,8 @@ Uso: python scripts/build_studi.py episodi.jsonl data/notizie.json revisione/not
   coprono per intero, passati prima da valutazione/sottotipi_storico.py (serve il sottotipo per togliere l'abbandono
   di rifiuti). Solo in locale: in GitHub Actions questi file non ci sono.
 - Allagamenti e abbandono di rifiuti non ci sono: stanno nella sezione Manutenzione (build_notizie.in_manutenzione).
-  Nemmeno gli incidenti stradali letti come «altro», se si passa --incidenti (build_notizie.e_incidente).
+  Nemmeno gli incidenti stradali letti come «altro», se si passa --incidenti (build_notizie.e_incidente), e i fatti
+  che sono temi della Manutenzione, se si passa --manutenzione (build_notizie.e_tema).
 - data/studi.json si legge prima e si riscrive. I mesi coperti per intero dai dati di questo giro si ricalcolano; gli
   altri restano come erano, perché la finestra di Firestore va avanti e lascia indietro i mesi più vecchi.
 
@@ -26,8 +27,8 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-from build_notizie import (FINESTRA_GIORNI, applica, costruisci, doppioni, e_incidente, in_manutenzione,  # noqa: E402
-                           incidenti_stradali, noti, revisione, unisci_doppioni)
+from build_notizie import (FINESTRA_GIORNI, applica, costruisci, doppioni, e_incidente, e_tema,  # noqa: E402
+                           in_manutenzione, incidenti_stradali, noti, revisione, temi_manutenzione, unisci_doppioni)
 from conciliazione import carica_mappa  # noqa: E402
 
 
@@ -79,6 +80,11 @@ def main(argv):
         i = argv.index('--incidenti')
         incidenti = incidenti_stradali(argv[i + 1])
         del argv[i:i + 2]
+    temi = {}
+    if '--manutenzione' in argv:
+        i = argv.index('--manutenzione')
+        temi = temi_manutenzione(argv[i + 1])
+        del argv[i:i + 2]
     if len(argv) != 4:
         sys.exit(__doc__)
     episodi, notizie, tsv, uscita = argv
@@ -101,7 +107,7 @@ def main(argv):
     fatti, _, _ = applica(fatti, esiti)
     # Allagamenti e abbandono di rifiuti stanno nella sezione Manutenzione, anche negli studi (decisione dell'utente
     # del 01/12/2026). Gli episodi aggiunti con --aggiungi hanno il sottotipo da valutazione/sottotipi_storico.py
-    fatti = [f for f in fatti if not in_manutenzione(f) and not e_incidente(f, incidenti)]
+    fatti = [f for f in fatti if not in_manutenzione(f) and not e_incidente(f, incidenti) and not e_tema(f, temi)]
     nuove = conta(fatti)
 
     # Mesi: quelli coperti per intero adesso si rifanno; gli altri restano dal file di prima se là erano interi

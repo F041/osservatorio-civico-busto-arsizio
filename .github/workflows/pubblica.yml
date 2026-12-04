@@ -43,7 +43,8 @@ jobs:
 
       # Sezione Manutenzione: temi e incidenti dalla collezione manutenzione_mesi, chiusa al sito, caricata dal PC
       # (scripts/manutenzione_notizie.py). Un documento per mese: circa 25 letture. Viene prima dei fatti delle notizie:
-      # gli incidenti stradali letti come «altro» si tolgono dalla Sicurezza (build_notizie.e_incidente). data/manutenzione.json e
+      # gli incidenti stradali letti come «altro» e i fatti che sono temi della Manutenzione si tolgono dalla Sicurezza
+      # (build_notizie.e_incidente ed e_tema). data/manutenzione.json e
       # data/incidenti.json non vanno mai nel repo, come data/notizie.json
       - name: Temi della manutenzione e incidenti
         env:
@@ -57,8 +58,7 @@ jobs:
           # Feed RSS della Manutenzione (richiesta dell'utente del 03/12/2026), senza link agli articoli come feed.xml
           python3 scripts/build_feed_manutenzione.py data/manutenzione.json feed-manutenzione.xml
           python3 scripts/build_incidenti.py "$RUNNER_TEMP/incidenti.jsonl" data/incidenti.json revisione/incidenti.tsv
-          # incidenti.jsonl serve ancora ai fatti delle notizie, nel passo dopo
-          rm "$RUNNER_TEMP/manutenzione.jsonl"
+          # manutenzione.jsonl e incidenti.jsonl servono ancora ai fatti delle notizie, nel passo dopo
 
       # Gli episodi stanno nella collezione notizie_episodi, chiusa al sito. Account di servizio sicurezza-conteggi,
       # lo stesso di notizie.yml. Legge poche centinaia di documenti: la quota gratuita è di 50.000 letture al giorno
@@ -73,13 +73,13 @@ jobs:
           # revisione già fatta su alcuni fatti andrebbe persa, quindi meglio non pubblicare
           curl -sfL --retry 3 https://f041.github.io/osservatorio-civico-busto-arsizio/data/notizie.json -o "$RUNNER_TEMP/precedente.json" \
             || { echo "::error::data/notizie.json pubblicato non raggiungibile"; exit 1; }
-          python3 scripts/build_notizie.py "$RUNNER_TEMP/episodi.jsonl" data/notizie.json revisione/notizie.tsv "$RUNNER_TEMP/precedente.json" "$RUNNER_TEMP/incidenti.jsonl"
+          python3 scripts/build_notizie.py "$RUNNER_TEMP/episodi.jsonl" data/notizie.json revisione/notizie.tsv "$RUNNER_TEMP/precedente.json" "$RUNNER_TEMP/incidenti.jsonl" "$RUNNER_TEMP/manutenzione.jsonl"
           # Conteggi degli studi statistici: rifà i mesi della finestra con la revisione di adesso, tiene gli altri
           # (anche il 2024 recuperato sul PC) dal data/studi.json del repo. Il file nuovo va solo nel sito pubblicato
-          python3 scripts/build_studi.py "$RUNNER_TEMP/episodi.jsonl" data/notizie.json revisione/notizie.tsv data/studi.json --incidenti "$RUNNER_TEMP/incidenti.jsonl"
+          python3 scripts/build_studi.py "$RUNNER_TEMP/episodi.jsonl" data/notizie.json revisione/notizie.tsv data/studi.json --incidenti "$RUNNER_TEMP/incidenti.jsonl" --manutenzione "$RUNNER_TEMP/manutenzione.jsonl"
           # Feed RSS con gli ultimi fatti già controllati, senza link agli articoli
           python3 scripts/build_feed.py data/notizie.json revisione/notizie.tsv feed.xml
-          rm "$RUNNER_TEMP/episodi.jsonl" "$RUNNER_TEMP/incidenti.jsonl"
+          rm "$RUNNER_TEMP/episodi.jsonl" "$RUNNER_TEMP/incidenti.jsonl" "$RUNNER_TEMP/manutenzione.jsonl"
 
       - name: Configura Node
         uses: actions/setup-node@v5

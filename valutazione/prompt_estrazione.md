@@ -21,6 +21,9 @@ Categorie:
 - Incidenti stradali, truffe (anche il finto carabiniere), violenza in famiglia o tra partner, incendi accidentali, malori, suicidi e tentati suicidi, infortuni sul lavoro, fatti dentro il carcere.
 - Restauri, lavori e riqualificazioni di un luogo, anche se l'articolo ricorda che era rovinato o abbandonato. Crolli e guasti di edifici o strutture.
 - Inseguimenti in auto e fughe dalla polizia, se il testo non racconta un altro reato accertato in quella via.
+- Guida pericolosa senza un incidente e senza un altro reato: auto contromano o in senso vietato, sorpassi, velocità, scontri evitati per poco.
+- Edifici abbandonati o pericolanti (intrusioni, rischio di crollo, degrado), se il testo non racconta un reato preciso con una data, come un furto, un incendio doloso o spaccio.
+- Persone agitate o confuse fermate e accompagnate al pronto soccorso, senza un reato.
 - Fatti dentro abitazioni private, tranne i furti.
 - Notizie generali senza un fatto o un luogo preciso: statistiche, operazioni su tutta la provincia, dibattito politico, allarmi nazionali. Non contano gli allarmi bomba o le minacce mandate via mail, anche se hanno fatto evacuare una scuola di Busto.
 - Fatti di cui il testo non dice la via o il luogo, o avvenuti in una via che non è nell'elenco.
