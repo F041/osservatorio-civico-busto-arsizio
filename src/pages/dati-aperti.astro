@@ -259,7 +259,7 @@ import Base from '../layouts/Base.astro';
                 "@type": "Dataset",
                 "@id": "https://f041.github.io/osservatorio-civico-busto-arsizio/dati-aperti.html#calendario",
                 "name": "Calendario degli eventi a Busto Arsizio",
-                "description": "Eventi in città dal portale del Comune (bustoeventi.it) e dalle associazioni (per ora il Circolo Gagarin): giorni, ora, tipo di evento, titolo, inizio della descrizione, luogo e link alla pagina dell'evento. Anche in formato iCalendar, da aggiungere al calendario del telefono.",
+                "description": "Eventi in città dal portale del Comune (bustoeventi.it) e dalle associazioni (per ora il Circolo Gagarin): giorni, ora, tipo di evento, tema, ingresso gratuito o a pagamento, titolo, inizio della descrizione, luogo e link alla pagina dell'evento. Anche in formato iCalendar, da aggiungere al calendario del telefono.",
                 "url": "https://f041.github.io/osservatorio-civico-busto-arsizio/dati-aperti.html#calendario",
                 "license": "https://creativecommons.org/licenses/by/4.0/",
                 "creator": { "@type": "Person", "name": "Gabriele" },
@@ -535,8 +535,8 @@ import Base from '../layouts/Base.astro';
 
         <h3 id="calendario">Calendario degli eventi</h3>
         <ul class="facts">
-            <li>Gli eventi in città del portale del Comune e delle associazioni (per ora il Circolo Gagarin): giorni, ora, tipo di evento, luogo e link
-                alla pagina dell'evento. Sono i dati della pagina <a href="eventi.html">Eventi</a>. Ci sono tutti gli eventi letti,
+            <li>Gli eventi in città del portale del Comune e delle associazioni (per ora il Circolo Gagarin): giorni, ora, tipo di evento, tema,
+                ingresso (gratuito, offerta libera, a pagamento o non indicato), luogo e link alla pagina dell'evento. Sono i dati della pagina <a href="eventi.html">Eventi</a>. Ci sono tutti gli eventi letti,
                 anche passati: il portale del Comune ne ha dal 2024.</li>
             <li>File: <a href="data/calendario.json" download="calendario_busto_arsizio.json">calendario.json</a> (JSON) e
                 <a href="data/calendario.ics" download="calendario_busto_arsizio.ics">calendario.ics</a> (iCalendar, solo da oggi in poi;
@@ -547,6 +547,9 @@ import Base from '../layouts/Base.astro';
                 <a href="https://www.circologagarin.it/" target="_blank" rel="noopener">circologagarin.it</a>, letti in automatico
                 senza intelligenza artificiale. Titolo e inizio della descrizione sono quelli della fonte, senza email,
                 numeri di telefono e profili social.</li>
+            <li>Tema e ingresso non sono inventati: il tema viene dalle categorie della fonte o, se mancano, da parole
+                del titolo (campo <code>temi_da</code>); l'ingresso dal riquadro «Prezzo» del portale o dal testo
+                dell'evento (campo <code>ingresso_da</code>). Se la fonte non dice il prezzo, l'ingresso è «non indicato».</li>
             <li>Schema per i programmi: <a href="data/schemi/calendario.schema.json">calendario.schema.json</a> (JSON Schema).</li>
         </ul>
         <div class="table-responsive-wrapper" data-schema="data/schemi/calendario.schema.json" data-titolo="Campi di calendario.json"></div>
