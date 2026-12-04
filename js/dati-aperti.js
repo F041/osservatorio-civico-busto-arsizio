@@ -120,6 +120,7 @@ const aggiornamenti = {
         return formatDate(d.generato);
     }),
     popolazione: leggi('data/popolazione.json').then(d => formatDate(d.generato)),
+    'quartieri-residenti': leggi('data/quartieri-residenti.json').then(d => giorno(d.generato)),
     sicurezza: leggi('data/sicurezza.json').then(d => formatDate(d.generato)),
     studi: leggi('data/studi.json').then(d => formatDate(d.generato)),
     manutenzione: leggi('data/manutenzione.json').then(d => formatDate(d.generato)),

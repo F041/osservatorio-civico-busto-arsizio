@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://f041.github.io/osservatorio-civico-busto-arsizio/data/schemi/quartieri-residenti.schema.json",
+  "title": "Residenti dei 9 quartieri del PGT",
+  "description": "Struttura di data/quartieri-residenti.json, scritto a mano con scripts/residenti_quartieri.py. Residenti ISTAT per sezione di censimento, sommati nei 9 quartieri del PGT vigente (confini in data/quartieri.json). Una sezione a cavallo di due quartieri si divide in proporzione all'area. Serve allo studio studio-quartieri.html; la pagina Popolazione usa invece le 12 zone di data/popolazione.json.",
+  "type": "object",
+  "required": ["generato", "fonte", "licenza", "link", "anno", "metodo", "residenti_comune", "sezioni", "sezioni_a_cavallo", "residenti_sezioni_a_cavallo", "quartieri"],
+  "additionalProperties": false,
+  "properties": {
+    "generato": { "type": "string", "format": "date", "description": "Giorno in cui il file è stato scritto." },
+    "fonte": { "type": "string", "description": "Fonti dei residenti e dei confini." },
+    "licenza": { "type": "string", "description": "Licenza dei dati ISTAT." },
+    "link": { "type": "array", "items": { "type": "string", "format": "uri" }, "description": "Pagina delle basi territoriali ISTAT e archivio della popolazione per sezione." },
+    "anno": { "type": "integer", "description": "Anno della popolazione per sezione (censimento permanente)." },
+    "metodo": { "type": "string", "description": "Come le sezioni diventano quartieri, in una frase." },
+    "residenti_comune": { "type": "integer", "x-unita": "persone", "description": "Residenti di tutte le sezioni di Busto Arsizio: è anche la somma dei 9 quartieri." },
+    "sezioni": { "type": "integer", "description": "Sezioni di censimento 2021 del Comune." },
+    "sezioni_a_cavallo": { "type": "integer", "description": "Sezioni abitate che nessun quartiere contiene per più del 95% dell'area: i loro residenti sono divisi." },
+    "residenti_sezioni_a_cavallo": { "type": "integer", "x-unita": "persone", "description": "Residenti delle sezioni a cavallo." },
+    "quartieri": {
+      "type": "array",
+      "description": "I 9 quartieri del PGT, in ordine di nome.",
+      "items": {
+        "type": "object",
+        "required": ["n", "residenti", "km2"],
+        "additionalProperties": false,
+        "properties": {
+          "n": { "type": "string", "description": "Nome del quartiere, come nel campo confini di data/quartieri.json." },
+          "residenti": { "type": "integer", "x-unita": "persone", "description": "Residenti stimati dalle sezioni, arrotondati in modo che la somma torni con il Comune." },
+          "km2": { "type": "number", "x-unita": "km²", "description": "Superficie del quartiere." }
+        }
+      }
+    }
+  }
+}

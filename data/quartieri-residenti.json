@@ -1,0 +1,23 @@
+{
+ "generato": "2026-12-04",
+ "fonte": "ISTAT, popolazione residente per sezione di censimento, censimento permanente, anno 2023; confini delle sezioni di censimento 2021 (basi territoriali). Quartieri: PGT vigente del Comune, tavola B2 del Piano dei servizi.",
+ "licenza": "CC BY 4.0 (ISTAT)",
+ "link": ["https://www.istat.it/notizia/basi-territoriali-e-variabili-censuarie/", "https://esploradati.istat.it/databrowser/DWL/PERMPOP/SUBCOM/Dati_regionali_2023.zip"],
+ "anno": 2023,
+ "metodo": "Ogni sezione di censimento conta per il quartiere che la contiene; una sezione a cavallo di due quartieri si divide in proporzione all'area che cade in ognuno.",
+ "residenti_comune": 83372,
+ "sezioni": 286,
+ "sezioni_a_cavallo": 14,
+ "residenti_sezioni_a_cavallo": 5411,
+ "quartieri": [
+  {"n": "Beata Giuliana", "residenti": 14558, "km2": 4.78},
+  {"n": "Borsano", "residenti": 6840, "km2": 5.84},
+  {"n": "Madonna Regina", "residenti": 6164, "km2": 4.23},
+  {"n": "Sacconago", "residenti": 8627, "km2": 4.78},
+  {"n": "San Giovanni", "residenti": 15074, "km2": 2.69},
+  {"n": "San Michele", "residenti": 11758, "km2": 1.88},
+  {"n": "Sant'Anna", "residenti": 3402, "km2": 2.32},
+  {"n": "Sant'Edoardo", "residenti": 10791, "km2": 2.33},
+  {"n": "Santi Apostoli", "residenti": 6158, "km2": 1.62}
+ ]
+}

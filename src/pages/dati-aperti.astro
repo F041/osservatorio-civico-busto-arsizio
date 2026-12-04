@@ -113,6 +113,39 @@ import Base from '../layouts/Base.astro';
             },
             {
                 "@type": "Dataset",
+                "@id": "https://f041.github.io/osservatorio-civico-busto-arsizio/dati-aperti.html#quartieri-residenti",
+                "name": "Residenti dei 9 quartieri del PGT di Busto Arsizio",
+                "description": "Residenti ISTAT per sezione di censimento (anno 2023) sommati nei 9 quartieri del Piano di governo del territorio. Una sezione a cavallo di due quartieri si divide in proporzione all'area.",
+                "url": "https://f041.github.io/osservatorio-civico-busto-arsizio/dati-aperti.html#quartieri-residenti",
+                "license": "https://creativecommons.org/licenses/by/4.0/",
+                "creator": { "@type": "Person", "name": "Gabriele" },
+                "inLanguage": "it",
+                "keywords": ["Busto Arsizio", "popolazione", "residenti", "quartieri", "PGT", "sezioni di censimento"],
+                "isAccessibleForFree": true,
+                "spatialCoverage": { "@id": "#busto-arsizio" },
+                "isBasedOn": [
+                    "https://www.istat.it/notizia/basi-territoriali-e-variabili-censuarie/",
+                    "https://esploradati.istat.it/databrowser/DWL/PERMPOP/SUBCOM/Dati_regionali_2023.zip",
+                    "https://www.comune.bustoarsizio.va.it/it/documenti_pubblici/pgt-piano-di-governo-del-territorio"
+                ],
+                "includedInDataCatalog": { "@id": "#catalogo" },
+                "distribution": [
+                    {
+                        "@type": "DataDownload",
+                        "name": "File JSON",
+                        "contentUrl": "https://f041.github.io/osservatorio-civico-busto-arsizio/data/quartieri-residenti.json",
+                        "encodingFormat": "application/json"
+                    }
+                ],
+                "subjectOf": {
+                    "@type": "CreativeWork",
+                    "name": "JSON Schema di quartieri-residenti.json",
+                    "url": "https://f041.github.io/osservatorio-civico-busto-arsizio/data/schemi/quartieri-residenti.schema.json",
+                    "encodingFormat": "application/schema+json"
+                }
+            },
+            {
+                "@type": "Dataset",
                 "@id": "https://f041.github.io/osservatorio-civico-busto-arsizio/dati-aperti.html#sicurezza",
                 "name": "Segnalazioni di insicurezza a Busto Arsizio: conteggi degli ultimi 90 giorni",
                 "description": "Conteggi delle segnalazioni anonime fatte dai cittadini sul sito negli ultimi 90 giorni, fino alla chiusura del modulo il 29 novembre 2026: per quadrato della mappa di circa 250 metri, per tipo di episodio, fascia oraria, fattori e denuncia. Le singole segnalazioni non sono pubblicate e i conteggi sotto 3 sono nascosti. Si ricalcola ogni notte.",
@@ -345,6 +378,7 @@ import Base from '../layouts/Base.astro';
                     <tr><th scope="row"><a href="#pagamenti">Pagamenti del Comune</a></th><td><a href="busto_pagamenti.db" download="pagamenti_busto_arsizio.db">busto_pagamenti.db</a> (SQLite), CSV da <a href="dati.html">Scarica dati</a></td><td><span data-aggiornamento="pagamenti">…</span></td></tr>
                     <tr><th scope="row"><a href="#cruscotto">Pagamenti per categoria e beneficiario</a></th><td><a href="data/cruscotto.json" download="cruscotto_busto_arsizio.json">cruscotto.json</a></td><td><span data-aggiornamento="cruscotto">…</span></td></tr>
                     <tr><th scope="row"><a href="#popolazione">Residenti stimati per quartiere</a></th><td><a href="data/popolazione.json" download="popolazione_busto_arsizio.json">popolazione.json</a></td><td><span data-aggiornamento="popolazione">…</span></td></tr>
+                    <tr><th scope="row"><a href="#quartieri-residenti">Residenti dei 9 quartieri del PGT</a></th><td><a href="data/quartieri-residenti.json" download="quartieri_residenti_busto_arsizio.json">quartieri-residenti.json</a></td><td><span data-aggiornamento="quartieri-residenti">…</span></td></tr>
                     <tr><th scope="row"><a href="#sicurezza">Segnalazioni di Sicurezza, conteggi</a></th><td><a href="data/sicurezza.json" download="sicurezza_busto_arsizio.json">sicurezza.json</a></td><td><span data-aggiornamento="sicurezza">…</span></td></tr>
                     <tr><th scope="row"><a href="#studi">Fatti dalle notizie per gli studi, conteggi</a></th><td><a href="data/studi.json" download="studi_busto_arsizio.json">studi.json</a></td><td><span data-aggiornamento="studi">…</span></td></tr>
                     <tr><th scope="row"><a href="#manutenzione">Temi di manutenzione dalle notizie</a></th><td><a href="data/manutenzione.json" download="manutenzione_busto_arsizio.json">manutenzione.json</a></td><td><span data-aggiornamento="manutenzione">…</span></td></tr>
@@ -417,6 +451,30 @@ import Base from '../layouts/Base.astro';
             <li>Schema per i programmi: <a href="data/schemi/popolazione.schema.json">popolazione.schema.json</a> (JSON Schema).</li>
         </ul>
         <div class="table-responsive-wrapper" data-schema="data/schemi/popolazione.schema.json" data-titolo="Campi di popolazione.json"></div>
+
+        <h3 id="quartieri-residenti">Residenti dei 9 quartieri del PGT</h3>
+        <ul class="facts">
+            <li>Residenti di ognuno dei 9 quartieri del Piano di governo del territorio (PGT), per lo studio
+                <a href="studio-quartieri.html">Quali quartieri hanno più fatti e incidenti per abitante?</a>. La pagina
+                <a href="popolazione.html">Popolazione</a> non li usa: lì restano le 12 zone stimate dagli elettori.</li>
+            <li>Metodo: ogni sezione di censimento conta per il quartiere che la contiene; una sezione a cavallo di due
+                quartieri si divide in proporzione all'area, come se i residenti fossero sparsi in modo uniforme. La somma
+                dei quartieri torna con il totale del Comune.</li>
+            <li>File: <a href="data/quartieri-residenti.json" download="quartieri_residenti_busto_arsizio.json">quartieri-residenti.json</a> (JSON).</li>
+            <li>Aggiornamento: lo rigeneriamo a mano con
+                <a href="https://github.com/F041/osservatorio-civico-busto-arsizio/blob/main/scripts/residenti_quartieri.py" target="_blank" rel="noopener">scripts/residenti_quartieri.py</a>
+                quando cambiano i confini o ISTAT pubblica un anno nuovo. Ultima volta: <span data-aggiornamento="quartieri-residenti">…</span>.</li>
+            <li>Residenti: ISTAT, popolazione residente per sezione di censimento, censimento permanente, anno 2023
+                (<a href="https://esploradati.istat.it/databrowser/DWL/PERMPOP/SUBCOM/Dati_regionali_2023.zip" target="_blank" rel="noopener">file regionali</a>),
+                con i confini delle sezioni del 2021
+                (<a href="https://www.istat.it/notizia/basi-territoriali-e-variabili-censuarie/" target="_blank" rel="noopener">basi territoriali</a>).
+                Licenza CC BY 4.0, dalle <a href="https://www.istat.it/note-legali/" target="_blank" rel="noopener">note legali ISTAT</a>.</li>
+            <li>Confini dei quartieri: Comune di Busto Arsizio, PGT vigente, Piano dei servizi, tavola B2
+                (<a href="https://www.comune.bustoarsizio.va.it/it/documenti_pubblici/pgt-piano-di-governo-del-territorio" target="_blank" rel="noopener">pagina del PGT</a>).
+                Il PGT non separa il Redentore (dentro Beata Giuliana) né Centro, Frati e San Giuseppe (dentro San Giovanni).</li>
+            <li>Schema per i programmi: <a href="data/schemi/quartieri-residenti.schema.json">quartieri-residenti.schema.json</a> (JSON Schema).</li>
+        </ul>
+        <div class="table-responsive-wrapper" data-schema="data/schemi/quartieri-residenti.schema.json" data-titolo="Campi di quartieri-residenti.json"></div>
 
         <h3 id="sicurezza">Segnalazioni di Sicurezza, conteggi</h3>
         <ul class="facts">
