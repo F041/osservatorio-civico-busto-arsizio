@@ -343,6 +343,10 @@ Decisioni prese con l'utente a novembre 2026:
 - Riassunti e sottotipi: 2 o 3 frasi per fatto e, per furti e vandalismi, il sottotipo, scritti da Haiku sul PC con
   `scripts/riassunti_notizie.py` dopo `episodi_notizie.py carica`. Stanno nei campi `riassunti` e `sottotipi` dei
   documenti di `notizie_episodi` e finiscono in data/notizie.json; i riassunti sono pubblici, quindi mai nomi, età, nazionalità o targhe, e niente frasi copiate dall'articolo.
+  Dal 04/12/2026 (decisione dell'utente) Haiku dà riassunto e dubbio in due campi: il riassunto c'è sempre quando
+  l'articolo racconta il fatto, anche con il giorno, la via o il tipo che non tornano; il dubbio si salva dopo, come
+  «Dubbio: …», e va solo in revisione. Resta solo il dubbio quando l'articolo non racconta un episodio preciso.
+  `--rifai-dubbi` richiede i riassunti scritti prima, che erano tutti un dubbio.
 - Dati personali: mai nomi o età, solo i campi dello schema e il link. Articoli e link si cancellano 24 mesi dopo l'uscita
   (decisione dell'utente del 26/11/2026, scritta in privacy.html; le segnalazioni restano a 12 mesi).
   Link agli articoli solo nel dettaglio della singola via. Soglia 2 per le notizie (decisione dell'utente del
