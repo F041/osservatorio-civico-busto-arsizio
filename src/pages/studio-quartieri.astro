@@ -1,0 +1,58 @@
+---
+// Issue #21: fatti di Sicurezza e incidenti stradali ogni 1.000 residenti, per quartiere. Quartieri: i 9 del PGT
+// (data/quartieri.json, campo confini); residenti dalle sezioni di censimento ISTAT (data/quartieri-residenti.json,
+// scripts/residenti_quartieri.py). Conteggi nel browser da data/notizie.json e data/incidenti.json, che si creano alla
+// pubblicazione (js/studio-quartieri.js, regole di assegnazione in js/tassi-quartieri.js).
+import Base from '../layouts/Base.astro';
+---
+<Base titolo="Quali quartieri hanno più fatti e incidenti per abitante? - Statistiche e studi" descrizione="Fatti di sicurezza e incidenti stradali raccontati dai giornali locali ogni 1.000 residenti, nei 9 quartieri del PGT di Busto Arsizio, con il margine di incertezza." sottotitolo="Statistiche e studi" sezione="studi" pagina="studio-quartieri.html">
+    <main id="contenuto" tabindex="-1" class="container page-content open-data studio">
+        <nav class="breadcrumb" aria-label="Percorso"><a href="studi.html">Statistiche e studi</a> ›</nav>
+        <h2>Quali quartieri hanno più fatti e incidenti per abitante?</h2>
+        <p>Contiamo i fatti della <a href="index.html">mappa di Sicurezza</a> e gli
+            <a href="incidenti.html">incidenti stradali</a> di ogni quartiere e li dividiamo per chi ci abita. Sono i
+            fatti raccontati dai giornali locali, non i reati denunciati: molti fatti non finiscono sul giornale.</p>
+        <div class="studio-filtri">
+            <fieldset class="studio-scelte" id="misura">
+                <legend>Cosa contare</legend>
+                <label><input type="radio" name="misura" value="fatti" checked> Fatti di sicurezza</label>
+                <label><input type="radio" name="misura" value="incidenti"> Incidenti stradali</label>
+            </fieldset>
+            <label id="scelta-tipo">Tipo di fatto
+                <select id="tipo"><option value="">Tutti i tipi</option></select>
+            </label>
+        </div>
+        <p id="stato" class="studio-sintesi" role="status">Caricamento dei dati…</p>
+        <p class="chart-note" id="come-leggere" hidden>Il punto è il numero ogni 1.000 residenti; la linea è il margine di
+            incertezza (intervallo al 95%). La riga verticale grigia è la media di Busto.</p>
+        <div class="studio-grafico" id="grafico"></div>
+        <h3 id="titolo-tabella">I numeri, quartiere per quartiere</h3>
+        <div class="table-responsive-wrapper"><table class="summary-table tassi-tabella" id="tabella"><thead></thead><tbody></tbody><tfoot></tfoot></table></div>
+        <h3>Da sapere</h3>
+        <ul class="facts">
+            <li>Sono i fatti che i giornali locali raccontano, non i reati denunciati alle forze dell'ordine. I giornali
+                scrivono di più di alcune zone, per esempio il centro e la stazione.</li>
+            <li>Il numero divide per chi abita nel quartiere, non per chi ci passa. In centro, vicino alle stazioni,
+                all'ospedale e ai centri commerciali passano ogni giorno molte più persone di quante ci abitano: lì il numero
+                esce più alto anche a parità di rischio per chi passa.</li>
+            <li>Con pochi fatti un tasso cambia molto per un fatto in più o in meno. Per questo mostriamo il margine di
+                incertezza e non calcoliamo il tasso dove i fatti sono meno di <span class="tassi-soglia">10</span>.
+                Con 9 quartieri, uno può sembrare diverso dalla media anche solo per caso.</li>
+            <li>I quartieri sono i 9 del Piano di governo del territorio (PGT) del Comune, gli stessi dei confini sulle mappe.
+                Il PGT non separa il Redentore, che sta dentro Beata Giuliana, né Centro, Frati e San Giuseppe, che stanno
+                dentro San Giovanni: per queste zone non c'è un numero a parte. La pagina
+                <a href="popolazione.html">Popolazione</a> usa 12 zone stimate dagli elettori: i residenti non coincidono.</li>
+            <li id="regola-vie">Un fatto ha una via, non un punto preciso. Una via lunga può attraversare più quartieri:
+                la contiamo nel quartiere dove sta la parte più lunga del suo tracciato. Stazioni, parchi e ospedale contano
+                nel quartiere dove si trovano. Per un incidente a un incrocio usiamo il punto dove le due vie si incontrano.</li>
+            <li>Residenti: ISTAT, censimento permanente, anno 2023, per sezione di censimento (licenza
+                <a href="https://creativecommons.org/licenses/by/4.0/deed.it" target="_blank" rel="noopener">CC BY 4.0</a>).
+                Una sezione a cavallo di due quartieri si divide in proporzione all'area. File e metodo nei
+                <a href="dati-aperti.html#quartieri-residenti">dati aperti</a>.</li>
+            <li>Gli incidenti stradali sono ancora in prova: li legge un modello linguistico e la revisione a mano non è
+                finita.</li>
+        </ul>
+        <p class="safety-muted" id="aggiornato"></p>
+    </main>
+    <script slot="fine" is:inline type="module" src="js/studio-quartieri.js"></script>
+</Base>

@@ -883,6 +883,30 @@ td { color: #212529; }
 .argomenti-punto.argomenti-manutenzione, .chart-swatch.argomenti-manutenzione { fill: #0d5bb8; background: #0d5bb8; }
 .argomenti-guida { stroke: #8a8984; stroke-width: 1; stroke-dasharray: 3 3; }
 .argomenti-nome { font-size: 12px; font-weight: 600; fill: #333; }
+/* Quartieri (studio-quartieri.html): un punto e il suo intervallo per quartiere; un colore per misura, controllati
+   con il validatore di dataviz (#dc4c1c fatti, #0d5bb8 incidenti); la media di Busto in grigio */
+.studio-filtri > [hidden] { display: none; }
+.tassi-nota-tipo { flex-basis: 100%; margin: -4px 0 0; font-size: .9em; color: #4a4945; }
+.tassi-nota-tipo[hidden] { display: none; }
+.tassi-media { stroke: #52514e; stroke-width: 1.5; }
+.tassi-media-testo { font-size: 12px; font-weight: 600; fill: #333; }
+.tassi-nome { font-size: 13px; fill: #333; }
+.tassi-pochi { font-size: 12px; font-style: italic; fill: #52514e; paint-order: stroke; stroke: #f0f0f0; stroke-width: 4px; stroke-linejoin: round; }
+.tassi-intervallo { stroke-width: 2; stroke-linecap: round; }
+.tassi-intervallo.tassi-fatti { stroke: #dc4c1c; }
+.tassi-intervallo.tassi-incidenti { stroke: #0d5bb8; }
+.tassi-punto { stroke: #fff; stroke-width: 2; }
+.tassi-punto.tassi-fatti { fill: #dc4c1c; }
+.tassi-punto.tassi-incidenti { fill: #0d5bb8; }
+.tassi-riga { outline: none; cursor: default; }
+.tassi-presa { fill: transparent; }
+.tassi-riga:hover .tassi-presa, .tassi-riga:focus-visible .tassi-presa { fill: rgba(0, 0, 0, 0.04); }
+.tassi-riga:focus-visible .tassi-presa { stroke: #52514e; stroke-width: 1; }
+.tassi-tabella tfoot th, .tassi-tabella tfoot td { border-top: 2px solid #c3c2b7; font-weight: 600; }
+.tassi-tabella tfoot td.safety-muted { font-weight: 400; border-top: 0; }
+.tassi-tabella thead th.num { white-space: normal; }
+@media (max-width: 600px) { .tassi-tabella th, .tassi-tabella td { padding: 8px 6px; } }
+.tassi-margine { display: block; font-size: 0.85em; font-weight: 400; color: #52514e; white-space: nowrap; }
 #spiegazione-numeri p { margin: 6px 0; max-width: 72ch; }
 .dictionary-table { font-size: 0.92em; margin-top: 4px; }
 .dictionary-table caption { text-align: left; font-weight: 600; padding: 6px 0; caption-side: top; }

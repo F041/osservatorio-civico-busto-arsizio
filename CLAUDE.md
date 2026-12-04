@@ -127,6 +127,14 @@ Lingua del sito e dei commit: italiano.
   per ora la Biblioteca delle cose (decisione dell'utente del 29/11/2026).
   Avvisi per email o Telegram no (decisione dell'utente del 29/11/2026): si consigliano app gratuite di terzi
   («Aggregator News - RSS Reader» su Android, Feedly, Inoreader).
+- `studio-quartieri.html` (issue #21, 04/12/2026): fatti di Sicurezza e incidenti stradali ogni 1.000 residenti nei 9
+  quartieri del PGT (non nelle 12 zone della Popolazione, che resta com'è; il Redentore sta dentro Beata Giuliana e la
+  pagina lo dice). Conti nel browser (`js/studio-quartieri.js`) da data/notizie.json e data/incidenti.json; regole in
+  `js/tassi-quartieri.js`: una via conta per il quartiere con la parte più lunga del tracciato, un luogo per il suo
+  punto, un incidente con l'incrocio per il punto d'incontro delle due vie (entro 40 m). Intervallo esatto di Poisson
+  al 95%, nessun tasso sotto 10 fatti; «sopra/sotto la media» solo se tutto l'intervallo sta da quella parte.
+  Residenti in `data/quartieri-residenti.json` (ISTAT 2023 per sezione di censimento, CC BY 4.0), scritto a mano da
+  `scripts/residenti_quartieri.py`: rilanciarlo se cambiano i confini del PGT.
 - `data/studi.json` (pubblico, nel repo; schema in `data/schemi/studi.schema.json`): solo conteggi per mese, tipo,
   sottotipo e insieme di testate, mai link, vie, giorni o id. Lo scrive `scripts/build_studi.py` dentro `pubblica.yml`,
   a ogni pubblicazione, solo nel sito pubblicato: rifà i mesi coperti per intero dall'export di Firestore e tiene gli
