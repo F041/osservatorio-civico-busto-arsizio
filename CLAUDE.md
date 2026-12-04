@@ -39,8 +39,17 @@ Lingua del sito e dei commit: italiano.
   `data/calendario.json` e `data/calendario.ics`, nel repo perché pubblici, scritti ogni mattina da
   `scripts/raccogli_eventi.py` (solo libreria standard, niente Firestore né Haiku) nel workflow `calendario.yml`, che
   poi fa partire `pubblica.yml`. Fonti: il portale del Comune bustoeventi.it, etichetta «Comune e patrocinati» per
-  tutto il portale (le date solo nella pagina di ogni evento, che si apre una volta, con una pausa), e il Circolo
-  Gagarin, «Associazioni» (il giorno nel testo senza l'anno). Titolo e inizio della descrizione (200 caratteri) come li
+  tutto il portale (le date solo nella pagina di ogni evento, che si apre una volta, con una pausa), e «Associazioni»:
+  il Circolo Gagarin (il giorno nel testo senza l'anno) e, dal 04/12/2026 (issue #12, fase 3, richiesta dell'utente:
+  «e delle associazioni», il Gagarin era solo la più rapida), l'Associazione Mandolinisti Bustesi (WordPress con
+  EventON: elenco dall'API, giorno, ora, luogo e organizzatore dal blocco schema.org Event della pagina; un'altra
+  associazione con EventON è una riga in `ASSOCIAZIONI_EVENTON`). Solo siti con un formato leggibile (API, feed, iCal,
+  schema.org), robots.txt aperto, mai social, mai siti con login, mai aggirare le pagine anti-bot (il 04/12/2026 il
+  Gagarin rispondeva con la pagina di controllo di SiteGround: se una fonte delle associazioni non si legge restano i
+  suoi eventi già letti e il workflow scrive un avviso). Fonti scartate il 04/12/2026, con il motivo,
+  nell'intestazione di `scripts/raccogli_eventi.py`. Un evento delle associazioni che è anche sul portale (stessi giorni, stessa ora, titoli con
+  parole in comune) ha `doppione` = id dell'evento del portale: in «Tutti» e in `calendario.ics` si vede solo quello
+  dell'associazione, nei filtri e nei .ics per fonte tutti e due. Titolo e inizio della descrizione (200 caratteri) come li
   scrive la fonte, decisione dell'utente del 02/12/2026 che supera il «mai il titolo» del giorno prima: dalla
   descrizione si tolgono sempre email e numeri di telefono. L'organizzatore solo se è un ente o un'associazione riconoscibile dal nome (tagliato al
   primo « - », dopo ci sono a volte nomi di persone). Il file tiene tutto lo storico, per le statistiche (`--storico`

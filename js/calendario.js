@@ -224,6 +224,9 @@ function avvia(dati) {
     const inizio = nOggi - DIETRO;
     const fine = nOggi + AVANTI;
     const nellaFinestra = dati.eventi.filter(e => num(e.dal) <= fine && num(e.al) >= inizio);
+    // Eventi del portale che sono anche sul sito di un'associazione (campo doppione): in «Tutti» si mostra solo quello
+    // dell'associazione, che ha l'organizzatore giusto; nei filtri ognuno resta nella sua fonte
+    const doppi = new Set(dati.eventi.map(e => e.doppione).filter(Boolean));
     const nomiTemi = dati.temi ?? {};
     // Solo i temi con almeno un evento in queste settimane, nell'ordine del file
     const temiPresenti = Object.keys(nomiTemi).filter(t => nellaFinestra.some(e => e.temi?.includes(t)));
@@ -310,7 +313,7 @@ function avvia(dati) {
 
     function disegna() {
         const { chi, tema, ingresso } = scelta;
-        const scelti = nellaFinestra.filter(e => (!chi || e.fonte === chi) && (!tema || e.temi?.includes(tema))
+        const scelti = nellaFinestra.filter(e => (chi ? e.fonte === chi : !doppi.has(e.id)) && (!tema || e.temi?.includes(tema))
             && (!ingresso || e.ingresso === ingressoDi(ingresso)));
         const brevi = scelti.filter(e => !lungo(e));
         // Ordine fisso: ogni evento lungo tende a restare sulla stessa corsia da una settimana all'altra

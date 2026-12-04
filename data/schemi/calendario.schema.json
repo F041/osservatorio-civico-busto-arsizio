@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://f041.github.io/osservatorio-civico-busto-arsizio/data/schemi/calendario.schema.json",
   "title": "Calendario degli eventi a Busto Arsizio",
-  "description": "Struttura di data/calendario.json, scritto ogni mattina da scripts/raccogli_eventi.py dal portale del Comune (bustoeventi.it) e dal Circolo Gagarin. Tutti gli eventi letti, anche passati, come serie storica (il portale ha eventi dal 2024). Titolo e inizio della descrizione come li scrive la fonte (senza email e numeri di telefono), tipo, luogo e link alla pagina dell'evento. Gli eventi da oggi in poi sono anche in data/calendario.ics (iCalendar), e per fonte in data/calendario-comune.ics e data/calendario-associazioni.ics. Tema e ingresso (issue #27) vengono dalle fonti, mai inventati: il tema dalle categorie della fonte o, se mancano, da parole chiare del titolo; l'ingresso dal riquadro «Prezzo» del portale o dal testo dell'evento, altrimenti «non indicato».",
+  "description": "Struttura di data/calendario.json, scritto ogni mattina da scripts/raccogli_eventi.py dal portale del Comune (bustoeventi.it) e dai siti delle associazioni (Circolo Gagarin, Associazione Mandolinisti Bustesi). Tutti gli eventi letti, anche passati, come serie storica (il portale ha eventi dal 2024). Titolo e inizio della descrizione come li scrive la fonte (senza email e numeri di telefono), tipo, luogo e link alla pagina dell'evento. Gli eventi da oggi in poi sono anche in data/calendario.ics (iCalendar), e per fonte in data/calendario-comune.ics e data/calendario-associazioni.ics. Tema e ingresso (issue #27) vengono dalle fonti, mai inventati: il tema dalle categorie della fonte o, se mancano, da parole chiare del titolo; l'ingresso dal riquadro «Prezzo» del portale o dal testo dell'evento, altrimenti «non indicato».",
   "type": "object",
   "required": ["aggiornato", "fonti", "temi", "eventi"],
   "additionalProperties": false,
@@ -10,15 +10,15 @@
     "aggiornato": { "type": "string", "format": "date", "description": "Giorno dell'ultima lettura delle fonti." },
     "fonti": {
       "type": "object",
-      "description": "Le fonti, per chiave di fonte: il nome mostrato nel filtro «Chi organizza» e il sito.",
+      "description": "Le fonti, per chiave di fonte: il nome mostrato nel filtro «Chi organizza» e i siti letti.",
       "x-chiave": "fonte",
       "additionalProperties": {
         "type": "object",
-        "required": ["nome", "sito"],
+        "required": ["nome", "siti"],
         "additionalProperties": false,
         "properties": {
           "nome": { "type": "string", "description": "Nome nel filtro, per esempio «Comune e patrocinati»." },
-          "sito": { "type": "string", "format": "uri", "description": "Sito della fonte." }
+          "siti": { "type": "array", "items": { "type": "string", "format": "uri" }, "description": "Siti letti per questa fonte: il portale per comune, i siti delle associazioni per associazioni." }
         }
       }
     },
@@ -33,28 +33,29 @@
       "description": "Gli eventi, in ordine di primo giorno.",
       "items": {
         "type": "object",
-        "required": ["id", "fonte", "dal", "al", "ora", "titolo", "descrizione", "cosa", "luogo", "organizzatore", "tipo_organizzatore", "link", "cambiato", "categorie", "temi", "temi_da", "ingresso", "ingresso_da", "solo_soci"],
+        "required": ["id", "fonte", "dal", "al", "ora", "titolo", "descrizione", "cosa", "luogo", "organizzatore", "tipo_organizzatore", "link", "cambiato", "categorie", "temi", "temi_da", "ingresso", "ingresso_da", "solo_soci", "doppione"],
         "additionalProperties": false,
         "properties": {
-          "id": { "type": "string", "description": "Fonte e numero dell'evento nella fonte, per esempio comune-8984." },
-          "fonte": { "enum": ["comune", "associazioni"], "description": "Chiave di fonti: comune è il portale bustoeventi.it, associazioni il Circolo Gagarin." },
+          "id": { "type": "string", "description": "Sito e numero dell'evento nel sito, per esempio comune-8984, gagarin-4742, mandolinisti-3211." },
+          "fonte": { "enum": ["comune", "associazioni"], "description": "Chiave di fonti: comune è il portale bustoeventi.it, associazioni i siti delle associazioni (Circolo Gagarin, Associazione Mandolinisti Bustesi)." },
           "dal": { "type": "string", "format": "date", "description": "Primo giorno dell'evento." },
           "al": { "type": "string", "format": "date", "description": "Ultimo giorno dell'evento, uguale a dal per gli eventi di un giorno." },
           "ora": { "type": ["string", "null"], "pattern": "^\\d{2}:\\d{2}$", "description": "Ora d'inizio (HH:MM), solo per gli eventi di un giorno che la scrivono; altrimenti null." },
           "titolo": { "type": ["string", "null"], "description": "Titolo dell'evento come lo scrive la fonte (decisione dell'utente del 02/12/2026); null se manca." },
           "descrizione": { "type": ["string", "null"], "description": "Inizio del testo dell'evento, al massimo 200 caratteri, senza il titolo ripetuto e senza email e numeri di telefono (sostituiti da «…»); il resto è sulla pagina dell'evento. null se il testo è vuoto." },
-          "cosa": { "type": "string", "description": "Tipo di evento come lo chiama la fonte: il tema o la categoria del portale, la categoria del Circolo." },
+          "cosa": { "type": "string", "description": "Tipo di evento come lo chiama la fonte: il tema o la categoria del portale, la categoria del Circolo Gagarin, il tipo di evento dei Mandolinisti." },
           "luogo": { "type": ["string", "null"], "description": "Luogo come lo chiama la fonte; null se non c'è." },
           "organizzatore": { "type": ["string", "null"], "description": "Nome dell'organizzatore, solo se è un ente o un'associazione riconoscibile dal nome; altrimenti null (può essere una persona)." },
           "tipo_organizzatore": { "enum": ["Comune", "Ente pubblico", "Parrocchia", "Associazione", null], "description": "Tipo dell'organizzatore, ricavato dal nome; null quando organizzatore è null." },
           "link": { "type": "string", "format": "uri", "description": "Pagina dell'evento sul sito della fonte, con titolo e programma." },
-          "cambiato": { "type": "string", "description": "Ultima modifica dell'evento nella fonte (UTC per il portale, ora di pubblicazione per il Circolo): serve a rileggere solo gli eventi cambiati." },
+          "cambiato": { "type": "string", "description": "Ultima modifica dell'evento nella fonte (UTC per il portale e i Mandolinisti, ora di pubblicazione per il Circolo Gagarin): serve a rileggere solo gli eventi cambiati." },
           "categorie": { "type": "array", "items": { "type": "string" }, "description": "Tutte le categorie e i temi che la fonte dà all'evento, come li scrive (per il portale anche le rassegne, come «BA Natale»); vuoto se non ne ha. Per gli eventi che il portale non elenca più e per quelli vecchi del Circolo c'è solo il campo cosa." },
           "temi": { "type": "array", "items": { "enum": ["musica", "teatro", "cinema", "libri", "mostre", "sport", "feste", "ambiente", "corsi", "tecnologia"] }, "description": "Temi dell'evento, chiavi di temi: dalle categorie della fonte o, se nessuna ha un tema, da parole chiare del titolo («concerto», «mostra»). Vuoto se né le une né l'altro lo dicono." },
           "temi_da": { "enum": ["categoria", "titolo", null], "description": "Da dove vengono i temi: categoria (della fonte) o titolo (parole del titolo, che possono sbagliare); null se temi è vuoto." },
           "ingresso": { "enum": ["gratuito", "offerta libera", "a pagamento", "non indicato"], "description": "Ingresso come lo dice la fonte. «a pagamento» se il testo scrive un prezzo, anche solo per una parte (ridotti, gratuito per i bambini); «non indicato» se la fonte non lo dice, o dice «ingresso libero» ma parla anche di biglietti o abbonamenti senza cifre. Mai «gratuito» per default." },
           "ingresso_da": { "enum": ["riquadro", "testo", null], "description": "Da dove viene l'ingresso: riquadro «Prezzo» della pagina del portale, o testo dell'evento (per gli eventi vecchi del Circolo solo l'inizio della descrizione); null quando ingresso è «non indicato»." },
-          "solo_soci": { "type": "boolean", "description": "Vero se il testo dice che l'evento è riservato ai soci (al Circolo Gagarin «riservato soci ARCI»: serve la tessera dell'associazione)." }
+          "solo_soci": { "type": "boolean", "description": "Vero se il testo dice che l'evento è riservato ai soci (al Circolo Gagarin «riservato soci ARCI»: serve la tessera dell'associazione)." },
+          "doppione": { "type": ["string", "null"], "description": "Solo per gli eventi delle associazioni: id dell'evento del portale che è lo stesso evento (stessi giorni, stessa ora, titoli con parole in comune); null se non c'è. In «Tutti» e in calendario.ics si mostra solo quello dell'associazione; per contare gli eventi una volta sola, escludere gli eventi del portale indicati qui." }
         }
       }
     }
