@@ -1,7 +1,8 @@
 // Calendario degli eventi (eventi.html, issue #12): da DIETRO giorni fa a AVANTI giorni da oggi (decisione dell'utente
 // del 02/12/2026). Sul computer settimane a caselle; sul telefono l'elenco dei giorni con eventi (lo stesso HTML, cambia
-// il CSS). Le settimane già finite si aprono con il pulsante dei giorni passati. Filtro «Chi organizza» nell'indirizzo
-// (?chi=comune), e l'indirizzo .ics da copiare segue il filtro.
+// il CSS). Le settimane già finite si aprono con il pulsante dei giorni passati. Filtri «Chi organizza», «Tema» e
+// «Ingresso» (issue #27) nell'indirizzo (?chi=comune&tema=musica&ingresso=gratuito); l'indirizzo .ics da copiare segue
+// solo «Chi organizza».
 // Dati: data/calendario.json, scritto ogni mattina da scripts/raccogli_eventi.py, con tutto lo storico (serve alle
 // statistiche): qui se ne mostra solo la finestra.
 // Gli eventi di LUNGO giorni o più (mostre, rassegne) sono barre in cima alla settimana, come in Google Calendar (sul
@@ -21,6 +22,14 @@ const MESI = ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'lug
 const GIORNI = ['lunedì', 'martedì', 'mercoledì', 'giovedì', 'venerdì', 'sabato', 'domenica'];
 const GIORNI_BREVI = ['lun', 'mar', 'mer', 'gio', 'ven', 'sab', 'dom'];
 const CHI = [['', 'Tutti'], ['comune', 'Comune e patrocinati'], ['associazioni', 'Associazioni']];
+// Filtri «Tema» e «Ingresso» (issue #27): i temi e i loro nomi arrivano dal file (dati.temi); nell'indirizzo ?tema=musica
+// e ?ingresso=gratuito. «Non indicato» non ha un pulsante: quegli eventi si vedono solo con «Tutti»
+const INGRESSI = [['', 'Tutti', null], ['gratuito', 'Gratuito', 'gratuito'], ['offerta', 'Offerta libera', 'offerta libera'],
+    ['pagamento', 'A pagamento', 'a pagamento']];
+const TESTO_INGRESSO = {
+    gratuito: 'Gratuito', 'offerta libera': 'A offerta libera', 'a pagamento': 'A pagamento',
+    'non indicato': 'Non indicato: controlla sulla pagina dell\'evento',
+};
 
 const crea = (tag, classe, testo) => {
     const el = document.createElement(tag);
@@ -93,7 +102,7 @@ const ICONA_AGGIUNGI = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hid
 
 // --- Finestra di dettaglio: una sola, riempita con l'evento toccato
 // Serve anche agli appuntamenti di «Ogni settimana» (e.fisso), con una finestra sua: idTitolo diverso
-function creaDettaglio(fonti, idTitolo = 'cal-dett-titolo') {
+function creaDettaglio(fonti, idTitolo = 'cal-dett-titolo', nomiTemi = {}) {
     const finestra = crea('dialog', 'shortcut-dialog cal-dettaglio');
     finestra.setAttribute('aria-labelledby', idTitolo);
     const modulo = crea('form');
@@ -149,7 +158,11 @@ function creaDettaglio(fonti, idTitolo = 'cal-dett-titolo') {
             ? `${GIORNI[giornoSettimana(e.dal)]} ${conAnno(e.dal)}${e.ora ? `, alle ${e.ora}` : ''}`
             : `${dal(conAnno(e.dal))} al ${conAnno(e.al)}${e.al < adesso ? ', finito' : e.dal <= adesso ? ', in corso' : ''}`;
         dati.replaceChildren();
-        for (const [nome, valore] of [['Quando', quando], ['Dove', e.luogo], ['Organizza', e.organizzatore]]) {
+        const temi = (e.temi ?? []).map(t => nomiTemi[t] ?? t).join(', ');
+        const tema = temi && (e.temi_da === 'titolo' ? `${temi} (dal titolo)` : temi);
+        const ingresso = e.ingresso && `${TESTO_INGRESSO[e.ingresso] ?? e.ingresso}${e.solo_soci ? ', solo per i soci' : ''}`;
+        for (const [nome, valore] of [['Quando', quando], ['Dove', e.luogo], ['Organizza', e.organizzatore],
+            ['Tema', tema], ['Ingresso', ingresso]]) {
             if (valore) dati.append(crea('dt', '', nome), crea('dd', '', valore));
         }
         descrizione.textContent = e.descrizione ?? '';
@@ -211,31 +224,57 @@ function avvia(dati) {
     const inizio = nOggi - DIETRO;
     const fine = nOggi + AVANTI;
     const nellaFinestra = dati.eventi.filter(e => num(e.dal) <= fine && num(e.al) >= inizio);
-    let chi = new URLSearchParams(location.search).get('chi') ?? '';
-    if (!CHI.some(([v]) => v === chi)) chi = '';
+    const nomiTemi = dati.temi ?? {};
+    // Solo i temi con almeno un evento in queste settimane, nell'ordine del file
+    const temiPresenti = Object.keys(nomiTemi).filter(t => nellaFinestra.some(e => e.temi?.includes(t)));
+    const TEMI = [['', 'Tutti'], ...temiPresenti.map(t => [t, nomiTemi[t]])];
+    const parametri = new URLSearchParams(location.search);
+    const valido = (voci, v) => (voci.some(([x]) => x === v) ? v : '');
+    const scelta = {
+        chi: valido(CHI, parametri.get('chi') ?? ''),
+        tema: valido(TEMI, parametri.get('tema') ?? ''),
+        ingresso: valido(INGRESSI, parametri.get('ingresso') ?? ''),
+    };
+    const ingressoDi = v => INGRESSI.find(([x]) => x === v)[2];
 
-    // Filtro «Chi organizza», con le stesse classi dei filtri di Sicurezza
-    const filtro = crea('div', 'map-filter news-filter');
-    const etichetta = crea('span', 'map-source-label', 'Chi organizza');
-    etichetta.id = 'cal-chi-etichetta';
-    const scelte = crea('div', 'news-filter-options');
-    scelte.setAttribute('role', 'radiogroup');
-    scelte.setAttribute('aria-labelledby', etichetta.id);
-    for (const [valore, testo] of CHI) {
-        const label = crea('label');
-        const input = crea('input');
-        input.type = 'radio';
-        input.name = 'cal-chi';
-        input.value = valore;
-        input.checked = valore === chi;
-        input.addEventListener('change', () => { chi = valore; disegna(); });
-        const nome = crea('span');
-        if (valore) nome.append(crea('span', `cal-segno cal-${valore}`));
-        nome.append(crea('span', 'news-filter-text', testo));
-        label.append(input, nome);
-        scelte.append(label);
+    // Filtri «Chi organizza», «Tema» e «Ingresso», uno sotto l'altro, con le stesse classi dei filtri di Sicurezza; si
+    // combinano tra loro
+    function gruppoFiltro(chiave, nomeGruppo, voci, segni) {
+        const filtro = crea('div', 'map-filter news-filter');
+        const etichetta = crea('span', 'map-source-label', nomeGruppo);
+        etichetta.id = `cal-${chiave}-etichetta`;
+        const scelte = crea('div', 'news-filter-options');
+        scelte.setAttribute('role', 'radiogroup');
+        scelte.setAttribute('aria-labelledby', etichetta.id);
+        for (const [valore, testo] of voci) {
+            const label = crea('label');
+            const input = crea('input');
+            input.type = 'radio';
+            input.name = `cal-${chiave}`;
+            input.value = valore;
+            input.checked = valore === scelta[chiave];
+            input.addEventListener('change', () => { scelta[chiave] = valore; disegna(); });
+            const nome = crea('span');
+            if (segni && valore) nome.append(crea('span', `cal-segno cal-${valore}`));
+            nome.append(crea('span', 'news-filter-text', testo));
+            label.append(input, nome);
+            scelte.append(label);
+        }
+        filtro.append(etichetta, scelte);
+        return filtro;
     }
-    filtro.append(etichetta, scelte);
+    const filtri = crea('div', 'cal-filtri');
+    filtri.append(gruppoFiltro('chi', 'Chi organizza', CHI, true), gruppoFiltro('tema', 'Tema', TEMI),
+        gruppoFiltro('ingresso', 'Ingresso', INGRESSI));
+    // Togli i filtri: rimette «Tutti» ovunque
+    function togliFiltri() {
+        for (const chiave of Object.keys(scelta)) {
+            scelta[chiave] = '';
+            filtri.querySelector(`input[name="cal-${chiave}"][value=""]`).checked = true;
+        }
+        disegna();
+        filtri.querySelector('input[name="cal-chi"]').focus();
+    }
 
     const titolo = crea('h3', 'cal-titolo');
     titolo.setAttribute('aria-live', 'polite');
@@ -252,9 +291,14 @@ function avvia(dati) {
     intestazione.setAttribute('aria-hidden', 'true');
     for (const g of GIORNI_BREVI) intestazione.append(crea('span', '', g));
     const griglia = crea('ol', 'cal-mese');
-    const vuoto = crea('p', 'safety-muted cal-vuoto');
-    const { finestra, apriEvento } = creaDettaglio(dati.fonti);
-    contenitore.replaceChildren(filtro, titolo, passati, intestazione, griglia, vuoto, finestra);
+    const vuoto = crea('div', 'cal-vuoto');
+    const vuotoTesto = crea('p', 'safety-muted');
+    const togli = crea('button', 'cal-altri cal-togli', 'Togli i filtri');
+    togli.type = 'button';
+    togli.addEventListener('click', togliFiltri);
+    vuoto.append(vuotoTesto, togli);
+    const { finestra, apriEvento } = creaDettaglio(dati.fonti, 'cal-dett-titolo', nomiTemi);
+    contenitore.replaceChildren(filtri, titolo, vuoto, passati, intestazione, griglia, finestra);
 
     let nPassati = 0;
     function disegnaPulsante() {
@@ -265,7 +309,9 @@ function avvia(dati) {
     }
 
     function disegna() {
-        const scelti = nellaFinestra.filter(e => !chi || e.fonte === chi);
+        const { chi, tema, ingresso } = scelta;
+        const scelti = nellaFinestra.filter(e => (!chi || e.fonte === chi) && (!tema || e.temi?.includes(tema))
+            && (!ingresso || e.ingresso === ingressoDi(ingresso)));
         const brevi = scelti.filter(e => !lungo(e));
         // Ordine fisso: ogni evento lungo tende a restare sulla stessa corsia da una settimana all'altra
         const lunghi = scelti.filter(lungo)
@@ -373,16 +419,21 @@ function avvia(dati) {
         }
         disegnaPulsante();
         const prossimi = scelti.filter(e => e.al >= adesso).length;
-        vuoto.textContent = !scelti.length ? 'Nessun evento in queste settimane.'
-            : !prossimi ? `Nessun evento nei prossimi ${AVANTI} giorni.` : '';
+        const conFiltri = Boolean(chi || tema || ingresso);
+        vuotoTesto.textContent = !scelti.length ? `Nessun evento in queste settimane${conFiltri ? ' con questi filtri' : ''}.`
+            : !prossimi ? `Nessun evento nei prossimi ${AVANTI} giorni${conFiltri ? ' con questi filtri' : ''}.` : '';
+        vuoto.hidden = !vuotoTesto.textContent;
+        togli.hidden = !conFiltri;
 
+        // L'indirizzo .ics segue solo «Chi organizza»: un file per tema o per ingresso sarebbero troppi file
         campo.value = new URL(chi ? `data/calendario-${chi}.ics` : 'data/calendario.ics', location.href).href;
         statoCopia.textContent = '';
-        quale.textContent = chi ? `Solo «${CHI.find(([v]) => v === chi)[1]}», come il filtro scelto sopra.`
-            : 'Tutti gli eventi. Per averne solo una parte, scegli prima «Chi organizza» sopra.';
+        const altri = tema || ingresso ? ' Tema e ingresso non cambiano questo indirizzo: arrivano tutti gli eventi.' : '';
+        quale.textContent = (chi ? `Solo «${CHI.find(([v]) => v === chi)[1]}», come il filtro scelto sopra.`
+            : 'Tutti gli eventi. Per averne solo una parte, scegli prima «Chi organizza» sopra.') + altri;
 
         const p = new URLSearchParams();
-        if (chi) p.set('chi', chi);
+        for (const [chiave, valore] of Object.entries(scelta)) if (valore) p.set(chiave, valore);
         history.replaceState(null, '', `${location.pathname}${p.size ? `?${p}` : ''}${location.hash}`);
     }
     disegna();

@@ -996,7 +996,12 @@ td { color: #212529; }
 .cal-nome { display: none; }
 .cal-oggi .cal-numero::after { content: ' oggi'; font-weight: 400; color: #52514e; }
 .cal-nessuno { display: none; margin: 0; }
-.cal-vuoto:empty { display: none; }
+/* Filtri «Chi organizza», «Tema» e «Ingresso» uno sotto l'altro, con i pulsanti allineati (come il Fotovoltaico) */
+.cal-filtri .map-source-label { min-width: 7.5em; }
+.cal-vuoto { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin: 0 0 12px; }
+.cal-vuoto[hidden], .cal-togli[hidden] { display: none; }
+.cal-vuoto p { margin: 0; }
+.cal-togli { min-height: 44px; padding: 0 14px; font-size: 1rem; }
 /* Finestra di dettaglio */
 .cal-dettaglio { max-width: min(520px, calc(100% - 32px)); }
 .cal-chiudi { position: absolute; top: 8px; right: 8px; width: 44px; height: 44px; border: 0; border-radius: 4px; background: none; color: #1f1f1d; font: inherit; font-size: 1.75rem; line-height: 1; cursor: pointer; }

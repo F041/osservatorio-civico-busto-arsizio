@@ -27,6 +27,17 @@ Cosa si pubblica, per decisione dell'utente del 02/12/2026:
 - Tutti gli eventi, anche passati: servono come serie storica per le statistiche (richiesta dell'utente del
   02/12/2026, per capire se in città ci sono pochi eventi concentrati in alcuni mesi). La pagina ne mostra solo una
   finestra (js/calendario.js); i .ics solo quelli da oggi in poi.
+
+Tema e ingresso (issue #27, filtri della pagina), mai inventati:
+- Il tema viene dalle categorie della fonte (categorie e temi del portale, categorie del Circolo), raggruppate in
+  CATEGORIE_TEMI; solo quando nessuna categoria ha un tema, da parole chiare del titolo (PAROLE_TEMI): «temi_da» dice
+  quale delle due. Un evento può avere più temi, o nessuno.
+- L'ingresso viene dal riquadro «Prezzo» della pagina del portale (c'è solo per gli eventi gratuiti) e dal testo
+  dell'evento (frasi come «ingresso libero», «biglietto intero 10 €», «offerta libera»). Se il testo dice un prezzo
+  vince il prezzo, anche contro il riquadro. Se nessuno dei due dice niente: «non indicato», mai «gratuito» per default.
+- Gli eventi già nel file senza questi campi si completano una volta sola: categorie e testo dall'elenco del portale
+  (una richiesta ogni 100 eventi); la pagina si riapre solo per quelli non ancora finiti il cui testo non dice il
+  prezzo, con la stessa pausa. Gli eventi che non sono più nell'elenco si completano dai campi già salvati.
 """
 import html
 import json
@@ -50,6 +61,9 @@ GAGARIN_GIORNI = 120
 # Categorie del Gagarin che sono serate o incontri; «Associazione», «Comunicati», «Diritti» e «corsi» no
 GAGARIN_CATEGORIE = {8: 'Concerti', 35: 'Eventi', 44: 'Festival', 37: 'Libri', 16: 'Cinema'}
 PAUSA = 2
+# Al primo giro con tema e ingresso la pagina si riapre solo per gli eventi finiti da non più di RILEGGI_GIORNI (quelli
+# che la pagina Eventi mostra ancora, js/calendario.js DIETRO) o non ancora finiti
+RILEGGI_GIORNI = 10
 TIPI_ORGANIZZATORE = (
     ('Comune', r'^amministrazione comunale$|^comune di busto|biblioteca comunale|^busto arsizio sport$'),
     ('Ente pubblico', r'^regione lombardia|^provincia di varese|^ats |^ats$|^asst|^aler|^agesp|^camera di commercio'
@@ -103,6 +117,127 @@ def descrizione_breve(contenuto, titolo):
     if len(t) > DESCRIZIONE_MAX:
         t = t[:DESCRIZIONE_MAX].rsplit(' ', 1)[0].rstrip(' .,:;|-') + '…'
     return t or None
+
+
+# --- Tema (issue #27)
+TEMI = {
+    'musica': 'Musica', 'teatro': 'Teatro e danza', 'cinema': 'Cinema', 'libri': 'Libri e incontri',
+    'mostre': 'Mostre e arte', 'sport': 'Sport e movimento', 'feste': 'Feste e mercati', 'ambiente': 'Ambiente',
+    'corsi': 'Corsi e laboratori', 'tecnologia': 'Giochi e tecnologia',
+}
+# Categorie e temi della fonte (in minuscolo) → tema. Le rassegne di stagione («BA Estate», «BA Natale») e le categorie
+# generiche («Manifestazioni», «Festival», «Eventi» del Circolo) non hanno un tema: lì decide il titolo
+CATEGORIE_TEMI = {
+    'concerti': 'musica', 'ba classica': 'musica', 'eventi in jazz': 'musica', 'ba lirica': 'musica',
+    'disco&feste': 'musica',
+    'ba teatro': 'teatro', 'teatro': 'teatro', 'danza': 'teatro', 'ballo e danza': 'teatro', 'musical': 'teatro',
+    'cineforum': 'cinema', 'baff': 'cinema', 'ba film festival': 'cinema', 'cinema': 'cinema',
+    'rassegna cinematografica "a rivedere i monti"': 'cinema',
+    'libri': 'libri', 'ba book': 'libri', "festival del libro e dell'editoria": 'libri', 'festival del libro': 'libri',
+    'autunno tra le righe': 'libri', 'incontri': 'libri', 'convegno': 'libri',
+    'mostre': 'mostre', 'fotografia': 'mostre', 'festival fotografico europeo': 'mostre', 'barchitettura': 'mostre',
+    'sport': 'sport', 'fitness': 'sport', 'camminata': 'sport', 'escursioni': 'sport', 'biciclettata': 'sport',
+    'ciclotour': 'sport', 'passeggiata': 'sport', 'ba olimpiadi': 'sport', 'tre valli varesine': 'sport',
+    'busto arsizio città europea dello sport': 'sport',
+    'mercatini': 'feste', 'mercati': 'feste', 'fiere': 'feste', 'sagre': 'feste', 'festa patronale': 'feste',
+    'cibo e vino': 'feste', 'gastronomia': 'feste', 'carnevale': 'feste', 'giobia': 'feste',
+    'giornata del verde pulito': 'ambiente', 'agenda del verde pulito': 'ambiente', 'earth day': 'ambiente',
+    'primavera in fiore': 'ambiente', 'settimana europea della mobilità': 'ambiente',
+    'corsi': 'corsi', 'laboratori': 'corsi', 'hobby': 'corsi', 'didattica museale': 'corsi',
+    'gaming': 'tecnologia',
+}
+# Parole del titolo, solo per gli eventi senza una categoria con un tema. Strette apposta: meglio un evento senza tema
+# che uno col tema sbagliato
+PAROLE_TEMI = {
+    'musica': r'\bconcert[oi]\b|\bjazz\b|\bgospel\b|\bcoro\b|\bcorale\b|\borchestra|\bfilarmonic|\brecital\b|\blirica\b'
+              r'|\bmusica\b|\blive\b|\bdj set\b|\bbig band\b',
+    'teatro': r'\bteatr[oi]\b|\bteatrale\b|\bprosa\b|\bcommedia\b|\bdanza\b|\bballetto\b|\bmusical\b|\bcabaret\b',
+    'cinema': r'\bfilm\b|\bcineforum\b|\bproiezion[ei]\b|\bcortometragg|\bdocumentario\b|\bcinemino\b',
+    'libri': r'\blibr[oi]\b|\bpresentazione del (?:libro|volume|romanzo)\b|\bscrittor[ei]\b|\bbook ?talk\b|\breading\b'
+             r'|\bconferenza\b|\bconvegno\b|\bincontro con\b|\btalk\b|\bpoesi[ae]\b',
+    'mostre': r'\bmostra\b(?!\s*[-–]?\s*mercato)|\besposizione\b|\bfotografi[ac]\b|\bvernissage\b|\bpittur[ae]\b',
+    'sport': r'\bmarcia\b|\bcorsa\b|\bmaratona\b|\bmezze maratone\b|\bcamminata\b|\btorneo\b|\bgara\b|\byoga\b'
+             r'|\bbiciclettata\b|\bpedalata\b|\bsport\b|\bsportiv[ao]\b',
+    'feste': r'\bmercatin[oi]\b|\bmercato\b|\bmostra[\s–-]*mercato\b|\bfiera\b|\bsagra\b|\bfesta\b|\bcarnevale\b|\bgiobia\b',
+    'ambiente': r'\bambiente\b|\bverde pulito\b|\bplastic free\b|\becologi|\balberi\b',
+    'corsi': r'\blaborator[io]\b|\blab\b|\bworkshop\b|\bcorso\b|\bcorsi\b',
+    'tecnologia': r'\bgaming\b|\bvideogioc|\brobotica\b|\bcoding\b|\bintelligenza artificiale\b',
+}
+
+
+def temi_di(categorie, titolo):
+    """(temi, da dove): dalle categorie della fonte, o se nessuna ha un tema dalle parole del titolo."""
+    da_categorie = {CATEGORIE_TEMI[c.casefold()] for c in categorie if c.casefold() in CATEGORIE_TEMI}
+    if da_categorie:
+        return [t for t in TEMI if t in da_categorie], 'categoria'
+    da_titolo = [t for t, schema in PAROLE_TEMI.items() if titolo and re.search(schema, titolo, re.I)]
+    return da_titolo, 'titolo' if da_titolo else None
+
+
+# --- Ingresso (issue #27)
+# «Ingresso libero», «partecipazione gratuita», «a ingresso gratuito», «l'evento è gratuito»
+GRATIS = re.compile(
+    r"\b(?:ingresso|entrata|accesso|partecipazione)\s+(?:(?:è|sarà|totalmente|completamente)\s+)*"
+    r"(?:libera|libero|gratuit[oa]|gratis|free)\b"
+    r"|\bad?\s+(?:ingresso|entrata|partecipazione)\s+(?:libera|libero|gratuit[oa])\b"
+    r"|\b(?:evento|serata|iniziativa|incontro|spettacolo|concerto|visita|attività|laboratorio|proiezione|manifestazione"
+    r"|mostra|esposizione|appuntamento)\s+(?:(?:è|sarà|totalmente|completamente)\s+)*gratuit[oa]\b"
+    r"|#eventogratuito|\bingresso:\s*gratuito", re.I)
+OFFERTA = re.compile(r'\bofferta libera\b|\bingresso (?:a|ad|con) offerta\b|\bup to you\b', re.I)
+# Un prezzo scritto: «biglietto intero», «quota di partecipazione», «a pagamento», o una cifra in euro
+PAGA = re.compile(r'\ba pagamento\b|\bquota (?:di )?(?:partecipazione|iscrizione)\b'
+                  r'|\bbiglietti?\b[^.]{0,40}\b(?:intero|ridott|prevendita|ticketone|vivaticket|costo|prezzo)'
+                  r'|\b(?:costo|prezzo) (?:del )?bigliett', re.I)
+SOLDI = re.compile(r'(?<![\w.,])(?:€\s?\d+(?:[.,]\d{1,2})?|\d+(?:[.,]\d{1,2})?\s?(?:€|euro\b))', re.I)
+# Cifre che non sono il prezzo per chi va all'evento: premi, raccolte fondi, spazi per gli espositori, buoni sconto
+NON_PREZZO = re.compile(r'premi|raccolt|donat|donazion|devolut|ricavato|finanziament|investiment|milion|mila\b'
+                        r'|espor|espositor|coupon|sconto', re.I)
+# Biglietti o abbonamenti senza cifra accanto a «ingresso libero»: spesso il gratuito è solo una parte (la presentazione
+# della stagione, i biglietti gratuiti da prenotare); senza il riquadro «Prezzo» l'ingresso resta «non indicato»
+DUBBIO = re.compile(r'\babbonament|\bbigliett|\bprevendit', re.I)
+# Circolo Gagarin: «riservato soc* ARCI», si entra con la tessera dell'associazione
+SOCI = re.compile(r'\bsoc[i*]\w*\s+arci\b|\btessera arci\b|\briservat[oa] ai soci\b', re.I)
+INGRESSI = ('gratuito', 'offerta libera', 'a pagamento', 'non indicato')
+
+
+def prezzo_scritto(t):
+    if PAGA.search(t):
+        return True
+    for m in SOLDI.finditer(t):
+        if not NON_PREZZO.search(t[max(0, m.start() - 60):m.end() + 30]):
+            return True
+    return False
+
+
+def riquadro_prezzo(pagina):
+    """Il testo del riquadro «Prezzo» della pagina del portale («Evento gratuito»); None se non c'è."""
+    m = re.search(r'class="[^"]*it-evento-prezzo"[^>]*>(.*?)</div>', pagina or '', re.S)
+    return testo(m.group(1)) or None if m else None
+
+
+def ingresso_di(t, riquadro=None):
+    """(ingresso, da dove, solo soci) dal testo dell'evento e, per il portale, dal riquadro «Prezzo» della pagina."""
+    t = t or ''
+    soci = bool(SOCI.search(t))
+    if prezzo_scritto(t):
+        return 'a pagamento', 'testo', soci
+    if riquadro and (re.search(r'\d', riquadro) or re.search(r'pagamento', riquadro, re.I)):
+        return 'a pagamento', 'riquadro', soci
+    if OFFERTA.search(t):
+        return 'offerta libera', 'testo', soci
+    if riquadro and re.search(r'gratuit|gratis|libero', riquadro, re.I):
+        return 'gratuito', 'riquadro', soci
+    if GRATIS.search(t) and not DUBBIO.search(t):
+        return 'gratuito', 'testo', soci
+    return 'non indicato', None, soci
+
+
+def completa(e, categorie, t, riquadro=None):
+    """Aggiunge all'evento categorie, temi, ingresso e da dove vengono."""
+    temi, temi_da = temi_di(categorie, e.get('titolo'))
+    ingresso, ingresso_da, soci = ingresso_di(t, riquadro)
+    return {**e, 'categorie': categorie, 'temi': temi, 'temi_da': temi_da, 'ingresso': ingresso,
+            'ingresso_da': ingresso_da, 'solo_soci': soci}
 
 
 def json_da(url):
@@ -204,10 +339,11 @@ def portale(vecchi, oggi, storico=False):
                 nuovi[id_evento] = {**vecchio, 'titolo': titolo, 'descrizione': descrizione}
             continue
         try:
-            date_evento = date_portale(scarica(e['link']).decode('utf-8', errors='replace'))
+            pagina = scarica(e['link']).decode('utf-8', errors='replace')
+            date_evento, riquadro = date_portale(pagina), riquadro_prezzo(pagina)
         except Exception as err:
             print(f'portale: errore {type(err).__name__}', flush=True)
-            date_evento = None
+            date_evento = riquadro = None
         time.sleep(PAUSA)
         if not date_evento:
             senza_date += 1
@@ -215,19 +351,71 @@ def portale(vecchi, oggi, storico=False):
         dal, al, ora = date_evento
         cosa = [temi[t] for t in e['tema-evento'] if t in temi] or \
                [bel_nome(categorie[c]) for c in e['categoria-evento'] if c in categorie]
+        tutte = categorie_portale(e, temi, categorie)
         # Dopo un trattino a volte ci sono nomi di persone (dediche, responsabili): si tiene solo la parte prima
         org = [(tipo_organizzatore(organizzatori[o]), organizzatori[o].split(' - ')[0].strip()) for o in e['organizzatore-evento']
                if o in organizzatori]
         org = [o for o in org if o[0]]
-        nuovi[id_evento] = {
+        nuovi[id_evento] = completa({
             'id': id_evento, 'fonte': 'comune', 'dal': dal.isoformat(), 'al': al.isoformat(), 'ora': ora,
             'titolo': titolo, 'descrizione': descrizione, 'cosa': cosa[0] if cosa else 'Evento',
             'luogo': next((luoghi[x] for x in e['location-evento'] if x in luoghi), None),
             'organizzatore': org[0][1] if org else None, 'tipo_organizzatore': org[0][0] if org else None,
             'link': e['link'], 'cambiato': e['modified_gmt'],
-        }
+        }, tutte, testo_evento(e), riquadro)
     print(f'portale: {len(nuovi)} eventi letti, {senza_date} senza date nella pagina', flush=True)
     return nuovi
+
+
+def categorie_portale(e, temi, categorie):
+    """Tutti i temi e le categorie del portale di un evento, senza doppioni («Cineforum» può essere l'uno e l'altro)."""
+    nomi_evento = [temi[t] for t in e['tema-evento'] if t in temi] + \
+                  [bel_nome(categorie[c]) for c in e['categoria-evento'] if c in categorie]
+    return list(dict.fromkeys(nomi_evento))
+
+
+def testo_evento(e):
+    """Titolo e testo intero di una voce dell'elenco WordPress, per cercare il prezzo."""
+    return f"{testo(e['title']['rendered'])} {testo(e['content']['rendered'])}"
+
+
+def completa_mancanti(eventi, oggi):
+    """Una volta sola, per gli eventi salvati prima dei campi di tema e ingresso (issue #27). Per il portale categorie e
+    testo dall'elenco, e la pagina riaperta solo per gli eventi non ancora finiti che nel testo non dicono il prezzo
+    (il riquadro «Prezzo» sta solo lì). Per gli altri, anche del Circolo, i campi già salvati: la categoria e
+    l'inizio della descrizione."""
+    mancano = [i for i, e in eventi.items() if 'ingresso' not in e]
+    if not mancano:
+        return
+    print(f'{len(mancano)} eventi senza tema e ingresso', flush=True)
+    if any(eventi[i]['fonte'] == 'comune' for i in mancano):
+        elenco = {f'comune-{x["id"]}': x for x in tutte_le_pagine(
+            f'{PORTALE}/evento?after=2000-01-01T00:00:00&_fields=id,title,content,categoria-evento,tema-evento')}
+        temi, categorie = nomi('tema-evento'), nomi('categoria-evento')
+        da_rileggere = (oggi - timedelta(days=RILEGGI_GIORNI)).isoformat()
+        riaperte = 0
+        for i in mancano:
+            x = elenco.get(i)
+            if not x:
+                continue
+            e = eventi[i]
+            tutte, t = categorie_portale(x, temi, categorie), testo_evento(x)
+            eventi[i] = completa(e, tutte, t)
+            if eventi[i]['ingresso'] == 'non indicato' and e['al'] >= da_rileggere:
+                try:
+                    riquadro = riquadro_prezzo(scarica(e['link']).decode('utf-8', errors='replace'))
+                except Exception as err:
+                    print(f'portale: errore {type(err).__name__}', flush=True)
+                    riquadro = None
+                time.sleep(PAUSA)
+                riaperte += 1
+                eventi[i] = completa(e, tutte, t, riquadro)
+        print(f'portale: {riaperte} pagine riaperte per il prezzo', flush=True)
+    for i in mancano:
+        e = eventi[i]
+        if 'ingresso' not in e:
+            categorie = [e['cosa']] if e['cosa'] != 'Evento' else []
+            eventi[i] = completa(e, categorie, f"{e.get('titolo') or ''} {e.get('descrizione') or ''}")
 
 
 def data_gagarin(contenuto, uscita):
@@ -258,16 +446,17 @@ def gagarin(oggi, storico=False):
         if not giorno:
             senza_data += 1
             continue
-        cosa = next((GAGARIN_CATEGORIE[c] for c in a['categories'] if c in GAGARIN_CATEGORIE), 'Evento')
+        tutte = [GAGARIN_CATEGORIE[c] for c in a['categories'] if c in GAGARIN_CATEGORIE]
+        cosa = tutte[0] if tutte else 'Evento'
         id_evento = f'gagarin-{a["id"]}'
         titolo = senza_profili(testo(a['title']['rendered'])) or None
-        nuovi[id_evento] = {
+        nuovi[id_evento] = completa({
             'id': id_evento, 'fonte': 'associazioni', 'dal': giorno.isoformat(), 'al': giorno.isoformat(),
             'ora': ora_da(contenuto), 'titolo': titolo,
             'descrizione': descrizione_breve(a['content']['rendered'], titolo), 'cosa': cosa, 'luogo': None,
             'organizzatore': 'Circolo Gagarin', 'tipo_organizzatore': 'Associazione',
             'link': a['link'], 'cambiato': a['date'],
-        }
+        }, tutte, testo_evento(a))
     print(f'gagarin: {len(articoli)} articoli, {len(nuovi)} eventi, {senza_data} senza giorno nel testo', flush=True)
     return nuovi
 
@@ -346,8 +535,9 @@ def main():
     eventi.update(portale(vecchi, oggi, storico))
     # Il Gagarin si rilegge ogni giorno per gli ultimi GAGARIN_GIORNI (una richiesta sola): gli eventi più vecchi restano
     eventi.update(gagarin(oggi, storico))
+    completa_mancanti(eventi, oggi)
     tenuti = sorted(eventi.values(), key=lambda e: (e['dal'], e['al'], e['id']))
-    scrivi_json({'aggiornato': oggi.isoformat(), 'fonti': FONTI, 'eventi': tenuti}, percorso_json)
+    scrivi_json({'aggiornato': oggi.isoformat(), 'fonti': FONTI, 'temi': TEMI, 'eventi': tenuti}, percorso_json)
     futuri = [e for e in tenuti if e['al'] >= oggi.isoformat()]
     scrivi_ics(futuri, percorso_ics, adesso)
     for fonte, voce in FONTI.items():

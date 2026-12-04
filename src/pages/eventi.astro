@@ -1,6 +1,6 @@
 ---
 // Eventi (issue #12, decisioni dell'utente del 01-02/12/2026): calendario degli eventi in città da data/calendario.json
-// (scripts/raccogli_eventi.py, workflow calendario.yml), con il filtro «Chi organizza»; mostra da 10 giorni fa a 30
+// (scripts/raccogli_eventi.py, workflow calendario.yml), con i filtri «Chi organizza», «Tema» e «Ingresso» (issue #27); mostra da 10 giorni fa a 30
 // giorni avanti (decisione dell'utente del 02/12/2026), il file tiene lo storico. Titolo e inizio della descrizione
 // dalla fonte; toccando un evento si apre il dettaglio con il link alla sua pagina. Codice in js/calendario.js.
 // Da non confondere con data/eventi.json e js/eventi.js, le date segnate sui grafici del tempo.
@@ -97,6 +97,14 @@ const controllato = new Intl.DateTimeFormat('it-IT', { day: 'numeric', month: 'l
                 telefono. Programma e orari completi sono sulla pagina dell'evento.</li>
             <li>Mostre e rassegne di una settimana o più sono le barre in cima alla settimana.</li>
             <li>L'organizzatore compare solo quando è un ente o un'associazione.</li>
+            <li>Il tema viene dalle categorie della fonte. Quando mancano, da parole chiare del titolo, come
+                «concerto» o «mostra»: nel dettaglio c'è scritto «dal titolo», perché a volte sbaglia. Gli eventi senza
+                tema si vedono solo con «Tutti».</li>
+            <li>L'ingresso è quello scritto dalla fonte: «gratuito» solo se la fonte lo dice. Quando c'è un prezzo
+                anche solo per una parte, l'evento è «a pagamento». Se la fonte non lo dice, l'evento si vede solo con
+                «Tutti»: controlla sulla sua pagina.</li>
+            <li>Al Circolo Gagarin quasi tutte le serate sono riservate ai soci ARCI: serve la tessera, anche quando
+                l'ingresso è gratuito.</li>
             <li>«Ogni settimana» ha gli appuntamenti che si ripetono sempre uguali, come gruppi di aiuto e sportelli. Non
                 sono nel calendario del telefono.</li>
             <li id="cal-aggiornato">Il calendario si aggiorna ogni mattina.</li>
