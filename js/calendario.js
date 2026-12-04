@@ -211,6 +211,9 @@ function avvia(dati) {
     const inizio = nOggi - DIETRO;
     const fine = nOggi + AVANTI;
     const nellaFinestra = dati.eventi.filter(e => num(e.dal) <= fine && num(e.al) >= inizio);
+    // Eventi del portale che sono anche sul sito di un'associazione (campo doppione): in «Tutti» si mostra solo quello
+    // dell'associazione, che ha l'organizzatore giusto; nei filtri ognuno resta nella sua fonte
+    const doppi = new Set(dati.eventi.map(e => e.doppione).filter(Boolean));
     let chi = new URLSearchParams(location.search).get('chi') ?? '';
     if (!CHI.some(([v]) => v === chi)) chi = '';
 
@@ -265,7 +268,7 @@ function avvia(dati) {
     }
 
     function disegna() {
-        const scelti = nellaFinestra.filter(e => !chi || e.fonte === chi);
+        const scelti = nellaFinestra.filter(e => chi ? e.fonte === chi : !doppi.has(e.id));
         const brevi = scelti.filter(e => !lungo(e));
         // Ordine fisso: ogni evento lungo tende a restare sulla stessa corsia da una settimana all'altra
         const lunghi = scelti.filter(lungo)

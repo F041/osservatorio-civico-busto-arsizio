@@ -1,6 +1,6 @@
 name: Aggiorna calendario eventi
 
-# Issue #12: data/calendario.json e data/calendario*.ics (tutti e uno per fonte) dal portale del Comune (bustoeventi.it) e dal Circolo Gagarin.
+# Issue #12: data/calendario.json e data/calendario*.ics (tutti e uno per fonte) dal portale del Comune (bustoeventi.it) e dai siti delle associazioni (Circolo Gagarin, Mandolinisti Bustesi).
 # Dati pubblici, nel repo; niente segreti, Firestore o modelli linguistici (scripts/raccogli_eventi.py).
 # Il commit con GITHUB_TOKEN non fa partire pubblica.yml con "push": lo fa partire workflow_run, come per i conteggi
 # di Sicurezza.
