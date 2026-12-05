@@ -31,6 +31,7 @@ import Base from '../layouts/Base.astro';
             .container { width: auto; max-width: none; padding: 0; }
             .safety-intro { display: none; }
             .prp-solo-stampa { display: block; }
+            .prp-segnala, .prp-idea { display: none; }
             .prp-stampa-testa { font-size: 1.5em; font-weight: 600; margin: 0 0 2px; }
             .prp-stampa-link { font-size: 0.85em; color: #333; margin: 0 0 12px; overflow-wrap: anywhere; }
             .prp-elenco { max-width: none; gap: 10px; }
@@ -61,6 +62,7 @@ import Base from '../layouts/Base.astro';
         </div>
         <p class="studio-sintesi" id="prp-sintesi" aria-live="polite"></p>
         <div class="prp-elenco" id="prp-elenco"><p class="safety-muted" id="prp-stato">Caricamento…</p></div>
+        <p class="prp-idea" id="prp-idea"></p>
         <h2>Da sapere</h2>
         <ul class="facts">
             <li>Le proposte le scrive un modello di intelligenza artificiale, a partire dai fatti degli articoli di
@@ -70,6 +72,8 @@ import Base from '../layouts/Base.astro';
             <li>Il costo è solo una fascia (basso, medio, alto) presa da un prezzario pubblico: accanto c'è la voce
                 usata. Se il prezzario non ha una voce adatta, il costo non c'è.</li>
             <li>Sono idee da discutere, non progetti approvati.</li>
+            <li>Per segnalare un errore o proporre un'idea serve un account GitHub, gratuito. Le segnalazioni sono
+                pubbliche: non scrivere nomi, telefoni, email o indirizzi di casa.</li>
             <li>Gli articoli restano sul sito 24 mesi. Dopo, sotto la proposta resta la riga del fatto, senza link.</li>
             <li>I quartieri sono i 12 della pagina <a href="popolazione.html">Popolazione</a>. I problemi segnalati e i
                 lavori sono nella sezione <a href="manutenzione.html">Manutenzione</a>, gli incidenti in

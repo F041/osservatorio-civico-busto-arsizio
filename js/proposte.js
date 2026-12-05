@@ -10,6 +10,22 @@
 import { caricaJson, crea, fonti, integer, nomeGiorno } from './manutenzione-comune.js';
 import { formatDate } from './formato.js';
 
+// Segnalazioni dei comitati (decisione dell'utente del 05/12/2026): una issue pubblica su GitHub, già compilata. Il
+// titolo non comincia mai con «Revisione …», che è dei giri di revisione
+const REPO = 'https://github.com/F041/osservatorio-civico-busto-arsizio';
+const AVVISO = 'La segnalazione è pubblica: non scrivere nomi, telefoni, email o indirizzi di casa.';
+const segnala = (titolo, corpo) => `${REPO}/issues/new?${new URLSearchParams({ title: titolo, body: `${corpo}
+
+${AVVISO}
+` })}`;
+function linkSegnala(testo, titolo, corpo) {
+    const a = crea('a', 'prp-segnala', testo);
+    a.href = segnala(titolo, corpo);
+    a.target = '_blank';
+    a.rel = 'noopener';
+    return a;
+}
+
 const TIPI = {
     strada: 'Interventi in strada',
     biblioteca: 'Biblioteca delle cose',
@@ -38,6 +54,7 @@ const sceltaZona = document.getElementById('prp-zona');
 const filtri = document.getElementById('prp-filtri');
 const contenitoreTipi = document.getElementById('prp-tipi');
 const sintesi = document.getElementById('prp-sintesi');
+const idea = document.getElementById('prp-idea');
 const costruzione = document.getElementById('prp-costruzione');
 const testaStampa = document.getElementById('prp-stampa-testa');
 const linkStampa = document.getElementById('prp-stampa-link');
@@ -130,7 +147,12 @@ async function scheda(p, conZona) {
         p.perche.forEach((v, n) => lista.append(rigaPerche(v, trovate[n])));
         art.append(lista);
     }
-    art.append(crea('p', 'safety-muted', `Controllata e accettata il ${nomeGiorno(p.accettata)}.`));
+    const piede = crea('p', 'safety-muted prp-piede', `Controllata e accettata il ${nomeGiorno(p.accettata)}. `);
+    piede.append(linkSegnala('Segnala un errore', `Proposta ${p.id}: ${p.titolo}`,
+        `Proposta «${p.titolo}» (${p.zona}), ${location.origin}${location.pathname}#${p.id}
+
+Cosa non va:`));
+    art.append(piede);
     return art;
 }
 
@@ -210,6 +232,12 @@ caricaJson('data/proposte.json').then(dati => {
         // Sul foglio stampato: da dove viene e l'indirizzo per ritrovare la stessa scelta
         linkStampa.textContent = `Osservatorio civico Busto Arsizio, ${location.href}, stampato il ${formatDate(new Date().toISOString())}`;
         document.title = `Proposte${zona ? ` per ${zona}` : ''} - Osservatorio civico Busto Arsizio`;
+        const dove = zona || 'Busto Arsizio';
+        idea.replaceChildren(linkSegnala(`Proponi un'idea per ${dove}`, `Idea per ${dove}`,
+            `Quartiere: ${dove}
+Via o luogo:
+L'idea:
+Perché serve:`));
         const schede = await Promise.all(viste.map(p => scheda(p, !zona)));
         if (mio !== giro) return;
         elenco.replaceChildren(...schede);
