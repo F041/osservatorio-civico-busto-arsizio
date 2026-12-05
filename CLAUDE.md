@@ -106,6 +106,28 @@ Lingua del sito e dei commit: italiano.
   che c'era. Se arrivano articoli dopo il controllo (colonna articoli) il tema torna da controllare, anche se era tolto.
   I riquadri «In prova» di manutenzione.html e promesse.html dicono quanti temi sono controllati e spariscono quando lo
   sono tutti. La revisione non tocca `build_notizie.e_tema` né gli studi, che leggono l'export, non data/manutenzione.json.
+- Proposte per quartiere (issue #34, decisioni dell'utente del 05/12/2026): Haiku propone, l'utente accetta, corregge o
+  scarta, online va solo l'accettato. `scripts/proposte.py genera` (workflow `proposte.yml`, la domenica alle 3:53 UTC,
+  abbonamento Pro e `CLAUDE_CODE_OAUTH_TOKEN` come analisi.yml) costruisce per ognuna delle 12 zone di
+  `data/zone-vie.json` il contesto (fatti, incidenti, problemi e lavori della Manutenzione dai file pubblicati, servizi
+  di `data/servizi-pgt.json` se c'è, residenti, eventi del calendario il cui luogo nomina una via, proposte già fatte)
+  e chiede a Haiku proposte di 4 tipi (strada, biblioteca, servizi, regole) con uno schema JSON, senza strumenti. Una
+  zona con i dati uguali alla volta prima si salta (impronta in `proposte_zone`). Controlli fissi dopo Haiku: id del
+  perché solo se esistono nel contesto con il loro genere (almeno uno vero, se no si scarta), vie solo della zona, niente
+  ruoli, partiti, età (`manutenzione_notizie.problema`) o parole d'accusa (`ACCUSE`), niente doppioni dei titoli già
+  proposti. Costo: Haiku sceglie solo voci di `VOCI` (14 voci del prezzario regionale delle opere pubbliche della
+  Regione Lombardia 2026, LOM261, con codice e prezzo) e quantità, mai euro; la fascia la calcola il codice (basso fino
+  a 5.000 euro, medio fino a 50.000, alto oltre; soglie da confermare con l'utente); per la Biblioteca delle cose niente
+  costo. Le proposte non accettate stanno SOLO nella collezione Firestore chiusa `proposte_candidate`: mai nel repo, nei
+  log (lo script stampa solo numeri e nomi delle zone; gli errori di Haiku non si stampano su Actions) o negli artefatti.
+  Revisione sul PC: `proposte.py esporta valutazione/dati/proposte-candidate.json` (gcloud), poi
+  `revisione-proposte.html` (fuori dai menu, noindex) apre quel file dal computer, senza mandarlo da nessuna parte, e
+  mostra il perché con i link agli articoli dai file pubblicati; Accetta, Correggi o Scarta; «Scarica le decisioni» dà
+  un .tsv; `proposte.py applica <esportato> <decisioni>` aggiorna `revisione/proposte.tsv` (id, esito ok/no/corretta,
+  deciso, e i soli campi corretti: tipo, titolo, testo, vie, costo, perche_tolti) e riscrive `data/proposte.json` (nel
+  repo, solo accettate, schema `data/schemi/proposte.schema.json`), poi commit. `.gitignore` esclude
+  `proposte-candidate*.json` e `decisioni-proposte*.tsv`. Prova senza Firestore: `genera <dati> --prova <cartella>
+  --zone "A,B" --max-chiamate N` (contesti e risposte in file); `--solo-contesto` non chiama Haiku.
 - Sicurezza: `index.html` (panoramica), `segnala.html`, `a-chi-rivolgersi.html` (prima `prossimi-passi.html`, che ora rimanda lì), `privacy.html`;
   codice in `js/sicurezza.js`, `js/segnala.js`, `js/mappa.js`, elenchi in `js/sicurezza-config.js`.
   La panoramica mostra solo le notizie, senza il selettore della fonte (`SEGNALAZIONI_ATTIVE = false` in `js/sicurezza.js`).
