@@ -23,7 +23,20 @@ Lingua del sito e dei commit: italiano.
 
 ## Dove stanno le cose
 - Popolazione ha due schede dal 01/12/2026 (decisione dell'utente): Panoramica (`popolazione.html`) e Comitati di
-  quartiere (`comitati.html`, per ora vuota con l'avviso «Lavori in corso»).
+  quartiere (`comitati.html`, per ora vuota con l'avviso «Lavori in corso»). Dal 05/12/2026 (issue #34) la terza è
+  Proposte (`proposte.html`, stesso indirizzo, prima in Manutenzione).
+- Proposte (issue #34, decisioni dell'utente del 05/12/2026; lettori: prima di tutto i comitati): `js/proposte.js` legge
+  `data/proposte.json` (nel repo, solo le proposte accettate a mano; schema `data/schemi/proposte.schema.json`, voce in
+  dati-aperti). In alto la scelta del quartiere (le 12 zone di `data/popolazione.json`, anche senza proposte) e, se
+  nel quartiere ci sono almeno due tipi, il filtro del tipo (`strada`, `biblioteca`, `servizi`, `regole`); tutti e
+  due nell'indirizzo (`proposte.html#zona=Sant'Anna&tipo=strada`, apostrofo dritto o tipografico) per mandare il link.
+  Ogni scheda: tipo, vie, testo, costo solo come fascia con la voce del prezzario, e «Perché»: ogni voce ha l'id di un
+  fatto, tema, incidente o evento, e la pagina prende i link da data/notizie.json, manutenzione.json, incidenti.json o
+  calendario.json (letti una volta sola, solo se servono; `fonti` di js/manutenzione-comune.js). Se l'id non c'è più
+  resta solo il testo. La lista «Problemi che tornano» non c'è più: le sue regole servono solo a scegliere i fatti del
+  «Perché». Stile di stampa nella pagina (pulsante «Stampa o salva in PDF»: niente menu, filtri e piede, l'indirizzo in
+  alto). Il riquadro «In costruzione» sparisce quando c'è almeno una proposta. Mai proposte finte nel repo: per
+  l'anteprima si mettono solo in `dist/data/proposte.json`, con «ESEMPIO» nel titolo.
 - Fotovoltaico (decisioni dell'utente del 01-03/12/2026): `fotovoltaico.html` (`js/fotovoltaico.js`), mappa e tabella
   dei tetti degli edifici pubblici (Comune, ASST, Provincia, Agesp; ALER per ora senza edifici, punto aperto nel
   backlog) con potenza ed energia stimate. Dati in `data/fotovoltaico.json`, scritto da `scripts/build_fotovoltaico.py`
@@ -64,9 +77,8 @@ Lingua del sito e dei commit: italiano.
   Non c'entra con `data/eventi.json` (le date sui grafici).
 - Manutenzione (decisioni dell'utente del 30/11 e del 01/12/2026): sezione a sé nel menu, schede Mappa
   (`manutenzione.html`, `js/manutenzione.js`: solo i problemi segnalati, con il filtro dei tipi), Lavori e promesse
-  (`promesse.html`, `js/promesse.js`: mappa dei lavori fatti e annunciati, poi gli annunci con scadenza), Proposte
-  (`proposte.html`; dal 01/12/2026 senza «low cost», senza i problemi che hanno già lavori fatti o annunciati dello
-  stesso tipo nella stessa via, e solo le vie con almeno 2 incidenti stradali). Il filtro dei tipi della Mappa è come
+  (`promesse.html`, `js/promesse.js`: mappa dei lavori fatti e annunciati, poi gli annunci con scadenza) e Segnala.
+  Proposte è passata in Popolazione il 05/12/2026 (vedi sopra). Il filtro dei tipi della Mappa è come
   quello di Sicurezza («Tutti» o un tipo solo) e «Progetti e grandi opere» sta solo in Lavori e promesse (01/12/2026). I lavori sono usciti dalla Mappa il 01/12/2026 perché
   aveva troppi filtri. Mappa, navigatore del periodo, tabella e dettaglio dei temi in `js/vista-temi.js`; pezzi comuni in
   `js/manutenzione-comune.js`, icone Lucide in `js/icone-manutenzione.js` (generate da lucide-static 1.70.0, non

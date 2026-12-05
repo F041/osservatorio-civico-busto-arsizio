@@ -1,15 +1,80 @@
 ---
+// Popolazione · Proposte (dal 05/12/2026, issue #34, decisioni dell'utente; prima era una scheda di Manutenzione).
+// Proposte per quartiere, accettate a mano, con i loro perché e i link agli articoli: codice in js/proposte.js, dati in
+// data/proposte.json. Si stampa per le riunioni dei comitati: lo stile di stampa è qui sotto.
 import Base from '../layouts/Base.astro';
 ---
-<Base titolo="Proposte" descrizione="Le vie di Busto Arsizio dove un problema di manutenzione torna negli articoli, senza lavori fatti o annunciati, e con più incidenti stradali." sottotitolo="Manutenzione · Proposte" sezione="manutenzione" pagina="proposte.html">
-    <main id="contenuto" tabindex="-1" class="container page-content open-data">
-        <!-- Decisione dell'utente del 03/12/2026: «In costruzione» con l'icona del cantiere (Lucide «construction», ISC) -->
-        <div class="draft-banner draft-banner-icona"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="8" rx="1" /><path d="M17 14v7" /><path d="M7 14v7" /><path d="M17 3v3" /><path d="M7 3v3" /><path d="M10 14 2.3 6.3" /><path d="m14 6 7.7 7.7" /><path d="m8 6 8 8" /></svg>In costruzione</div>
-        <h2>Problemi che tornano</h2>
-        <p>Le vie dove un articolo descrive un problema come ricorrente, dove i giornali non raccontano lavori fatti o
-            annunciati per quel problema e dove raccontano almeno 2 incidenti stradali. Da qui partiranno le proposte di
-            intervento.</p>
-        <div id="prp-elenco"><p class="safety-muted" id="prp-stato">Caricamento…</p></div>
+<Base titolo="Proposte" descrizione="Proposte per i quartieri di Busto Arsizio, nate dai fatti raccontati dai giornali locali e controllate a mano prima di uscire." sottotitolo="Popolazione · Proposte" sezione="popolazione" pagina="proposte.html">
+    <style slot="head" is:inline>
+        .prp-filtri { align-items: flex-end; }
+        .prp-filtri[hidden] { display: none; }
+        .prp-stampa { min-height: 40px; padding: 6px 14px; border: 1px solid #0d5bb8; border-radius: 4px; background: #fff;
+            color: #0d5bb8; font: inherit; font-weight: 600; cursor: pointer; }
+        .prp-stampa:hover { background: #eef4fc; }
+        .prp-elenco { display: grid; gap: 16px; max-width: 760px; }
+        .prp-scheda { background: #fff; border: 1px solid #d6d5d0; border-radius: 6px; padding: 14px 18px; }
+        .prp-scheda h3 { margin: 2px 0 4px; font-size: 1.2em; line-height: 1.3; }
+        .prp-scheda p { margin: 6px 0; }
+        .prp-tipo { display: inline-block; margin: 0 !important; padding: 1px 8px; border: 1px solid #8a8984; border-radius: 12px;
+            font-size: 0.85em; color: #333; background: #f7f7f5; }
+        .prp-dove { color: #52514e; font-weight: 600; }
+        .prp-perche-titolo { font-weight: 600; margin-top: 12px !important; }
+        .prp-perche { margin: 4px 0 8px; padding-left: 20px; }
+        .prp-perche li { margin-bottom: 6px; }
+        .prp-perche li p { margin: 0; }
+        .prp-genere { font-weight: 600; }
+        .prp-solo-stampa { display: none; }
+        /* Stampa (per le riunioni dei comitati): solo il quartiere scelto e le proposte, senza menu, filtri e piede */
+        @media print {
+            body { background: #fff; padding-bottom: 0; font-size: 11pt; }
+            .main-header, .section-nav, .main-footer, .skip-link, .prp-filtri, .draft-banner, .text-size { display: none !important; }
+            .container { width: auto; max-width: none; padding: 0; }
+            .safety-intro { display: none; }
+            .prp-solo-stampa { display: block; }
+            .prp-stampa-testa { font-size: 1.5em; font-weight: 600; margin: 0 0 2px; }
+            .prp-stampa-link { font-size: 0.85em; color: #333; margin: 0 0 12px; overflow-wrap: anywhere; }
+            .prp-elenco { max-width: none; gap: 10px; }
+            .prp-scheda { break-inside: avoid; border-color: #888; padding: 8px 12px; }
+            main a { color: inherit; text-decoration: none; }
+            .facts li { break-inside: avoid; }
+            h2 { break-after: avoid; }
+        }
+    </style>
+    <main id="contenuto" tabindex="-1" class="container page-content">
+        <!-- Decisione dell'utente del 03/12/2026: «In costruzione» con l'icona del cantiere (Lucide «construction», ISC).
+             Sparisce quando c'è almeno una proposta accettata (js/proposte.js) -->
+        <div class="draft-banner draft-banner-icona" id="prp-costruzione"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="8" rx="1" /><path d="M17 14v7" /><path d="M7 14v7" /><path d="M17 3v3" /><path d="M7 3v3" /><path d="M10 14 2.3 6.3" /><path d="m14 6 7.7 7.7" /><path d="m8 6 8 8" /></svg>In costruzione</div>
+        <section class="safety-intro">
+            <h2>Proposte per il quartiere</h2>
+            <p>Idee per ogni quartiere di Busto Arsizio: piccoli interventi in strada, oggetti per la Biblioteca delle
+                cose, servizi e spazi, regole. Sotto ogni proposta c'è il perché, con i fatti raccontati dai giornali
+                locali e i link agli articoli.</p>
+        </section>
+        <p class="prp-solo-stampa prp-stampa-testa" id="prp-stampa-testa">Proposte per i quartieri di Busto Arsizio</p>
+        <p class="prp-solo-stampa prp-stampa-link" id="prp-stampa-link">Osservatorio civico Busto Arsizio</p>
+        <div class="studio-filtri prp-filtri" id="prp-filtri" hidden>
+            <label>Quartiere
+                <select id="prp-zona"><option value="">Tutti i quartieri</option></select>
+            </label>
+            <div id="prp-tipi" hidden></div>
+            <button type="button" class="prp-stampa" id="prp-stampa">Stampa o salva in PDF</button>
+        </div>
+        <p class="studio-sintesi" id="prp-sintesi" aria-live="polite"></p>
+        <div class="prp-elenco" id="prp-elenco"><p class="safety-muted" id="prp-stato">Caricamento…</p></div>
+        <h2>Da sapere</h2>
+        <ul class="facts">
+            <li>Le proposte le scrive un modello di intelligenza artificiale, a partire dai fatti degli articoli di
+                ilBustese, Malpensa24, Prealpina e VareseNews, dal Piano dei servizi del PGT, dai residenti ISTAT e dagli
+                eventi in città.</li>
+            <li>Prima di uscire qui le controlliamo a mano, una per una. Quelle scartate non sono sul sito.</li>
+            <li>Il costo è solo una fascia (basso, medio, alto) presa da un prezzario pubblico: accanto c'è la voce
+                usata. Se il prezzario non ha una voce adatta, il costo non c'è.</li>
+            <li>Sono idee da discutere, non progetti approvati.</li>
+            <li>Gli articoli restano sul sito 24 mesi. Dopo, sotto la proposta resta la riga del fatto, senza link.</li>
+            <li>I quartieri sono i 12 della pagina <a href="popolazione.html">Popolazione</a>. I problemi segnalati e i
+                lavori sono nella sezione <a href="manutenzione.html">Manutenzione</a>, gli incidenti in
+                <a href="incidenti.html">Incidenti stradali</a>.</li>
+        </ul>
     </main>
     <script slot="fine" is:inline type="module" src="js/proposte.js"></script>
 </Base>

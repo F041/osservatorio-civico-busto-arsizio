@@ -42,7 +42,7 @@ function righeJson(nodo, percorso, radice, righe) {
     if (percorso && (n.description || !contenitore)) {
         let significato = n.description || '';
         const valori = n.enum || elemento.enum;
-        if (valori) significato += ` Valori: ${valori.join('; ')}.`;
+        if (valori) significato += ` Valori: ${valori.map(v => v ?? 'null').join('; ')}.`;
         righe.push({ campo: percorso, tipo: tipoJson(n, elemento), unita: n['x-unita'], significato: significato.trim() });
     }
     const prefisso = percorso ? `${percorso}.` : '';

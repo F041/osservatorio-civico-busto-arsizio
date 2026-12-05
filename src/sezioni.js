@@ -42,18 +42,20 @@ export const SCHEDE = {
         voci: [
             { href: 'manutenzione.html', nome: 'Mappa' },
             { href: 'promesse.html', nome: 'Lavori e promesse' },
-            // Dal 03/12/2026 (decisione dell'utente): lo stesso modulo di Sicurezza, con i tipi della manutenzione;
-            // prima di Proposte, che è ancora in costruzione
+            // Dal 03/12/2026 (decisione dell'utente): lo stesso modulo di Sicurezza, con i tipi della manutenzione.
+            // Proposte è passata a Popolazione il 05/12/2026 (issue #34)
             { href: 'segnala-manutenzione.html', nome: 'Segnala' },
-            { href: 'proposte.html', nome: 'Proposte' },
         ],
     },
-    // Dal 01/12/2026 (decisione dell'utente): la pagina di prima è la Panoramica; i comitati per ora sono «Lavori in corso»
+    // Dal 01/12/2026 (decisione dell'utente): la pagina di prima è la Panoramica; i comitati per ora sono «Lavori in corso».
+    // Dal 05/12/2026 (decisione dell'utente, issue #34) anche Proposte, che prima stava in Manutenzione: si sceglie il
+    // quartiere, e i primi lettori sono i comitati
     popolazione: {
         etichetta: 'Popolazione',
         voci: [
             { href: 'popolazione.html', nome: 'Panoramica' },
             { href: 'comitati.html', nome: 'Comitati di quartiere' },
+            { href: 'proposte.html', nome: 'Proposte' },
         ],
     },
 };

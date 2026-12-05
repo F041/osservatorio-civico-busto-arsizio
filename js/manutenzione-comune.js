@@ -1,5 +1,6 @@
 // Sezione Manutenzione (decisione dell'utente del 30/11/2026): manutenzione.html (mappa dei problemi), promesse.html
-// (lavori e promesse) e proposte.html; li usa anche incidenti.html, che dal 01/12/2026 sta in Sicurezza. Qui i pezzi in
+// (lavori e promesse); li usano anche incidenti.html, che dal 01/12/2026 sta in Sicurezza, e proposte.html, che dal
+// 05/12/2026 sta in Popolazione. Qui i pezzi in
 // comune: etichette, mappa delle vie, tabella delle vie, dettaglio.
 // Dati: data/manutenzione.json (scripts/build_manutenzione.py) e data/incidenti.json (scripts/build_incidenti.py).
 // I due file si costruiscono durante la pubblicazione, con i riassunti già riscritti senza nomi, ruoli o partiti
