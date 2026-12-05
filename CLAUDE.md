@@ -42,7 +42,9 @@ Lingua del sito e dei commit: italiano.
   proposta ha `idea`, la riga «Idea già provata altrove» porta alla fonte del catalogo `data/idee-altrove.json` (schema
   `data/schemi/idee-altrove.schema.json`, voce in dati-aperti; scritto a mano, ogni link aperto e controllato, data nel
   campo `verificato`; l'utente lo deve ricontrollare). Sotto «Da sapere» la riga `#prp-esclusi` dice quali fatti non
-  usiamo e quanti per motivo, dai numeri del campo `esclusi` di data/proposte.json, mai scritti a mano.
+  usiamo e quanti per motivo, dai numeri del campo `esclusi` di data/proposte.json, mai scritti a mano. Terzo giro
+  (05/12/2026): un progetto mostra «Cosa comprende» (campo `interventi`) e ogni proposta può avere «Cosa cambia per
+  altri» (campo `effetti`, con il dato da cui viene); riga ODbL per le linee degli autobus sotto «Da sapere».
 - Fotovoltaico (decisioni dell'utente del 01-03/12/2026): `fotovoltaico.html` (`js/fotovoltaico.js`), mappa e tabella
   dei tetti degli edifici pubblici (Comune, ASST, Provincia, Agesp; ALER per ora senza edifici, punto aperto nel
   backlog) con potenza ed energia stimate. Dati in `data/fotovoltaico.json`, scritto da `scripts/build_fotovoltaico.py`
@@ -138,7 +140,17 @@ Lingua del sito e dei commit: italiano.
   con segno alcol se nella stessa via ce n'è meno di 2): non entrano nel contesto né nel perché. I conteggi per motivo
   vanno in candidate.json (`--prova`) o nel documento `proposte_zone/_esclusi`, `esporta` li copia nel file e
   `applica` li scrive nel campo `esclusi` di data/proposte.json (se mancano restano quelli di prima). Le scartate restano
-  in Firestore, mai cancellate. Una
+  in Firestore, mai cancellate. Terzo giro (decisioni dell'utente del 05/12/2026): nel contesto c'è il PROFILO DEL
+  QUARTIERE (servizi della tavola B2 e incidenti ogni 1000 residenti stimati di data/popolazione.json, con media della
+  città e posto tra le 12 zone; vie con più incidenti) e le linee degli autobus di ogni via (`data/linee-bus.json`,
+  OpenStreetMap ODbL, scritto una volta da `scripts/linee_bus.py` con una richiesta a Overpass; niente richieste dal
+  sito; fermatareale.it NON si usa, i dati arriveranno dall'autore). Haiku deve partire da cosa manca alla zona.
+  Controlli in più: un progetto unisce almeno 2 generi di `GENERI_INTERVENTO` (campo `interventi`), se no diventa
+  piccolo; `SUL_COMUNE` scarta le proposte che dicono cosa il Comune ha o non ha; una riga del perché si toglie se il
+  suo dato non sta in una via della proposta o se nomina un altro luogo (`luoghi_fuori`); ogni `effetti` (fonte
+  osm-bus, pgt o articoli) deve citare in `rif` un dato vero (linea in una via della proposta, servizio B2, id), se no
+  si toglie; in revisione si possono togliere (colonna `effetti_tolti`). I vincoli della tavola A13 non ci sono ancora.
+  Una
   zona con i dati uguali alla volta prima si salta (impronta in `proposte_zone`). Controlli fissi dopo Haiku: id del
   perché solo se esistono nel contesto con il loro genere (almeno uno vero, se no si scarta), vie solo della zona, niente
   ruoli, partiti, età (`manutenzione_notizie.problema`) o parole d'accusa (`ACCUSE`), niente doppioni dei titoli già

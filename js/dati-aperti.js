@@ -130,6 +130,7 @@ const aggiornamenti = {
     fotovoltaico: leggi('data/fotovoltaico.json').then(d => giorno(d.generato)),
     proposte: leggi('data/proposte.json').then(d => formatDate(d.generato)),
     'idee-altrove': leggi('data/idee-altrove.json').then(d => giorno(d.aggiornato)),
+    'linee-bus': leggi('data/linee-bus.json').then(d => formatDate(d.generato)),
 };
 for (const [chiave, promessa] of Object.entries(aggiornamenti)) {
     promessa

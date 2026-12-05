@@ -7,7 +7,12 @@ link alla fonte): Haiku cita l'id, il codice controlla che esista. L'utente acce
 sul sito va solo quello che ha accettato. Le scartate restano in Firestore, mai cancellate.
 
 FATTI CHE NON PORTANO MAI A UNA PROPOSTA (decisione dell'utente del 05/12/2026): filtro fisso nel codice, prima di
-Haiku, una costante per motivo (ESCLUSI_*). Questi fatti non entrano nel contesto di Haiku e quindi nemmeno nei perché.
+Haiku, una costante per motivo (ESCLUSI_*).
+
+PROFILO DEL QUARTIERE (terzo giro): oltre ai fatti Haiku riceve i servizi della tavola B2 e gli incidenti ogni 1000
+residenti stimati (pagina Popolazione), con la media della città e il posto tra le 12 zone, le vie con più incidenti e
+le linee degli autobus di ogni via, e deve partire da cosa manca alla zona rispetto alle altre. I vincoli della tavola
+A13 del PGT non ci sono ancora. Questi fatti non entrano nel contesto di Haiku e quindi nemmeno nei perché.
 Quanti sono per motivo va in data/proposte.json (campo esclusi), e la pagina lo dice sotto «Da sapere».
 
 Tre comandi:
@@ -36,6 +41,12 @@ CONTROLLI dopo Haiku (una proposta che non li passa non arriva mai all'utente):
 - tipo tra i 4, scala progetto o piccolo; titolo fino a 80 caratteri, testo fino a 400 (600 per i progetti);
 - un progetto ha almeno 2 vie della zona e almeno 3 perche con un id vero, se no si scarta;
 - idea: vuota o un id di data/idee-altrove.json, se no la proposta si scarta (un id inventato è un errore di Haiku);
+- terzo giro (decisioni dell'utente del 05/12/2026): un progetto unisce almeno 2 generi di intervento diversi
+  (GENERI_INTERVENTO), se no diventa un piccolo; una proposta che dice cosa il Comune ha o non ha (SUL_COMUNE) si
+  scarta; una riga del perché si toglie se il suo dato non sta in una via della proposta o se nomina un luogo diverso;
+  ogni effetto su altro (campo effetti) deve citare in rif un dato fornito: una linea degli autobus che passa in una
+  via della proposta (data/linee-bus.json, OpenStreetMap), un servizio della tavola B2 in una via della proposta o
+  l'id di un fatto, problema, incidente o evento; se no si toglie;
 - vie solo tra quelle della zona (data/zone-vie.json), le altre si tolgono;
 - perche: un id vale solo se è nel contesto della zona con il suo genere (fatto, tema = problema segnalato, incidente,
   evento); servizio e residenti senza id. Senza almeno un perche con un id vero la proposta si scarta;
@@ -68,6 +79,7 @@ RADICE = Path(__file__).parents[1]
 ZONE_VIE = RADICE / 'data' / 'zone-vie.json'
 SERVIZI = RADICE / 'data' / 'servizi-pgt.json'
 IDEE = RADICE / 'data' / 'idee-altrove.json'
+LINEE_BUS = RADICE / 'data' / 'linee-bus.json'
 RESIDENTI = RADICE / 'data' / 'quartieri-residenti.json'
 POPOLAZIONE = RADICE / 'data' / 'popolazione.json'
 CALENDARIO = RADICE / 'data' / 'calendario.json'
@@ -79,6 +91,15 @@ ZONE_FIRESTORE = 'proposte_zone'
 ESCLUSI_DOC = '_esclusi'  # documento di proposte_zone con i conteggi dei fatti esclusi (nessuna zona ha questo slug)
 TIPI = ['strada', 'biblioteca', 'servizi', 'regole']
 SCALE = ['progetto', 'piccolo']
+# Generi di intervento (terzo giro, decisione dell'utente del 05/12/2026): un progetto ne unisce almeno 2 diversi (per
+# esempio luce + attraversamento + regola); lo stesso intervento ripetuto in più vie resta un piccolo
+GENERI_INTERVENTO = ['luce', 'attraversamenti', 'segnaletica', 'velocità', 'arredi', 'verde', 'spazio pubblico',
+                     'sosta', 'limiti al traffico', 'servizio', 'presidio', 'prestito di oggetti', 'altro']
+MIN_GENERI_PROGETTO = 2
+# Effetti su altro («dipendenze»): ognuno viene da un dato fornito, citato in rif
+FONTI_EFFETTI = ['osm-bus', 'pgt', 'articoli']
+MAX_EFFETTI = 3
+MAX_EFFETTO = 200
 GENERI_PERCHE = ['fatto', 'tema', 'incidente', 'evento', 'servizio', 'residenti']
 CON_ID = {'fatto', 'tema', 'incidente', 'evento'}
 TUTTA_LA_CITTA = 'Tutta la città'  # js/manutenzione-comune.js
@@ -91,7 +112,8 @@ MAX_PERCHE_PROGETTO = 8
 MIN_VIE_PROGETTO = 2
 MIN_PERCHE_PROGETTO = 3
 SOMIGLIANZA = 0.6      # parole del titolo in comune oltre cui due proposte sono la stessa
-TSV = ['id', 'esito', 'deciso', 'tipo', 'titolo', 'testo', 'vie', 'costo', 'perche_tolti', 'scala', 'idea']
+TSV = ['id', 'esito', 'deciso', 'tipo', 'titolo', 'testo', 'vie', 'costo', 'perche_tolti', 'scala', 'idea',
+       'effetti_tolti']
 ESITI = {'ok', 'no', 'corretta'}
 
 # Parole d'accusa: il tono è «si potrebbe», mai colpe (decisione dell'utente)
@@ -133,6 +155,13 @@ ESCLUSI_INDAGINE = {
 # un caso isolato non dice niente del posto
 ESCLUSI_ALCOL = {'tipo': 'aggressione', 'segno': 'alcol', 'minimo_stessa_via': 2}
 MOTIVI_ESCLUSI = ['conoscenti', 'politica', 'indagine', 'alcol_isolato']
+
+
+# Affermazioni su cosa il Comune ha o non ha (personale, mezzi, soldi, orari, regolamenti): Haiku non le può sapere
+# dai dati, quindi una proposta che le fa si scarta (terzo giro: «Il Comune oggi non ha personale...» era senza fonte)
+SUL_COMUNE = re.compile(r"\b(comune|amministrazione|polizia locale|vigili)\b[^.;]{0,50}?\b(non ha|non hanno|non dispone|"
+                        r"non dispongono|manca|mancano|è senza|sono senza|non c'è|non ci sono|ha già|hanno già|"
+                        r"non riesce|non riescono|non copre|non coprono)\b", re.I)
 
 
 def motivo_escluso(f, alcol_per_via):
@@ -196,11 +225,15 @@ VOCI = {
 # Fasce: fino a 5.000 euro basso, fino a 50.000 medio, oltre alto (da confermare con l'utente)
 FASCE = [(5000, 'basso'), (50000, 'medio'), (float('inf'), 'alto')]
 
-ISTRUZIONI = """Aiuti i comitati di quartiere di Busto Arsizio. Ricevi i dati pubblici di un quartiere: fatti di cronaca raccontati dai giornali, incidenti stradali, problemi di manutenzione segnalati, lavori già fatti o annunciati, servizi esistenti, eventi, e un catalogo di idee già provate in altri comuni. Proponi interventi concreti che il Comune o il quartiere potrebbero fare.
+ISTRUZIONI = """Aiuti i comitati di quartiere di Busto Arsizio. Ricevi i dati pubblici di un quartiere: fatti di cronaca raccontati dai giornali, incidenti stradali, problemi di manutenzione segnalati, lavori già fatti o annunciati, servizi esistenti, eventi, linee degli autobus, un profilo del quartiere rispetto alle altre zone e un catalogo di idee già provate in altri comuni. Proponi interventi concreti che il Comune o il quartiere potrebbero fare.
+
+Parti dal profilo del quartiere: cosa manca a questa zona rispetto alle altre (servizi ogni 1000 residenti sotto la media della città, vie con molti incidenti, incidenti o fatti sopra la media) e cosa chiede chi ci abita. Il singolo articolo serve a dire dove e perché, non a decidere da solo la proposta. Non limitarti a interventi minimi che chiunque potrebbe chiedere (un cestino, un cartello): servono anche proposte che cambiano qualcosa per il quartiere.
 
 Due scale di proposta (campo "scala"):
-- progetto: un progetto di quartiere che tiene insieme più vie e più fatti in un'idea sola, per esempio una zona 30 su un gruppo di vie, una piazza da ripensare, un percorso casa-scuola sicuro, un'area da animare. Almeno 2 vie dall'elenco e almeno 3 elementi in "perche" con il loro id, da vie diverse. Da 0 a 2 progetti, solo se i dati mostrano un problema che si ripete in più punti vicini.
-- piccolo: un intervento in un punto o in una via. Da 0 a 5.
+- progetto: un progetto di quartiere che unisce generi di intervento diversi in un'idea sola, per esempio luce + attraversamenti + limite di velocità per un percorso casa-scuola, o arredi + verde + regole di traffico per una piazza da ripensare. Lo stesso intervento ripetuto in più vie (luci in cinque vie, rastrelliere in tre piazze) NON è un progetto: è un piccolo, anche se tocca molte vie. Almeno 2 vie dall'elenco, almeno 2 generi diversi in "interventi" e almeno 3 elementi in "perche" con il loro id. Da 0 a 2 progetti. Se un'idea del catalogo si adatta al problema, il progetto parte da lì e la cita nel campo idea.
+- piccolo: un intervento solo, in un punto o in una o più vie. Da 0 a 5.
+
+"interventi": i pezzi della proposta, ognuno con il suo genere e una riga breve su cosa si fa. Un piccolo ne ha uno.
 
 Quattro tipi di proposta (campo "tipo"):
 - strada: interventi in strada: segnaletica, strisce, dissuasori, dossi, rastrelliere, panchine, cestini, luce in più sui pali che ci sono già, specchi; per un progetto anche il ridisegno di una piazza o di un incrocio.
@@ -208,13 +241,16 @@ Quattro tipi di proposta (campo "tipo"):
 - servizi: servizi e spazi (uno spazio, un orario, un servizio, un presidio in certe ore).
 - regole: regole e vincoli (limiti di velocità, zona 30, ZTL, divieti, orari).
 
-Considera tutti e quattro i tipi: per ognuno chiediti se i dati mostrano un bisogno. Regole e servizi servono spesso dove un intervento in strada non basta (per esempio molti incidenti nella stessa via, mezzi pesanti, problemi che tornano sempre nello stesso posto).
+Il campo "tipo" è il tipo principale. Considera tutti e quattro i tipi: per ognuno chiediti se i dati mostrano un bisogno. Regole e servizi servono spesso dove un intervento in strada non basta (per esempio molti incidenti nella stessa via, mezzi pesanti, problemi che tornano sempre nello stesso posto).
 
 Idee già provate altrove (campo "idea"): se una proposta adatta al quartiere un'idea del catalogo IDEE GIÀ PROVATE ALTROVE, metti il suo id esatto e scrivi nel testo come andrebbe fatta qui, in queste vie. Usala solo se risponde a un problema che i dati del quartiere mostrano davvero. Altrimenti "". Non citare idee che non sono nel catalogo e non nominare comuni o progetti che non sono nel catalogo.
 
 Regole:
 - Ogni proposta nasce dai dati. In "perche" metti gli elementi dei dati che la sostengono (da 1 a 5 per un piccolo, da 3 a 8 per un progetto): genere, id copiato esatto dalla lista (mai inventato) e una riga breve e neutra, in parole tue, al massimo 160 caratteri: cosa, dove, quando (mese e anno), per esempio "Pedone investito sulle strisce in via Roma, marzo 2026". Niente dettagli su vittime o autori (sesso, età, ferite, reati sessuali). Per servizi e residenti l'id è "". Serve almeno un fatto, incidente, problema o evento con il suo id: senza, non proporre.
 - Non proporre quello che c'è già: guarda i lavori fatti o annunciati (anche quelli per tutta la città), i servizi esistenti e le proposte già fatte. Se nella stessa via ci sono già lavori fatti o annunciati dello stesso genere (illuminazione, segnaletica, rilevatori, giochi, asfalto) o un progetto che rifà la zona, lascia stare. Non ripetere le proposte già fatte e non proporne varianti.
+- Non scrivere cosa il Comune o la Polizia locale hanno o non hanno (personale, mezzi, soldi, orari, regolamenti, controlli) se non sta scritto nei dati forniti. Niente supposizioni sul perché una cosa non è stata fatta.
+- Nelle righe di "perche" nomina solo il luogo del dato (la via della riga), che deve essere una delle vie della proposta. Non cambiare via o piazza.
+- "effetti": cosa cambierebbe per altri, solo se un dato fornito lo dice. fonte "osm-bus" con rif = numero o nome della linea che passa in una via della proposta (per esempio una zona 30 o un senso unico rallentano o spostano una linea); fonte "pgt" con rif = tipo o nome di un servizio esistente in una via della proposta (per esempio una scuola o un parcheggio toccati); fonte "articoli" con rif = id di un fatto, problema, incidente o evento. Testo breve e concreto, al massimo 200 caratteri, senza giudizi. Lista vuota se nessun dato fornito dice un effetto: mai inventarli.
 - Tono di proposta: "si potrebbe", "potrebbe aiutare". Mai accuse, colpe o giudizi su chi ha ragione. Mai partiti, mai nomi di persone, mai ruoli (sindaco, assessore, consiglieri), mai nomi di negozi o aziende private.
 - Se i dati raccontano una scelta contestata (per esempio un senso unico con proteste), non prendere posizione: proponi solo cose che non riguardano la scelta contestata, o niente.
 - Una cosa sola per proposta: niente "si potrebbe anche..." in coda; se le idee sono due, fai due proposte. Un progetto è una cosa sola anche se tocca più vie. Niente frasi su cosa la proposta non è.
@@ -243,6 +279,18 @@ def schema(id_idee=()):
                                    'id': {'type': 'string'}, 'testo': {'type': 'string'}},
                     'required': ['genere', 'id', 'testo'],
                 }},
+                'interventi': {'type': 'array', 'items': {
+                    'type': 'object',
+                    'properties': {'genere': {'type': 'string', 'enum': GENERI_INTERVENTO},
+                                   'cosa': {'type': 'string'}},
+                    'required': ['genere', 'cosa'],
+                }},
+                'effetti': {'type': 'array', 'items': {
+                    'type': 'object',
+                    'properties': {'fonte': {'type': 'string', 'enum': FONTI_EFFETTI},
+                                   'rif': {'type': 'string'}, 'testo': {'type': 'string'}},
+                    'required': ['fonte', 'rif', 'testo'],
+                }},
                 'costo_voci': {'type': 'array', 'items': {
                     'type': 'object',
                     'properties': {'voce': {'type': 'string', 'enum': list(VOCI)},
@@ -250,7 +298,8 @@ def schema(id_idee=()):
                     'required': ['voce', 'quantita'],
                 }},
             },
-            'required': ['scala', 'tipo', 'idea', 'titolo', 'testo', 'vie', 'perche', 'costo_voci'],
+            'required': ['scala', 'tipo', 'idea', 'titolo', 'testo', 'vie', 'interventi', 'perche', 'effetti',
+                         'costo_voci'],
         }}},
         'required': ['proposte'],
     }
@@ -295,6 +344,57 @@ def residenti_zone(zone):
             out[z] = (istat[k], 'ISTAT 2023')
         elif k in stime:
             out[z] = (stime[k], 'stima dagli elettori, pagina Popolazione')
+    return out
+
+
+def stime_zone(zone):
+    """{zona: residenti stimati} dalla pagina Popolazione: la stessa misura per tutte le 12 zone, per i confronti."""
+    stime = {chiave_nome(g['nome']): g['residenti_stimati'] for g in (carica(POPOLAZIONE, {}) or {}).get('gruppi', [])}
+    return {z: stime[chiave_nome(z)] for z in zone if chiave_nome(z) in stime}
+
+
+def numero(x, cifre=1):
+    return f'{x:.{cifre}f}'.replace('.', ',')
+
+
+def profilo(out, stime, incidenti_zona, fatti_zona):
+    """{zona: righe del PROFILO DEL QUARTIERE}: servizi della tavola B2 e incidenti ogni 1000 residenti stimati, con la
+    media della città e il posto tra le 12 zone (1 = la più alta), e le vie della zona con più incidenti."""
+    zone = [z for z in out if stime.get(z)]
+    totale_res = sum(stime[z] for z in zone)
+    tipi = sorted({s['tipo'] for z in zone for s in out[z]['servizi']})
+    righe = {z: [] for z in out}
+
+    def confronto(nome, conta, unita='ogni 1000 residenti'):
+        valori = {z: conta(z) / stime[z] * 1000 for z in zone}
+        media = sum(conta(z) for z in zone) / totale_res * 1000
+        ordine = sorted(zone, key=lambda z: -valori[z])
+        for z in zone:
+            righe[z].append(f'{nome}: {numero(valori[z], 2)} {unita} (media della città {numero(media, 2)}; '
+                            f'posto {ordine.index(z) + 1} su {len(zone)})')
+
+    for t in tipi:
+        confronto(f'Servizi «{t}» nella tavola B2 del PGT (numero di aree, non superficie)',
+                  lambda z, t=t: sum(1 for s in out[z]['servizi'] if s['tipo'] == t))
+    confronto('Incidenti stradali raccontati dai giornali', lambda z: incidenti_zona.get(z, 0))
+    confronto('Fatti di cronaca usati per le proposte', lambda z: fatti_zona.get(z, 0))
+    for z, c in out.items():
+        per_via = {}
+        for i in c['incidenti']:
+            per_via[i['via']] = per_via.get(i['via'], 0) + 1
+        prime = sorted(per_via.items(), key=lambda x: (-x[1], x[0]))[:6]
+        if prime:
+            righe[z].append('Vie con più incidenti stradali nella zona: ' + '; '.join(f'{v} {n}' for v, n in prime))
+    return righe
+
+
+def linee_per_via(linee):
+    """{via: [linee]} dalle linee degli autobus di OpenStreetMap (data/linee-bus.json)."""
+    out = {}
+    for l in (linee or {}).get('linee', []):
+        nome = l['numero'] or l['nome']
+        for v in l['vie']:
+            out.setdefault(v, []).append(nome)
     return out
 
 
@@ -360,6 +460,10 @@ def contesti(dati, zone_vie, oggi=None):
         if z in out and (e.get('al') or e['dal']) >= da:
             out[z]['eventi'].append(e)
     residenti = residenti_zone(zone)
+    stime = stime_zone(zone)
+    profili = profilo(out, stime, {z: len(c['incidenti']) for z, c in out.items()},
+                      {z: len(c['fatti']) for z, c in out.items()})
+    bus = linee_per_via(dati.get('linee_bus'))
 
     for z, c in out.items():
         c['fatti'].sort(key=lambda x: x['data'], reverse=True)
@@ -391,9 +495,15 @@ def contesti(dati, zone_vie, oggi=None):
         idee = [f'{i["id"]} | {i["titolo"]} | {i["comune"]}{", " + str(i["anno"]) if i.get("anno") else ""} | '
                 f'{i["tipo"]} | {", ".join(i["problemi"])} | {i["cosa"]}' for i in (dati.get('idee') or {}).get('idee', [])]
         n, fonte = residenti.get(z, (None, None))
+        linee_zona = [f'{v}: {", ".join(bus[v])}' for v in c['vie'] if v in bus]
+        c['bus'] = {v: bus[v] for v in c['vie'] if v in bus}
         parti = [f'QUARTIERE: {z}',
                  f'RESIDENTI: {n} ({fonte})' if n else 'RESIDENTI: non noti',
+                 f'RESIDENTI STIMATI PER I CONFRONTI: {stime[z]} (pagina Popolazione)' if z in stime else '',
                  'VIE DELLA ZONA: ' + '; '.join(c['vie']),
+                 '\nPROFILO DEL QUARTIERE RISPETTO ALLE ALTRE 11 ZONE', *profili.get(z, []),
+                 '\nLINEE DEGLI AUTOBUS NELLE VIE DELLA ZONA, da OpenStreetMap, fonte osm-bus (via: linee)',
+                 *(linee_zona or ['nessuna linea nei dati']),
                  '\nFATTI DI CRONACA (id | giorno | tipo | via | riassunto)', *righe['fatto'].values(),
                  '\nINCIDENTI STRADALI (id | giorno | dove | mezzi | esito | fascia | riassunto)',
                  *righe['incidente'].values(),
@@ -410,6 +520,10 @@ def contesti(dati, zone_vie, oggi=None):
                  '\nVOCI DEL PREZZARIO (voce: cosa è, unità)',
                  *[f'{k}: {v[1]}, in {v[2]}' for k, v in VOCI.items()]]
         c['righe'] = righe
+        # Dove sta ogni dato, per controllare che le righe del perché parlino delle vie della proposta
+        c['dove'] = {'fatto': {f['id']: {f['via']} for f in c['fatti']},
+                     'tema': {t['id']: {t['via']} for t in c['problemi']},
+                     'incidente': {i['id']: {i['via'], i.get('incrocio')} - {None, ''} for i in c['incidenti']}}
         c['testo'] = '\n'.join(parti)
         c['impronta'] = hashlib.sha1(c['testo'].encode('utf-8')).hexdigest()[:16]
         c['residenti'] = n
@@ -484,6 +598,26 @@ def costo(voci, tipo):
     return fascia, f'{PREZZARIO}: ' + '; '.join(usate)
 
 
+# Un luogo nominato in una riga: «via», «piazza»... seguito (dopo eventuali particelle) da un nome con la maiuscola o
+# da un numero («via Culin», «piazza XX Settembre»). «via di fuga» non è un luogo.
+LUOGO = re.compile(r"\b(?:[Vv]ia|[Vv]iale|[Pp]iazza|[Pp]iazzale|[Pp]iazzetta|[Cc]orso|[Vv]icolo|[Ll]argo|[Pp]arco)\s+"
+                   r"(?:(?:di|del|della|dei|delle|degli|dello|don|san|santa|sant|santo|monsignor|generale|fratelli|padre|"
+                   r"cardinale|papa)\s+|sant['’])*([A-ZÀ-Ý0-9][\w'’]*)")
+
+
+def luoghi_fuori(testo, ammessi, fonte=''):
+    """I luoghi nominati nel testo che non sono tra gli ammessi (vie della proposta e del dato) e non sono nemmeno
+    nella riga del dato da cui viene il testo (per esempio l'incrocio citato dall'articolo)."""
+    nomi = set().union(*(parole(a) for a in ammessi)) if ammessi else set()
+    gia = parole(fonte)
+    fuori = []
+    for m in LUOGO.finditer(testo):
+        p = parole(m.group(1))
+        if p and not p & nomi and not p <= gia:
+            fuori.append(m.group(0))
+    return fuori
+
+
 def controlla(risposta, contesto, gia, residenti_noti, servizi_noti, oggi, idee_note=frozenset()):
     """Proposte valide e conteggio degli scarti per motivo. idee_note: gli id di data/idee-altrove.json."""
     tenute, scarti = [], {}
@@ -498,24 +632,38 @@ def controlla(risposta, contesto, gia, residenti_noti, servizi_noti, oggi, idee_
         if tipo not in TIPI or scala not in SCALE:
             scarta('tipo o scala')
             continue
-        progetto = scala == 'progetto'
-        if not titolo or len(titolo) > MAX_TITOLO or not testo or len(testo) > (MAX_TESTO_PROGETTO if progetto else MAX_TESTO):
+        if not titolo or len(titolo) > MAX_TITOLO or not testo or len(testo) > MAX_TESTO_PROGETTO:
             scarta('lunghezza')
             continue
         if testo_sbagliato(titolo) or testo_sbagliato(testo):
             scarta('testo')
             continue
+        if SUL_COMUNE.search(titolo) or SUL_COMUNE.search(testo):
+            scarta('affermazione sul Comune senza fonte')
+            continue
         if idea and idea not in idee_note:
             scarta('idea non nel catalogo')
             continue
+        vie = [v for v in dict.fromkeys(p.get('vie', [])) if v in vie_zona]
+        interventi = []
+        for x in p.get('interventi', []):
+            cosa = ' '.join((x.get('cosa') or '').split())
+            if x.get('genere') in GENERI_INTERVENTO and cosa and len(cosa) <= MAX_RIGA and not testo_sbagliato(cosa):
+                interventi.append({'genere': x['genere'], 'cosa': cosa})
         perche, visti = [], set()
         for r in p.get('perche', []):
             genere, i = r.get('genere'), (r.get('id') or '').strip()
+            dove = set()
             if genere in CON_ID:
                 riga = contesto['righe'][genere].get(i)
                 if not riga or (genere, i) in visti:
                     continue
                 visti.add((genere, i))
+                dove = contesto['dove'].get(genere, {}).get(i, set())
+                # Il dato deve stare in una delle vie della proposta (se la proposta ne ha)
+                if vie and dove and not dove & set(vie):
+                    scarta('riga del perché fuori dalle vie (tolta)')
+                    continue
             elif genere == 'residenti' and residenti_noti:
                 i, riga = None, None
             elif genere == 'servizio' and servizi_noti:
@@ -527,23 +675,58 @@ def controlla(risposta, contesto, gia, residenti_noti, servizi_noti, oggi, idee_
                 if not riga:
                     continue
                 frase = riga_dati(genere, riga)
+            # Ogni luogo nominato nella riga deve essere una via della proposta o del dato (nel secondo giro Haiku
+            # aveva cambiato il luogo di una riga)
+            if luoghi_fuori(frase, [*vie, *dove] if vie or dove else vie_zona, riga or ''):
+                scarta('riga del perché con un luogo sbagliato (tolta)')
+                continue
             perche.append({'genere': genere, 'id': i, 'testo': frase})
         con_id = sum(1 for x in perche if x['id'])
         if not con_id:
             scarta('perche senza id veri')
             continue
-        vie = [v for v in dict.fromkeys(p.get('vie', [])) if v in vie_zona]
+        progetto = scala == 'progetto'
+        if progetto and len({x['genere'] for x in interventi}) < MIN_GENERI_PROGETTO:
+            # Lo stesso intervento in più vie è un piccolo, anche se tocca molte vie
+            if len(testo) > MAX_TESTO:
+                scarta('progetto con un solo genere di intervento, troppo lungo per un piccolo')
+                continue
+            scarta('progetto con un solo genere di intervento (diventato piccolo)')
+            scala, progetto = 'piccolo', False
+        if not progetto and len(testo) > MAX_TESTO:
+            scarta('lunghezza')
+            continue
         if progetto and (len(vie) < MIN_VIE_PROGETTO or con_id < MIN_PERCHE_PROGETTO):
             scarta('progetto con poche vie o pochi perché')
             continue
+        effetti = []
+        for e in p.get('effetti', []):
+            fonte, rif, frase = e.get('fonte'), (e.get('rif') or '').strip(), ' '.join((e.get('testo') or '').split())
+            if not frase or len(frase) > MAX_EFFETTO or testo_sbagliato(frase) or SUL_COMUNE.search(frase):
+                scarta('effetto con testo non valido (tolto)')
+                continue
+            if fonte == 'osm-bus':
+                buono = any(rif in contesto['bus'].get(v, []) for v in (vie or contesto['vie']))
+            elif fonte == 'pgt':
+                buono = any(rif in (s.get('tipo'), s.get('nome')) and (not vie or s.get('via') in vie)
+                            for s in contesto['servizi'])
+            elif fonte == 'articoli':
+                buono = any(rif in contesto['righe'][g] for g in CON_ID)
+            else:
+                buono = False
+            if not buono:
+                scarta('effetto senza un dato che lo sostiene (tolto)')
+                continue
+            effetti.append({'testo': frase, 'fonte': fonte, 'rif': rif})
         if any(simile(titolo, g) for g in gia):
             scarta('già proposta')
             continue
         fascia, fonte = costo(p.get('costo_voci', []), tipo)
         nuova = {'id': id_proposta(contesto['zona'], tipo, titolo), 'zona': contesto['zona'], 'vie': vie,
                  'scala': scala, 'tipo': tipo, 'titolo': titolo, 'testo': testo, 'idea': idea,
-                 'costo': fascia, 'costo_fonte': fonte,
-                 'perche': perche[:MAX_PERCHE_PROGETTO if progetto else MAX_PERCHE], 'creata': oggi}
+                 'interventi': interventi, 'costo': fascia, 'costo_fonte': fonte,
+                 'perche': perche[:MAX_PERCHE_PROGETTO if progetto else MAX_PERCHE],
+                 'effetti': effetti[:MAX_EFFETTI], 'creata': oggi}
         gia.append(titolo)
         tenute.append(nuova)
     return tenute, scarti
@@ -602,7 +785,7 @@ def genera(arg):
         sys.exit(f'Manca {arg.zone_vie}')
     dati = {'notizie': carica(Path(arg.dati) / 'notizie.json'), 'manutenzione': carica(Path(arg.dati) / 'manutenzione.json'),
             'incidenti': carica(Path(arg.dati) / 'incidenti.json'), 'calendario': carica(CALENDARIO, {}),
-            'servizi': carica(SERVIZI), 'idee': carica(IDEE, {})}
+            'servizi': carica(SERVIZI), 'idee': carica(IDEE, {}), 'linee_bus': carica(LINEE_BUS, {})}
     if not all(dati[k] for k in ('notizie', 'manutenzione', 'incidenti')):
         sys.exit('Mancano notizie.json, manutenzione.json o incidenti.json nella cartella dei dati')
     oggi = date.today().isoformat()
@@ -753,6 +936,9 @@ def corretta(p, r, idee_note=frozenset()):
             p['costo'] = nuovo
             p['costo_fonte'] = (f'{p["costo_fonte"]} (fascia corretta a mano)' if nuovo and p.get('costo_fonte')
                                 else None)
+    if r.get('effetti_tolti'):
+        tolti = {int(x) for x in r['effetti_tolti'].split() if x.isdigit()}
+        p['effetti'] = [x for n, x in enumerate(p.get('effetti', [])) if n not in tolti]
     if r['perche_tolti']:
         tolti = {int(x) for x in r['perche_tolti'].split() if x.isdigit()}
         p['perche'] = [x for n, x in enumerate(p['perche']) if n not in tolti]
@@ -783,9 +969,12 @@ def pubblica(candidate, righe, zone, precedente=PUBBLICATE, esclusi=None, idee_n
         idea = p.get('idea') if p.get('idea') in idee_note else None
         proposte.append({'id': i, 'zona': p['zona'], 'vie': p.get('vie', []), 'scala': p.get('scala') or 'piccolo',
                          'tipo': p['tipo'], 'titolo': p['titolo'], 'testo': p['testo'], 'idea': idea,
+                         'interventi': p.get('interventi', []),
                          'costo': p.get('costo'),
                          'costo_fonte': p.get('costo_fonte') if p.get('costo') else None,
                          'perche': [{'genere': x['genere'], 'id': x.get('id'), 'testo': x['testo']} for x in p['perche']],
+                         'effetti': [{'testo': x['testo'], 'fonte': x['fonte'], 'rif': x['rif']}
+                                     for x in p.get('effetti', [])],
                          'accettata': r['deciso']})
     proposte.sort(key=lambda p: (zone.index(p['zona']) if p['zona'] in zone else 99, SCALE.index(p['scala']),
                                  p['tipo'], p['titolo']))

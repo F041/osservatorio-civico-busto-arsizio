@@ -433,6 +433,34 @@ import Base from '../layouts/Base.astro';
             },
             {
                 "@type": "Dataset",
+                "@id": "https://f041.github.io/osservatorio-civico-busto-arsizio/dati-aperti.html#linee-bus",
+                "name": "Linee degli autobus a Busto Arsizio, da OpenStreetMap",
+                "description": "Le linee degli autobus che passano a Busto Arsizio e le vie del comune che percorrono, dalle relazioni route=bus di OpenStreetMap. Dati © contributori di OpenStreetMap, licenza ODbL.",
+                "url": "https://f041.github.io/osservatorio-civico-busto-arsizio/dati-aperti.html#linee-bus",
+                "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+                "creator": { "@type": "Organization", "name": "Contributori di OpenStreetMap", "url": "https://www.openstreetmap.org/copyright" },
+                "inLanguage": "it",
+                "keywords": ["Busto Arsizio", "autobus", "trasporto pubblico", "OpenStreetMap"],
+                "isAccessibleForFree": true,
+                "spatialCoverage": { "@id": "#busto-arsizio" },
+                "includedInDataCatalog": { "@id": "#catalogo" },
+                "distribution": [
+                    {
+                        "@type": "DataDownload",
+                        "name": "File JSON",
+                        "contentUrl": "https://f041.github.io/osservatorio-civico-busto-arsizio/data/linee-bus.json",
+                        "encodingFormat": "application/json"
+                    }
+                ],
+                "subjectOf": {
+                    "@type": "CreativeWork",
+                    "name": "JSON Schema di linee-bus.json",
+                    "url": "https://f041.github.io/osservatorio-civico-busto-arsizio/data/schemi/linee-bus.schema.json",
+                    "encodingFormat": "application/schema+json"
+                }
+            },
+            {
+                "@type": "Dataset",
                 "@id": "https://f041.github.io/osservatorio-civico-busto-arsizio/dati-aperti.html#idee-altrove",
                 "name": "Idee già provate in altri comuni",
                 "description": "Catalogo scritto a mano di buone pratiche di comuni italiani ed europei (zone 30, strade scolastiche, piazze, servizi di quartiere, biblioteche), ognuna con il link alla fonte controllato. Le proposte per i quartieri di Busto Arsizio possono prenderne spunto.",
@@ -502,6 +530,7 @@ import Base from '../layouts/Base.astro';
                     <tr><th scope="row"><a href="#settimanali">Appuntamenti fissi della settimana</a></th><td><a href="data/settimanali.json" download="settimanali_busto_arsizio.json">settimanali.json</a></td><td><span data-aggiornamento="settimanali">…</span></td></tr>
                     <tr><th scope="row"><a href="#proposte">Proposte per quartiere</a></th><td><a href="data/proposte.json" download="proposte_busto_arsizio.json">proposte.json</a></td><td><span data-aggiornamento="proposte">…</span></td></tr>
                     <tr><th scope="row"><a href="#idee-altrove">Idee già provate in altri comuni</a></th><td><a href="data/idee-altrove.json" download="idee_altrove.json">idee-altrove.json</a></td><td><span data-aggiornamento="idee-altrove">…</span></td></tr>
+                    <tr><th scope="row"><a href="#linee-bus">Linee degli autobus, da OpenStreetMap</a></th><td><a href="data/linee-bus.json" download="linee_bus_busto_arsizio.json">linee-bus.json</a></td><td><span data-aggiornamento="linee-bus">…</span></td></tr>
                     <tr><th scope="row"><a href="#fotovoltaico">Tetti e fotovoltaico, edifici pubblici</a></th><td><a href="data/fotovoltaico.json" download="fotovoltaico_busto_arsizio.json">fotovoltaico.json</a></td><td><span data-aggiornamento="fotovoltaico">…</span></td></tr>
                 </tbody>
             </table>
@@ -767,7 +796,10 @@ import Base from '../layouts/Base.astro';
                 accetta, la corregge o la scarta: qui ci sono solo quelle accettate.</li>
             <li>Ogni proposta ha i suoi motivi (campo <code>perche</code>): gli id di fatti, temi, incidenti ed eventi negli
                 altri file, dove ci sono i link agli articoli. Il campo <code>idea</code> rimanda a un'idea già provata
-                altrove, nel catalogo <a href="#idee-altrove">idee-altrove.json</a>.</li>
+                altrove, nel catalogo <a href="#idee-altrove">idee-altrove.json</a>. Il campo <code>interventi</code> elenca i
+                pezzi della proposta: un progetto ne unisce almeno due di genere diverso. Il campo <code>effetti</code> dice
+                cosa cambierebbe per altri, ognuno con il dato da cui viene (<code>rif</code>): una linea degli autobus di
+                <a href="#linee-bus">linee-bus.json</a>, un servizio del Piano dei servizi o un fatto degli altri file.</li>
             <li>Fatti che non usiamo mai (campo <code>esclusi</code>, quanti per motivo): violenza tra persone che si
                 conoscono, scritte e danni a sfondo politico, spaccio e reati da indagine, aggressioni legate all'alcol quando
                 sono le sole nella loro via. Li toglie una regola fissa nel codice, prima del modello.</li>
@@ -792,6 +824,23 @@ import Base from '../layouts/Base.astro';
             <li>Schema per i programmi: <a href="data/schemi/idee-altrove.schema.json">idee-altrove.schema.json</a> (JSON Schema).</li>
         </ul>
         <div class="table-responsive-wrapper" data-schema="data/schemi/idee-altrove.schema.json" data-titolo="Campi di idee-altrove.json"></div>
+
+        <h3 id="linee-bus">Linee degli autobus, da OpenStreetMap</h3>
+        <ul class="facts">
+            <li>Le linee degli autobus che passano a Busto Arsizio, con numero, nome, gestore se c'è e le vie del comune
+                che percorrono. Le Proposte lo usano per dire quali linee toccherebbe un intervento. Senza i pullman a
+                lunga percorrenza, che passano in autostrada.</li>
+            <li>File: <a href="data/linee-bus.json" download="linee_bus_busto_arsizio.json">linee-bus.json</a> (JSON).</li>
+            <li>Ultimo aggiornamento: <span data-aggiornamento="linee-bus">…</span>.</li>
+            <li>Fonte e licenza: dati di <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>,
+                © contributori di OpenStreetMap, disponibili con licenza
+                <a href="https://opendatacommons.org/licenses/odbl/" target="_blank" rel="noopener">Open Database License (ODbL)</a>.
+                Chi riusa questo file deve citare OpenStreetMap e condividere le modifiche con la stessa licenza.</li>
+            <li>Limiti: non ci sono orari né fermate; possono mancare linee o tratti non ancora mappati. Il file si
+                scrive a mano con una sola richiesta, il sito non chiede niente a OpenStreetMap.</li>
+            <li>Schema per i programmi: <a href="data/schemi/linee-bus.schema.json">linee-bus.schema.json</a> (JSON Schema).</li>
+        </ul>
+        <div class="table-responsive-wrapper" data-schema="data/schemi/linee-bus.schema.json" data-titolo="Campi di linee-bus.json"></div>
 
         <h3 id="limiti">Limiti noti</h3>
         <p>Quello che i dati non dicono, o dicono solo in parte. Lo teniamo aggiornato quando un limite cambia.</p>

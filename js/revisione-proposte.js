@@ -13,7 +13,9 @@ const TIPI = { strada: 'Interventi in strada', biblioteca: 'Biblioteca delle cos
 const COSTI = { basso: 'Costo basso', medio: 'Costo medio', alto: 'Costo alto' };
 const GENERI = { fatto: 'Fatto', tema: 'Problema segnalato', incidente: 'Incidente', evento: 'Evento', servizio: 'Servizio', residenti: 'Residenti' };
 const SCALE = { progetto: 'Progetto di quartiere', piccolo: 'Piccolo intervento' };
-const COLONNE = ['id', 'esito', 'deciso', 'tipo', 'titolo', 'testo', 'vie', 'costo', 'perche_tolti', 'scala', 'idea'];
+const COLONNE = ['id', 'esito', 'deciso', 'tipo', 'titolo', 'testo', 'vie', 'costo', 'perche_tolti', 'scala', 'idea',
+    'effetti_tolti'];
+const FONTI_EFFETTI = { 'osm-bus': 'linee degli autobus, OpenStreetMap', pgt: 'Piano dei servizi del PGT', articoli: 'articoli' };
 const MAX_TITOLO = 80;
 const MAX_TESTO = 400;
 const MAX_TESTO_PROGETTO = 600;
@@ -146,7 +148,21 @@ function modulo(p, articolo, dati) {
     const chiudi = crea('button', 'link-button', 'Annulla');
     chiudi.type = 'button';
     chiudi.addEventListener('click', () => form.remove());
-    form.append(scelte, errore, salva, chiudi);
+    const effetti = p.effetti ?? [];
+    const toltiEffetti = new Set((prima.effetti_tolti ?? '').split(' ').filter(Boolean));
+    const sceltaEffetti = crea('fieldset', 'review-genres');
+    sceltaEffetti.append(crea('legend', '', 'Effetti su altro da togliere'));
+    effetti.forEach((x, n) => {
+        const l = crea('label', 'review-check');
+        const c = crea('input');
+        c.type = 'checkbox';
+        c.value = String(n);
+        c.checked = toltiEffetti.has(String(n));
+        l.append(c, `${n + 1}. ${x.testo}`);
+        sceltaEffetti.append(l);
+    });
+    if (!effetti.length) sceltaEffetti.hidden = true;
+    form.append(scelte, sceltaEffetti, errore, salva, chiudi);
     form.addEventListener('submit', ev => {
         ev.preventDefault();
         const via = vie.value.split(';').map(v => v.trim()).filter(Boolean);
@@ -174,8 +190,10 @@ function modulo(p, articolo, dati) {
             vie: via.join('; ') !== p.vie.join('; ') ? (via.join('; ') || '-') : '',
             costo: costo.value !== String(p.costo) ? costo.value : '',
             perche_tolti: togli.join(' '),
+            effetti_tolti: [...sceltaEffetti.querySelectorAll('input:checked')].map(c => c.value).join(' '),
         };
-        const niente = ['scala', 'idea', 'tipo', 'titolo', 'testo', 'vie', 'costo', 'perche_tolti'].every(k => !correzione[k]);
+        const niente = ['scala', 'idea', 'tipo', 'titolo', 'testo', 'vie', 'costo', 'perche_tolti', 'effetti_tolti']
+            .every(k => !correzione[k]);
         decidi(p, niente ? { esito: 'ok' } : correzione, articolo);
     });
     return form;
@@ -229,6 +247,18 @@ function scheda(p, dati) {
         ol.append(li);
     }
     art.append(ol);
+    if (p.interventi?.length) {
+        art.append(crea('h4', '', 'Interventi'));
+        const ul = crea('ul');
+        for (const x of p.interventi) ul.append(crea('li', '', `${x.genere}: ${x.cosa}`));
+        art.append(ul);
+    }
+    if (p.effetti?.length) {
+        art.append(crea('h4', '', 'Cosa cambia per altri'));
+        const ul = crea('ul');
+        for (const x of p.effetti) ul.append(crea('li', '', `${x.testo} (dato: ${FONTI_EFFETTI[x.fonte] ?? x.fonte}, ${x.rif})`));
+        art.append(ul);
+    }
     const azioni = crea('div', 'review-actions');
     const accetta = crea('button', 'review-button review-giusto', 'Accetta');
     const correggi = crea('button', 'review-button', 'Correggi');

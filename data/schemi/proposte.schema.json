@@ -66,9 +66,11 @@
           "titolo",
           "testo",
           "idea",
+          "interventi",
           "costo",
           "costo_fonte",
           "perche",
+          "effetti",
           "accettata"
         ],
         "additionalProperties": false,
@@ -95,7 +97,7 @@
               "progetto",
               "piccolo"
             ],
-            "description": "progetto: un progetto di quartiere che tiene insieme più vie e più fatti (zona 30, una piazza da ripensare, un percorso casa-scuola sicuro, un'area da animare), con almeno 2 vie e 3 perché con id; piccolo: un intervento in un punto."
+            "description": "progetto: un progetto di quartiere che unisce almeno 2 generi di intervento diversi (per esempio luce, attraversamenti e un limite di velocità), con almeno 2 vie e 3 perché con id; piccolo: un intervento solo, anche se in più vie."
           },
           "tipo": {
             "type": "string",
@@ -123,6 +125,43 @@
               "null"
             ],
             "description": "Id di un'idea già provata altrove (data/idee-altrove.json) da cui la proposta prende spunto, o null."
+          },
+          "interventi": {
+            "type": "array",
+            "description": "I pezzi della proposta, con il loro genere. Un progetto ne unisce almeno 2 di genere diverso; un piccolo ne ha di solito uno. Vuoto per le proposte del primo e del secondo giro.",
+            "items": {
+              "type": "object",
+              "required": [
+                "genere",
+                "cosa"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "genere": {
+                  "type": "string",
+                  "enum": [
+                    "luce",
+                    "attraversamenti",
+                    "segnaletica",
+                    "velocità",
+                    "arredi",
+                    "verde",
+                    "spazio pubblico",
+                    "sosta",
+                    "limiti al traffico",
+                    "servizio",
+                    "presidio",
+                    "prestito di oggetti",
+                    "altro"
+                  ]
+                },
+                "cosa": {
+                  "type": "string",
+                  "maxLength": 160,
+                  "description": "Cosa si fa, in una riga."
+                }
+              }
+            }
           },
           "costo": {
             "type": [
@@ -183,6 +222,39 @@
               }
             },
             "maxItems": 8
+          },
+          "effetti": {
+            "type": "array",
+            "maxItems": 3,
+            "description": "Cosa cambierebbe per altri (per esempio una linea degli autobus più lenta). Ognuno viene da un dato fornito, citato in rif; vuoto se nessun dato lo dice.",
+            "items": {
+              "type": "object",
+              "required": [
+                "testo",
+                "fonte",
+                "rif"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "testo": {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                "fonte": {
+                  "type": "string",
+                  "enum": [
+                    "osm-bus",
+                    "pgt",
+                    "articoli"
+                  ],
+                  "description": "osm-bus: linee degli autobus di data/linee-bus.json (OpenStreetMap); pgt: servizi della tavola B2 in data/servizi-pgt.json; articoli: un fatto, tema, incidente o evento degli altri file."
+                },
+                "rif": {
+                  "type": "string",
+                  "description": "Il dato citato: numero o nome della linea (osm-bus), tipo o nome del servizio (pgt), id del fatto, tema, incidente o evento (articoli)."
+                }
+              }
+            }
           },
           "accettata": {
             "type": "string",

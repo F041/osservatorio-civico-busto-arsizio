@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://f041.github.io/osservatorio-civico-busto-arsizio/data/schemi/linee-bus.schema.json",
+  "title": "Linee degli autobus da OpenStreetMap",
+  "description": "Struttura di data/linee-bus.json, scritto una volta a mano da scripts/linee_bus.py con una richiesta a Overpass: le linee degli autobus che passano a Busto Arsizio e le vie del comune che percorrono. Dati di OpenStreetMap, licenza ODbL. Non ci sono orari né fermate.",
+  "type": "object",
+  "required": [
+    "generato",
+    "nota",
+    "fonte",
+    "licenza",
+    "linee"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "generato": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Momento in cui il file è stato scritto, in UTC."
+    },
+    "nota": {
+      "type": "string",
+      "description": "Cosa c'è nel file, da dove viene e i suoi limiti."
+    },
+    "fonte": {
+      "type": "string",
+      "description": "Da dove vengono i dati."
+    },
+    "licenza": {
+      "type": "string",
+      "description": "Licenza dei dati, con il link."
+    },
+    "linee": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "numero",
+          "nome",
+          "gestore",
+          "rete",
+          "osm",
+          "vie"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "numero": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Numero o sigla della linea (tag ref di OpenStreetMap)."
+          },
+          "nome": {
+            "type": "string",
+            "description": "Nome della linea in OpenStreetMap."
+          },
+          "gestore": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Azienda che la gestisce, se OpenStreetMap la dice."
+          },
+          "rete": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Rete (tag network), se c'è."
+          },
+          "osm": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            },
+            "description": "Id delle relazioni route=bus di OpenStreetMap (andata e ritorno)."
+          },
+          "vie": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Vie di Busto Arsizio percorse, con i nomi di data/zone-vie.json."
+          }
+        }
+      }
+    }
+  }
+}

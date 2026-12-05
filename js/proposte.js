@@ -11,6 +11,8 @@
 // insieme), per esteso; sotto i piccoli interventi, in un elenco compatto che si apre. Una proposta può citare un'idea
 // già provata altrove (campo idea, catalogo data/idee-altrove.json con il link alla fonte). Sotto «Da sapere» una riga
 // dice quali fatti non usiamo e quanti sono per motivo: i numeri vengono da data/proposte.json (campo esclusi).
+// Terzo giro: un progetto elenca i suoi interventi («Cosa comprende»); «Cosa cambia per altri» mostra gli effetti
+// (campo effetti), ognuno con il dato da cui viene: linee degli autobus (OpenStreetMap), Piano dei servizi, articoli.
 import { caricaJson, crea, fonti, integer, nomeGiorno } from './manutenzione-comune.js';
 import { formatDate } from './formato.js';
 
@@ -51,6 +53,7 @@ const GENERI = {
     residenti: 'Residenti',
 };
 const COSTI = { basso: 'basso', medio: 'medio', alto: 'alto' };
+const FONTI_EFFETTI = { 'osm-bus': 'linee degli autobus da OpenStreetMap', pgt: 'Piano dei servizi del PGT', articoli: 'articoli' };
 // Fatti che non portano mai a una proposta (scripts/proposte.py, ESCLUSI_*): perché, in parole semplici
 const ESCLUSI = {
     conoscenti: 'violenza tra persone che si conoscono (gelosia, famiglia, ex partner)',
@@ -169,8 +172,24 @@ async function scheda(p, conZona, idee) {
         if (location.hash === `#${p.id}`) art.open = true;
     }
     art.append(crea('p', '', p.testo));
+    if (progetto && p.interventi?.length) {
+        art.append(crea('p', 'prp-perche-titolo', 'Cosa comprende'));
+        const lista = crea('ul', 'prp-perche');
+        for (const x of p.interventi) lista.append(crea('li', '', x.cosa));
+        art.append(lista);
+    }
     const idea = rigaIdea(p, idee);
     if (idea) art.append(idea);
+    if (p.effetti?.length) {
+        art.append(crea('p', 'prp-perche-titolo', 'Cosa cambia per altri'));
+        const lista = crea('ul', 'prp-perche');
+        for (const x of p.effetti) {
+            const li = crea('li', '', x.testo);
+            li.append(crea('span', 'safety-muted', ` (dato: ${FONTI_EFFETTI[x.fonte] ?? x.fonte})`));
+            lista.append(li);
+        }
+        art.append(lista);
+    }
     if (p.costo && COSTI[p.costo]) {
         const costo = crea('p', 'prp-costo');
         costo.append(crea('strong', '', 'Costo: '), COSTI[p.costo]);
