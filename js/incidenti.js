@@ -15,17 +15,9 @@ const contenitore = document.getElementById('inc-mappa');
 const FASCE = { notte: 'di notte', mattina: 'di mattina', pomeriggio: 'di pomeriggio', sera: 'di sera' };
 const quantiIncidenti = n => `${integer.format(n)} ${n === 1 ? 'incidente' : 'incidenti'}`;
 
-// «In prova» finché c'è un incidente non controllato a mano (revisione-incidenti.html); poi sparisce
-function avvisoProva(incidenti) {
-    const avviso = document.getElementById('inc-prova');
-    const controllati = incidenti.filter(i => i.controllato).length;
-    if (!avviso || !incidenti.length) return;
-    if (controllati === incidenti.length) avviso.hidden = true;
-    else if (controllati) avviso.textContent = `In prova: ${integer.format(controllati)} incidenti su ${integer.format(incidenti.length)} sono controllati a mano.`;
-}
+// Niente più «In prova» (decisione dell'utente del 05/12/2026, issue #15): la nota sul controllo è in «Da sapere»
 
 Promise.all([caricaMappa(), caricaJson('data/incidenti.json')]).then(([mappa, dati]) => {
-    avvisoProva(dati.incidenti);
     const tutti = dati.incidenti.map(i => ({ ...i, data: i.giorno }));
     const giorni = tutti.map(i => i.data).sort();
     const mezzi = Object.entries(MEZZI).filter(([m]) => tutti.some(i => i.mezzi.includes(m)));

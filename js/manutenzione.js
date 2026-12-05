@@ -4,7 +4,7 @@
 // promesse (decisione dell'utente del 01/12/2026): il 91% dei suoi temi sono lavori, i pochi problemi segnalati qui
 // erano rumore.
 import { caricaMappa } from './mappa.js';
-import { avvisoProva, caricaJson } from './manutenzione-comune.js';
+import { caricaJson } from './manutenzione-comune.js';
 import { vistaTemi } from './vista-temi.js';
 
 const stato = document.getElementById('man-stato');
@@ -12,7 +12,6 @@ const contenitore = document.getElementById('man-mappa');
 
 Promise.all([caricaMappa(), caricaJson('data/manutenzione.json')]).then(([mappa, dati]) => {
     const problemi = dati.temi.filter(t => t.generi.includes('segnalazione') && t.tipo !== 'progetto');
-    avvisoProva(document.getElementById('man-prova'), problemi, 'problemi');
     vistaTemi(contenitore, mappa, problemi, {
         conTipi: true, generi: ['segnalazione'], etichetta: 'Mappa delle vie con problemi di manutenzione',
     });
