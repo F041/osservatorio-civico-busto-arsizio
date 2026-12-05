@@ -158,7 +158,7 @@ Lingua del sito e dei commit: italiano.
   pagina lo dice). Conti nel browser (`js/studio-quartieri.js`) da data/notizie.json e data/incidenti.json; regole in
   `js/tassi-quartieri.js`: una via conta per il quartiere con la parte più lunga del tracciato, un luogo per il suo
   punto, un incidente con l'incrocio per il punto d'incontro delle due vie (entro 40 m). Intervallo esatto di Poisson
-  al 95%, nessun tasso sotto 10 fatti; «sopra/sotto la media» solo se tutto l'intervallo sta da quella parte.
+  al 95%, nessun tasso sotto 4 fatti (era 10, l'utente l'ha abbassata il 05/12/2026); «sopra/sotto la media» solo se tutto l'intervallo sta da quella parte.
   Residenti in `data/quartieri-residenti.json` (ISTAT 2023 per sezione di censimento, CC BY 4.0), scritto a mano da
   `scripts/residenti_quartieri.py`: rilanciarlo se cambiano i confini del PGT.
 - `data/studi.json` (pubblico, nel repo; schema in `data/schemi/studi.schema.json`): solo conteggi per mese, tipo,

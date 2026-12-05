@@ -150,7 +150,9 @@ export function altreRighe(contenitore, resto, aggiungiRiga, testo) {
     contenitore.append(pulsante);
 }
 
-export function creaMappa(element, data, { griglia = true, tenue = false, zone = null } = {}) {
+// solo_confini (decisione dell'utente del 05/12/2026, pagina Popolazione): niente vie, ferrovie, griglia e nomi dei
+// luoghi, come la mappa dei quartieri di BustoRinasce: restano il confine del Comune e i quartieri
+export function creaMappa(element, data, { griglia = true, tenue = false, zone = null, solo_confini = false } = {}) {
     const g = data.griglia;
     const confine = punti(g, data.confine);
     const limiti = L.latLngBounds(confine);
@@ -174,6 +176,10 @@ export function creaMappa(element, data, { griglia = true, tenue = false, zone =
     map.fitBounds(limiti);
 
     L.polygon(confine, { renderer, color: '#8a8984', weight: 1.5, fillColor: '#fcfcfb', fillOpacity: 1, interactive: false }).addTo(map);
+    if (solo_confini) {
+        aggiungiQuartieri(map, g, zone);
+        return map;
+    }
     const stili = tenue ? STILE_VIE_TENUE : STILE_VIE;
     for (let rango = stili.length - 1; rango >= 0; rango--) {
         for (const via of data.vie) {

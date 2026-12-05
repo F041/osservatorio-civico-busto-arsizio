@@ -8,7 +8,7 @@ import { integer, formatDate } from './formato.js';
 import { creaAssegnatore, intervalloPoisson, QUOTA_A_CAVALLO } from './tassi-quartieri.js';
 import { creaMappa } from './mappa.js';
 
-const SOGLIA = 10;
+const SOGLIA = 4;  // decisione dell'utente del 05/12/2026 (prima 10)
 const PER = 1000;
 const A_PARTE = new Set(['allagamento']);  // come sulla mappa: non conta in «Tutti i tipi»
 const SVG = 'http://www.w3.org/2000/svg';

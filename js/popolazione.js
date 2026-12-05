@@ -135,7 +135,7 @@ fetch('data/popolazione.json')
         // tabella (senza le sezioni speciali), sopra i confini dei 9 quartieri del PGT (js/mappa.js)
         const zone = dati.gruppi.map(g => g.nome).filter(n => !n.startsWith('Sezioni speciali'));
         caricaMappa()
-            .then(mappa => creaMappa(document.getElementById('population-map'), mappa, { griglia: false, tenue: true, zone }))
+            .then(mappa => creaMappa(document.getElementById('population-map'), mappa, { griglia: false, tenue: true, zone, solo_confini: true }))
             .catch(() => document.getElementById('population-map').closest('section').remove());
     })
     .catch(errore => {
