@@ -146,6 +146,64 @@ import Base from '../layouts/Base.astro';
             },
             {
                 "@type": "Dataset",
+                "@id": "https://f041.github.io/osservatorio-civico-busto-arsizio/dati-aperti.html#zone-vie",
+                "name": "Zona di ogni via di Busto Arsizio",
+                "description": "Per ogni via e luogo della mappa del sito, una delle 12 zone della pagina Popolazione. Viene dai confini dei 9 quartieri del PGT; San Giovanni e Beata Giuliana si dividono in più zone con una proposta automatica che si controlla a mano.",
+                "url": "https://f041.github.io/osservatorio-civico-busto-arsizio/dati-aperti.html#zone-vie",
+                "license": "https://opendatacommons.org/licenses/odbl/",
+                "creator": { "@type": "Person", "name": "Gabriele" },
+                "inLanguage": "it",
+                "keywords": ["Busto Arsizio", "quartieri", "vie", "stradario", "PGT"],
+                "isAccessibleForFree": true,
+                "spatialCoverage": { "@id": "#busto-arsizio" },
+                "isBasedOn": ["https://www.comune.bustoarsizio.va.it/it/documenti_pubblici/pgt-piano-di-governo-del-territorio", "https://www.openstreetmap.org/copyright"],
+                "includedInDataCatalog": { "@id": "#catalogo" },
+                "distribution": [
+                    {
+                        "@type": "DataDownload",
+                        "name": "File JSON",
+                        "contentUrl": "https://f041.github.io/osservatorio-civico-busto-arsizio/data/zone-vie.json",
+                        "encodingFormat": "application/json"
+                    }
+                ],
+                "subjectOf": {
+                    "@type": "CreativeWork",
+                    "name": "JSON Schema di zone-vie.json",
+                    "url": "https://f041.github.io/osservatorio-civico-busto-arsizio/data/schemi/zone-vie.schema.json",
+                    "encodingFormat": "application/schema+json"
+                }
+            },
+            {
+                "@type": "Dataset",
+                "@id": "https://f041.github.io/osservatorio-civico-busto-arsizio/dati-aperti.html#servizi-pgt",
+                "name": "Servizi esistenti per zona dal Piano dei servizi di Busto Arsizio",
+                "description": "Scuole, parcheggi, verde, chiese, impianti e altri servizi disegnati nella tavola B2 del Piano dei servizi del PGT vigente (2018, censimento del 2012), con tipo, zona e via più vicina.",
+                "url": "https://f041.github.io/osservatorio-civico-busto-arsizio/dati-aperti.html#servizi-pgt",
+                "license": "https://opendatacommons.org/licenses/odbl/",
+                "creator": { "@type": "Person", "name": "Gabriele" },
+                "inLanguage": "it",
+                "keywords": ["Busto Arsizio", "servizi", "Piano dei servizi", "PGT", "quartieri"],
+                "isAccessibleForFree": true,
+                "spatialCoverage": { "@id": "#busto-arsizio" },
+                "isBasedOn": ["https://www.comune.bustoarsizio.va.it/it/documenti_pubblici/pgt-piano-di-governo-del-territorio", "https://www.openstreetmap.org/copyright"],
+                "includedInDataCatalog": { "@id": "#catalogo" },
+                "distribution": [
+                    {
+                        "@type": "DataDownload",
+                        "name": "File JSON",
+                        "contentUrl": "https://f041.github.io/osservatorio-civico-busto-arsizio/data/servizi-pgt.json",
+                        "encodingFormat": "application/json"
+                    }
+                ],
+                "subjectOf": {
+                    "@type": "CreativeWork",
+                    "name": "JSON Schema di servizi-pgt.json",
+                    "url": "https://f041.github.io/osservatorio-civico-busto-arsizio/data/schemi/servizi-pgt.schema.json",
+                    "encodingFormat": "application/schema+json"
+                }
+            },
+            {
+                "@type": "Dataset",
                 "@id": "https://f041.github.io/osservatorio-civico-busto-arsizio/dati-aperti.html#sicurezza",
                 "name": "Segnalazioni di insicurezza a Busto Arsizio: conteggi degli ultimi 90 giorni",
                 "description": "Conteggi delle segnalazioni anonime fatte dai cittadini sul sito negli ultimi 90 giorni, fino alla chiusura del modulo il 29 novembre 2026: per quadrato della mappa di circa 250 metri, per tipo di episodio, fascia oraria, fattori e denuncia. Le singole segnalazioni non sono pubblicate e i conteggi sotto 3 sono nascosti. Si ricalcola ogni notte.",
@@ -379,6 +437,8 @@ import Base from '../layouts/Base.astro';
                     <tr><th scope="row"><a href="#cruscotto">Pagamenti per categoria e beneficiario</a></th><td><a href="data/cruscotto.json" download="cruscotto_busto_arsizio.json">cruscotto.json</a></td><td><span data-aggiornamento="cruscotto">…</span></td></tr>
                     <tr><th scope="row"><a href="#popolazione">Residenti stimati per quartiere</a></th><td><a href="data/popolazione.json" download="popolazione_busto_arsizio.json">popolazione.json</a></td><td><span data-aggiornamento="popolazione">…</span></td></tr>
                     <tr><th scope="row"><a href="#quartieri-residenti">Residenti dei 9 quartieri del PGT</a></th><td><a href="data/quartieri-residenti.json" download="quartieri_residenti_busto_arsizio.json">quartieri-residenti.json</a></td><td><span data-aggiornamento="quartieri-residenti">…</span></td></tr>
+                    <tr><th scope="row"><a href="#zone-vie">Zona di ogni via</a></th><td><a href="data/zone-vie.json" download="zone_vie_busto_arsizio.json">zone-vie.json</a></td><td>a mano, quando cambia la mappa</td></tr>
+                    <tr><th scope="row"><a href="#servizi-pgt">Servizi esistenti per zona (PGT)</a></th><td><a href="data/servizi-pgt.json" download="servizi_pgt_busto_arsizio.json">servizi-pgt.json</a></td><td>a mano; tavola del 2018</td></tr>
                     <tr><th scope="row"><a href="#sicurezza">Segnalazioni di Sicurezza, conteggi</a></th><td><a href="data/sicurezza.json" download="sicurezza_busto_arsizio.json">sicurezza.json</a></td><td><span data-aggiornamento="sicurezza">…</span></td></tr>
                     <tr><th scope="row"><a href="#studi">Fatti dalle notizie per gli studi, conteggi</a></th><td><a href="data/studi.json" download="studi_busto_arsizio.json">studi.json</a></td><td><span data-aggiornamento="studi">…</span></td></tr>
                     <tr><th scope="row"><a href="#manutenzione">Temi di manutenzione dalle notizie</a></th><td><a href="data/manutenzione.json" download="manutenzione_busto_arsizio.json">manutenzione.json</a></td><td><span data-aggiornamento="manutenzione">…</span></td></tr>
@@ -475,6 +535,52 @@ import Base from '../layouts/Base.astro';
             <li>Schema per i programmi: <a href="data/schemi/quartieri-residenti.schema.json">quartieri-residenti.schema.json</a> (JSON Schema).</li>
         </ul>
         <div class="table-responsive-wrapper" data-schema="data/schemi/quartieri-residenti.schema.json" data-titolo="Campi di quartieri-residenti.json"></div>
+
+        <h3 id="zone-vie">Zona di ogni via</h3>
+        <ul class="facts">
+            <li>Per ogni via e luogo della mappa del sito, la zona in cui sta, fra le 12 della pagina
+                <a href="popolazione.html">Popolazione</a>. Serve a raccogliere fatti e proposte per quartiere.</li>
+            <li>Metodo: una via sta nel quartiere del Piano di governo del territorio (PGT) dove passa la parte più lunga
+                del suo tracciato, come nello studio <a href="studio-quartieri.html">sui quartieri</a>. Il PGT ha 9 quartieri:
+                San Giovanni comprende Centro, Frati e San Giuseppe, Beata Giuliana comprende il Redentore. Lì ogni pezzo di
+                via va alla zona con il punto di OpenStreetMap più vicino. Questa divisione è una proposta: le vie non ancora
+                controllate a mano sono nel campo <code>da_controllare</code>.</li>
+            <li>File: <a href="data/zone-vie.json" download="zone_vie_busto_arsizio.json">zone-vie.json</a> (JSON).</li>
+            <li>Aggiornamento: lo rigeneriamo a mano con
+                <a href="https://github.com/F041/osservatorio-civico-busto-arsizio/blob/main/scripts/zone_vie.py" target="_blank" rel="noopener">scripts/zone_vie.py</a>
+                quando cambiano la mappa, i confini o le correzioni in
+                <a href="https://github.com/F041/osservatorio-civico-busto-arsizio/blob/main/revisione/zone-vie.tsv" target="_blank" rel="noopener">revisione/zone-vie.tsv</a>.</li>
+            <li>Fonti: confini dei quartieri dal PGT vigente del Comune di Busto Arsizio, Piano dei servizi, tavola B2
+                (<a href="https://www.comune.bustoarsizio.va.it/it/documenti_pubblici/pgt-piano-di-governo-del-territorio" target="_blank" rel="noopener">pagina del PGT</a>); nomi e tracciati delle vie da
+                <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>.</li>
+            <li>Licenza: <a href="https://opendatacommons.org/licenses/odbl/" target="_blank" rel="noopener">ODbL</a>, come OpenStreetMap, perché il file contiene i nomi delle sue vie.
+                Citare «© OpenStreetMap contributors» e «Comune di Busto Arsizio, PGT».</li>
+            <li>Schema per i programmi: <a href="data/schemi/zone-vie.schema.json">zone-vie.schema.json</a> (JSON Schema).</li>
+        </ul>
+        <div class="table-responsive-wrapper" data-schema="data/schemi/zone-vie.schema.json" data-titolo="Campi di zone-vie.json"></div>
+
+        <h3 id="servizi-pgt">Servizi esistenti per zona (PGT)</h3>
+        <ul class="facts">
+            <li>I servizi disegnati nella tavola B2 «Quadro conoscitivo dei servizi esistenti» del Piano dei servizi:
+                scuole, parcheggi, verde, chiese, impianti, uffici e altri, pubblici o privati di uso pubblico. Per ognuno
+                tipo, zona e via più vicina.</li>
+            <li>Attenzione all'età: la tavola è del dicembre 2018 e i servizi sono quelli censiti nel 2012. Qualcuno può
+                essere chiuso, spostato o nuovo.</li>
+            <li>Metodo: il tipo e il quartiere vengono dal codice scritto sulla tavola (8Ib3 = quartiere 8, istruzione
+                obbligatoria). Abbiamo messo la tavola sulla mappa con la stessa operazione dei confini dei quartieri.
+                La via è quella della mappa più vicina all'etichetta, non l'indirizzo ufficiale. La tavola non ha nomi:
+                il nome c'è solo per parchi, stazioni e ospedale che la mappa conosce.</li>
+            <li>File: <a href="data/servizi-pgt.json" download="servizi_pgt_busto_arsizio.json">servizi-pgt.json</a> (JSON).</li>
+            <li>Aggiornamento: lo rigeneriamo a mano con
+                <a href="https://github.com/F041/osservatorio-civico-busto-arsizio/blob/main/scripts/servizi_pgt.py" target="_blank" rel="noopener">scripts/servizi_pgt.py</a>
+                quando il Comune approva un PGT nuovo o cambia <a href="#zone-vie">la zona delle vie</a>.</li>
+            <li>Fonti: Comune di Busto Arsizio, PGT vigente, Piano dei servizi, tavola B2 e relazione B7 (<a href="https://www.comune.bustoarsizio.va.it/it/documenti_pubblici/pgt-piano-di-governo-del-territorio" target="_blank" rel="noopener">pagina del PGT</a>);
+                nomi di vie e luoghi da <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>.</li>
+            <li>Licenza: <a href="https://opendatacommons.org/licenses/odbl/" target="_blank" rel="noopener">ODbL</a>, per i nomi di OpenStreetMap. Citare «© OpenStreetMap contributors» e «Comune di Busto
+                Arsizio, PGT, Piano dei servizi».</li>
+            <li>Schema per i programmi: <a href="data/schemi/servizi-pgt.schema.json">servizi-pgt.schema.json</a> (JSON Schema).</li>
+        </ul>
+        <div class="table-responsive-wrapper" data-schema="data/schemi/servizi-pgt.schema.json" data-titolo="Campi di servizi-pgt.json"></div>
 
         <h3 id="sicurezza">Segnalazioni di Sicurezza, conteggi</h3>
         <ul class="facts">
@@ -616,6 +722,9 @@ import Base from '../layouts/Base.astro';
                 struttura del tetto. «Impianto presente» c'è solo dove OpenStreetMap segna dei pannelli o un certificato
                 energetico CENED dichiara un impianto: gli altri impianti non li conosciamo. Alcuni immobili del Comune non si trovano fra le sagome di
                 OpenStreetMap e mancano.</li>
+            <li>Zone e servizi: Centro, Frati, San Giuseppe e Redentore non hanno confini ufficiali, quindi le loro vie
+                vengono da una divisione automatica, controllata a mano un po' alla volta. I servizi del PGT sono quelli del
+                2012.</li>
         </ul>
 
         <h3 id="licenza">Licenza</h3>
@@ -623,8 +732,9 @@ import Base from '../layouts/Base.astro';
             <a href="https://creativecommons.org/licenses/by/4.0/deed.it" target="_blank" rel="noopener">Creative Commons Attribuzione 4.0</a> (CC BY 4.0):
             puoi copiarli, modificarli e usarli anche per scopi commerciali, se citi la fonte.
             Per esempio: «Fonte: Osservatorio civico Busto Arsizio, f041.github.io/osservatorio-civico-busto-arsizio».</p>
-        <p>Due eccezioni. La mappa dei quadrati, <code>data/mappa.json</code>, e i tetti del fotovoltaico,
-            <code>data/fotovoltaico.json</code>, vengono da OpenStreetMap e restano con la sua
+        <p>Alcune eccezioni. La mappa dei quadrati, <code>data/mappa.json</code>, i tetti del fotovoltaico,
+            <code>data/fotovoltaico.json</code>, la zona delle vie, <code>data/zone-vie.json</code>, e i servizi del PGT,
+            <code>data/servizi-pgt.json</code>, contengono dati di OpenStreetMap e restano con la sua
             licenza <a href="https://opendatacommons.org/licenses/odbl/" target="_blank" rel="noopener">ODbL</a>.
             Per i dati delle fonti (Comune, ISTAT, risultati elettorali) valgono le condizioni scritte sopra, sezione per sezione.</p>
         <p>Il codice del sito ha una licenza diversa, MIT: è nel <a href="https://github.com/F041/osservatorio-civico-busto-arsizio/blob/main/LICENSE" target="_blank" rel="noopener">file LICENSE</a> del repository.</p>

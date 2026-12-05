@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://f041.github.io/osservatorio-civico-busto-arsizio/data/schemi/servizi-pgt.schema.json",
+  "title": "Servizi esistenti per zona, dal Piano dei servizi del PGT",
+  "description": "Struttura di data/servizi-pgt.json, scritto a mano con scripts/servizi_pgt.py dalla tavola B2 del Piano dei servizi del PGT vigente (dicembre 2018, servizi censiti nel 2012). Un elemento per servizio disegnato nella tavola: scuole, parcheggi, verde, chiese, impianti e altro, pubblici o privati di uso pubblico.",
+  "type": "object",
+  "required": ["nota", "fonte", "link", "servizi"],
+  "additionalProperties": false,
+  "properties": {
+    "nota": { "type": "string", "description": "Come è fatto il file e i suoi limiti." },
+    "fonte": { "type": "string", "description": "Documenti del PGT usati e origine dei nomi di vie e luoghi." },
+    "link": { "type": "string", "format": "uri", "description": "Pagina del PGT sul sito del Comune." },
+    "servizi": {
+      "type": "array",
+      "description": "I servizi, ordinati per zona (come in data/zone-vie.json), tipo e codice.",
+      "items": {
+        "type": "object",
+        "required": ["zona", "tipo", "nome", "via", "codice"],
+        "additionalProperties": false,
+        "properties": {
+          "zona": { "type": "string", "description": "Una delle 12 zone di data/zone-vie.json. Viene dal quartiere del codice; dentro San Giovanni e Beata Giuliana dalla zona della via più vicina." },
+          "tipo": {
+            "type": "string",
+            "enum": ["istruzione obbligatoria", "istruzione superiore", "università", "cultura ed esposizioni", "sport", "istituzioni e uffici", "caserme, giustizia, sicurezza", "sanità", "servizi socio-assistenziali", "chiese", "sale e oratori", "servizi generali e impianti tecnologici", "cimiteri", "verde", "parcheggi", "nodi di interscambio"],
+            "description": "Categoria del Piano dei servizi (legenda della tavola B2 e tabella 1 della relazione B7). «Sanità» comprende le farmacie."
+          },
+          "nome": { "type": ["string", "null"], "description": "Nome del luogo in OpenStreetMap (data/mappa.json), solo per parchi, stazioni e ospedale a meno di 60 metri dall'etichetta; altrimenti null. La tavola non ha nomi." },
+          "via": { "type": "string", "description": "Via di data/mappa.json più vicina all'etichetta della tavola. Non è l'indirizzo ufficiale." },
+          "codice": { "type": "string", "description": "Codice della tavola: numero del quartiere del PGT, sigla del tipo, numero del servizio (8Ib3 = Beata Giuliana, istruzione obbligatoria, 3). Serve a ritrovare il servizio nelle schede B1 del PGT." }
+        }
+      }
+    }
+  }
+}

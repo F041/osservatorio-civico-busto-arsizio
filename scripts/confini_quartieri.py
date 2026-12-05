@@ -1,8 +1,10 @@
 """Confini dei 9 quartieri di Busto Arsizio dal Piano di Governo del Territorio (PGT) vigente, per la mappa.
 
 Uso: uv run --no-project --python 3.12 --with pymupdf --with shapely --with scipy --with numpy \
-         python -I scripts/confini_quartieri.py data/mappa.json data/quartieri.json
-(si rilancia a mano, come build_quartieri.py; aggiorna solo i campi dei confini di data/quartieri.json)
+         python -I scripts/confini_quartieri.py data/mappa.json data/quartieri.json [B2.pdf]
+(si rilancia a mano, come build_quartieri.py; aggiorna solo i campi dei confini di data/quartieri.json). Con il terzo
+argomento legge il PDF della tavola già scaricato invece di scaricarlo. La georeferenziazione (confine_metrico,
+adatta) serve anche a scripts/servizi_pgt.py.
 
 Fonte (trovata il 03/12/2026): Piano dei servizi, tavola B2 «Quadro conoscitivo dei servizi esistenti», scala
 1:10.000, voce di legenda «Individuazione dei quartieri». Il PDF sta nella cartella pubblica Nextcloud del PGT vigente,
@@ -69,8 +71,8 @@ def poligoni_pdf(pdf):
     return poligoni, etichette
 
 
-def main(mappa_path, quartieri_path):
-    m = json.load(open(mappa_path, encoding='utf-8'))
+def confine_metrico(m):
+    """Confine comunale di data/mappa.json in metri attorno al centro del comune, e la funzione inversa in gradi."""
     g = m['griglia']
     lat = np.array(m['confine'][0::2]) / g['scala'] + g['lat0']
     lon = np.array(m['confine'][1::2]) / g['scala'] + g['lon0']
@@ -78,11 +80,12 @@ def main(mappa_path, quartieri_path):
     lat_m, lon_m = 111132.0, 111320.0 * math.cos(math.radians(lat.mean()))
     x0, y0 = lon.mean(), lat.mean()
     confine = Polygon(list(zip((lon - x0) * lon_m, (lat - y0) * lat_m)))
+    in_gradi = lambda xy: [(x / lon_m + x0, y / lat_m + y0) for x, y in xy]  # noqa: E731
+    return confine, in_gradi
 
-    with tempfile.TemporaryDirectory() as tmp:
-        poligoni, etichette = poligoni_pdf(scarica(tmp))
-    if len(poligoni) != 9:
-        sys.exit(f'Trovati {len(poligoni)} confini invece di 9: la tavola è cambiata, controllare a mano')
+
+def adatta(poligoni, confine):
+    """Similitudine che porta l'unione dei poligoni del PDF sul confine OSM: (funzione, sovrapposizione, parametri)."""
     unione = unary_union(poligoni)
     cx, cy = unione.centroid.x, unione.centroid.y
 
@@ -101,6 +104,20 @@ def main(mappa_path, quartieri_path):
           f'rotazione {math.degrees(ris.x[1]):.2f} gradi')
     if iou < SOGLIA_IOU:
         sys.exit('Sovrapposizione troppo bassa: controllare a mano')
+    return (lambda geom: trasforma(geom, *ris.x)), iou, ris.x
+
+
+def main(mappa_path, quartieri_path, pdf=None):
+    m = json.load(open(mappa_path, encoding='utf-8'))
+    confine, in_gradi = confine_metrico(m)
+    if pdf:
+        poligoni, etichette = poligoni_pdf(pdf)
+    else:
+        with tempfile.TemporaryDirectory() as tmp:
+            poligoni, etichette = poligoni_pdf(scarica(tmp))
+    if len(poligoni) != 9:
+        sys.exit(f'Trovati {len(poligoni)} confini invece di 9: la tavola è cambiata, controllare a mano')
+    sul_confine, _, _ = adatta(poligoni, confine)
 
     confini = []
     for p in poligoni:
@@ -108,10 +125,9 @@ def main(mappa_path, quartieri_path):
         numero = max(set(dentro), key=dentro.count)
         if sum(n != numero for n in dentro) > MAX_ESTRANEE * len(dentro):
             sys.exit(f'Quartiere {numero}: troppe etichette di altri quartieri, controllare a mano')
-        geo = trasforma(p, *ris.x).intersection(confine)
+        geo = sul_confine(p).intersection(confine)
         if geo.geom_type != 'Polygon':
             geo = max(geo.geoms, key=lambda q: q.area)
-        in_gradi = lambda xy: [(x / lon_m + x0, y / lat_m + y0) for x, y in xy]  # noqa: E731
         anello = Polygon(in_gradi(geo.exterior.coords)).simplify(SEMPLIFICA)
         centro = Polygon(in_gradi(geo.exterior.coords)).representative_point()
         confini.append({'n': NOMI[numero], 'km2': round(geo.area / 1e6, 2), 'p': flat([(centro.x, centro.y)]),
@@ -139,6 +155,6 @@ def main(mappa_path, quartieri_path):
 
 
 if __name__ == '__main__':
-    if len(sys.argv) != 3:
+    if len(sys.argv) not in (3, 4):
         sys.exit(__doc__)
     main(*sys.argv[1:])

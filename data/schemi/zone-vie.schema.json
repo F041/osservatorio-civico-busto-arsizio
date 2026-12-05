@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://f041.github.io/osservatorio-civico-busto-arsizio/data/schemi/zone-vie.schema.json",
+  "title": "Zona di ogni via",
+  "description": "Struttura di data/zone-vie.json, scritto a mano con scripts/zone_vie.py. Per ogni via e luogo della mappa (data/mappa.json) dice in quale delle 12 zone della pagina Popolazione sta. Una via sta nel quartiere del PGT con la parte più lunga del suo tracciato; San Giovanni e Beata Giuliana, che nel PGT comprendono più zone, si dividono con il punto OpenStreetMap più vicino di ogni zona, e la divisione si controlla a mano in revisione/zone-vie.tsv.",
+  "type": "object",
+  "required": ["nota", "zone", "vie", "da_controllare"],
+  "additionalProperties": false,
+  "$defs": {
+    "zona": {
+      "type": "string",
+      "enum": ["Sant’Anna", "Beata Giuliana", "Redentore", "San Giuseppe", "Santi Apostoli", "Frati", "Centro", "San Michele", "Madonna Regina", "Sant’Edoardo", "Sacconago", "Borsano"]
+    }
+  },
+  "properties": {
+    "nota": { "type": "string", "description": "Come è fatto il file, in poche righe, con le fonti." },
+    "zone": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/zona" },
+      "minItems": 12,
+      "maxItems": 12,
+      "description": "Le 12 zone, con i nomi e nell'ordine di data/popolazione.json (gruppi, senza le sezioni speciali). Gli apostrofi sono tipografici (’)."
+    },
+    "vie": {
+      "type": "object",
+      "x-chiave": "via",
+      "additionalProperties": { "$ref": "#/$defs/zona", "description": "Zona della via o del luogo. La chiave è il nome come in data/mappa.json (vie e luoghi)." },
+      "description": "Zona di ogni via e luogo di data/mappa.json, in ordine alfabetico."
+    },
+    "da_controllare": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Vie e luoghi dei quartieri del PGT San Giovanni e Beata Giuliana la cui zona è una proposta automatica non ancora controllata a mano."
+    }
+  }
+}

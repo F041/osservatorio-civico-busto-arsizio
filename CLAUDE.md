@@ -341,6 +341,19 @@ Decisioni prese con l'utente a novembre 2026:
   (tratteggio, senza riempimento) e i 9 nomi; le località OSM fuori dal PGT (Frati, San Giuseppe, Redentore) solo da
   vicino e in corsivo. Icone dei tipi: Lucide (ISC), nel filtro, nelle tabelle e
   sulla mappa (una per tipo, affiancate sulla stessa via; quelle che si accavallano si nascondono, prima le vie con più fatti).
+- Zone delle vie e servizi del PGT (issue #34, Proposte per quartiere, 05/12/2026): `scripts/zone_vie.py` scrive
+  `data/zone-vie.json` (zona di ogni via e luogo di data/mappa.json fra le 12 della Popolazione, nomi con l'apostrofo
+  tipografico). Regola dei 9 quartieri PGT identica a js/tassi-quartieri.js (verificato: 1.040 su 1.040 uguali); San
+  Giovanni si divide in Centro/Frati/San Giuseppe e Beata Giuliana in Beata Giuliana/Redentore col punto OSM più vicino
+  (Centro = punto «San Giovanni», come ALIAS_ZONE in js/mappa.js). Queste vie stanno in `da_controllare` finché l'utente
+  non le controlla in `revisione/zone-vie.tsv` (cambia `zona`, oppure `si` in `controllata`; la riga controllata vince
+  e lo script la conserva); `revisione/zone-vie.svg` è la mappa di controllo. Rilanciare dopo ogni cambio di mappa,
+  confini o tsv, poi `scripts/servizi_pgt.py <B2.pdf>`, che scrive `data/servizi-pgt.json` dalle etichette della tavola
+  B2 (tipo e quartiere dal codice, 8Ib3; via = la più vicina, non l'indirizzo; nome solo per parchi, stazioni e
+  ospedale di mappa.json). La tavola è del 2018 con servizi censiti nel 2012. Licenza dei due file: ODbL (nomi OSM).
+  Il server Nextcloud del PGT ha robots.txt `Disallow: /`: servizi_pgt.py non scarica, il PDF si prende a mano dalla
+  pagina del PGT; anche `confini_quartieri.py` accetta il PDF locale come terzo argomento. Nomi e indirizzi dei servizi
+  sono nelle schede B1 (86 MB), vincoli nella tavola A13 del Documento di piano: non letti.
 - Dati della vista: `scripts/conciliazione.py` unisce gli episodi, `scripts/build_notizie.py` scrive i fatti
   (via, giorno, tipo, link) degli ultimi 24 mesi, quanti ne tiene la raccolta (CONSERVAZIONE_GIORNI in raccogli_notizie.py). Il navigatore del periodo sotto la
   mappa (1 mese, 3 mesi, 6 mesi, Tutto, o maniglie trascinabili) conta le vie nel browser. Che i singoli fatti
