@@ -78,8 +78,11 @@ function etichetta(latlng, testo, classe, pane = 'markerPane') {
 // Quartieri (data/quartieri.json). Confini e nomi dei 9 quartieri dal PGT del Comune (scripts/confini_quartieri.py,
 // decisione dell'utente del 04/12/2026); i nomi che il PGT non ha (Frati, San Giuseppe, Redentore, le cascine) da
 // OpenStreetMap, come località minori. Stanno sopra il fondo ma sotto le linee e i quadrati, così non coprono i dati; i
-// nomi spariscono da vicino, dove servono quelli delle vie
-function aggiungiQuartieri(map, g) {
+// nomi spariscono da vicino, dove servono quelli delle vie. Con `zone` (pagina Popolazione, decisione dell'utente del
+// 05/12/2026) i nomi sono quelli dati, tutti da subito: i quartieri del PGT al loro punto, le altre zone al punto di
+// OpenStreetMap; «Centro» al punto OSM di San Giovanni, che è il centro storico
+const ALIAS_ZONE = { Centro: 'San Giovanni' };
+function aggiungiQuartieri(map, g, zone) {
     const pane = map.createPane('quartieri');
     pane.style.zIndex = 350;
     pane.style.pointerEvents = 'none';
@@ -98,6 +101,16 @@ function aggiungiQuartieri(map, g) {
             }
             const nomiPgt = new Set(confini.map(c => c.n));
             const etichette = (elenco, classe) => L.layerGroup(elenco.map(q => etichetta(punti(g, q.p)[0], q.n, classe, 'quartieri')));
+            if (zone) {
+                const punto = nome => (ALIAS_ZONE[nome] ? dati.quartieri.find(q => q.n === ALIAS_ZONE[nome])
+                    : confini.find(c => c.n === nome) ?? dati.quartieri.find(q => q.n === nome))?.p;
+                const nomi = etichette(zone.map(n => n.replace(/\u2019/g, "'")).filter(punto)
+                    .map(n => ({ n, p: punto(n) })), 'map-label-quartiere');
+                const aggiornaZone = () => { if (map.getZoom() < 15.5) nomi.addTo(map); else nomi.remove(); };
+                map.on('zoomend', aggiornaZone);
+                aggiornaZone();
+                return;
+            }
             // Senza confini (file vecchio) i quartieri sono i punti suburb di OpenStreetMap, come prima
             const quartieri = etichette(confini.length ? confini : dati.quartieri.filter(q => q.tipo === 'suburb'), 'map-label-quartiere');
             // Le località minori solo da più vicino: da lontano si sovrappongono ai quartieri
@@ -137,7 +150,7 @@ export function altreRighe(contenitore, resto, aggiungiRiga, testo) {
     contenitore.append(pulsante);
 }
 
-export function creaMappa(element, data, { griglia = true, tenue = false } = {}) {
+export function creaMappa(element, data, { griglia = true, tenue = false, zone = null } = {}) {
     const g = data.griglia;
     const confine = punti(g, data.confine);
     const limiti = L.latLngBounds(confine);
@@ -188,6 +201,6 @@ export function creaMappa(element, data, { griglia = true, tenue = false } = {})
     };
     map.on('zoomend', aggiornaNomi);
     aggiornaNomi();
-    aggiungiQuartieri(map, g);
+    aggiungiQuartieri(map, g, zone);
     return map;
 }

@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 ---
-<Base titolo="Popolazione" descrizione="Residenti stimati per quartiere di Busto Arsizio, dagli elettori di ogni sezione elettorale e dai residenti ISTAT." sottotitolo="Popolazione · Panoramica" sezione="popolazione" pagina="popolazione.html">
+<Base titolo="Popolazione" descrizione="Residenti stimati per quartiere di Busto Arsizio, dagli elettori di ogni sezione elettorale e dai residenti ISTAT." sottotitolo="Popolazione · Panoramica" sezione="popolazione" pagina="popolazione.html" fogli={["vendor/leaflet/leaflet.css"]}>
     <main id="contenuto" tabindex="-1" class="container page-content population">
         <h2>Residenti stimati per quartiere</h2>
         <p class="population-intro">ISTAT pubblica i residenti di tutto il Comune, non dei singoli quartieri. Li stimiamo dagli
@@ -15,6 +15,14 @@ import Base from '../layouts/Base.astro';
             <section class="population-section" aria-labelledby="gruppi-titolo">
                 <h3 id="gruppi-titolo">Quartiere per quartiere</h3>
                 <div class="table-responsive-wrapper" tabindex="0" role="region" aria-label="Tabella dei residenti stimati per quartiere"><table id="population-groups" class="population-table"></table></div>
+            </section>
+
+            <section class="population-section" aria-labelledby="mappa-titolo">
+                <h3 id="mappa-titolo">Dove sono i quartieri</h3>
+                <p class="safety-muted">Le linee tratteggiate sono i 9 quartieri del Piano di governo del territorio del Comune.
+                    Centro, Frati e San Giuseppe stanno dentro San Giovanni, il Redentore dentro Beata Giuliana: il Comune non
+                    disegna i loro confini, quindi qui ne mettiamo solo il nome, dove lo indica OpenStreetMap.</p>
+                <div id="population-map" class="overview-map" role="region" aria-label="Mappa dei quartieri: i nomi sono gli stessi della tabella sopra"></div>
             </section>
 
             <section class="population-section" aria-labelledby="scuole-titolo">
@@ -38,5 +46,6 @@ import Base from '../layouts/Base.astro';
             </section>
         </div>
     </main>
+    <script slot="fine" is:inline src="vendor/leaflet/leaflet.js"></script>
     <script slot="fine" is:inline type="module" src="js/popolazione.js"></script>
 </Base>

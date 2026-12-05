@@ -6,6 +6,7 @@
 import { TIPI, SPIEGAZIONI } from './notizie.js';
 import { integer, formatDate } from './formato.js';
 import { creaAssegnatore, intervalloPoisson, QUOTA_A_CAVALLO } from './tassi-quartieri.js';
+import { creaMappa } from './mappa.js';
 
 const SOGLIA = 10;
 const PER = 1000;
@@ -53,6 +54,8 @@ const quanti = (n, misura) => `${integer.format(n)} ${n === 1 ? MISURE[misura].u
 Promise.all(['data/notizie.json', 'data/incidenti.json', 'data/mappa.json', 'data/quartieri.json',
     'data/quartieri-residenti.json'].map(leggi)).then(([notizie, incidenti, mappa, quartieri, residenti]) => {
     const assegna = creaAssegnatore(mappa, quartieri.confini);
+    // Solo confini e nomi, senza colori per quartiere: una mappa colorata darebbe ai tassi una precisione che non hanno
+    creaMappa(document.getElementById('mappa-quartieri'), mappa, { griglia: false, tenue: true });
     const abitanti = new Map(residenti.quartieri.map(q => [q.n, q.residenti]));
     const totaleResidenti = residenti.quartieri.reduce((s, q) => s + q.residenti, 0);
 

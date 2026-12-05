@@ -1,5 +1,6 @@
 // Pagina Popolazione: residenti stimati per gruppo di quartieri, da data/popolazione.json (scripts/build_popolazione.py)
 import { integer, formatDate } from './formato.js';
+import { caricaMappa, creaMappa } from './mappa.js';
 const decimale = new Intl.NumberFormat('it-IT', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const decimale1 = new Intl.NumberFormat('it-IT', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 const percento = new Intl.NumberFormat('it-IT', { style: 'percent', minimumFractionDigits: 1, maximumFractionDigits: 1 });
@@ -130,6 +131,12 @@ fetch('data/popolazione.json')
         mostra(dati);
         document.getElementById('population-status').remove();
         document.getElementById('population-content').hidden = false;
+        // La mappa dopo che la sezione è visibile, altrimenti Leaflet non ne conosce le dimensioni. Nomi: le zone della
+        // tabella (senza le sezioni speciali), sopra i confini dei 9 quartieri del PGT (js/mappa.js)
+        const zone = dati.gruppi.map(g => g.nome).filter(n => !n.startsWith('Sezioni speciali'));
+        caricaMappa()
+            .then(mappa => creaMappa(document.getElementById('population-map'), mappa, { griglia: false, tenue: true, zone }))
+            .catch(() => document.getElementById('population-map').closest('section').remove());
     })
     .catch(errore => {
         console.error('Errore caricamento popolazione:', errore);

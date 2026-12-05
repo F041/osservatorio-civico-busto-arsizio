@@ -49,7 +49,13 @@ Lingua del sito e dei commit: italiano.
   suoi eventi già letti e il workflow scrive un avviso). Fonti scartate il 04/12/2026, con il motivo,
   nell'intestazione di `scripts/raccogli_eventi.py`. Un evento delle associazioni che è anche sul portale (stessi giorni, stessa ora, titoli con
   parole in comune) ha `doppione` = id dell'evento del portale: in «Tutti» e in `calendario.ics` si vede solo quello
-  dell'associazione, nei filtri e nei .ics per fonte tutti e due. Titolo e inizio della descrizione (200 caratteri) come li
+  dell'associazione, nei filtri e nei .ics per fonte tutti e due. Filtri «Tema» e «Ingresso» (issue #27,
+  pubblicati il 04/12/2026): tema dalle categorie della fonte o, se mancano, da parole del titolo (`temi_da`);
+  ingresso dal riquadro «Prezzo» del portale o dal testo, mai «gratuito» per default; si combinano con «Chi
+  organizza» e stanno nell'indirizzo, gli .ics seguono solo «Chi organizza». `solo_soci` (serate riservate ai soci
+  ARCI del Gagarin) è un campo a parte, non un valore di ingresso: decisione dell'utente del 05/12/2026, una
+  categoria «Solo soci» nel filtro Ingresso solo se anche altre associazioni hanno eventi riservati ai soci (al
+  05/12/2026 solo il Gagarin, 144 eventi). Titolo e inizio della descrizione (200 caratteri) come li
   scrive la fonte, decisione dell'utente del 02/12/2026 che supera il «mai il titolo» del giorno prima: dalla
   descrizione si tolgono sempre email e numeri di telefono. L'organizzatore solo se è un ente o un'associazione riconoscibile dal nome (tagliato al
   primo « - », dopo ci sono a volte nomi di persone). Il file tiene tutto lo storico, per le statistiche (`--storico`

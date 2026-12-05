@@ -5,7 +5,7 @@
 // pubblicazione (js/studio-quartieri.js, regole di assegnazione in js/tassi-quartieri.js).
 import Base from '../layouts/Base.astro';
 ---
-<Base titolo="Quali quartieri hanno più fatti e incidenti per abitante? - Statistiche e studi" descrizione="Fatti di sicurezza e incidenti stradali raccontati dai giornali locali ogni 1.000 residenti, nei 9 quartieri del PGT di Busto Arsizio, con il margine di incertezza." sottotitolo="Statistiche e studi" sezione="studi" pagina="studio-quartieri.html">
+<Base titolo="Quali quartieri hanno più fatti e incidenti per abitante? - Statistiche e studi" descrizione="Fatti di sicurezza e incidenti stradali raccontati dai giornali locali ogni 1.000 residenti, nei 9 quartieri del PGT di Busto Arsizio, con il margine di incertezza." sottotitolo="Statistiche e studi" sezione="studi" pagina="studio-quartieri.html" fogli={["vendor/leaflet/leaflet.css"]}>
     <main id="contenuto" tabindex="-1" class="container page-content open-data studio">
         <nav class="breadcrumb" aria-label="Percorso"><a href="studi.html">Statistiche e studi</a> ›</nav>
         <h2>Quali quartieri hanno più fatti e incidenti per abitante?</h2>
@@ -28,6 +28,8 @@ import Base from '../layouts/Base.astro';
         <div class="studio-grafico" id="grafico"></div>
         <h3 id="titolo-tabella">I numeri, quartiere per quartiere</h3>
         <div class="table-responsive-wrapper"><table class="summary-table tassi-tabella" id="tabella"><thead></thead><tbody></tbody><tfoot></tfoot></table></div>
+        <h3 id="titolo-mappa">Dove sono i 9 quartieri</h3>
+        <div id="mappa-quartieri" class="overview-map" role="region" aria-labelledby="titolo-mappa"></div>
         <h3>Da sapere</h3>
         <ul class="facts">
             <li>Sono i fatti che i giornali locali raccontano, non i reati denunciati alle forze dell'ordine. I giornali
@@ -54,5 +56,6 @@ import Base from '../layouts/Base.astro';
         </ul>
         <p class="safety-muted" id="aggiornato"></p>
     </main>
+    <script slot="fine" is:inline src="vendor/leaflet/leaflet.js"></script>
     <script slot="fine" is:inline type="module" src="js/studio-quartieri.js"></script>
 </Base>
