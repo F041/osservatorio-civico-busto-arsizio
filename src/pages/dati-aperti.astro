@@ -799,11 +799,17 @@ import Base from '../layouts/Base.astro';
                 altrove, nel catalogo <a href="#idee-altrove">idee-altrove.json</a>. Il campo <code>interventi</code> elenca i
                 pezzi della proposta: un progetto ne unisce almeno due di genere diverso. Il campo <code>effetti</code> dice
                 cosa cambierebbe per altri, ognuno con il dato da cui viene (<code>rif</code>): una linea degli autobus di
-                <a href="#linee-bus">linee-bus.json</a>, un servizio del Piano dei servizi o un fatto degli altri file.</li>
+                <a href="#linee-bus">linee-bus.json</a>, un servizio del Piano dei servizi o un fatto degli altri file.
+                Le righe del perché che rimandano agli stessi articoli sono unite in una.</li>
+            <li>Misura (campo <code>misura</code>): quanti fatti di Sicurezza, problemi di manutenzione segnalati e
+                incidenti stradali ci sono stati nelle vie della proposta, nell'ultimo anno e dal giorno da cui ci sono i
+                dati per via (<code>dal</code>, fine 2024), contati dal codice e non dal modello. Due dati con gli stessi
+                articoli contano una volta. Serve per contare di nuovo dopo un intervento, non per stimare quanti fatti si
+                eviterebbero: con pochi fatti per via, una differenza si vede solo se è grande.</li>
             <li>Fatti che non usiamo mai (campo <code>esclusi</code>, quanti per motivo): violenza tra persone che si
                 conoscono, scritte e danni a sfondo politico, spaccio e reati da indagine, aggressioni legate all'alcol quando
                 sono le sole nella loro via. Li toglie una regola fissa nel codice, prima del modello.</li>
-            <li>Costo: solo una fascia (basso fino a 5.000 euro, medio fino a 50.000, alto oltre, IVA esclusa), calcolata
+            <li>Costo: solo una fascia (basso fino a 5.000 €, medio da 5.000 a 50.000 €, alto oltre 50.000 €, IVA esclusa), calcolata
                 dalle voci del <a href="https://www.regione.lombardia.it/infrastrutture-trasporti-e-mobilita/opere-pubbliche/prezzario-regionale-dei-lavori-pubblici/ser-prezzario-infr" target="_blank" rel="noopener">prezzario regionale delle opere pubbliche</a>
                 della Regione Lombardia (edizione 2026), con voci e quantità nel campo <code>costo_fonte</code>. Senza una voce
                 adatta il costo è vuoto.</li>

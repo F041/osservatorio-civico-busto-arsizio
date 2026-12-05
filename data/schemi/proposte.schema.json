@@ -71,6 +71,7 @@
           "costo_fonte",
           "perche",
           "effetti",
+          "misura",
           "accettata"
         ],
         "additionalProperties": false,
@@ -253,6 +254,42 @@
                   "type": "string",
                   "description": "Il dato citato: numero o nome della linea (osm-bus), tipo o nome del servizio (pgt), id del fatto, tema, incidente o evento (articoli)."
                 }
+              }
+            }
+          },
+          "misura": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "description": "Quanti fatti di Sicurezza (senza gli esclusi), problemi di manutenzione segnalati e incidenti stradali ci sono stati nelle vie della proposta, contati dal codice quando la proposta è stata scritta. Due dati con gli stessi articoli contano una volta. Serve per contare di nuovo dopo un intervento: non è una stima di quanti fatti si eviterebbero. null se la proposta non ha vie o se le vie sono state corrette a mano.",
+            "required": [
+              "dal",
+              "al",
+              "ultimo_anno",
+              "totale"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "dal": {
+                "type": "string",
+                "format": "date",
+                "description": "Da quando ci sono i dati per via (fine 2024; si sposta in avanti perché i fatti restano 24 mesi)."
+              },
+              "al": {
+                "type": "string",
+                "format": "date",
+                "description": "Giorno del conteggio."
+              },
+              "ultimo_anno": {
+                "type": "integer",
+                "minimum": 0,
+                "description": "Fatti nei 365 giorni prima del conteggio."
+              },
+              "totale": {
+                "type": "integer",
+                "minimum": 0,
+                "description": "Fatti da «dal» al giorno del conteggio."
               }
             }
           },

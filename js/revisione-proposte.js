@@ -8,9 +8,18 @@
 // revisione/proposte.tsv e riscrive data/proposte.json con le sole accettate.
 import { caricaJson, crea, fonti, nomeGiorno, nomeMese } from './manutenzione-comune.js';
 
+// Riga di misura sopra il perché (campo misura, scripts/proposte.py): i fatti nelle vie della proposta, per contarli di
+// nuovo dopo un intervento. Non è una stima di quanti se ne eviterebbero.
+function testoMisura(m) {
+    const n = (x, uno, tanti) => `${x} ${x === 1 ? uno : tanti}`;
+    return `Nelle vie della proposta: ${n(m.ultimo_anno, 'fatto', 'fatti')} nell'ultimo anno, ${m.totale} da ${nomeMese(m.dal)}, `
+        + `quando partono i dati per via (Sicurezza, Manutenzione e incidenti stradali), contati al ${nomeGiorno(m.al)}.`;
+}
+
 const MEMORIA = 'revisione-proposte-esiti';
 const TIPI = { strada: 'Interventi in strada', biblioteca: 'Biblioteca delle cose', servizi: 'Servizi e spazi', regole: 'Regole e vincoli' };
-const COSTI = { basso: 'Costo basso', medio: 'Costo medio', alto: 'Costo alto' };
+// Fasce di scripts/proposte.py (FASCE), IVA esclusa
+const COSTI = { basso: 'Costo fino a 5.000 €', medio: 'Costo da 5.000 a 50.000 €', alto: 'Costo oltre 50.000 €' };
 const GENERI = { fatto: 'Fatto', tema: 'Problema segnalato', incidente: 'Incidente', evento: 'Evento', servizio: 'Servizio', residenti: 'Residenti' };
 const SCALE = { progetto: 'Progetto di quartiere', piccolo: 'Piccolo intervento' };
 const COLONNE = ['id', 'esito', 'deciso', 'tipo', 'titolo', 'testo', 'vie', 'costo', 'perche_tolti', 'scala', 'idea',
@@ -123,7 +132,7 @@ function modulo(p, articolo, dati) {
     const vie = crea('input');
     vie.value = prima.vie ? (prima.vie === '-' ? '' : prima.vie) : p.vie.join('; ');
     const costo = crea('select', 'review-select');
-    for (const [k, v] of [['basso', 'Basso'], ['medio', 'Medio'], ['alto', 'Alto'], ['null', 'Nessun costo']]) {
+    for (const [k, v] of [['basso', 'Fino a 5.000 €'], ['medio', 'Da 5.000 a 50.000 €'], ['alto', 'Oltre 50.000 €'], ['null', 'Nessun costo']]) {
         costo.append(new Option(v, k, false, (prima.costo || String(p.costo)) === k));
     }
     form.append(campo('Scala', scala), campo('Tipo', tipo), campo(`Titolo (fino a ${MAX_TITOLO} caratteri)`, titolo),
@@ -236,8 +245,9 @@ function scheda(p, dati) {
         }
         art.append(riga);
     }
-    art.append(crea('p', 'safety-muted', p.costo ? `${COSTI[p.costo]}. ${p.costo_fonte}` : 'Costo: nessuna voce del prezzario.'));
+    art.append(crea('p', 'safety-muted', p.costo ? `${COSTI[p.costo]}, IVA esclusa. ${p.costo_fonte}` : 'Costo: nessuna voce del prezzario.'));
     art.append(crea('h4', '', 'Perché'));
+    if (p.misura) art.append(crea('p', 'safety-muted', testoMisura(p.misura)));
     const ol = crea('ol', 'proposta-perche');
     for (const r of p.perche) {
         const li = crea('li');

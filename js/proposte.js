@@ -13,7 +13,7 @@
 // dice quali fatti non usiamo e quanti sono per motivo: i numeri vengono da data/proposte.json (campo esclusi).
 // Terzo giro: un progetto elenca i suoi interventi («Cosa comprende»); «Cosa cambia per altri» mostra gli effetti
 // (campo effetti), ognuno con il dato da cui viene: linee degli autobus (OpenStreetMap), Piano dei servizi, articoli.
-import { caricaJson, crea, fonti, integer, nomeGiorno } from './manutenzione-comune.js';
+import { caricaJson, crea, fonti, integer, nomeGiorno, nomeMese } from './manutenzione-comune.js';
 import { formatDate } from './formato.js';
 
 // Segnalazioni dei comitati (decisione dell'utente del 05/12/2026): una issue pubblica su GitHub, già compilata. Il
@@ -52,7 +52,8 @@ const GENERI = {
     servizio: 'Piano dei servizi',
     residenti: 'Residenti',
 };
-const COSTI = { basso: 'basso', medio: 'medio', alto: 'alto' };
+// Fasce di scripts/proposte.py (FASCE), IVA esclusa: lo dice «Da sapere»
+const COSTI = { basso: 'fino a 5.000 €', medio: 'da 5.000 a 50.000 €', alto: 'oltre 50.000 €' };
 const FONTI_EFFETTI = { 'osm-bus': 'linee degli autobus da OpenStreetMap', pgt: 'Piano dei servizi del PGT', articoli: 'articoli' };
 // Fatti che non portano mai a una proposta (scripts/proposte.py, ESCLUSI_*): perché, in parole semplici
 const ESCLUSI = {
@@ -154,6 +155,14 @@ function rigaIdea(p, idee) {
     return riga;
 }
 
+// Riga di misura sopra il perché (campo misura, scripts/proposte.py): i fatti nelle vie della proposta, per contarli di
+// nuovo dopo un intervento. Non è una stima di quanti se ne eviterebbero.
+function testoMisura(m) {
+    const n = (x, uno, tanti) => `${x} ${x === 1 ? uno : tanti}`;
+    return `Nelle vie della proposta: ${n(m.ultimo_anno, 'fatto', 'fatti')} nell'ultimo anno, ${m.totale} da ${nomeMese(m.dal)}, `
+        + `quando partono i dati per via (Sicurezza, Manutenzione e incidenti stradali), contati al ${nomeGiorno(m.al)}.`;
+}
+
 // Un progetto di quartiere è una scheda intera; un piccolo intervento è una riga che si apre (details)
 async function scheda(p, conZona, idee) {
     const progetto = p.scala === 'progetto';
@@ -198,6 +207,7 @@ async function scheda(p, conZona, idee) {
     }
     if (p.perche.length) {
         art.append(crea('p', 'prp-perche-titolo', 'Perché'));
+        if (p.misura) art.append(crea('p', 'safety-muted prp-misura', testoMisura(p.misura)));
         const lista = crea('ul', 'prp-perche');
         const trovate = await Promise.all(p.perche.map(v => (v.id ? indice(v.genere).then(m => m.get(v.id)) : null)));
         p.perche.forEach((v, n) => lista.append(rigaPerche(v, trovate[n])));

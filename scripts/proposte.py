@@ -54,6 +54,14 @@ CONTROLLI dopo Haiku (una proposta che non li passa non arriva mai all'utente):
 - non uguale a una proposta già fatta nella zona (parole del titolo in comune);
 - costo: Haiku sceglie solo voci di VOCI (prezzario regionale) e quantità, mai euro; la fascia la calcola il codice.
   Per la Biblioteca delle cose niente costo: il prezzario delle opere pubbliche non ha quegli oggetti.
+- quarto passaggio (05/12/2026): le righe del perché che rimandano agli stessi articoli (uno contiene tutti quelli
+  dell'altro, anche tra fonti diverse: un fatto di Sicurezza e un tema di Manutenzione) diventano una riga sola, con i
+  luoghi insieme quando il testo cambia solo nel luogo.
+
+MISURA (campo misura, calcolato dal codice, mai da Haiku): quanti fatti di Sicurezza (senza gli esclusi), problemi di
+manutenzione segnalati e incidenti stradali ci sono stati nelle vie della proposta, nell'ultimo anno e da quando ci
+sono i dati per via (l'inizio più tardo dei tre file). Due dati con gli stessi articoli contano una volta. Serve per
+contare di nuovo dopo un intervento: non è una stima di quanti fatti si eviterebbero.
 
 Uso: uv run --no-project --python 3.12 [--with google-cloud-firestore==2.34.1] python -I -X utf8 scripts/proposte.py ...
 """
@@ -222,7 +230,8 @@ VOCI = {
     'misuratore_velocita': ('LOM261.OC.ITA.Pa02.D4202.Za001.0000', 'cartello luminoso che mostra la velocità', 'pezzi',
                             9896.37, 4),
 }
-# Fasce: fino a 5.000 euro basso, fino a 50.000 medio, oltre alto (da confermare con l'utente)
+# Fasce, IVA esclusa: fino a 5.000 euro basso, da 5.000 a 50.000 medio, oltre alto (decise con l'utente; sulla pagina
+# si leggono in euro: js/proposte.js e js/revisione-proposte.js, COSTI)
 FASCE = [(5000, 'basso'), (50000, 'medio'), (float('inf'), 'alto')]
 
 ISTRUZIONI = """Aiuti i comitati di quartiere di Busto Arsizio. Ricevi i dati pubblici di un quartiere: fatti di cronaca raccontati dai giornali, incidenti stradali, problemi di manutenzione segnalati, lavori già fatti o annunciati, servizi esistenti, eventi, linee degli autobus, un profilo del quartiere rispetto alle altre zone e un catalogo di idee già provate in altri comuni. Proponi interventi concreti che il Comune o il quartiere potrebbero fare.
@@ -417,6 +426,138 @@ def pulito(testo, n=220):
     return testo if len(testo) <= n else testo[:n - 1].rsplit(' ', 1)[0] + '…'
 
 
+def url_articoli(link):
+    """Gli indirizzi degli articoli di un dato, confrontabili (senza schema, www e barra finale)."""
+    out = set()
+    for a in link if isinstance(link, list) else []:
+        u = (a.get('url') or '') if isinstance(a, dict) else ''
+        u = re.sub(r'^https?://(www\.)?', '', u.strip()).rstrip('/').casefold()
+        if u:
+            out.add(u)
+    return frozenset(out)
+
+
+def dati_misura(dati, fatti):
+    """({(genere, id): articoli}, [(giorno, vie, articoli)] dei fatti, problemi segnalati e incidenti, giorno da cui
+    ci sono i dati per via). I fatti sono già senza gli esclusi."""
+    articoli, misurabili, inizi = {}, [], []
+    for f in fatti:
+        a = url_articoli(f.get('articoli'))
+        articoli[('fatto', f['id'])] = a
+        misurabili.append((f['data'], {f['via']}, a))
+    for t in dati['manutenzione'].get('temi', []):
+        a = url_articoli(t.get('link'))
+        articoli[('tema', t['id'])] = a
+        if t['via'] != TUTTA_LA_CITTA and 'segnalazione' in t['generi'] and t['tipo'] != 'progetto':
+            misurabili.append((max(t.get('giorni') or [t['mese'] + '-01']), {t['via']}, a))
+    for i in dati['incidenti'].get('incidenti', []):
+        a = url_articoli(i.get('link'))
+        articoli[('incidente', i['id'])] = a
+        misurabili.append((i['giorno'], {i['via'], i.get('incrocio')} - {None, ''}, a))
+    # Da quando ci sono tutti e tre: l'inizio più tardo dei tre file (i fatti restano 24 mesi, l'inizio si sposta)
+    if dati['notizie'].get('da'):
+        inizi.append(dati['notizie']['da'])
+    periodo = dati['manutenzione'].get('periodo') or []
+    if periodo:
+        inizi.append(periodo[0] + '-01')
+    periodo = dati['incidenti'].get('periodo') or []
+    if periodo:
+        inizi.append(periodo[0])
+    dal = max(inizi) if inizi else min((g for g, _, _ in misurabili), default=None)
+    return articoli, misurabili, dal
+
+
+def stessi_articoli(a, b):
+    """Due dati raccontati dagli stessi articoli: uno ha tutti gli articoli dell'altro."""
+    return bool(a) and bool(b) and (a <= b or b <= a)
+
+
+def misura(vie, contesto, oggi):
+    """{'dal', 'al', 'ultimo_anno', 'totale'}: i dati nelle vie della proposta, contati una volta sola se hanno gli
+    stessi articoli. None se la proposta non ha vie o se non si sa da quando ci sono i dati."""
+    misurabili, dal = contesto.get('misura') or ([], None)
+    vie = set(vie)
+    if not vie or not dal:
+        return None
+    gruppi = []  # [ultimo giorno, articoli]
+    for giorno, dove, art in sorted(misurabili, key=lambda x: x[0]):
+        if giorno < dal or giorno > oggi or not dove & vie:
+            continue
+        g = next((g for g in gruppi if stessi_articoli(art, g[1])), None)
+        if g:
+            g[0], g[1] = max(g[0], giorno), g[1] | art
+        else:
+            gruppi.append([giorno, art])
+    anno = (date.fromisoformat(oggi) - timedelta(days=365)).isoformat()
+    return {'dal': dal, 'al': oggi, 'ultimo_anno': sum(1 for g in gruppi if g[0] >= anno), 'totale': len(gruppi)}
+
+
+PAROLA = re.compile(r"\w[\w'’]*|[^\w\s]")
+POSTI = {'via', 'viale', 'piazza', 'piazzale', 'piazzetta', 'corso', 'vicolo', 'largo', 'parco'}
+
+
+def unisci_righe(a, b):
+    """Una riga sola da due righe uguali tranne il luogo («Piazza San Giovanni: x» e «Piazza Santa Maria: x» danno
+    «Piazza San Giovanni e piazza Santa Maria: x»); la più lunga se una contiene l'altra; None se dicono cose diverse."""
+    pa, pb = list(PAROLA.finditer(a)), list(PAROLA.finditer(b))
+    n = min(len(pa), len(pb))
+    inizio = 0
+    while inizio < n and pa[inizio].group().casefold() == pb[inizio].group().casefold():
+        inizio += 1
+    fine = 0
+    while fine < n - inizio and pa[-1 - fine].group().casefold() == pb[-1 - fine].group().casefold():
+        fine += 1
+    ma, mb = pa[inizio:len(pa) - fine], pb[inizio:len(pb) - fine]
+    if not ma or not mb:
+        return a if len(a) >= len(b) else b
+    if len(ma) > 6 or len(mb) > 6 or inizio + fine < 0.6 * max(len(pa), len(pb)):
+        return None
+    pezzo_b = b[mb[0].start():mb[-1].end()]
+    if mb[0].group().casefold() in POSTI:
+        pezzo_b = pezzo_b[0].lower() + pezzo_b[1:]
+    elif inizio and pa[inizio - 1].group().casefold() in POSTI:
+        pezzo_b = pa[inizio - 1].group().lower() + ' ' + pezzo_b
+    return f'{a[:ma[-1].end()]} e {pezzo_b}{a[ma[-1].end():]}'
+
+
+MESE_FINALE = re.compile(r",?\s*(?:gennaio|febbraio|marzo|aprile|maggio|giugno|luglio|agosto|settembre|ottobre|novembre|"
+                         r"dicembre)\s+\d{4}\.?\s*$")
+
+
+def accoda_righe(a, b):
+    """«Aggressione in via X, aprile 2025.» e «Illuminazione scarsa in via X, aprile 2025.» danno «Aggressione in via
+    X; illuminazione scarsa in via X, aprile 2025.»"""
+    ma, mb = MESE_FINALE.search(a), MESE_FINALE.search(b)
+    if ma and mb and ma.group().strip(' ,.') == mb.group().strip(' ,.'):
+        a = a[:ma.start()]
+    else:
+        a = a.rstrip(' .')
+    return f'{a}; {b[:1].lower()}{b[1:]}'
+
+
+def unisci_doppioni(perche, articoli, scarta):
+    """Le righe del perché che rimandano agli stessi articoli diventano una: resta l'id con più articoli."""
+    unite = []  # [riga, articoli]
+    for r in perche:
+        art = articoli.get((r['genere'], r['id']), frozenset()) if r['id'] else frozenset()
+        doppio = next((u for u in unite if stessi_articoli(art, u[1])), None)
+        if doppio is None:
+            unite.append([r, art])
+            continue
+        prima = doppio[0]
+        scarta('righe del perché con gli stessi articoli, da fonti diverse (unite)' if prima['genere'] != r['genere']
+               else 'righe del perché con gli stessi articoli (unite)')
+        testo = unisci_righe(prima['testo'], r['testo'])
+        if not testo or len(testo) > MAX_RIGA:
+            # Cose diverse dallo stesso articolo: una dopo l'altra, con il mese una volta sola, se ci stanno
+            testo = accoda_righe(prima['testo'], r['testo'])
+        if len(testo) > MAX_RIGA:
+            testo = prima['testo']
+        base = r if len(art) > len(doppio[1]) else prima
+        doppio[0], doppio[1] = {**base, 'testo': testo}, doppio[1] | art
+    return [u[0] for u in unite]
+
+
 def contesti(dati, zone_vie, oggi=None):
     """({zona: {'righe': {genere: {id: riga}}, 'testo': messaggio per Haiku senza le proposte già fatte, ...}},
     {motivo: fatti esclusi}). I fatti esclusi (ESCLUSI_*) non entrano in nessuna zona."""
@@ -464,6 +605,7 @@ def contesti(dati, zone_vie, oggi=None):
     profili = profilo(out, stime, {z: len(c['incidenti']) for z, c in out.items()},
                       {z: len(c['fatti']) for z, c in out.items()})
     bus = linee_per_via(dati.get('linee_bus'))
+    articoli, misurabili, dal = dati_misura(dati, fatti)
 
     for z, c in out.items():
         c['fatti'].sort(key=lambda x: x['data'], reverse=True)
@@ -524,6 +666,8 @@ def contesti(dati, zone_vie, oggi=None):
         c['dove'] = {'fatto': {f['id']: {f['via']} for f in c['fatti']},
                      'tema': {t['id']: {t['via']} for t in c['problemi']},
                      'incidente': {i['id']: {i['via'], i.get('incrocio')} - {None, ''} for i in c['incidenti']}}
+        c['articoli'] = articoli
+        c['misura'] = (misurabili, dal)
         c['testo'] = '\n'.join(parti)
         c['impronta'] = hashlib.sha1(c['testo'].encode('utf-8')).hexdigest()[:16]
         c['residenti'] = n
@@ -681,6 +825,7 @@ def controlla(risposta, contesto, gia, residenti_noti, servizi_noti, oggi, idee_
                 scarta('riga del perché con un luogo sbagliato (tolta)')
                 continue
             perche.append({'genere': genere, 'id': i, 'testo': frase})
+        perche = unisci_doppioni(perche, contesto.get('articoli', {}), scarta)
         con_id = sum(1 for x in perche if x['id'])
         if not con_id:
             scarta('perche senza id veri')
@@ -726,7 +871,7 @@ def controlla(risposta, contesto, gia, residenti_noti, servizi_noti, oggi, idee_
                  'scala': scala, 'tipo': tipo, 'titolo': titolo, 'testo': testo, 'idea': idea,
                  'interventi': interventi, 'costo': fascia, 'costo_fonte': fonte,
                  'perche': perche[:MAX_PERCHE_PROGETTO if progetto else MAX_PERCHE],
-                 'effetti': effetti[:MAX_EFFETTI], 'creata': oggi}
+                 'effetti': effetti[:MAX_EFFETTI], 'misura': misura(vie, contesto, oggi), 'creata': oggi}
         gia.append(titolo)
         tenute.append(nuova)
     return tenute, scarti
@@ -929,7 +1074,10 @@ def corretta(p, r, idee_note=frozenset()):
         if r[campo]:
             p[campo] = r[campo][:massimo]
     if r['vie']:
-        p['vie'] = [] if r['vie'] == '-' else [v.strip() for v in r['vie'].split(';') if v.strip()]
+        vie = [] if r['vie'] == '-' else [v.strip() for v in r['vie'].split(';') if v.strip()]
+        if vie != p.get('vie'):
+            # La misura era per le vie di prima: qui non ci sono i dati per rifarla
+            p['vie'], p['misura'] = vie, None
     if r['costo']:
         nuovo = None if r['costo'] == 'null' else r['costo']
         if nuovo != p.get('costo'):
@@ -975,6 +1123,7 @@ def pubblica(candidate, righe, zone, precedente=PUBBLICATE, esclusi=None, idee_n
                          'perche': [{'genere': x['genere'], 'id': x.get('id'), 'testo': x['testo']} for x in p['perche']],
                          'effetti': [{'testo': x['testo'], 'fonte': x['fonte'], 'rif': x['rif']}
                                      for x in p.get('effetti', [])],
+                         'misura': p.get('misura'),
                          'accettata': r['deciso']})
     proposte.sort(key=lambda p: (zone.index(p['zona']) if p['zona'] in zone else 99, SCALE.index(p['scala']),
                                  p['tipo'], p['titolo']))
