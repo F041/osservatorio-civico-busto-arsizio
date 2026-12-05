@@ -15,8 +15,8 @@ import Base from '../layouts/Base.astro';
                     <code>python scripts/proposte.py esporta valutazione/dati/proposte-candidate.json</code></li>
                 <li>Apri quel file qui sotto. Resta sul tuo computer: questa pagina lo legge senza mandarlo da nessuna parte.</li>
                 <li>Per ogni proposta leggi il perché e, se hai dubbi, gli articoli. Poi scegli <strong>Accetta</strong>,
-                    <strong>Correggi</strong> (cambi il testo, le vie, il costo o togli una riga del perché) o
-                    <strong>Scarta</strong>. Scarta le proposte che c'è già, che accusano qualcuno o che non stanno in piedi.</li>
+                    <strong>Correggi</strong> (cambi scala, testo, vie, idea già provata altrove, costo o togli una riga del perché) o
+                    <strong>Scarta</strong>. Scarta le proposte che c'è già, che accusano qualcuno o che non stanno in piedi: le scartate restano nella collezione chiusa, mai cancellate, e non tornano.</li>
                 <li>Premi <strong>Scarica le decisioni</strong>, poi lancia:
                     <code>python scripts/proposte.py applica valutazione/dati/proposte-candidate.json decisioni-proposte-AAAA-MM-GG.tsv</code>
                     e fai il commit di <code>revisione/proposte.tsv</code> e <code>data/proposte.json</code>.</li>

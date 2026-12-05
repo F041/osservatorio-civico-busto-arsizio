@@ -1,0 +1,422 @@
+{
+ "nota": "Buone pratiche di altri comuni, italiani ed europei, da cui le Proposte possono prendere spunto. Ogni idea ha il link alla fonte (pagina del comune, ente pubblico o giornale), aperto e controllato nel giorno indicato in verificato. Il testo riassume solo quello che la fonte dice. Catalogo scritto a mano: Haiku sceglie da qui e cita l'id, non ne inventa.",
+ "aggiornato": "2026-12-05",
+ "problemi": {
+  "velocita": "auto troppo veloci",
+  "incidenti": "incidenti stradali",
+  "attraversamenti": "attraversare la strada",
+  "scuole": "davanti e intorno alle scuole",
+  "traffico_di_passaggio": "traffico che attraversa il quartiere",
+  "piazze_vuote": "spazi pubblici poco usati",
+  "caldo": "caldo in estate",
+  "verde": "poco verde",
+  "rifiuti": "rifiuti abbandonati",
+  "buio": "strade buie",
+  "socialita": "occasioni per incontrarsi",
+  "negozi_chiusi": "negozi chiusi",
+  "lettura": "libri e lettura",
+  "partecipazione": "abitanti che decidono"
+ },
+ "idee": [
+  {
+   "id": "bologna-citta-30",
+   "titolo": "Città 30",
+   "cosa": "Limite di 30 km/h su gran parte delle strade, con controlli e lavori per la sicurezza. Nel 2024 gli incidenti sono calati rispetto ai due anni prima e per la prima volta da almeno trent'anni nessun pedone è morto.",
+   "comune": "Bologna",
+   "paese": "Italia",
+   "anno": 2024,
+   "link": "https://www.ilpost.it/2025/01/16/calo-incidenti-bologna-citta-30/",
+   "fonte": "Il Post",
+   "tipo": "regole",
+   "problemi": [
+    "velocita",
+    "incidenti",
+    "attraversamenti"
+   ],
+   "verificato": "2026-12-05"
+  },
+  {
+   "id": "gent-piano-circolazione",
+   "titolo": "Piano della circolazione",
+   "cosa": "Dal 2017 chi deve solo passare non attraversa più il centro in auto: gira intorno. Chi ci abita o ci deve arrivare entra lo stesso. Lo spazio liberato dal traffico di passaggio è tornato a chi ci vive.",
+   "comune": "Gand",
+   "paese": "Belgio",
+   "anno": 2017,
+   "link": "https://stad.gent/en/mobility-ghent/circulation-plan",
+   "fonte": "Comune di Gand",
+   "tipo": "regole",
+   "problemi": [
+    "traffico_di_passaggio",
+    "incidenti",
+    "piazze_vuote"
+   ],
+   "verificato": "2026-12-05"
+  },
+  {
+   "id": "pontevedra-centro-a-piedi",
+   "titolo": "Centro a misura di pedone",
+   "cosa": "Dal 1999 il centro storico, poi altre zone, sono diventati pedonali o a traffico ridotto, con molte consultazioni di residenti e commercianti. Molti commercianti contrari all'inizio hanno poi chiesto di allargare le aree pedonali.",
+   "comune": "Pontevedra",
+   "paese": "Spagna",
+   "anno": 1999,
+   "link": "https://ok.pontevedra.gal/en/public-spaces/",
+   "fonte": "Comune di Pontevedra",
+   "tipo": "regole",
+   "problemi": [
+    "traffico_di_passaggio",
+    "piazze_vuote",
+    "negozi_chiusi"
+   ],
+   "verificato": "2026-12-05"
+  },
+  {
+   "id": "barcellona-superilles",
+   "titolo": "Superisolati (superilles)",
+   "cosa": "Gruppi di isolati dove le auto di passaggio non entrano e gli incroci diventano piazze con verde e panchine. Nati come prove in alcuni quartieri (Poblenou, Horta, Sant Antoni), sono diventati il modello per le strade di tutta la città.",
+   "comune": "Barcellona",
+   "paese": "Spagna",
+   "anno": null,
+   "link": "https://ajuntament.barcelona.cat/superilles/en",
+   "fonte": "Comune di Barcellona",
+   "tipo": "strada",
+   "problemi": [
+    "traffico_di_passaggio",
+    "piazze_vuote",
+    "verde",
+    "caldo"
+   ],
+   "verificato": "2026-12-05"
+  },
+  {
+   "id": "bruxelles-quartieri-tranquilli",
+   "titolo": "Quartieri tranquilli",
+   "cosa": "Nel quartiere si entra e si esce in auto, ma non lo si attraversa: resta raggiungibile e si favoriscono piedi, bici e autobus. Fa parte del piano regionale insieme alle strade scolastiche e al limite di 30 km/h, che dal 2021 vale sul 90% delle strade.",
+   "comune": "Bruxelles",
+   "paese": "Belgio",
+   "anno": 2021,
+   "link": "https://be.brussels/fr/transport-mobilite/enjeux-de-la-mobilite/plan-regional-de-mobilite/les-actions-du-plan/good-neighbourhood",
+   "fonte": "Regione di Bruxelles-Capitale",
+   "tipo": "regole",
+   "problemi": [
+    "traffico_di_passaggio",
+    "velocita",
+    "scuole"
+   ],
+   "verificato": "2026-12-05"
+  },
+  {
+   "id": "milano-piazze-aperte",
+   "titolo": "Piazze aperte",
+   "cosa": "Incroci e slarghi tolti alle auto con interventi rapidi e poco costosi: vernice a terra, panchine, fioriere, rastrelliere, tavoli. Avviato nel 2018, il programma è passato per più fasi, dalle prime prove alla trasformazione di altre piazze.",
+   "comune": "Milano",
+   "paese": "Italia",
+   "anno": 2018,
+   "link": "https://urban-mobility-observatory.transport.ec.europa.eu/piazze-aperte-transforming-milans-streets-people-centred-public-spaces_en",
+   "fonte": "Osservatorio europeo della mobilità urbana (Commissione europea)",
+   "tipo": "strada",
+   "problemi": [
+    "piazze_vuote",
+    "socialita",
+    "attraversamenti"
+   ],
+   "verificato": "2026-12-05"
+  },
+  {
+   "id": "bologna-piazze-scolastiche",
+   "titolo": "Piazze davanti alle scuole",
+   "cosa": "Lo spazio davanti all'ingresso di una scuola diventa una piccola piazza pedonale. Tre erano già fatte, tra cui via Procaccini; nel 2023 il Comune ne ha avviate altre cinque in tre quartieri.",
+   "comune": "Bologna",
+   "paese": "Italia",
+   "anno": 2023,
+   "link": "https://www.ilrestodelcarlino.it/bologna/cronaca/piazze-pedonali-scuole-xswr1mdq",
+   "fonte": "il Resto del Carlino",
+   "tipo": "strada",
+   "problemi": [
+    "scuole",
+    "piazze_vuote",
+    "attraversamenti"
+   ],
+   "verificato": "2026-12-05"
+  },
+  {
+   "id": "barcellona-proteggiamo-le-scuole",
+   "titolo": "Proteggiamo le scuole",
+   "cosa": "Davanti alle scuole si allarga lo spazio per chi va a piedi, si calma il traffico e si mettono arredi per chi aspetta. Partito nel 2020 con 26 scuole, nel 2021 si è esteso ad altre 75.",
+   "comune": "Barcellona",
+   "paese": "Spagna",
+   "anno": 2020,
+   "link": "https://ajuntament.barcelona.cat/educacio/ca/protegim-les-escoles",
+   "fonte": "Comune di Barcellona",
+   "tipo": "strada",
+   "problemi": [
+    "scuole",
+    "traffico_di_passaggio",
+    "attraversamenti"
+   ],
+   "verificato": "2026-12-05"
+  },
+  {
+   "id": "parigi-strade-dei-bambini",
+   "titolo": "Strade dei bambini",
+   "cosa": "Strade davanti alle scuole chiuse alle auto, in parte rifatte con verde e spazi per giocare. Nate come prova dopo il primo lockdown; a settembre 2025 erano più di 300, circa metà delle scuole materne ed elementari.",
+   "comune": "Parigi",
+   "paese": "Francia",
+   "anno": 2020,
+   "link": "https://www.paris.fr/pages/57-nouvelles-rues-aux-ecoles-dans-paris-8197",
+   "fonte": "Comune di Parigi",
+   "tipo": "regole",
+   "problemi": [
+    "scuole",
+    "verde",
+    "traffico_di_passaggio"
+   ],
+   "verificato": "2026-12-05"
+  },
+  {
+   "id": "hackney-strade-scolastiche",
+   "titolo": "Strade scolastiche negli orari di scuola",
+   "cosa": "All'entrata e all'uscita la strada della scuola è chiusa al traffico, con un'ordinanza in prova fino a 18 mesi: dopo 9 mesi si valuta e, se funziona, diventa definitiva. Le prime 5, provate tra il 2017 e il 2019, sono tutte definitive.",
+   "comune": "Hackney (Londra)",
+   "paese": "Regno Unito",
+   "anno": 2017,
+   "link": "https://hackney.gov.uk/school-streets",
+   "fonte": "Comune di Hackney",
+   "tipo": "regole",
+   "problemi": [
+    "scuole",
+    "traffico_di_passaggio"
+   ],
+   "verificato": "2026-12-05"
+  },
+  {
+   "id": "bonn-strade-scolastiche-temporanee",
+   "titolo": "Strade scolastiche con transenne mobili",
+   "cosa": "All'entrata e all'uscita la strada si chiude con transenne mobili; i residenti passano. Funziona se genitori e insegnanti danno una mano; dopo un anno le scuole hanno dato solo riscontri positivi.",
+   "comune": "Bonn",
+   "paese": "Germania",
+   "anno": 2024,
+   "link": "https://www.bonn.de/pressemitteilungen/august-2024/schulstrassen.php",
+   "fonte": "Comune di Bonn",
+   "tipo": "regole",
+   "problemi": [
+    "scuole",
+    "traffico_di_passaggio"
+   ],
+   "verificato": "2026-12-05"
+  },
+  {
+   "id": "parigi-cortili-oasi",
+   "titolo": "Cortili oasi",
+   "cosa": "Cortili delle scuole rifatti con più verde, ombra e acqua e meno asfalto. Fuori dall'orario di scuola alcuni aprono ai residenti, il sabato o nelle ondate di calore. Dal 2017 ne sono stati fatti 203.",
+   "comune": "Parigi",
+   "paese": "Francia",
+   "anno": 2017,
+   "link": "https://www.paris.fr/pages/les-cours-oasis-7389",
+   "fonte": "Comune di Parigi",
+   "tipo": "servizi",
+   "problemi": [
+    "caldo",
+    "verde",
+    "scuole",
+    "socialita"
+   ],
+   "verificato": "2026-12-05"
+  },
+  {
+   "id": "vienna-strade-fresche",
+   "titolo": "Strade fresche",
+   "cosa": "Una via con fontanelle, spruzzi d'acqua e alberi piantati in un terreno che trattiene la pioggia (città spugna), per rinfrescare d'estate. La prima resa definitiva nel 2020.",
+   "comune": "Vienna",
+   "paese": "Austria",
+   "anno": 2020,
+   "link": "https://wien.orf.at/stories/3061237/",
+   "fonte": "ORF Wien",
+   "tipo": "strada",
+   "problemi": [
+    "caldo",
+    "verde"
+   ],
+   "verificato": "2026-12-05"
+  },
+  {
+   "id": "sansepolcro-strisce-illuminate",
+   "titolo": "Strisce pedonali illuminate",
+   "cosa": "Impianti di luce dedicati sopra tre attraversamenti pedonali del centro, scelti nei tratti con molto traffico, per vedere meglio chi attraversa.",
+   "comune": "Sansepolcro",
+   "paese": "Italia",
+   "anno": 2024,
+   "link": "https://www.lanazione.it/arezzo/cronaca/obiettivo-sicurezza-in-centro-impianti-di-illuminazione-su-tre-passaggi-pedonali-7d5d016c",
+   "fonte": "La Nazione",
+   "tipo": "strada",
+   "problemi": [
+    "attraversamenti",
+    "buio",
+    "incidenti"
+   ],
+   "verificato": "2026-12-05"
+  },
+  {
+   "id": "gallarate-nonni-vigile",
+   "titolo": "Nonni vigile",
+   "cosa": "Volontari tra i 55 e i 75 anni, con la Polizia locale, ogni giorno davanti alle scuole primarie e medie. Il servizio è attivo dal 2020 e ogni anno cerca nuovi volontari.",
+   "comune": "Gallarate",
+   "paese": "Italia",
+   "anno": 2020,
+   "link": "https://www.varesenews.it/2025/08/gallarate-cerca-14-nuovi-nonni-vigile-per-la-sicurezza-davanti-alle-scuole/2319796/",
+   "fonte": "VareseNews",
+   "tipo": "servizi",
+   "problemi": [
+    "scuole",
+    "attraversamenti"
+   ],
+   "verificato": "2026-12-05"
+  },
+  {
+   "id": "gorgonzola-piedibus",
+   "titolo": "Piedibus",
+   "cosa": "Bambini accompagnati a scuola a piedi da volontari, su percorsi fissi con un punto di partenza, come un autobus. Sei linee e 59 accompagnatori; i volontari non bastano mai.",
+   "comune": "Gorgonzola",
+   "paese": "Italia",
+   "anno": null,
+   "link": "https://www.ilgiorno.it/milano/cronaca/il-piedibus-vola-boom-di-8cc77357",
+   "fonte": "Il Giorno",
+   "tipo": "servizi",
+   "problemi": [
+    "scuole",
+    "traffico_di_passaggio",
+    "socialita"
+   ],
+   "verificato": "2026-12-05"
+  },
+  {
+   "id": "bassa-romagna-fototrappole",
+   "titolo": "Fotocamere contro i rifiuti abbandonati",
+   "cosa": "Fotocamere spostabili nei punti dove si abbandonano rifiuti. Nei primi quattro mesi del 2025 le multe sono state 71 contro 152 dello stesso periodo del 2024: il giornale lo legge come un calo degli abbandoni, ma può dipendere anche dai controlli.",
+   "comune": "Unione dei comuni della Bassa Romagna",
+   "paese": "Italia",
+   "anno": 2025,
+   "link": "https://www.ilrestodelcarlino.it/ravenna/cronaca/meno-furbetti-dei-rifiuti-con-6ec7719f",
+   "fonte": "il Resto del Carlino",
+   "tipo": "regole",
+   "problemi": [
+    "rifiuti"
+   ],
+   "verificato": "2026-12-05"
+  },
+  {
+   "id": "bologna-biblioteca-degli-oggetti",
+   "titolo": "Biblioteca degli oggetti",
+   "cosa": "Con una tessera si prendono in prestito trapani, attrezzi e altri oggetti che si usano poco, invece di comprarli. Nata come associazione nel 2016.",
+   "comune": "Bologna",
+   "paese": "Italia",
+   "anno": 2016,
+   "link": "https://www.ilrestodelcarlino.it/bologna/cronaca/biblioteca-oggetti-y9sl8iik",
+   "fonte": "il Resto del Carlino",
+   "tipo": "biblioteca",
+   "problemi": [
+    "rifiuti",
+    "socialita"
+   ],
+   "verificato": "2026-12-05"
+  },
+  {
+   "id": "perugia-leggere-nei-parchi",
+   "titolo": "Leggere nei parchi",
+   "cosa": "Le biblioteche comunali portano libri, letture e attività in cinque parchi della città, anche con il bibliobus, e in alcune residenze per anziani.",
+   "comune": "Perugia",
+   "paese": "Italia",
+   "anno": 2025,
+   "link": "https://www.lanazione.it/umbria/cronaca/parchi-come-biblioteche-leggere-nella-302ab28f",
+   "fonte": "La Nazione",
+   "tipo": "biblioteca",
+   "problemi": [
+    "lettura",
+    "piazze_vuote",
+    "socialita"
+   ],
+   "verificato": "2026-12-05"
+  },
+  {
+   "id": "varese-casette-dei-libri",
+   "titolo": "Casette dei libri nei parchi",
+   "cosa": "Casette di legno nei parchi con libri da prendere e lasciare liberamente, donate da associazioni della città.",
+   "comune": "Varese",
+   "paese": "Italia",
+   "anno": 2020,
+   "link": "https://www.varesenews.it/2020/07/le-little-free-library-arrivate-varese/949122/",
+   "fonte": "VareseNews",
+   "tipo": "biblioteca",
+   "problemi": [
+    "lettura",
+    "piazze_vuote"
+   ],
+   "verificato": "2026-12-05"
+  },
+  {
+   "id": "torino-case-del-quartiere",
+   "titolo": "Case del quartiere",
+   "cosa": "Spazi aperti a tutti, gestiti con associazioni, gruppi di abitanti e Comune, per attività di aiuto, cultura, cura dei beni comuni e formazione. A Torino sono 8 e lavorano in rete dal 2012.",
+   "comune": "Torino",
+   "paese": "Italia",
+   "anno": 2012,
+   "link": "https://www.retecasedelquartiere.org/",
+   "fonte": "Rete delle Case del Quartiere di Torino",
+   "tipo": "servizi",
+   "problemi": [
+    "socialita",
+    "piazze_vuote",
+    "partecipazione"
+   ],
+   "verificato": "2026-12-05"
+  },
+  {
+   "id": "parigi-giardini-condivisi",
+   "titolo": "Giardini condivisi",
+   "cosa": "Piccoli giardini su terreni del Comune, curati da un'associazione di abitanti con una convenzione e una carta di regole; luoghi per incontrarsi tra generazioni.",
+   "comune": "Parigi",
+   "paese": "Francia",
+   "anno": null,
+   "link": "https://www.paris.fr/pages/les-jardins-partages-203",
+   "fonte": "Comune di Parigi",
+   "tipo": "servizi",
+   "problemi": [
+    "verde",
+    "socialita",
+    "partecipazione"
+   ],
+   "verificato": "2026-12-05"
+  },
+  {
+   "id": "ferrara-affittami",
+   "titolo": "Affitto aiutato nei negozi sfitti",
+   "cosa": "Il Comune paga metà dell'affitto, fino a 5.000 euro l'anno per 12 mesi rinnovabili per altri 12, a chi apre un negozio in un locale sfitto del centro.",
+   "comune": "Ferrara",
+   "paese": "Italia",
+   "anno": 2025,
+   "link": "https://www.ilrestodelcarlino.it/ferrara/economia/contributi-negozi-locali-sfitti-svzce1px",
+   "fonte": "il Resto del Carlino",
+   "tipo": "regole",
+   "problemi": [
+    "negozi_chiusi",
+    "piazze_vuote"
+   ],
+   "verificato": "2026-12-05"
+  },
+  {
+   "id": "bologna-bilancio-partecipativo",
+   "titolo": "Bilancio partecipativo",
+   "cosa": "I cittadini propongono e votano progetti per il proprio quartiere e il Comune realizza i più votati. Dal 2017 finanziate 54 proposte su 135; nel 2026 due progetti per quartiere da 175.000 euro ciascuno.",
+   "comune": "Bologna",
+   "paese": "Italia",
+   "anno": 2017,
+   "link": "https://www.ilrestodelcarlino.it/bologna/cronaca/bilancio-partecipativo-2026-lb5s1q7x",
+   "fonte": "il Resto del Carlino",
+   "tipo": "regole",
+   "problemi": [
+    "partecipazione",
+    "piazze_vuote"
+   ],
+   "verificato": "2026-12-05"
+  }
+ ]
+}

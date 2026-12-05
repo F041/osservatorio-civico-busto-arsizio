@@ -1,0 +1,149 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://f041.github.io/osservatorio-civico-busto-arsizio/data/schemi/idee-altrove.schema.json",
+  "title": "Idee già provate altrove",
+  "description": "Struttura di data/idee-altrove.json: un catalogo scritto a mano di buone pratiche di comuni italiani ed europei. Ogni idea ha il link alla fonte, aperto e controllato. scripts/proposte.py lo dà a Haiku, che può citare un'idea per id in una proposta; il codice scarta gli id che non sono qui.",
+  "type": "object",
+  "required": [
+    "nota",
+    "aggiornato",
+    "problemi",
+    "idee"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "nota": {
+      "type": "string",
+      "description": "Cosa contiene il file."
+    },
+    "aggiornato": {
+      "type": "string",
+      "format": "date",
+      "description": "Ultimo giorno in cui il catalogo è stato cambiato."
+    },
+    "problemi": {
+      "type": "object",
+      "description": "I problemi a cui le idee rispondono: codice e spiegazione breve.",
+      "additionalProperties": {
+        "type": "string"
+      },
+      "propertyNames": {
+        "enum": [
+          "velocita",
+          "incidenti",
+          "attraversamenti",
+          "scuole",
+          "traffico_di_passaggio",
+          "piazze_vuote",
+          "caldo",
+          "verde",
+          "rifiuti",
+          "buio",
+          "socialita",
+          "negozi_chiusi",
+          "lettura",
+          "partecipazione"
+        ]
+      }
+    },
+    "idee": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "titolo",
+          "cosa",
+          "comune",
+          "paese",
+          "anno",
+          "link",
+          "fonte",
+          "tipo",
+          "problemi",
+          "verificato"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+            "description": "Codice dell'idea, citato dalle proposte nel campo idea."
+          },
+          "titolo": {
+            "type": "string",
+            "maxLength": 60,
+            "description": "Nome dell'idea in italiano."
+          },
+          "cosa": {
+            "type": "string",
+            "maxLength": 400,
+            "description": "Cosa è stato fatto, in poche righe, solo con quello che dice la fonte."
+          },
+          "comune": {
+            "type": "string",
+            "description": "Comune (o unione di comuni) dove è stata fatta."
+          },
+          "paese": {
+            "type": "string"
+          },
+          "anno": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Anno di avvio, o della notizia quando la fonte non dice l'avvio. null se la fonte non dà un anno."
+          },
+          "link": {
+            "type": "string",
+            "format": "uri",
+            "description": "Pagina del comune, di un ente pubblico o di un giornale."
+          },
+          "fonte": {
+            "type": "string",
+            "description": "Chi ha pubblicato la pagina del link."
+          },
+          "tipo": {
+            "type": "string",
+            "enum": [
+              "strada",
+              "biblioteca",
+              "servizi",
+              "regole"
+            ],
+            "description": "Lo stesso dei tipi delle proposte (data/proposte.json)."
+          },
+          "problemi": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "enum": [
+                "velocita",
+                "incidenti",
+                "attraversamenti",
+                "scuole",
+                "traffico_di_passaggio",
+                "piazze_vuote",
+                "caldo",
+                "verde",
+                "rifiuti",
+                "buio",
+                "socialita",
+                "negozi_chiusi",
+                "lettura",
+                "partecipazione"
+              ]
+            },
+            "description": "I problemi a cui risponde, codici del campo problemi."
+          },
+          "verificato": {
+            "type": "string",
+            "format": "date",
+            "description": "Giorno in cui il link è stato aperto e il testo controllato sulla fonte."
+          }
+        }
+      }
+    }
+  }
+}

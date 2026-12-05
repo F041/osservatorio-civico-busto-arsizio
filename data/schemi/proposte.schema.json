@@ -2,12 +2,13 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://f041.github.io/osservatorio-civico-busto-arsizio/data/schemi/proposte.schema.json",
   "title": "Proposte per quartiere",
-  "description": "Struttura di data/proposte.json, scritto da scripts/proposte.py (comando applica). Ogni settimana un modello di intelligenza artificiale (Haiku) legge i dati pubblici del sito e propone interventi per ognuno dei 12 quartieri; qui ci sono solo le proposte che una persona ha letto e accettato, a volte corrette. Le altre non sono pubblicate. Niente link e niente testi degli articoli: i motivi rimandano agli id degli altri file del sito.",
+  "description": "Struttura di data/proposte.json, scritto da scripts/proposte.py (comando applica). Ogni settimana un modello di intelligenza artificiale (Haiku) legge i dati pubblici del sito e propone interventi per ognuno dei 12 quartieri; qui ci sono solo le proposte che una persona ha letto e accettato, a volte corrette. Le altre non sono pubblicate e restano nella collezione chiusa, mai cancellate. Ci sono due scale: progetti di quartiere, che tengono insieme più vie e più fatti, e piccoli interventi. Niente link e niente testi degli articoli: i motivi rimandano agli id degli altri file del sito.",
   "type": "object",
   "required": [
     "generato",
     "nota",
     "zone",
+    "esclusi",
     "proposte"
   ],
   "additionalProperties": false,
@@ -28,6 +29,29 @@
       },
       "description": "I 12 quartieri della pagina Popolazione, nell'ordine della pagina."
     },
+    "esclusi": {
+      "type": "object",
+      "description": "Quanti fatti della Sicurezza non usiamo mai per le proposte, per motivo (decisione dell'utente del 05/12/2026). Contati dal codice su tutti i fatti dell'ultimo giro, prima di Haiku: conoscenti = violenza tra persone che si conoscono (gelosia, famiglia, ex partner); politica = scritte e danni a sfondo politico; indagine = spaccio, truffe, furti e rapine in serie o di bande, cose da indagini e non da interventi nel quartiere; alcol_isolato = aggressione legata all'alcol, unica nella sua via nel periodo. Un fatto conta per un solo motivo.",
+      "additionalProperties": false,
+      "properties": {
+        "conoscenti": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "politica": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "indagine": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "alcol_isolato": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
     "proposte": {
       "type": "array",
       "description": "Le proposte accettate.",
@@ -37,9 +61,11 @@
           "id",
           "zona",
           "vie",
+          "scala",
           "tipo",
           "titolo",
           "testo",
+          "idea",
           "costo",
           "costo_fonte",
           "perche",
@@ -63,6 +89,14 @@
             },
             "description": "Vie o luoghi della proposta, scritti come in data/mappa.json. Vuoto se vale per tutto il quartiere."
           },
+          "scala": {
+            "type": "string",
+            "enum": [
+              "progetto",
+              "piccolo"
+            ],
+            "description": "progetto: un progetto di quartiere che tiene insieme più vie e più fatti (zona 30, una piazza da ripensare, un percorso casa-scuola sicuro, un'area da animare), con almeno 2 vie e 3 perché con id; piccolo: un intervento in un punto."
+          },
           "tipo": {
             "type": "string",
             "enum": [
@@ -80,8 +114,15 @@
           },
           "testo": {
             "type": "string",
-            "maxLength": 400,
-            "description": "La proposta in poche righe: cosa, dove e perché aiuta."
+            "maxLength": 600,
+            "description": "La proposta in poche righe: cosa, dove e perché aiuta. Fino a 400 caratteri per i piccoli, 600 per i progetti."
+          },
+          "idea": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Id di un'idea già provata altrove (data/idee-altrove.json) da cui la proposta prende spunto, o null."
           },
           "costo": {
             "type": [
@@ -106,7 +147,7 @@
           "perche": {
             "type": "array",
             "minItems": 1,
-            "description": "I dati che sostengono la proposta.",
+            "description": "I dati che sostengono la proposta: fino a 5 per i piccoli, fino a 8 per i progetti.",
             "items": {
               "type": "object",
               "required": [
@@ -140,7 +181,8 @@
                   "description": "Il dato in una riga, senza nomi di persone."
                 }
               }
-            }
+            },
+            "maxItems": 8
           },
           "accettata": {
             "type": "string",

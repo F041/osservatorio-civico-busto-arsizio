@@ -2,7 +2,8 @@
 // non sono mai sul sito: stanno nella collezione Firestore chiusa `proposte_candidate`, e sul PC
 // `scripts/proposte.py esporta` le scrive in un file. Questa pagina legge quel file dal computer di chi controlla (niente
 // parte verso internet) e i dati pubblici del sito, per mostrare sotto ogni proposta i fatti con i link agli articoli.
-// Per ogni proposta: Accetta, Correggi (tipo, titolo, testo, vie, costo, righe del perché da togliere) o Scarta. Le
+// Per ogni proposta: Accetta, Correggi (scala, tipo, titolo, testo, vie, idea, costo, righe del perché da togliere) o
+// Scarta. Le scartate restano in Firestore, mai cancellate. Le
 // decisioni restano in questo browser finché non si scaricano come file; `scripts/proposte.py applica` le mette in
 // revisione/proposte.tsv e riscrive data/proposte.json con le sole accettate.
 import { caricaJson, crea, fonti, nomeGiorno, nomeMese } from './manutenzione-comune.js';
@@ -11,9 +12,11 @@ const MEMORIA = 'revisione-proposte-esiti';
 const TIPI = { strada: 'Interventi in strada', biblioteca: 'Biblioteca delle cose', servizi: 'Servizi e spazi', regole: 'Regole e vincoli' };
 const COSTI = { basso: 'Costo basso', medio: 'Costo medio', alto: 'Costo alto' };
 const GENERI = { fatto: 'Fatto', tema: 'Problema segnalato', incidente: 'Incidente', evento: 'Evento', servizio: 'Servizio', residenti: 'Residenti' };
-const COLONNE = ['id', 'esito', 'deciso', 'tipo', 'titolo', 'testo', 'vie', 'costo', 'perche_tolti'];
+const SCALE = { progetto: 'Progetto di quartiere', piccolo: 'Piccolo intervento' };
+const COLONNE = ['id', 'esito', 'deciso', 'tipo', 'titolo', 'testo', 'vie', 'costo', 'perche_tolti', 'scala', 'idea'];
 const MAX_TITOLO = 80;
 const MAX_TESTO = 400;
+const MAX_TESTO_PROGETTO = 600;
 
 const file = document.getElementById('file');
 const stato = document.getElementById('stato');
@@ -44,7 +47,8 @@ const pubblici = Promise.all([
     caricaJson('data/manutenzione.json').then(d => new Map(d.temi.map(t => [t.id, t]))).catch(() => new Map()),
     caricaJson('data/incidenti.json').then(d => new Map(d.incidenti.map(i => [i.id, i]))).catch(() => new Map()),
     caricaJson('data/calendario.json').then(d => new Map(d.eventi.map(e => [e.id, e]))).catch(() => new Map()),
-]).then(([fatto, tema, incidente, evento]) => ({ fatto, tema, incidente, evento }));
+    caricaJson('data/idee-altrove.json').then(d => new Map(d.idee.map(i => [i.id, i]))).catch(() => new Map()),
+]).then(([fatto, tema, incidente, evento, idee]) => ({ fatto, tema, incidente, evento, idee }));
 
 function articoli(genere, id, dati) {
     const voce = dati[genere]?.get(id);
@@ -93,16 +97,25 @@ function campo(etichetta, controllo) {
 }
 
 // Il modulo per correggere: parte dai valori della proposta (o dalla correzione già salvata)
-function modulo(p, articolo) {
+function modulo(p, articolo, dati) {
     const prima = esiti.get(p.id)?.esito === 'corretta' ? esiti.get(p.id) : {};
     const form = crea('form', 'proposta-modulo');
+    const scalaP = p.scala || 'piccolo';
+    const scala = crea('select', 'review-select');
+    for (const [k, v] of Object.entries(SCALE)) scala.append(new Option(v, k, false, (prima.scala || scalaP) === k));
+    const ideaP = p.idea || '';
+    const idea = crea('select', 'review-select');
+    idea.append(new Option('Nessuna', '-', false, (prima.idea || ideaP || '-') === '-'));
+    for (const [k, v] of dati.idee) idea.append(new Option(`${v.titolo} (${v.comune})`, k, false, (prima.idea || ideaP) === k));
     const tipo = crea('select', 'review-select');
     for (const [k, v] of Object.entries(TIPI)) tipo.append(new Option(v, k, false, (prima.tipo || p.tipo) === k));
     const titolo = crea('input');
     titolo.maxLength = MAX_TITOLO;
     titolo.value = prima.titolo || p.titolo;
     const testo = crea('textarea');
-    testo.maxLength = MAX_TESTO;
+    const massimo = () => (scala.value === 'progetto' ? MAX_TESTO_PROGETTO : MAX_TESTO);
+    testo.maxLength = massimo();
+    scala.addEventListener('change', () => { testo.maxLength = massimo(); });
     testo.rows = 4;
     testo.value = prima.testo || p.testo;
     const vie = crea('input');
@@ -111,9 +124,9 @@ function modulo(p, articolo) {
     for (const [k, v] of [['basso', 'Basso'], ['medio', 'Medio'], ['alto', 'Alto'], ['null', 'Nessun costo']]) {
         costo.append(new Option(v, k, false, (prima.costo || String(p.costo)) === k));
     }
-    form.append(campo('Tipo', tipo), campo(`Titolo (fino a ${MAX_TITOLO} caratteri)`, titolo),
-        campo(`Testo (fino a ${MAX_TESTO} caratteri)`, testo), campo('Vie, separate da punto e virgola', vie),
-        campo('Costo', costo));
+    form.append(campo('Scala', scala), campo('Tipo', tipo), campo(`Titolo (fino a ${MAX_TITOLO} caratteri)`, titolo),
+        campo(`Testo (fino a ${MAX_TESTO} caratteri, ${MAX_TESTO_PROGETTO} per un progetto)`, testo),
+        campo('Vie, separate da punto e virgola', vie), campo('Idea già provata altrove', idea), campo('Costo', costo));
     const tolti = new Set((prima.perche_tolti ?? '').split(' ').filter(Boolean));
     const scelte = crea('fieldset', 'review-genres');
     scelte.append(crea('legend', '', 'Righe del perché da togliere'));
@@ -147,8 +160,14 @@ function modulo(p, articolo) {
             return;
         }
         const diversa = (a, b) => (a.trim() !== b ? a.trim() : '');
+        if (testo.value.trim().length > massimo()) {
+            errore.textContent = `Il testo di un piccolo intervento sta in ${MAX_TESTO} caratteri.`;
+            return;
+        }
         const correzione = {
             esito: 'corretta',
+            scala: scala.value !== scalaP ? scala.value : '',
+            idea: idea.value !== (ideaP || '-') ? idea.value : '',
             tipo: tipo.value !== p.tipo ? tipo.value : '',
             titolo: diversa(titolo.value, p.titolo),
             testo: diversa(testo.value, p.testo),
@@ -156,7 +175,7 @@ function modulo(p, articolo) {
             costo: costo.value !== String(p.costo) ? costo.value : '',
             perche_tolti: togli.join(' '),
         };
-        const niente = ['tipo', 'titolo', 'testo', 'vie', 'costo', 'perche_tolti'].every(k => !correzione[k]);
+        const niente = ['scala', 'idea', 'tipo', 'titolo', 'testo', 'vie', 'costo', 'perche_tolti'].every(k => !correzione[k]);
         decidi(p, niente ? { esito: 'ok' } : correzione, articolo);
     });
     return form;
@@ -180,11 +199,25 @@ function scheda(p, dati) {
     const art = crea('article', 'proposta-scheda');
     const e = esiti.get(p.id);
     if (e) art.append(crea('p', 'review-done', etichettaEsito(e)));
-    art.append(crea('p', 'proposta-meta', `${p.zona} · ${TIPI[p.tipo] ?? p.tipo}`));
+    art.append(crea('p', 'proposta-meta', `${p.zona} · ${SCALE[p.scala || 'piccolo']} · ${TIPI[p.tipo] ?? p.tipo}`));
     const h = crea('h3', '', p.titolo);
     h.tabIndex = -1;
     art.append(h, crea('p', '', p.testo));
     if (p.vie.length) art.append(crea('p', 'safety-muted', `Vie: ${p.vie.join(', ')}`));
+    if (p.idea) {
+        const idea = dati.idee.get(p.idea);
+        const riga = crea('p', 'safety-muted', 'Idea già provata altrove: ');
+        if (idea) {
+            const a = crea('a', '', `${idea.titolo}, ${idea.comune}${idea.anno ? ` (${idea.anno})` : ''}`);
+            a.href = idea.link;
+            a.target = '_blank';
+            a.rel = 'noopener noreferrer';
+            riga.append(a);
+        } else {
+            riga.append(`${p.idea} (non è più nel catalogo)`);
+        }
+        art.append(riga);
+    }
     art.append(crea('p', 'safety-muted', p.costo ? `${COSTI[p.costo]}. ${p.costo_fonte}` : 'Costo: nessuna voce del prezzario.'));
     art.append(crea('h4', '', 'Perché'));
     const ol = crea('ol', 'proposta-perche');
@@ -207,7 +240,7 @@ function scheda(p, dati) {
     scarta.addEventListener('click', () => decidi(p, { esito: 'no' }, art));
     correggi.addEventListener('click', () => {
         art.querySelector('.proposta-modulo')?.remove();
-        const f = modulo(p, art);
+        const f = modulo(p, art, dati);
         azioni.after(f);
         f.querySelector('select')?.focus();
     });

@@ -36,7 +36,13 @@ Lingua del sito e dei commit: italiano.
   resta solo il testo. La lista «Problemi che tornano» non c'è più: le sue regole servono solo a scegliere i fatti del
   «Perché». Stile di stampa nella pagina (pulsante «Stampa o salva in PDF»: niente menu, filtri e piede, l'indirizzo in
   alto). Il riquadro «In costruzione» sparisce quando c'è almeno una proposta. Mai proposte finte nel repo: per
-  l'anteprima si mettono solo in `dist/data/proposte.json`, con «ESEMPIO» nel titolo.
+  l'anteprima si mettono solo in `dist/data/proposte.json`, con «PROVA» nel titolo. Secondo giro (decisioni
+  dell'utente del 05/12/2026): due scale (campo `scala`): in alto i progetti di quartiere per esteso (bordo blu), sotto i
+  piccoli interventi in un elenco compatto (`details`, si aprono tutti in stampa e con `#id` nell'indirizzo). Se la
+  proposta ha `idea`, la riga «Idea già provata altrove» porta alla fonte del catalogo `data/idee-altrove.json` (schema
+  `data/schemi/idee-altrove.schema.json`, voce in dati-aperti; scritto a mano, ogni link aperto e controllato, data nel
+  campo `verificato`; l'utente lo deve ricontrollare). Sotto «Da sapere» la riga `#prp-esclusi` dice quali fatti non
+  usiamo e quanti per motivo, dai numeri del campo `esclusi` di data/proposte.json, mai scritti a mano.
 - Fotovoltaico (decisioni dell'utente del 01-03/12/2026): `fotovoltaico.html` (`js/fotovoltaico.js`), mappa e tabella
   dei tetti degli edifici pubblici (Comune, ASST, Provincia, Agesp; ALER per ora senza edifici, punto aperto nel
   backlog) con potenza ed energia stimate. Dati in `data/fotovoltaico.json`, scritto da `scripts/build_fotovoltaico.py`
@@ -123,20 +129,30 @@ Lingua del sito e dei commit: italiano.
   abbonamento Pro e `CLAUDE_CODE_OAUTH_TOKEN` come analisi.yml) costruisce per ognuna delle 12 zone di
   `data/zone-vie.json` il contesto (fatti, incidenti, problemi e lavori della Manutenzione dai file pubblicati, servizi
   di `data/servizi-pgt.json` se c'è, residenti, eventi del calendario il cui luogo nomina una via, proposte già fatte)
-  e chiede a Haiku proposte di 4 tipi (strada, biblioteca, servizi, regole) con uno schema JSON, senza strumenti. Una
+  e chiede a Haiku proposte di 4 tipi (strada, biblioteca, servizi, regole) su 2 scale (progetto di quartiere: almeno 2
+  vie e 3 perché con id, testo fino a 600; piccolo) con uno schema JSON, senza strumenti; nel contesto c'è il catalogo
+  `data/idee-altrove.json` e Haiku può citare un'idea per id (enum nello schema; un id fuori catalogo scarta la
+  proposta). Prima di Haiku un filtro fisso toglie i fatti che non portano mai a una proposta, una costante per motivo
+  (`ESCLUSI_CONOSCENTI`: segno gelosia, liti in famiglia o con ex partner dal riassunto; `ESCLUSI_POLITICA`: vandalismo
+  sottotipo politica; `ESCLUSI_INDAGINE`: spaccio, truffe, bande, furti o rapine in serie; `ESCLUSI_ALCOL`: aggressione
+  con segno alcol se nella stessa via ce n'è meno di 2): non entrano nel contesto né nel perché. I conteggi per motivo
+  vanno in candidate.json (`--prova`) o nel documento `proposte_zone/_esclusi`, `esporta` li copia nel file e
+  `applica` li scrive nel campo `esclusi` di data/proposte.json (se mancano restano quelli di prima). Le scartate restano
+  in Firestore, mai cancellate. Una
   zona con i dati uguali alla volta prima si salta (impronta in `proposte_zone`). Controlli fissi dopo Haiku: id del
   perché solo se esistono nel contesto con il loro genere (almeno uno vero, se no si scarta), vie solo della zona, niente
   ruoli, partiti, età (`manutenzione_notizie.problema`) o parole d'accusa (`ACCUSE`), niente doppioni dei titoli già
   proposti. Costo: Haiku sceglie solo voci di `VOCI` (14 voci del prezzario regionale delle opere pubbliche della
   Regione Lombardia 2026, LOM261, con codice e prezzo) e quantità, mai euro; la fascia la calcola il codice (basso fino
-  a 5.000 euro, medio fino a 50.000, alto oltre; soglie da confermare con l'utente); per la Biblioteca delle cose niente
+  a 5.000 euro, medio fino a 50.000, alto oltre, IVA esclusa: confermate dall'utente il 05/12/2026); per la Biblioteca delle cose niente
   costo. Le proposte non accettate stanno SOLO nella collezione Firestore chiusa `proposte_candidate`: mai nel repo, nei
   log (lo script stampa solo numeri e nomi delle zone; gli errori di Haiku non si stampano su Actions) o negli artefatti.
   Revisione sul PC: `proposte.py esporta valutazione/dati/proposte-candidate.json` (gcloud), poi
   `revisione-proposte.html` (fuori dai menu, noindex) apre quel file dal computer, senza mandarlo da nessuna parte, e
   mostra il perché con i link agli articoli dai file pubblicati; Accetta, Correggi o Scarta; «Scarica le decisioni» dà
   un .tsv; `proposte.py applica <esportato> <decisioni>` aggiorna `revisione/proposte.tsv` (id, esito ok/no/corretta,
-  deciso, e i soli campi corretti: tipo, titolo, testo, vie, costo, perche_tolti) e riscrive `data/proposte.json` (nel
+  deciso, e i soli campi corretti: tipo, titolo, testo, vie, costo, perche_tolti, scala, idea con «-» per toglierla)
+  e riscrive `data/proposte.json` (nel
   repo, solo accettate, schema `data/schemi/proposte.schema.json`), poi commit. `.gitignore` esclude
   `proposte-candidate*.json` e `decisioni-proposte*.tsv`. Prova senza Firestore: `genera <dati> --prova <cartella>
   --zone "A,B" --max-chiamate N` (contesti e risposte in file); `--solo-contesto` non chiama Haiku.

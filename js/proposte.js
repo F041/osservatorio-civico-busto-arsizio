@@ -7,6 +7,10 @@
 // prende da quei file i link, come fanno Manutenzione e Sicurezza. Se l'id non c'è più (i fatti restano 24 mesi) resta
 // il testo della voce. Il quartiere scelto e il tipo stanno nell'indirizzo (#zona=Sant'Anna&tipo=strada), così un
 // comitato può mandare il link.
+// Secondo giro (decisioni dell'utente del 05/12/2026): due scale. In alto i progetti di quartiere (più vie e più fatti
+// insieme), per esteso; sotto i piccoli interventi, in un elenco compatto che si apre. Una proposta può citare un'idea
+// già provata altrove (campo idea, catalogo data/idee-altrove.json con il link alla fonte). Sotto «Da sapere» una riga
+// dice quali fatti non usiamo e quanti sono per motivo: i numeri vengono da data/proposte.json (campo esclusi).
 import { caricaJson, crea, fonti, integer, nomeGiorno } from './manutenzione-comune.js';
 import { formatDate } from './formato.js';
 
@@ -47,6 +51,13 @@ const GENERI = {
     residenti: 'Residenti',
 };
 const COSTI = { basso: 'basso', medio: 'medio', alto: 'alto' };
+// Fatti che non portano mai a una proposta (scripts/proposte.py, ESCLUSI_*): perché, in parole semplici
+const ESCLUSI = {
+    conoscenti: 'violenza tra persone che si conoscono (gelosia, famiglia, ex partner)',
+    politica: 'scritte e danni a sfondo politico',
+    indagine: 'spaccio, truffe, furti e rapine in serie, che seguono le indagini',
+    alcol_isolato: 'aggressioni legate all\'alcol quando sono le sole nella loro via',
+};
 
 const stato = document.getElementById('prp-stato');
 const elenco = document.getElementById('prp-elenco');
@@ -59,6 +70,7 @@ const costruzione = document.getElementById('prp-costruzione');
 const testaStampa = document.getElementById('prp-stampa-testa');
 const linkStampa = document.getElementById('prp-stampa-link');
 const stampa = document.getElementById('prp-stampa');
+const rigaEsclusi = document.getElementById('prp-esclusi');
 
 // I nomi dei quartieri hanno l'apostrofo tipografico (Sant’Anna); nell'indirizzo va bene anche quello dritto
 const normale = z => z.replace(/'/g, '’');
@@ -126,14 +138,39 @@ function rigaPerche(voce, trovata) {
     return li;
 }
 
-async function scheda(p, conZona) {
-    const art = crea('article', 'prp-scheda');
+function rigaIdea(p, idee) {
+    const i = p.idea ? idee.get(p.idea) : null;
+    if (!i) return null;
+    const riga = crea('p', 'prp-altrove');
+    riga.append(crea('strong', '', 'Idea già provata altrove: '));
+    const a = crea('a', '', `${i.titolo}, ${i.comune}${i.anno ? ` (${i.anno})` : ''}`);
+    a.href = i.link;
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+    riga.append(a, crea('span', 'safety-muted', ` (fonte: ${i.fonte})`));
+    return riga;
+}
+
+// Un progetto di quartiere è una scheda intera; un piccolo intervento è una riga che si apre (details)
+async function scheda(p, conZona, idee) {
+    const progetto = p.scala === 'progetto';
+    const art = crea(progetto ? 'article' : 'details', progetto ? 'prp-scheda prp-progetto' : 'prp-scheda prp-piccola');
     art.id = p.id;
-    art.append(crea('p', 'prp-tipo', TIPI[p.tipo] ?? p.tipo));
-    art.append(crea('h3', '', p.titolo));
     const dove = [conZona ? p.zona : '', p.vie.join(', ')].filter(Boolean).join(' · ');
-    if (dove) art.append(crea('p', 'prp-dove', dove));
+    if (progetto) {
+        art.append(crea('p', 'prp-tipo', TIPI[p.tipo] ?? p.tipo));
+        art.append(crea('h3', '', p.titolo));
+        if (dove) art.append(crea('p', 'prp-dove', dove));
+    } else {
+        const testa = crea('summary');
+        testa.append(crea('span', 'prp-tipo', TIPI[p.tipo] ?? p.tipo), ' ', crea('span', 'prp-titolo', p.titolo));
+        if (dove) testa.append(' ', crea('span', 'prp-dove', dove));
+        art.append(testa);
+        if (location.hash === `#${p.id}`) art.open = true;
+    }
     art.append(crea('p', '', p.testo));
+    const idea = rigaIdea(p, idee);
+    if (idea) art.append(idea);
     if (p.costo && COSTI[p.costo]) {
         const costo = crea('p', 'prp-costo');
         costo.append(crea('strong', '', 'Costo: '), COSTI[p.costo]);
@@ -156,14 +193,31 @@ Cosa non va:`));
     return art;
 }
 
+function scriviEsclusi(esclusi) {
+    const motivi = Object.keys(ESCLUSI);
+    const numeri = esclusi && motivi.some(m => Number.isInteger(esclusi[m]));
+    const pezzi = motivi.map(m => (numeri ? `${ESCLUSI[m]}: ${integer.format(esclusi[m] ?? 0)}` : ESCLUSI[m]));
+    const totale = numeri ? motivi.reduce((n, m) => n + (esclusi[m] ?? 0), 0) : 0;
+    rigaEsclusi.textContent = 'Alcuni fatti della Sicurezza non diventano mai una proposta, perché un intervento nel ' +
+        'quartiere non li cambia o perché proporre qualcosa vorrebbe dire prendere posizione: ' + pezzi.join('; ') +
+        (numeri ? `. In tutto ${integer.format(totale)} fatti, contati all'ultimo aggiornamento.` : '.');
+}
+
 // --- Pagina ---------------------------------------------------------------------------------------------------------
-caricaJson('data/proposte.json').then(dati => {
+// Il catalogo delle idee: se manca, le proposte restano senza la riga dell'idea
+const catalogo = caricaJson('data/idee-altrove.json')
+    .then(d => new Map(d.idee.map(i => [i.id, i])))
+    .catch(err => { console.warn(err); return new Map(); });
+
+Promise.all([caricaJson('data/proposte.json'), catalogo]).then(([dati, idee]) => {
+    scriviEsclusi(dati.esclusi);
     const tutte = dati.proposte;
     if (tutte.length) costruzione.hidden = true;
     const zone = (dati.zone?.length ? dati.zone : [...new Set(tutte.map(p => p.zona))])
         .slice().sort((a, b) => a.localeCompare(b, 'it'));
     const ordineTipi = Object.keys(TIPI);
-    const ordinate = tutte.slice().sort((a, b) => a.zona.localeCompare(b.zona, 'it')
+    const ordinate = tutte.slice().sort((a, b) => (a.scala === 'progetto' ? 0 : 1) - (b.scala === 'progetto' ? 0 : 1)
+        || a.zona.localeCompare(b.zona, 'it')
         || ordineTipi.indexOf(a.tipo) - ordineTipi.indexOf(b.tipo)
         || b.accettata.localeCompare(a.accettata) || a.titolo.localeCompare(b.titolo, 'it'));
     const quante = z => tutte.filter(p => p.zona === z).length;
@@ -225,7 +279,10 @@ caricaJson('data/proposte.json').then(dati => {
                 `${altre === 1 ? 'un altro quartiere' : `altri ${integer.format(altre)} quartieri`}: scegli «Tutti i quartieri».`;
         } else {
             const quartieri = new Set(viste.map(p => p.zona)).size;
-            sintesi.textContent = `${zona ? `${zona}: ` : ''}${proposte(viste.length)}` +
+            const nProgetti = viste.filter(p => p.scala === 'progetto').length;
+            const scale = nProgetti ? ` (${integer.format(nProgetti)} ${nProgetti === 1 ? 'progetto di quartiere' : 'progetti di quartiere'}, ` +
+                `${integer.format(viste.length - nProgetti)} ${viste.length - nProgetti === 1 ? 'piccolo intervento' : 'piccoli interventi'})` : '';
+            sintesi.textContent = `${zona ? `${zona}: ` : ''}${proposte(viste.length)}${scale}` +
                 (tipo ? ` del tipo «${TIPI[tipo]}»` : '') +
                 (zona ? '' : ` in ${integer.format(quartieri)} ${quartieri === 1 ? 'quartiere' : 'quartieri'} su ${integer.format(zone.length)}`) + '.';
         }
@@ -238,9 +295,25 @@ caricaJson('data/proposte.json').then(dati => {
 Via o luogo:
 L'idea:
 Perché serve:`));
-        const schede = await Promise.all(viste.map(p => scheda(p, !zona)));
+        const progetti = viste.filter(p => p.scala === 'progetto');
+        const piccoli = viste.filter(p => p.scala !== 'progetto');
+        const [schedeProgetti, righePiccoli] = await Promise.all([
+            Promise.all(progetti.map(p => scheda(p, !zona, idee))),
+            Promise.all(piccoli.map(p => scheda(p, !zona, idee))),
+        ]);
         if (mio !== giro) return;
-        elenco.replaceChildren(...schede);
+        const blocchi = [];
+        if (progetti.length) {
+            blocchi.push(crea('h3', 'prp-scala', 'Progetti di quartiere'),
+                crea('p', 'safety-muted prp-scala-nota', 'Idee che tengono insieme più vie e più fatti.'), ...schedeProgetti);
+        }
+        if (piccoli.length) {
+            if (progetti.length) blocchi.push(crea('h3', 'prp-scala', 'Piccoli interventi'));
+            const lista = crea('div', 'prp-piccole');
+            lista.append(...righePiccoli);
+            blocchi.push(lista);
+        }
+        elenco.replaceChildren(...blocchi);
     }
 
     sceltaZona.addEventListener('change', () => {
@@ -249,6 +322,19 @@ Perché serve:`));
     });
     window.addEventListener('hashchange', disegna);
     stampa.addEventListener('click', () => window.print());
+    // Sul foglio stampato i piccoli interventi si leggono per intero
+    window.addEventListener('beforeprint', () => {
+        for (const d of elenco.querySelectorAll('details:not([open])')) {
+            d.open = true;
+            d.dataset.chiudi = '1';
+        }
+    });
+    window.addEventListener('afterprint', () => {
+        for (const d of elenco.querySelectorAll('details[data-chiudi]')) {
+            d.open = false;
+            delete d.dataset.chiudi;
+        }
+    });
     filtri.hidden = false;
     stato.remove();
     disegna();

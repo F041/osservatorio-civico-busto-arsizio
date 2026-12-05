@@ -407,7 +407,7 @@ import Base from '../layouts/Base.astro';
                 "@type": "Dataset",
                 "@id": "https://f041.github.io/osservatorio-civico-busto-arsizio/dati-aperti.html#proposte",
                 "name": "Proposte per i quartieri di Busto Arsizio",
-                "description": "Proposte di interventi per i 12 quartieri di Busto Arsizio (strada, Biblioteca delle cose, servizi, regole), scritte da un modello di intelligenza artificiale dai dati pubblici del sito e accettate a mano. Ogni proposta ha i fatti che la sostengono e, quando c'è una voce adatta, una fascia di costo dal prezzario regionale delle opere pubbliche.",
+                "description": "Proposte di interventi per i 12 quartieri di Busto Arsizio, progetti di quartiere e piccoli interventi (strada, Biblioteca delle cose, servizi, regole), scritte da un modello di intelligenza artificiale dai dati pubblici del sito e accettate a mano. Ogni proposta ha i fatti che la sostengono e, quando c'è una voce adatta, una fascia di costo dal prezzario regionale delle opere pubbliche.",
                 "url": "https://f041.github.io/osservatorio-civico-busto-arsizio/dati-aperti.html#proposte",
                 "license": "https://creativecommons.org/licenses/by/4.0/",
                 "creator": { "@type": "Person", "name": "Gabriele" },
@@ -428,6 +428,33 @@ import Base from '../layouts/Base.astro';
                     "@type": "CreativeWork",
                     "name": "JSON Schema di proposte.json",
                     "url": "https://f041.github.io/osservatorio-civico-busto-arsizio/data/schemi/proposte.schema.json",
+                    "encodingFormat": "application/schema+json"
+                }
+            },
+            {
+                "@type": "Dataset",
+                "@id": "https://f041.github.io/osservatorio-civico-busto-arsizio/dati-aperti.html#idee-altrove",
+                "name": "Idee già provate in altri comuni",
+                "description": "Catalogo scritto a mano di buone pratiche di comuni italiani ed europei (zone 30, strade scolastiche, piazze, servizi di quartiere, biblioteche), ognuna con il link alla fonte controllato. Le proposte per i quartieri di Busto Arsizio possono prenderne spunto.",
+                "url": "https://f041.github.io/osservatorio-civico-busto-arsizio/dati-aperti.html#idee-altrove",
+                "license": "https://creativecommons.org/licenses/by/4.0/",
+                "creator": { "@type": "Person", "name": "Gabriele" },
+                "inLanguage": "it",
+                "keywords": ["buone pratiche", "comuni", "zona 30", "strade scolastiche", "quartieri"],
+                "isAccessibleForFree": true,
+                "includedInDataCatalog": { "@id": "#catalogo" },
+                "distribution": [
+                    {
+                        "@type": "DataDownload",
+                        "name": "File JSON",
+                        "contentUrl": "https://f041.github.io/osservatorio-civico-busto-arsizio/data/idee-altrove.json",
+                        "encodingFormat": "application/json"
+                    }
+                ],
+                "subjectOf": {
+                    "@type": "CreativeWork",
+                    "name": "JSON Schema di idee-altrove.json",
+                    "url": "https://f041.github.io/osservatorio-civico-busto-arsizio/data/schemi/idee-altrove.schema.json",
                     "encodingFormat": "application/schema+json"
                 }
             },
@@ -474,6 +501,7 @@ import Base from '../layouts/Base.astro';
                     <tr><th scope="row"><a href="#calendario">Calendario degli eventi</a></th><td><a href="data/calendario.json" download="calendario_busto_arsizio.json">calendario.json</a>, <a href="data/calendario.ics" download="calendario_busto_arsizio.ics">calendario.ics</a></td><td><span data-aggiornamento="calendario">…</span></td></tr>
                     <tr><th scope="row"><a href="#settimanali">Appuntamenti fissi della settimana</a></th><td><a href="data/settimanali.json" download="settimanali_busto_arsizio.json">settimanali.json</a></td><td><span data-aggiornamento="settimanali">…</span></td></tr>
                     <tr><th scope="row"><a href="#proposte">Proposte per quartiere</a></th><td><a href="data/proposte.json" download="proposte_busto_arsizio.json">proposte.json</a></td><td><span data-aggiornamento="proposte">…</span></td></tr>
+                    <tr><th scope="row"><a href="#idee-altrove">Idee già provate in altri comuni</a></th><td><a href="data/idee-altrove.json" download="idee_altrove.json">idee-altrove.json</a></td><td><span data-aggiornamento="idee-altrove">…</span></td></tr>
                     <tr><th scope="row"><a href="#fotovoltaico">Tetti e fotovoltaico, edifici pubblici</a></th><td><a href="data/fotovoltaico.json" download="fotovoltaico_busto_arsizio.json">fotovoltaico.json</a></td><td><span data-aggiornamento="fotovoltaico">…</span></td></tr>
                 </tbody>
             </table>
@@ -729,15 +757,20 @@ import Base from '../layouts/Base.astro';
 
         <h3 id="proposte">Proposte per quartiere</h3>
         <ul class="facts">
-            <li>Interventi che si potrebbero fare in ognuno dei 12 quartieri: in strada, con la Biblioteca delle cose, nei
-                servizi e nelle regole. Sono i dati della pagina <a href="proposte.html">Proposte</a>.</li>
+            <li>Interventi che si potrebbero fare in ognuno dei 12 quartieri, su due scale (campo <code>scala</code>):
+                progetti di quartiere, che tengono insieme più vie e più fatti, e piccoli interventi. Tipi: in strada, con la
+                Biblioteca delle cose, nei servizi e nelle regole. Sono i dati della pagina <a href="proposte.html">Proposte</a>.</li>
             <li>File: <a href="data/proposte.json" download="proposte_busto_arsizio.json">proposte.json</a> (JSON).</li>
             <li>Ultimo aggiornamento: <span data-aggiornamento="proposte">…</span>.</li>
             <li>Come nascono: ogni settimana un modello di intelligenza artificiale legge i dati pubblici di questa pagina
                 (fatti, incidenti, temi di manutenzione, residenti, eventi) e propone. Una persona legge ogni proposta e la
                 accetta, la corregge o la scarta: qui ci sono solo quelle accettate.</li>
             <li>Ogni proposta ha i suoi motivi (campo <code>perche</code>): gli id di fatti, temi, incidenti ed eventi negli
-                altri file, dove ci sono i link agli articoli.</li>
+                altri file, dove ci sono i link agli articoli. Il campo <code>idea</code> rimanda a un'idea già provata
+                altrove, nel catalogo <a href="#idee-altrove">idee-altrove.json</a>.</li>
+            <li>Fatti che non usiamo mai (campo <code>esclusi</code>, quanti per motivo): violenza tra persone che si
+                conoscono, scritte e danni a sfondo politico, spaccio e reati da indagine, aggressioni legate all'alcol quando
+                sono le sole nella loro via. Li toglie una regola fissa nel codice, prima del modello.</li>
             <li>Costo: solo una fascia (basso fino a 5.000 euro, medio fino a 50.000, alto oltre, IVA esclusa), calcolata
                 dalle voci del <a href="https://www.regione.lombardia.it/infrastrutture-trasporti-e-mobilita/opere-pubbliche/prezzario-regionale-dei-lavori-pubblici/ser-prezzario-infr" target="_blank" rel="noopener">prezzario regionale delle opere pubbliche</a>
                 della Regione Lombardia (edizione 2026), con voci e quantità nel campo <code>costo_fonte</code>. Senza una voce
@@ -745,6 +778,20 @@ import Base from '../layouts/Base.astro';
             <li>Schema per i programmi: <a href="data/schemi/proposte.schema.json">proposte.schema.json</a> (JSON Schema).</li>
         </ul>
         <div class="table-responsive-wrapper" data-schema="data/schemi/proposte.schema.json" data-titolo="Campi di proposte.json"></div>
+
+        <h3 id="idee-altrove">Idee già provate in altri comuni</h3>
+        <ul class="facts">
+            <li>Buone pratiche di comuni italiani ed europei: zone 30, strade e piazze davanti alle scuole, piazze rifatte,
+                servizi di quartiere, biblioteche, negozi sfitti. Per ognuna cosa è, dove, da quando, a quali problemi
+                risponde e il link alla fonte (pagina del comune, di un ente pubblico o di un giornale).</li>
+            <li>File: <a href="data/idee-altrove.json" download="idee_altrove.json">idee-altrove.json</a> (JSON).</li>
+            <li>Ultimo aggiornamento: <span data-aggiornamento="idee-altrove">…</span>.</li>
+            <li>Come nasce: è scritto a mano. Ogni link è stato aperto e il testo riassume solo quello che dice la fonte; il
+                giorno del controllo è nel campo <code>verificato</code>. Il modello che scrive le proposte può solo
+                scegliere da qui, citando l'id.</li>
+            <li>Schema per i programmi: <a href="data/schemi/idee-altrove.schema.json">idee-altrove.schema.json</a> (JSON Schema).</li>
+        </ul>
+        <div class="table-responsive-wrapper" data-schema="data/schemi/idee-altrove.schema.json" data-titolo="Campi di idee-altrove.json"></div>
 
         <h3 id="limiti">Limiti noti</h3>
         <p>Quello che i dati non dicono, o dicono solo in parte. Lo teniamo aggiornato quando un limite cambia.</p>
