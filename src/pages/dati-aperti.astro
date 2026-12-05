@@ -146,6 +146,34 @@ import Base from '../layouts/Base.astro';
             },
             {
                 "@type": "Dataset",
+                "@id": "https://f041.github.io/osservatorio-civico-busto-arsizio/dati-aperti.html#proposte",
+                "name": "Proposte per i quartieri di Busto Arsizio",
+                "description": "Proposte per i 12 quartieri di Busto Arsizio (interventi in strada, oggetti per la Biblioteca delle cose, servizi e spazi, regole), scritte da un modello di intelligenza artificiale a partire dai fatti raccontati dai giornali locali e pubblicate solo dopo il controllo a mano. Per ogni proposta: quartiere, vie, tipo, testo, fascia di costo da un prezzario pubblico e i fatti che la sostengono.",
+                "url": "https://f041.github.io/osservatorio-civico-busto-arsizio/dati-aperti.html#proposte",
+                "license": "https://creativecommons.org/licenses/by/4.0/",
+                "creator": { "@type": "Person", "name": "Gabriele" },
+                "inLanguage": "it",
+                "keywords": ["Busto Arsizio", "quartieri", "proposte", "comitati di quartiere", "manutenzione urbana"],
+                "isAccessibleForFree": true,
+                "spatialCoverage": { "@id": "#busto-arsizio" },
+                "includedInDataCatalog": { "@id": "#catalogo" },
+                "distribution": [
+                    {
+                        "@type": "DataDownload",
+                        "name": "File JSON",
+                        "contentUrl": "https://f041.github.io/osservatorio-civico-busto-arsizio/data/proposte.json",
+                        "encodingFormat": "application/json"
+                    }
+                ],
+                "subjectOf": {
+                    "@type": "CreativeWork",
+                    "name": "JSON Schema di proposte.json",
+                    "url": "https://f041.github.io/osservatorio-civico-busto-arsizio/data/schemi/proposte.schema.json",
+                    "encodingFormat": "application/schema+json"
+                }
+            },
+            {
+                "@type": "Dataset",
                 "@id": "https://f041.github.io/osservatorio-civico-busto-arsizio/dati-aperti.html#sicurezza",
                 "name": "Segnalazioni di insicurezza a Busto Arsizio: conteggi degli ultimi 90 giorni",
                 "description": "Conteggi delle segnalazioni anonime fatte dai cittadini sul sito negli ultimi 90 giorni, fino alla chiusura del modulo il 29 novembre 2026: per quadrato della mappa di circa 250 metri, per tipo di episodio, fascia oraria, fattori e denuncia. Le singole segnalazioni non sono pubblicate e i conteggi sotto 3 sono nascosti. Si ricalcola ogni notte.",
@@ -379,6 +407,7 @@ import Base from '../layouts/Base.astro';
                     <tr><th scope="row"><a href="#cruscotto">Pagamenti per categoria e beneficiario</a></th><td><a href="data/cruscotto.json" download="cruscotto_busto_arsizio.json">cruscotto.json</a></td><td><span data-aggiornamento="cruscotto">…</span></td></tr>
                     <tr><th scope="row"><a href="#popolazione">Residenti stimati per quartiere</a></th><td><a href="data/popolazione.json" download="popolazione_busto_arsizio.json">popolazione.json</a></td><td><span data-aggiornamento="popolazione">…</span></td></tr>
                     <tr><th scope="row"><a href="#quartieri-residenti">Residenti dei 9 quartieri del PGT</a></th><td><a href="data/quartieri-residenti.json" download="quartieri_residenti_busto_arsizio.json">quartieri-residenti.json</a></td><td><span data-aggiornamento="quartieri-residenti">…</span></td></tr>
+                    <tr><th scope="row"><a href="#proposte">Proposte per quartiere</a></th><td><a href="data/proposte.json" download="proposte_busto_arsizio.json">proposte.json</a></td><td><span data-aggiornamento="proposte">…</span></td></tr>
                     <tr><th scope="row"><a href="#sicurezza">Segnalazioni di Sicurezza, conteggi</a></th><td><a href="data/sicurezza.json" download="sicurezza_busto_arsizio.json">sicurezza.json</a></td><td><span data-aggiornamento="sicurezza">…</span></td></tr>
                     <tr><th scope="row"><a href="#studi">Fatti dalle notizie per gli studi, conteggi</a></th><td><a href="data/studi.json" download="studi_busto_arsizio.json">studi.json</a></td><td><span data-aggiornamento="studi">…</span></td></tr>
                     <tr><th scope="row"><a href="#manutenzione">Temi di manutenzione dalle notizie</a></th><td><a href="data/manutenzione.json" download="manutenzione_busto_arsizio.json">manutenzione.json</a></td><td><span data-aggiornamento="manutenzione">…</span></td></tr>
@@ -476,6 +505,23 @@ import Base from '../layouts/Base.astro';
         </ul>
         <div class="table-responsive-wrapper" data-schema="data/schemi/quartieri-residenti.schema.json" data-titolo="Campi di quartieri-residenti.json"></div>
 
+        <h3 id="proposte">Proposte per quartiere</h3>
+        <ul class="facts">
+            <li>Proposte per i 12 quartieri della pagina <a href="popolazione.html">Popolazione</a>: interventi in strada,
+                oggetti per la Biblioteca delle cose, servizi e spazi, regole. Sono i dati della pagina <a href="proposte.html">Proposte</a>.</li>
+            <li>File: <a href="data/proposte.json" download="proposte_busto_arsizio.json">proposte.json</a> (JSON).</li>
+            <li>Aggiornamento: quando accettiamo una proposta nuova. Ultima volta: <span data-aggiornamento="proposte">…</span>.</li>
+            <li>Fonte: le scrive un modello di intelligenza artificiale a partire dai fatti di Sicurezza, dai temi di
+                Manutenzione, dagli incidenti stradali, dagli eventi, dal Piano dei servizi del PGT e dai residenti ISTAT.
+                Nel file ci sono solo quelle controllate e accettate a mano. Il costo è una fascia (basso, medio, alto) presa
+                da un prezzario pubblico, con la voce usata; se il prezzario non ha una voce adatta, il costo manca.</li>
+            <li>Ogni proposta ha i suoi perché: una riga per fatto, con l'id della voce in <code>notizie.json</code>,
+                <code>manutenzione.json</code>, <code>incidenti.json</code> o <code>calendario.json</code>, dove ci sono i link.
+                Nel file non ci sono link né testi degli articoli.</li>
+            <li>Schema per i programmi: <a href="data/schemi/proposte.schema.json">proposte.schema.json</a> (JSON Schema).</li>
+        </ul>
+        <div class="table-responsive-wrapper" data-schema="data/schemi/proposte.schema.json" data-titolo="Campi di proposte.json"></div>
+
         <h3 id="sicurezza">Segnalazioni di Sicurezza, conteggi</h3>
         <ul class="facts">
             <li>Conteggi delle segnalazioni anonime fatte con il vecchio modulo della pagina Segnala negli ultimi 90 giorni.
@@ -510,8 +556,8 @@ import Base from '../layouts/Base.astro';
         <h3 id="manutenzione">Temi di manutenzione dalle notizie</h3>
         <ul class="facts">
             <li>Problemi di manutenzione, lavori fatti e lavori annunciati che i giornali raccontano, un tema per via, tipo e mese.
-                Sono i dati delle pagine <a href="manutenzione.html">Mappa</a>, <a href="promesse.html">Lavori e promesse</a>
-                e <a href="proposte.html">Proposte</a> della sezione Manutenzione.</li>
+                Sono i dati delle pagine <a href="manutenzione.html">Mappa</a> e <a href="promesse.html">Lavori e promesse</a>
+                della sezione Manutenzione; la pagina <a href="proposte.html">Proposte</a> ne prende i link degli articoli.</li>
             <li>File: <a href="data/manutenzione.json" download="manutenzione_busto_arsizio.json">manutenzione.json</a> (JSON).</li>
             <li>Aggiornamento: a ogni pubblicazione del sito. Ultimo calcolo: <span data-aggiornamento="manutenzione">…</span>.</li>
             <li>Fonte: articoli di ilBustese, Malpensa24, Prealpina e VareseNews, letti con un modello di intelligenza

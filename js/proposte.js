@@ -1,72 +1,230 @@
-// Manutenzione · Proposte (proposte.html; «Proposte low cost» fino al 01/12/2026): le vie dove un problema torna negli
-// articoli, con gli incidenti raccontati nella stessa via nello stesso periodo. È la base per le proposte, che si
-// aggiungeranno a mano. Dal 01/12/2026 (decisione dell'utente): fuori i problemi che hanno già lavori fatti o annunciati
-// dello stesso tipo nella stessa via, nello stesso mese o dopo (non è una proposta se c'è già il cantiere), e solo le vie
-// con almeno SOGLIA incidenti.
-import { SOGLIA, TIPI, TUTTA_LA_CITTA, caricaJson, crea, fonti, integer, nomeMese } from './manutenzione-comune.js';
+// Popolazione · Proposte (proposte.html). Fino al 05/12/2026 era una scheda di Manutenzione con la lista «Problemi che
+// tornano»; dal 05/12/2026 (decisioni dell'utente, issue #34) sta in Popolazione e mostra le proposte per quartiere,
+// pensate prima di tutto per i comitati. Dati in data/proposte.json (schema in data/schemi/proposte.schema.json): solo
+// le proposte accettate a mano. Le regole dei «problemi che tornano» ora servono a chi scrive le proposte, non qui.
+// Sotto ogni proposta i suoi perché: ogni voce ha l'id di un fatto (data/notizie.json), di un tema
+// (data/manutenzione.json), di un incidente (data/incidenti.json) o di un evento (data/calendario.json), e la pagina
+// prende da quei file i link, come fanno Manutenzione e Sicurezza. Se l'id non c'è più (i fatti restano 24 mesi) resta
+// il testo della voce. Il quartiere scelto e il tipo stanno nell'indirizzo (#zona=Sant'Anna&tipo=strada), così un
+// comitato può mandare il link.
+import { caricaJson, crea, fonti, integer, nomeGiorno } from './manutenzione-comune.js';
+import { formatDate } from './formato.js';
+
+const TIPI = {
+    strada: 'Interventi in strada',
+    biblioteca: 'Biblioteca delle cose',
+    servizi: 'Servizi e spazi',
+    regole: 'Regole',
+};
+const SPIEGAZIONE_TIPI = {
+    strada: 'Piccoli lavori in strada che costano poco',
+    biblioteca: 'Oggetti da prestare con la Biblioteca delle cose',
+    servizi: 'Servizi e spazi per chi abita nel quartiere',
+    regole: 'Regole e limiti: velocità, ZTL, orari',
+};
+const GENERI = {
+    fatto: 'Sicurezza',
+    tema: 'Manutenzione',
+    incidente: 'Incidente stradale',
+    evento: 'Evento',
+    servizio: 'Piano dei servizi',
+    residenti: 'Residenti',
+};
+const COSTI = { basso: 'basso', medio: 'medio', alto: 'alto' };
 
 const stato = document.getElementById('prp-stato');
-const contenitore = document.getElementById('prp-elenco');
+const elenco = document.getElementById('prp-elenco');
+const sceltaZona = document.getElementById('prp-zona');
+const filtri = document.getElementById('prp-filtri');
+const contenitoreTipi = document.getElementById('prp-tipi');
+const sintesi = document.getElementById('prp-sintesi');
+const costruzione = document.getElementById('prp-costruzione');
+const testaStampa = document.getElementById('prp-stampa-testa');
+const linkStampa = document.getElementById('prp-stampa-link');
+const stampa = document.getElementById('prp-stampa');
 
-Promise.all([caricaJson('data/manutenzione.json'), caricaJson('data/incidenti.json')]).then(([dati, inc]) => {
-    const da = dati.periodo[0];
-    const LAVORI = ['intervento', 'annuncio'];
-    const conLavori = t => dati.temi.some(x => x.via === t.via && x.tipo === t.tipo && x.mese >= t.mese
-        && x.generi.some(g => LAVORI.includes(g)));
-    const problemi = dati.temi.filter(t => t.ripetuto && t.via !== TUTTA_LA_CITTA && t.generi.includes('segnalazione')
-        && t.tipo !== 'progetto');
-    const ripetuti = problemi.filter(t => !conLavori(t));
-    const incidenti = inc.incidenti.filter(i => i.giorno.slice(0, 7) >= da);
-    const vie = new Map();
-    for (const t of ripetuti) {
-        const v = vie.get(t.via) ?? { via: t.via, temi: [], incidenti: 0 };
-        v.temi.push(t);
-        vie.set(t.via, v);
+// I nomi dei quartieri hanno l'apostrofo tipografico (Sant’Anna); nell'indirizzo va bene anche quello dritto
+const normale = z => z.replace(/'/g, '’');
+const proposte = n => `${integer.format(n)} ${n === 1 ? 'proposta' : 'proposte'}`;
+
+// --- I file del sito con i link, letti una volta sola e solo se servono ---------------------------------------------
+const FILE = {
+    fatto: ['data/notizie.json', d => d.fatti, f => ({ link: f.articoli })],
+    tema: ['data/manutenzione.json', d => d.temi, t => t],
+    incidente: ['data/incidenti.json', d => d.incidenti, i => i],
+    evento: ['data/calendario.json', d => d.eventi, e => e],
+};
+const cache = new Map();
+function indice(genere) {
+    if (!FILE[genere]) return Promise.resolve(new Map());
+    if (!cache.has(genere)) {
+        const [url, voci, forma] = FILE[genere];
+        // Un file che manca (per esempio in locale, dove notizie.json non c'è) lascia solo il testo delle voci
+        cache.set(genere, caricaJson(url)
+            .then(d => new Map(voci(d).map(v => [v.id, forma(v)])))
+            .catch(err => { console.warn(err); return new Map(); }));
     }
-    for (const i of incidenti) if (vie.has(i.via)) vie.get(i.via).incidenti++;
-    // Solo le vie con almeno SOGLIA incidenti (decisioni dell'utente del 30/11 e del 01/12/2026)
-    const ordinate = [...vie.values()].filter(v => v.incidenti >= SOGLIA)
-        .sort((a, b) => b.incidenti - a.incidenti || b.temi.length - a.temi.length || a.via.localeCompare(b.via, 'it'));
+    return cache.get(genere);
+}
 
-    const tutteLeVie = new Set(problemi.map(t => t.via));
-    const giaLavori = [...tutteLeVie].filter(v => !vie.has(v)).length;
-    contenitore.append(crea('p', 'studio-sintesi',
-        `Da ${nomeMese(da)} a ${nomeMese(dati.periodo[1])}: ${integer.format(tutteLeVie.size)} vie e luoghi con un problema che ` +
-        `gli articoli descrivono come ricorrente. In ${integer.format(giaLavori)} ci sono già lavori fatti o annunciati per ` +
-        `tutti i problemi. Delle altre, qui ${ordinate.length === 1 ? 'la sola' : `le ${integer.format(ordinate.length)}`} ` +
-        `dove nello stesso periodo i giornali raccontano almeno ${SOGLIA} incidenti stradali.`));
-
-    const tabella = crea('table', 'summary-table');
-    tabella.createCaption().textContent = 'Problemi che tornano, senza lavori, per via, con gli incidenti stradali nella stessa via';
-    const testa = tabella.createTHead().insertRow();
-    for (const t of ['Via o luogo', 'Problemi che tornano', 'Fatti']) {
-        const th = crea('th', '', t);
-        th.scope = 'col';
-        testa.append(th);
+// --- Indirizzo ------------------------------------------------------------------------------------------------------
+function leggiIndirizzo() {
+    const valori = {};
+    for (const pezzo of location.hash.slice(1).split('&')) {
+        const [k, v = ''] = pezzo.split('=');
+        if (!k) continue;
+        try { valori[k] = decodeURIComponent(v.replace(/\+/g, ' ')); } catch { /* indirizzo rovinato: si ignora */ }
     }
-    const corpo = tabella.createTBody();
-    for (const v of ordinate) {
-        const riga = corpo.insertRow();
-        const th = crea('th', '', v.via);
-        th.scope = 'row';
-        riga.append(th);
-        const cella = riga.insertCell();
-        const dettagli = crea('details');
-        const tipi = [...new Set(v.temi.map(t => TIPI[t.tipo] ?? t.tipo))].join(', ');
-        dettagli.append(crea('summary', '', tipi));
-        for (const t of v.temi.sort((a, b) => b.mese.localeCompare(a.mese))) {
-            dettagli.append(crea('p', '', `${nomeMese(t.mese)}: ${t.riassunti[0] ?? ''}`), fonti(t));
+    return { zona: valori.zona ? normale(valori.zona) : '', tipo: valori.tipo ?? '' };
+}
+function scriviIndirizzo(zona, tipo) {
+    const pezzi = [];
+    // L'apostrofo dritto resta leggibile nel link (#zona=Sant'Anna)
+    if (zona) pezzi.push(`zona=${encodeURIComponent(zona.replace(/’/g, "'"))}`);
+    if (tipo) pezzi.push(`tipo=${tipo}`);
+    history.replaceState(null, '', pezzi.length ? `#${pezzi.join('&')}` : location.pathname + location.search);
+}
+
+// --- Schede ---------------------------------------------------------------------------------------------------------
+function rigaPerche(voce, trovata) {
+    const li = crea('li');
+    const testo = crea('p');
+    testo.append(crea('span', 'prp-genere', `${GENERI[voce.genere] ?? voce.genere}:`), ` ${voce.testo}`);
+    li.append(testo);
+    if (!trovata) return li;
+    if (voce.genere === 'evento') {
+        if (!trovata.link) return li;
+        const p = crea('p', 'safety-muted');
+        let sito = '';
+        try { sito = new URL(trovata.link).hostname.replace(/^www\./, ''); } catch { /* link strano: senza il nome del sito */ }
+        const a = crea('a', '', `Pagina dell'evento${sito ? ` su ${sito}` : ''}, ${formatDate(trovata.dal)}`);
+        a.href = trovata.link;
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        p.append(a);
+        li.append(p);
+    } else if (trovata.link?.length) {
+        li.append(fonti(trovata));
+    }
+    return li;
+}
+
+async function scheda(p, conZona) {
+    const art = crea('article', 'prp-scheda');
+    art.id = p.id;
+    art.append(crea('p', 'prp-tipo', TIPI[p.tipo] ?? p.tipo));
+    art.append(crea('h3', '', p.titolo));
+    const dove = [conZona ? p.zona : '', p.vie.join(', ')].filter(Boolean).join(' · ');
+    if (dove) art.append(crea('p', 'prp-dove', dove));
+    art.append(crea('p', '', p.testo));
+    if (p.costo && COSTI[p.costo]) {
+        const costo = crea('p', 'prp-costo');
+        costo.append(crea('strong', '', 'Costo: '), COSTI[p.costo]);
+        if (p.costo_fonte) costo.append(crea('span', 'safety-muted', ` (fonte: ${p.costo_fonte})`));
+        art.append(costo);
+    }
+    if (p.perche.length) {
+        art.append(crea('p', 'prp-perche-titolo', 'Perché'));
+        const lista = crea('ul', 'prp-perche');
+        const trovate = await Promise.all(p.perche.map(v => (v.id ? indice(v.genere).then(m => m.get(v.id)) : null)));
+        p.perche.forEach((v, n) => lista.append(rigaPerche(v, trovate[n])));
+        art.append(lista);
+    }
+    art.append(crea('p', 'safety-muted', `Controllata e accettata il ${nomeGiorno(p.accettata)}.`));
+    return art;
+}
+
+// --- Pagina ---------------------------------------------------------------------------------------------------------
+caricaJson('data/proposte.json').then(dati => {
+    const tutte = dati.proposte;
+    if (tutte.length) costruzione.hidden = true;
+    const zone = (dati.zone?.length ? dati.zone : [...new Set(tutte.map(p => p.zona))])
+        .slice().sort((a, b) => a.localeCompare(b, 'it'));
+    const ordineTipi = Object.keys(TIPI);
+    const ordinate = tutte.slice().sort((a, b) => a.zona.localeCompare(b.zona, 'it')
+        || ordineTipi.indexOf(a.tipo) - ordineTipi.indexOf(b.tipo)
+        || b.accettata.localeCompare(a.accettata) || a.titolo.localeCompare(b.titolo, 'it'));
+    const quante = z => tutte.filter(p => p.zona === z).length;
+
+    sceltaZona.querySelector('option').textContent = `Tutti i quartieri (${integer.format(tutte.length)})`;
+    for (const z of zone) {
+        const o = crea('option', '', `${z} (${integer.format(quante(z))})`);
+        o.value = z;
+        sceltaZona.append(o);
+    }
+
+    function filtroTipi(tipi, nellaZona, scelto) {
+        contenitoreTipi.replaceChildren();
+        // Il filtro serve solo se ci sono almeno due tipi da separare
+        contenitoreTipi.hidden = tipi.length < 2;
+        if (tipi.length < 2) return;
+        const gruppo = crea('fieldset', 'studio-scelte');
+        gruppo.append(crea('legend', '', 'Tipo'));
+        for (const t of ['', ...tipi]) {
+            const label = crea('label');
+            const input = crea('input');
+            input.type = 'radio';
+            input.name = 'prp-tipo';
+            input.value = t;
+            input.checked = t === scelto;
+            const n = t ? nellaZona.filter(p => p.tipo === t).length : nellaZona.length;
+            label.append(input, ` ${t ? TIPI[t] : 'Tutti'} (${integer.format(n)})`);
+            if (t) label.title = SPIEGAZIONE_TIPI[t];
+            gruppo.append(label);
         }
-        cella.append(dettagli);
-        const n = riga.insertCell();
-        n.className = 'num';
-        n.textContent = integer.format(v.incidenti);
+        gruppo.addEventListener('change', e => {
+            scriviIndirizzo(sceltaZona.value, e.target.value);
+            disegna();
+        });
+        contenitoreTipi.append(gruppo);
     }
-    const involucro = crea('div', 'table-responsive-wrapper');
-    involucro.append(tabella);
-    contenitore.append(involucro);
-    stato.textContent = '';
+
+    let giro = 0;
+    async function disegna() {
+        const mio = ++giro;
+        let { zona, tipo } = leggiIndirizzo();
+        if (!zone.includes(zona)) zona = '';
+        sceltaZona.value = zona;
+        const nellaZona = ordinate.filter(p => !zona || p.zona === zona);
+        const tipiPresenti = ordineTipi.filter(t => nellaZona.some(p => p.tipo === t));
+        if (!tipiPresenti.includes(tipo)) tipo = '';
+        filtroTipi(tipiPresenti, nellaZona, tipo);
+        const viste = nellaZona.filter(p => !tipo || p.tipo === tipo);
+        // Stampare un quartiere senza proposte non serve
+        stampa.hidden = !viste.length;
+
+        testaStampa.textContent = `Proposte per ${zona || 'tutti i quartieri di Busto Arsizio'}` +
+            `${tipo ? `: ${TIPI[tipo].toLowerCase()}` : ''}`;
+        if (!tutte.length) {
+            sintesi.textContent = 'Non c\'è ancora nessuna proposta accettata. Le proposte compaiono qui solo dopo il controllo a mano.';
+        } else if (!nellaZona.length) {
+            const altre = new Set(tutte.map(p => p.zona)).size;
+            sintesi.textContent = `Per ${zona} non c'è ancora nessuna proposta. Ce ne sono ${integer.format(tutte.length)} in ` +
+                `${altre === 1 ? 'un altro quartiere' : `altri ${integer.format(altre)} quartieri`}: scegli «Tutti i quartieri».`;
+        } else {
+            const quartieri = new Set(viste.map(p => p.zona)).size;
+            sintesi.textContent = `${zona ? `${zona}: ` : ''}${proposte(viste.length)}` +
+                (tipo ? ` del tipo «${TIPI[tipo]}»` : '') +
+                (zona ? '' : ` in ${integer.format(quartieri)} ${quartieri === 1 ? 'quartiere' : 'quartieri'} su ${integer.format(zone.length)}`) + '.';
+        }
+        // Sul foglio stampato: da dove viene e l'indirizzo per ritrovare la stessa scelta
+        linkStampa.textContent = `Osservatorio civico Busto Arsizio, ${location.href}, stampato il ${formatDate(new Date().toISOString())}`;
+        document.title = `Proposte${zona ? ` per ${zona}` : ''} - Osservatorio civico Busto Arsizio`;
+        const schede = await Promise.all(viste.map(p => scheda(p, !zona)));
+        if (mio !== giro) return;
+        elenco.replaceChildren(...schede);
+    }
+
+    sceltaZona.addEventListener('change', () => {
+        scriviIndirizzo(sceltaZona.value, '');
+        disegna();
+    });
+    window.addEventListener('hashchange', disegna);
+    stampa.addEventListener('click', () => window.print());
+    filtri.hidden = false;
+    stato.remove();
+    disegna();
 }).catch(err => {
     console.error(err);
-    stato.textContent = 'Non riesco a caricare i dati. Riprova tra qualche minuto.';
+    stato.textContent = 'Non riesco a caricare le proposte. Riprova tra qualche minuto.';
 });

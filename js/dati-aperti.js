@@ -42,7 +42,7 @@ function righeJson(nodo, percorso, radice, righe) {
     if (percorso && (n.description || !contenitore)) {
         let significato = n.description || '';
         const valori = n.enum || elemento.enum;
-        if (valori) significato += ` Valori: ${valori.join('; ')}.`;
+        if (valori) significato += ` Valori: ${valori.map(v => v ?? 'null').join('; ')}.`;
         righe.push({ campo: percorso, tipo: tipoJson(n, elemento), unita: n['x-unita'], significato: significato.trim() });
     }
     const prefisso = percorso ? `${percorso}.` : '';
@@ -128,6 +128,7 @@ const aggiornamenti = {
     calendario: leggi('data/calendario.json').then(d => giorno(d.aggiornato)),
     settimanali: leggi('data/settimanali.json').then(d => giorno(d.controllato)),
     fotovoltaico: leggi('data/fotovoltaico.json').then(d => giorno(d.generato)),
+    proposte: leggi('data/proposte.json').then(d => formatDate(d.generato)),
 };
 for (const [chiave, promessa] of Object.entries(aggiornamenti)) {
     promessa

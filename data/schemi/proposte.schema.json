@@ -1,0 +1,153 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://f041.github.io/osservatorio-civico-busto-arsizio/data/schemi/proposte.schema.json",
+  "title": "Proposte per quartiere",
+  "description": "Struttura di data/proposte.json, letto dalla pagina Proposte della sezione Popolazione. Le proposte le scrive un modello di intelligenza artificiale a partire dai fatti degli articoli; nel file ci sono solo quelle accettate a mano. Non ci sono link né testi degli articoli: le voci di «perche» rimandano con il loro id ai file del sito che hanno i link.",
+  "type": "object",
+  "required": [
+    "generato",
+    "nota",
+    "zone",
+    "proposte"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "generato": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Momento in cui il file è stato scritto, in UTC."
+    },
+    "nota": {
+      "type": "string",
+      "description": "Cosa contiene il file, in una frase."
+    },
+    "zone": {
+      "type": "array",
+      "description": "I 12 quartieri della pagina Popolazione (data/popolazione.json, senza le sezioni speciali), anche quelli senza proposte.",
+      "items": {
+        "type": "string"
+      }
+    },
+    "proposte": {
+      "type": "array",
+      "description": "Le proposte accettate a mano, tutte.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "zona",
+          "vie",
+          "tipo",
+          "titolo",
+          "testo",
+          "costo",
+          "costo_fonte",
+          "perche",
+          "accettata"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^pr-[0-9a-z]{8}$",
+            "description": "Codice della proposta."
+          },
+          "zona": {
+            "type": "string",
+            "description": "Quartiere, uno di quelli in «zone»."
+          },
+          "vie": {
+            "type": "array",
+            "description": "Vie e luoghi della proposta, con i nomi di data/mappa.json; vuoto se la proposta vale per tutto il quartiere.",
+            "items": {
+              "type": "string"
+            }
+          },
+          "tipo": {
+            "type": "string",
+            "enum": [
+              "strada",
+              "biblioteca",
+              "servizi",
+              "regole"
+            ],
+            "description": "strada: interventi a basso costo in strada; biblioteca: oggetti per la Biblioteca delle cose; servizi: servizi e spazi; regole: regole e vincoli (velocità, ZTL, orari)."
+          },
+          "titolo": {
+            "type": "string",
+            "maxLength": 80,
+            "description": "La proposta in poche parole."
+          },
+          "testo": {
+            "type": "string",
+            "maxLength": 400,
+            "description": "Cosa si potrebbe fare, in poche frasi, senza nomi di persone."
+          },
+          "costo": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "basso",
+              "medio",
+              "alto",
+              null
+            ],
+            "description": "Fascia di costo da un prezzario pubblico, mai una cifra; null se il prezzario non ha una voce adatta."
+          },
+          "costo_fonte": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Prezzario e voce da cui viene la fascia; null se non c'è il costo."
+          },
+          "perche": {
+            "type": "array",
+            "description": "I fatti che sostengono la proposta, uno per voce.",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "genere",
+                "id",
+                "testo"
+              ],
+              "properties": {
+                "genere": {
+                  "type": "string",
+                  "enum": [
+                    "fatto",
+                    "tema",
+                    "incidente",
+                    "servizio",
+                    "residenti",
+                    "evento"
+                  ],
+                  "description": "fatto: un fatto di Sicurezza (data/notizie.json); tema: un tema di Manutenzione (data/manutenzione.json); incidente: un incidente stradale (data/incidenti.json); evento: un evento (data/calendario.json); servizio: un servizio del Piano dei servizi del PGT; residenti: un dato ISTAT sui residenti."
+                },
+                "id": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "Id della voce nel file del sito indicato da «genere», dove la pagina trova i link agli articoli o all'evento; null per servizi e residenti. Una voce uscita dal file (i fatti restano 24 mesi) resta con il solo testo."
+                },
+                "testo": {
+                  "type": "string",
+                  "description": "Il fatto in una riga, senza nomi di persone."
+                }
+              }
+            }
+          },
+          "accettata": {
+            "type": "string",
+            "format": "date",
+            "description": "Giorno in cui la proposta è stata accettata a mano."
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,4 +1,4 @@
-"""Temi della manutenzione per la sezione Manutenzione (manutenzione.html, promesse.html, proposte.html), dagli episodi
+"""Temi della manutenzione per la sezione Manutenzione (manutenzione.html, promesse.html; proposte.html ne prende i link), dagli episodi
 estratti dagli articoli con valutazione/prova_manutenzione.py.
 
 Uso: python -I scripts/build_manutenzione.py manutenzione.jsonl data/manutenzione.json [revisione/manutenzione.tsv]
