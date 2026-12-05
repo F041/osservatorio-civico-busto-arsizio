@@ -24,7 +24,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:comune-7256@osservatorio-civico-busto-arsizio
-DTSTAMP:20261204T191507Z
+DTSTAMP:20261205T152915Z
 DTSTART;VALUE=DATE:20260108
 DTEND;VALUE=DATE:20261220
 SUMMARY:GAMING ZONE 2026
@@ -38,7 +38,7 @@ URL:https://www.bustoeventi.it/evento/gaming-zone-2026/
 END:VEVENT
 BEGIN:VEVENT
 UID:comune-7375@osservatorio-civico-busto-arsizio
-DTSTAMP:20261204T191507Z
+DTSTAMP:20261205T152915Z
 DTSTART;VALUE=DATE:20260221
 DTEND;VALUE=DATE:20261213
 SUMMARY:12 mesi insieme alla BiBA
@@ -57,7 +57,7 @@ URL:https://www.bustoeventi.it/evento/%f0%9d%9f%ad%f0%9d%9f%ae-%f0%9d%97%ba
 END:VEVENT
 BEGIN:VEVENT
 UID:comune-7379@osservatorio-civico-busto-arsizio
-DTSTAMP:20261204T191507Z
+DTSTAMP:20261205T152915Z
 DTSTART;VALUE=DATE:20260315
 DTEND;VALUE=DATE:20261221
 SUMMARY:Crescere coi libri
@@ -76,7 +76,7 @@ URL:https://www.bustoeventi.it/evento/%f0%9d%97%96%f0%9d%97%bf%f0%9d%97%b2%
 END:VEVENT
 BEGIN:VEVENT
 UID:comune-7733@osservatorio-civico-busto-arsizio
-DTSTAMP:20261204T191507Z
+DTSTAMP:20261205T152915Z
 DTSTART;VALUE=DATE:20260418
 DTEND;VALUE=DATE:20261209
 SUMMARY:XV edizione degli Incontri Chitarristici e Mandolinistici Bustesi 
@@ -93,7 +93,7 @@ URL:https://www.bustoeventi.it/evento/xv-edizione-degli-incontri-chitarrist
 END:VEVENT
 BEGIN:VEVENT
 UID:comune-8888@osservatorio-civico-busto-arsizio
-DTSTAMP:20261204T191507Z
+DTSTAMP:20261205T152915Z
 DTSTART;VALUE=DATE:20261120
 DTEND;VALUE=DATE:20261206
 SUMMARY:Mostra “mezzobusto” di Davide Caforio
@@ -107,7 +107,7 @@ URL:https://www.bustoeventi.it/evento/mostra-mezzobusto-di-davide-caforio/
 END:VEVENT
 BEGIN:VEVENT
 UID:comune-8689@osservatorio-civico-busto-arsizio
-DTSTAMP:20261204T191507Z
+DTSTAMP:20261205T152915Z
 DTSTART;VALUE=DATE:20261120
 DTEND;VALUE=DATE:20270402
 SUMMARY:Cinema&Teatro Manzoni APPUNTAMENTI STAGIONE TEATRALE 2026/2027
@@ -121,22 +121,8 @@ URL:https://www.bustoeventi.it/evento/cinemateatro-manzoni-appuntamenti-sta
  gione-teatrale-2026-2027/
 END:VEVENT
 BEGIN:VEVENT
-UID:comune-8960@osservatorio-civico-busto-arsizio
-DTSTAMP:20261204T191507Z
-DTSTART;TZID=Europe/Rome:20261204T210000
-SUMMARY:BA teatro: Spettacolo “Let’s Twist Again”
-LOCATION:Teatro Sociale Busto Arsizio\, Busto Arsizio
-DESCRIPTION:Let’s Twist Again! è il secondo\, attesissimo show dei Black
-  Blues Brothers\, cinque acrobati kenioti reduci da un tour mondiale che l
- i ha visti superare le 1.000 repliche per più di 650.000…\n\nProgramma 
- e orari sulla pagina dell'evento: https://www.bustoeventi.it/evento/ba-tea
- tro-spettacolo-lets-twist-again/
-URL:https://www.bustoeventi.it/evento/ba-teatro-spettacolo-lets-twist-again
- /
-END:VEVENT
-BEGIN:VEVENT
 UID:comune-8962@osservatorio-civico-busto-arsizio
-DTSTAMP:20261204T191507Z
+DTSTAMP:20261205T152915Z
 DTSTART;TZID=Europe/Rome:20261205T100000
 SUMMARY:Busto Arsizio da scoprire: “il Natale di una volta a Busto Arsizi
  o”
@@ -151,7 +137,7 @@ URL:https://www.bustoeventi.it/evento/busto-arsizio-da-scoprire-il-natale-d
 END:VEVENT
 BEGIN:VEVENT
 UID:comune-8964@osservatorio-civico-busto-arsizio
-DTSTAMP:20261204T191507Z
+DTSTAMP:20261205T152915Z
 DTSTART;TZID=Europe/Rome:20261205T190000
 SUMMARY:BA teatro: Spettacolo “KPOP MANIA”
 LOCATION:Teatro Sociale Busto Arsizio\, Busto Arsizio
@@ -164,7 +150,7 @@ URL:https://www.bustoeventi.it/evento/ba-teatro-spettacolo-kpop-mania/
 END:VEVENT
 BEGIN:VEVENT
 UID:comune-8966@osservatorio-civico-busto-arsizio
-DTSTAMP:20261204T191507Z
+DTSTAMP:20261205T152915Z
 DTSTART;TZID=Europe/Rome:20261205T204500
 SUMMARY:BA musica: spettacolo “Chopin Mon Amour”
 LOCATION:Cinema Teatro Fratello Sole\, Busto Arsizio
@@ -178,7 +164,7 @@ URL:https://www.bustoeventi.it/evento/ba-musica-spettacolo-chopin-mon-amour
 END:VEVENT
 BEGIN:VEVENT
 UID:comune-8980@osservatorio-civico-busto-arsizio
-DTSTAMP:20261204T191507Z
+DTSTAMP:20261205T152915Z
 DTSTART;VALUE=DATE:20261205
 DTEND;VALUE=DATE:20261207
 SUMMARY:SO FARE “Mostra mercato artiginale”
@@ -192,7 +178,7 @@ URL:https://www.bustoeventi.it/evento/so-fare-mostra-mercato-artiginale/
 END:VEVENT
 BEGIN:VEVENT
 UID:comune-8916@osservatorio-civico-busto-arsizio
-DTSTAMP:20261204T191507Z
+DTSTAMP:20261205T152915Z
 DTSTART;TZID=Europe/Rome:20261206T170000
 SUMMARY:Concerto di Natale VI° edizione
 LOCATION:Teatro Sociale Busto Arsizio\, Busto Arsizio
@@ -205,7 +191,7 @@ URL:https://www.bustoeventi.it/evento/concerto-di-natale-vi-edizione/
 END:VEVENT
 BEGIN:VEVENT
 UID:comune-8919@osservatorio-civico-busto-arsizio
-DTSTAMP:20261204T191507Z
+DTSTAMP:20261205T152915Z
 DTSTART;TZID=Europe/Rome:20261207T210000
 SUMMARY:Concerto di Sant’Ambrogio XII° edizione
 LOCATION:Basilica San Giovanni\, Busto Arsizio
@@ -219,7 +205,7 @@ URL:https://www.bustoeventi.it/evento/concerto-di-santambrogio-xii-edizione
 END:VEVENT
 BEGIN:VEVENT
 UID:comune-8920@osservatorio-civico-busto-arsizio
-DTSTAMP:20261204T191507Z
+DTSTAMP:20261205T152915Z
 DTSTART;TZID=Europe/Rome:20261208T160000
 SUMMARY:Pive nelle vie del centro
 LOCATION:Centro Cittadino\, Busto Arsizio
@@ -231,7 +217,7 @@ URL:https://www.bustoeventi.it/evento/pive-nelle-vie-del-centro/
 END:VEVENT
 BEGIN:VEVENT
 UID:comune-8921@osservatorio-civico-busto-arsizio
-DTSTAMP:20261204T191507Z
+DTSTAMP:20261205T152915Z
 DTSTART;TZID=Europe/Rome:20261208T173000
 SUMMARY:Concerto dell’Immacolata
 LOCATION:Santuario di Santa Maria\, Busto Arsizio
@@ -244,7 +230,7 @@ URL:https://www.bustoeventi.it/evento/concerto-dellimmacolata-2/
 END:VEVENT
 BEGIN:VEVENT
 UID:comune-8970@osservatorio-civico-busto-arsizio
-DTSTAMP:20261204T191507Z
+DTSTAMP:20261205T152915Z
 DTSTART;TZID=Europe/Rome:20261208T103000
 SUMMARY:Festa della Madonna in Prato
 LOCATION:Piazza San Michele\, Busto Arsizio
@@ -257,7 +243,7 @@ URL:https://www.bustoeventi.it/evento/festa-della-madonna-in-prato-3/
 END:VEVENT
 BEGIN:VEVENT
 UID:comune-8982@osservatorio-civico-busto-arsizio
-DTSTAMP:20261204T191507Z
+DTSTAMP:20261205T152915Z
 DTSTART;VALUE=DATE:20261209
 DTEND;VALUE=DATE:20261211
 SUMMARY:BA teatro prosa: “La Reginetta di Leenane”
@@ -272,7 +258,7 @@ URL:https://www.bustoeventi.it/evento/ba-teatro-prosa-la-reginetta-di-leena
 END:VEVENT
 BEGIN:VEVENT
 UID:comune-8922@osservatorio-civico-busto-arsizio
-DTSTAMP:20261204T191507Z
+DTSTAMP:20261205T152915Z
 DTSTART;TZID=Europe/Rome:20261211T210000
 SUMMARY:Concerto di gala
 LOCATION:Sala Pro Busto\, Busto Arsizio
@@ -282,7 +268,7 @@ URL:https://www.bustoeventi.it/evento/concerto-di-gala-2/
 END:VEVENT
 BEGIN:VEVENT
 UID:comune-8984@osservatorio-civico-busto-arsizio
-DTSTAMP:20261204T191507Z
+DTSTAMP:20261205T152915Z
 DTSTART;TZID=Europe/Rome:20261211T210000
 SUMMARY:BA teatro: spettacolo “Outsider” di e con BAZ (Marco Bazzoni)
 LOCATION:Teatro Sociale Busto Arsizio\, Busto Arsizio
@@ -296,7 +282,7 @@ URL:https://www.bustoeventi.it/evento/ba-teatro-spettacolo-outsider-di-e-co
 END:VEVENT
 BEGIN:VEVENT
 UID:comune-8923@osservatorio-civico-busto-arsizio
-DTSTAMP:20261204T191507Z
+DTSTAMP:20261205T152915Z
 DTSTART;TZID=Europe/Rome:20261213T210000
 SUMMARY:Concerto di Natale 2026
 LOCATION:Teatro Aurora Borsano\, Busto Arsizio
@@ -309,7 +295,7 @@ URL:https://www.bustoeventi.it/evento/concerto-di-natale-2026/
 END:VEVENT
 BEGIN:VEVENT
 UID:comune-8924@osservatorio-civico-busto-arsizio
-DTSTAMP:20261204T191507Z
+DTSTAMP:20261205T152915Z
 DTSTART;TZID=Europe/Rome:20261216T150000
 SUMMARY:Concerto di Natale – Oltre il palcoscenico
 LOCATION:Istituto La Provvidenza\, via S. Giovanni Bosco 3\, Busto Arsizio\
@@ -324,7 +310,7 @@ URL:https://www.bustoeventi.it/evento/concerto-di-natale-oltre-il-palcoscen
 END:VEVENT
 BEGIN:VEVENT
 UID:comune-8925@osservatorio-civico-busto-arsizio
-DTSTAMP:20261204T191507Z
+DTSTAMP:20261205T152915Z
 DTSTART;TZID=Europe/Rome:20261216T190000
 SUMMARY:Natale in musica
 LOCATION:Villa Ottolini - Tosi\, Busto Arsizio
@@ -336,7 +322,7 @@ URL:https://www.bustoeventi.it/evento/natale-in-musica/
 END:VEVENT
 BEGIN:VEVENT
 UID:comune-8926@osservatorio-civico-busto-arsizio
-DTSTAMP:20261204T191507Z
+DTSTAMP:20261205T152915Z
 DTSTART;TZID=Europe/Rome:20261217T210000
 SUMMARY:BA è Natale – Concerto di Natale della città di Busto Arsizio
 LOCATION:Basilica San Giovanni\, Busto Arsizio
@@ -350,7 +336,7 @@ URL:https://www.bustoeventi.it/evento/ba-e-natale-concerto-di-natale-della-
 END:VEVENT
 BEGIN:VEVENT
 UID:comune-8927@osservatorio-civico-busto-arsizio
-DTSTAMP:20261204T191507Z
+DTSTAMP:20261205T152915Z
 DTSTART;TZID=Europe/Rome:20261218T190000
 SUMMARY:Natale in musica
 LOCATION:Villa Ottolini - Tosi\, Busto Arsizio
@@ -361,7 +347,7 @@ URL:https://www.bustoeventi.it/evento/natale-in-musica-2/
 END:VEVENT
 BEGIN:VEVENT
 UID:comune-8928@osservatorio-civico-busto-arsizio
-DTSTAMP:20261204T191507Z
+DTSTAMP:20261205T152915Z
 DTSTART;TZID=Europe/Rome:20261218T204500
 SUMMARY:Natale in cascina
 LOCATION:Oratorio San Bernardino\, Busto Arsizio
@@ -372,7 +358,7 @@ URL:https://www.bustoeventi.it/evento/natale-in-cascina/
 END:VEVENT
 BEGIN:VEVENT
 UID:comune-8929@osservatorio-civico-busto-arsizio
-DTSTAMP:20261204T191507Z
+DTSTAMP:20261205T152915Z
 DTSTART;VALUE=DATE:20261219
 DTEND;VALUE=DATE:20261221
 SUMMARY:Fuori dal coro
@@ -386,7 +372,7 @@ URL:https://www.bustoeventi.it/evento/fuori-dal-coro/
 END:VEVENT
 BEGIN:VEVENT
 UID:comune-8930@osservatorio-civico-busto-arsizio
-DTSTAMP:20261204T191507Z
+DTSTAMP:20261205T152915Z
 DTSTART;TZID=Europe/Rome:20261220T160000
 SUMMARY:Fermati! Cantiamo il Natale!
 LOCATION:Santuario di Santa Maria\, Busto Arsizio
@@ -397,7 +383,7 @@ URL:https://www.bustoeventi.it/evento/fermati-cantiamo-il-natale-2/
 END:VEVENT
 BEGIN:VEVENT
 UID:comune-8931@osservatorio-civico-busto-arsizio
-DTSTAMP:20261204T191507Z
+DTSTAMP:20261205T152915Z
 DTSTART;TZID=Europe/Rome:20261222T210000
 SUMMARY:Tradizionale concerto Gospel con i Soulgift
 LOCATION:Teatro Fratello Sole\, Busto Arsizio
@@ -410,7 +396,7 @@ URL:https://www.bustoeventi.it/evento/tradizionale-concerto-gospel-con-i-so
 END:VEVENT
 BEGIN:VEVENT
 UID:comune-8932@osservatorio-civico-busto-arsizio
-DTSTAMP:20261204T191507Z
+DTSTAMP:20261205T152915Z
 DTSTART;TZID=Europe/Rome:20261224T183000
 SUMMARY:Messa al campo
 LOCATION:Villa Ottolini - Tosi\, Busto Arsizio
