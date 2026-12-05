@@ -31,3 +31,8 @@ dist/
 # Sezione Manutenzione: si costruiscono durante la pubblicazione (pubblica.yml), come data/notizie.json
 data/manutenzione.json
 data/incidenti.json
+
+# Proposte per quartiere non ancora accettate (scripts/proposte.py esporta) e decisioni scaricate dalla pagina di
+# revisione: solo sul PC, mai nel repo. Le accettate stanno in data/proposte.json
+proposte-candidate*.json
+decisioni-proposte*.tsv

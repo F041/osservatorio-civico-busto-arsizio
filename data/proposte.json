@@ -1,0 +1,19 @@
+{
+ "generato": "2026-12-05T10:37:28Z",
+ "nota": "Proposte per quartiere scritte con Haiku dai dati pubblici del sito e accettate a mano. I motivi (campo perche) rimandano agli id di data/notizie.json, manutenzione.json, incidenti.json e calendario.json.",
+ "zone": [
+  "Sant’Anna",
+  "Beata Giuliana",
+  "Redentore",
+  "San Giuseppe",
+  "Santi Apostoli",
+  "Frati",
+  "Centro",
+  "San Michele",
+  "Madonna Regina",
+  "Sant’Edoardo",
+  "Sacconago",
+  "Borsano"
+ ],
+ "proposte": []
+}

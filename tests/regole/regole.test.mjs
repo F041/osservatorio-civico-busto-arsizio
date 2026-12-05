@@ -65,6 +65,16 @@ await prova('articoli: lettura elenco negata', assertFails(getDocs(collection(db
 await prova('articoli: scrittura negata', assertFails(setDoc(doc(db, 'notizie_articoli/nuovo'), { fonte: 'prova' })));
 await prova('articoli: cancellazione negata', assertFails(deleteDoc(doc(db, 'notizie_articoli/prova'))));
 
+// Proposte per quartiere non ancora accettate (issue #34): le scrive solo proposte.yml con l'account di servizio,
+// nessuno le legge dal sito. Le accettate stanno in data/proposte.json
+for (const col of ['proposte_candidate', 'proposte_zone']) {
+  await env.withSecurityRulesDisabled(ctx => setDoc(doc(ctx.firestore(), `${col}/prova`), { zona: 'Borsano' }));
+  await prova(`${col}: lettura singola negata`, assertFails(getDoc(doc(db, `${col}/prova`))));
+  await prova(`${col}: lettura elenco negata`, assertFails(getDocs(collection(db, col))));
+  await prova(`${col}: scrittura negata`, assertFails(setDoc(doc(db, `${col}/nuovo`), { zona: 'Borsano' })));
+  await prova(`${col}: cancellazione negata`, assertFails(deleteDoc(doc(db, `${col}/prova`))));
+}
+
 // Nemmeno con un id scelto dal sito si scrive qualcosa
 await env.clearFirestore();
 await prova('invio con id fisso negato', assertFails(setDoc(doc(col), valid())));

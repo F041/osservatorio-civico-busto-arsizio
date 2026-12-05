@@ -404,6 +404,34 @@ import Base from '../layouts/Base.astro';
                 }
             },
             {
+                "@type": "Dataset",
+                "@id": "https://f041.github.io/osservatorio-civico-busto-arsizio/dati-aperti.html#proposte",
+                "name": "Proposte per i quartieri di Busto Arsizio",
+                "description": "Proposte di interventi per i 12 quartieri di Busto Arsizio (strada, Biblioteca delle cose, servizi, regole), scritte da un modello di intelligenza artificiale dai dati pubblici del sito e accettate a mano. Ogni proposta ha i fatti che la sostengono e, quando c'è una voce adatta, una fascia di costo dal prezzario regionale delle opere pubbliche.",
+                "url": "https://f041.github.io/osservatorio-civico-busto-arsizio/dati-aperti.html#proposte",
+                "license": "https://creativecommons.org/licenses/by/4.0/",
+                "creator": { "@type": "Person", "name": "Gabriele" },
+                "inLanguage": "it",
+                "keywords": ["Busto Arsizio", "quartieri", "comitati di quartiere", "proposte", "sicurezza stradale"],
+                "isAccessibleForFree": true,
+                "spatialCoverage": { "@id": "#busto-arsizio" },
+                "includedInDataCatalog": { "@id": "#catalogo" },
+                "distribution": [
+                    {
+                        "@type": "DataDownload",
+                        "name": "File JSON",
+                        "contentUrl": "https://f041.github.io/osservatorio-civico-busto-arsizio/data/proposte.json",
+                        "encodingFormat": "application/json"
+                    }
+                ],
+                "subjectOf": {
+                    "@type": "CreativeWork",
+                    "name": "JSON Schema di proposte.json",
+                    "url": "https://f041.github.io/osservatorio-civico-busto-arsizio/data/schemi/proposte.schema.json",
+                    "encodingFormat": "application/schema+json"
+                }
+            },
+            {
                 "@type": "DataCatalog",
                 "@id": "#catalogo",
                 "name": "Osservatorio civico Busto Arsizio",
@@ -445,6 +473,7 @@ import Base from '../layouts/Base.astro';
                     <tr><th scope="row"><a href="#incidenti">Incidenti stradali dalle notizie</a></th><td><a href="data/incidenti.json" download="incidenti_busto_arsizio.json">incidenti.json</a></td><td><span data-aggiornamento="incidenti">…</span></td></tr>
                     <tr><th scope="row"><a href="#calendario">Calendario degli eventi</a></th><td><a href="data/calendario.json" download="calendario_busto_arsizio.json">calendario.json</a>, <a href="data/calendario.ics" download="calendario_busto_arsizio.ics">calendario.ics</a></td><td><span data-aggiornamento="calendario">…</span></td></tr>
                     <tr><th scope="row"><a href="#settimanali">Appuntamenti fissi della settimana</a></th><td><a href="data/settimanali.json" download="settimanali_busto_arsizio.json">settimanali.json</a></td><td><span data-aggiornamento="settimanali">…</span></td></tr>
+                    <tr><th scope="row"><a href="#proposte">Proposte per quartiere</a></th><td><a href="data/proposte.json" download="proposte_busto_arsizio.json">proposte.json</a></td><td><span data-aggiornamento="proposte">…</span></td></tr>
                     <tr><th scope="row"><a href="#fotovoltaico">Tetti e fotovoltaico, edifici pubblici</a></th><td><a href="data/fotovoltaico.json" download="fotovoltaico_busto_arsizio.json">fotovoltaico.json</a></td><td><span data-aggiornamento="fotovoltaico">…</span></td></tr>
                 </tbody>
             </table>
@@ -698,6 +727,25 @@ import Base from '../layouts/Base.astro';
         </ul>
         <div class="table-responsive-wrapper" data-schema="data/schemi/fotovoltaico.schema.json" data-titolo="Campi di fotovoltaico.json"></div>
 
+        <h3 id="proposte">Proposte per quartiere</h3>
+        <ul class="facts">
+            <li>Interventi che si potrebbero fare in ognuno dei 12 quartieri: in strada, con la Biblioteca delle cose, nei
+                servizi e nelle regole. Sono i dati della pagina <a href="proposte.html">Proposte</a>.</li>
+            <li>File: <a href="data/proposte.json" download="proposte_busto_arsizio.json">proposte.json</a> (JSON).</li>
+            <li>Ultimo aggiornamento: <span data-aggiornamento="proposte">…</span>.</li>
+            <li>Come nascono: ogni settimana un modello di intelligenza artificiale legge i dati pubblici di questa pagina
+                (fatti, incidenti, temi di manutenzione, residenti, eventi) e propone. Una persona legge ogni proposta e la
+                accetta, la corregge o la scarta: qui ci sono solo quelle accettate.</li>
+            <li>Ogni proposta ha i suoi motivi (campo <code>perche</code>): gli id di fatti, temi, incidenti ed eventi negli
+                altri file, dove ci sono i link agli articoli.</li>
+            <li>Costo: solo una fascia (basso fino a 5.000 euro, medio fino a 50.000, alto oltre, IVA esclusa), calcolata
+                dalle voci del <a href="https://www.regione.lombardia.it/infrastrutture-trasporti-e-mobilita/opere-pubbliche/prezzario-regionale-dei-lavori-pubblici/ser-prezzario-infr" target="_blank" rel="noopener">prezzario regionale delle opere pubbliche</a>
+                della Regione Lombardia (edizione 2026), con voci e quantità nel campo <code>costo_fonte</code>. Senza una voce
+                adatta il costo è vuoto.</li>
+            <li>Schema per i programmi: <a href="data/schemi/proposte.schema.json">proposte.schema.json</a> (JSON Schema).</li>
+        </ul>
+        <div class="table-responsive-wrapper" data-schema="data/schemi/proposte.schema.json" data-titolo="Campi di proposte.json"></div>
+
         <h3 id="limiti">Limiti noti</h3>
         <p>Quello che i dati non dicono, o dicono solo in parte. Lo teniamo aggiornato quando un limite cambia.</p>
         <ul class="facts">
@@ -725,6 +773,9 @@ import Base from '../layouts/Base.astro';
             <li>Zone e servizi: Centro, Frati, San Giuseppe e Redentore non hanno confini ufficiali, quindi le loro vie
                 vengono da una divisione automatica, controllata a mano un po' alla volta. I servizi del PGT sono quelli del
                 2012.</li>
+            <li>Proposte per quartiere: le scrive un modello di intelligenza artificiale e le accetta una persona, che non
+                è un tecnico del Comune. Non sono progetti: non sappiamo se una proposta si può fare in quel punto. La fascia
+                di costo conta solo le voci del prezzario, senza progetto, sicurezza del cantiere e IVA.</li>
         </ul>
 
         <h3 id="licenza">Licenza</h3>

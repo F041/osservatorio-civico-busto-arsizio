@@ -1,0 +1,67 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base titolo="Controllo delle proposte per quartiere" sottotitolo="Popolazione · Controllo delle proposte" sezione="popolazione" pagina="revisione-proposte.html">
+    {/* Pagina di lavoro per il controllo a mano delle proposte di Haiku (issue #34, 05/12/2026): legge un file dal
+        computer di chi controlla, mai da internet. Non va nei motori di ricerca e non è nei menu */}
+    <meta slot="head" name="robots" content="noindex, nofollow">
+    <main id="contenuto" tabindex="-1" class="container page-content">
+        <div class="privacy-text">
+            <h2 id="titolo">Proposte da controllare</h2>
+            <p>Ogni settimana Haiku legge i dati del sito e propone interventi per ogni quartiere. Sul sito vanno solo le
+                proposte che accetti qui. Le altre restano private.</p>
+            <ol>
+                <li>Sul computer scarica le proposte nuove:
+                    <code>python scripts/proposte.py esporta valutazione/dati/proposte-candidate.json</code></li>
+                <li>Apri quel file qui sotto. Resta sul tuo computer: questa pagina lo legge senza mandarlo da nessuna parte.</li>
+                <li>Per ogni proposta leggi il perché e, se hai dubbi, gli articoli. Poi scegli <strong>Accetta</strong>,
+                    <strong>Correggi</strong> (cambi il testo, le vie, il costo o togli una riga del perché) o
+                    <strong>Scarta</strong>. Scarta le proposte che c'è già, che accusano qualcuno o che non stanno in piedi.</li>
+                <li>Premi <strong>Scarica le decisioni</strong>, poi lancia:
+                    <code>python scripts/proposte.py applica valutazione/dati/proposte-candidate.json decisioni-proposte-AAAA-MM-GG.tsv</code>
+                    e fai il commit di <code>revisione/proposte.tsv</code> e <code>data/proposte.json</code>.</li>
+            </ol>
+            <p>Le decisioni non ancora scaricate restano salvate in questo browser.</p>
+            <p><label class="proposta-campo"><span>File delle proposte</span>
+                <input type="file" id="file" accept=".json,application/json"></label></p>
+            <p id="stato" role="status" aria-live="polite">Nessun file aperto.</p>
+            <div id="filtri" hidden>
+                <fieldset class="review-views">
+                    <legend>Mostra</legend>
+                    <label><input type="radio" name="vista" value="da-decidere" checked> Da decidere <span data-quanti="da-decidere"></span></label>
+                    <label><input type="radio" name="vista" value="decise"> Decise <span data-quanti="decise"></span></label>
+                </fieldset>
+                <p><label class="proposta-campo proposta-campo-riga"><span>Quartiere</span>
+                    <select id="zona" class="review-select"></select></label></p>
+            </div>
+        </div>
+        <div id="elenco" class="proposta-elenco"></div>
+        <div class="review-bar" id="barra" hidden>
+            <div class="review-bar-text">
+                <p id="conteggio"></p>
+            </div>
+            <div class="review-bar-actions">
+                <button type="button" class="download-button" id="scarica" hidden>Scarica le decisioni</button>
+            </div>
+        </div>
+    </main>
+    <style slot="head" is:inline>
+        .proposta-elenco { display: grid; gap: 16px; margin-top: 16px; }
+        .proposta-scheda { padding: 16px; background: #fff; border: 1px solid #d6d4ce; border-radius: 6px; }
+        .proposta-scheda h3 { margin: 4px 0 8px; }
+        .proposta-scheda h4 { margin: 12px 0 4px; font-size: 1em; }
+        .proposta-scheda p { margin: 0 0 8px; }
+        .proposta-meta { font-size: 0.9em; color: #4a4945; }
+        .proposta-perche { margin: 0 0 12px; padding-left: 1.4em; }
+        .proposta-perche li + li { margin-top: 6px; }
+        .proposta-perche p { margin: 2px 0 0; }
+        .proposta-modulo { display: grid; gap: 10px; margin-top: 12px; padding: 12px; background: #fff4d6; border-radius: 4px; }
+        .proposta-campo { display: grid; gap: 4px; font-weight: 600; }
+        .proposta-campo input:not([type="file"]), .proposta-campo textarea { width: 100%; max-width: 100%; min-height: 36px;
+            padding: 4px 6px; font: inherit; font-weight: 400; box-sizing: border-box; }
+        .proposta-campo-riga { display: inline-grid; }
+        .proposta-modulo .review-genres { display: grid; gap: 6px; }
+        .proposta-modulo .review-check { white-space: normal; align-items: flex-start; }
+    </style>
+    <script slot="fine" is:inline type="module" src="js/revisione-proposte.js"></script>
+</Base>

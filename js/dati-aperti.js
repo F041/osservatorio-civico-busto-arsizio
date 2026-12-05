@@ -128,6 +128,7 @@ const aggiornamenti = {
     calendario: leggi('data/calendario.json').then(d => giorno(d.aggiornato)),
     settimanali: leggi('data/settimanali.json').then(d => giorno(d.controllato)),
     fotovoltaico: leggi('data/fotovoltaico.json').then(d => giorno(d.generato)),
+    proposte: leggi('data/proposte.json').then(d => formatDate(d.generato)),
 };
 for (const [chiave, promessa] of Object.entries(aggiornamenti)) {
     promessa
