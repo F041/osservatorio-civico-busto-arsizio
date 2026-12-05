@@ -53,7 +53,8 @@ const GENERI = {
     residenti: 'Residenti',
 };
 // Fasce di scripts/proposte.py (FASCE), IVA esclusa: lo dice «Da sapere»
-const COSTI = { basso: 'fino a 5.000 €', medio: 'da 5.000 a 50.000 €', alto: 'oltre 50.000 €' };
+const MAX_LINK = 3;  // articoli mostrati per ogni riga del «Perché»
+const COSTI ={ basso: 'fino a 5.000 €', medio: 'da 5.000 a 50.000 €', alto: 'oltre 50.000 €' };
 const FONTI_EFFETTI = { 'osm-bus': 'linee degli autobus da OpenStreetMap', pgt: 'Piano dei servizi del PGT', articoli: 'articoli' };
 // Fatti che non portano mai a una proposta (scripts/proposte.py, ESCLUSI_*): perché, in parole semplici
 const ESCLUSI = {
@@ -137,7 +138,11 @@ function rigaPerche(voce, trovata) {
         p.append(a);
         li.append(p);
     } else if (trovata.link?.length) {
-        li.append(fonti(trovata));
+        // Un fatto può avere decine di articoli (uno ne ha 23): qui bastano i primi, il resto è nella sua sezione
+        const riga = fonti({ ...trovata, link: trovata.link.slice(0, MAX_LINK) });
+        const altri = trovata.link.length - MAX_LINK;
+        if (altri > 0) riga.append(` e ${altri === 1 ? 'un altro' : `altri ${integer.format(altri)}`}`);
+        li.append(riga);
     }
     return li;
 }
