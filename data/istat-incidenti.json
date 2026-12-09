@@ -1,0 +1,13 @@
+{
+ "nota": "Incidenti stradali con feriti o morti a Busto Arsizio secondo ISTAT, che li conta dai verbali di Polizia locale, Polizia stradale e Carabinieri. Un morto è chi muore entro 30 giorni dall'incidente.",
+ "fonte": "ISTAT, Incidenti stradali in Lombardia, tavola 17 (comuni capoluogo e comuni con almeno 35.000 abitanti)",
+ "licenza": "https://creativecommons.org/licenses/by/4.0/deed.it",
+ "anni": [
+  {"anno": 2018, "incidenti": 338, "feriti": 454, "morti": 5, "fonte": "https://www.istat.it/comunicato-territoriale/incidenti-stradali-in-lombardia-anno-2018/"},
+  {"anno": 2019, "incidenti": 343, "feriti": 450, "morti": 1, "fonte": "https://www.istat.it/it/archivio/249774"},
+  {"anno": 2020, "incidenti": 252, "feriti": 331, "morti": 2, "fonte": "https://www.istat.it/it/archivio/264069"},
+  {"anno": 2021, "incidenti": 338, "feriti": 415, "morti": 1, "fonte": "https://www.istat.it/it/archivio/278462"},
+  {"anno": 2023, "incidenti": 383, "feriti": 481, "morti": 4, "fonte": "https://www.istat.it/comunicato-territoriale/incidenti-stradali-a-livello-regionale-anno-2023/"},
+  {"anno": 2024, "incidenti": 414, "feriti": 528, "morti": 1, "fonte": "https://www.istat.it/comunicato-territoriale/incidenti-stradali-a-livello-regionale-anno-2024/"}
+ ]
+}

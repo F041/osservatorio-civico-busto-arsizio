@@ -1,5 +1,12 @@
 ---
 import Base from '../layouts/Base.astro';
+// Numeri ISTAT per anno, scritti a mano dalle tavole della Lombardia (data/istat-incidenti.json): si leggono durante
+// la build, la pagina non chiede niente a ISTAT
+import istat from '../../data/istat-incidenti.json';
+const numero = new Intl.NumberFormat('it-IT');
+const anni = istat.anni.map(a => a.anno);
+const mancanti = [];
+for (let a = anni[0]; a <= anni.at(-1); a++) if (!anni.includes(a)) mancanti.push(a);
 ---
 <Base titolo="Incidenti stradali" descrizione="Gli incidenti stradali di Busto Arsizio raccontati dai giornali locali, via per via." sottotitolo="Sicurezza · Incidenti stradali" sezione="sicurezza" pagina="incidenti.html" fogli={["vendor/leaflet/leaflet.css"]}>
     <main id="contenuto" tabindex="-1" class="container page-content">
@@ -18,6 +25,31 @@ import Base from '../layouts/Base.astro';
                 Gli incidenti non sono controllati a mano uno per uno: prima di usarli, apri gli articoli.</li>
             <li>Gli articoli di ilBustese sono ancora in recupero: gli anni non si possono ancora confrontare tra loro.</li>
             <li>Un incidente raccontato più di un mese dopo, per esempio per un processo, non conta.</li>
+        </ul>
+
+        <h2 id="istat">I numeri di ISTAT</h2>
+        <p>ISTAT conta tutti gli incidenti con feriti o morti dai verbali di Polizia locale, Polizia stradale e
+            Carabinieri. I giornali ne raccontano solo una parte, quindi sulla mappa sopra ce ne sono molti meno. Un morto,
+            per ISTAT, è chi muore entro 30 giorni dall'incidente.</p>
+        <div class="table-responsive-wrapper">
+            <table class="summary-table">
+                <caption>Incidenti stradali a Busto Arsizio secondo ISTAT</caption>
+                <thead><tr><th scope="col">Anno</th><th scope="col" class="num">Incidenti con feriti o morti</th><th scope="col" class="num">Feriti</th><th scope="col" class="num">Morti</th></tr></thead>
+                <tbody>
+                    {istat.anni.map(a => (
+                        <tr><th scope="row"><a href={a.fonte} target="_blank" rel="noopener">{a.anno}</a></th><td class="num">{numero.format(a.incidenti)}</td><td class="num">{numero.format(a.feriti)}</td><td class="num">{numero.format(a.morti)}</td></tr>
+                    ))}
+                </tbody>
+            </table>
+        </div>
+        <ul class="facts">
+            <li>Il 2020 ha meno incidenti per i mesi di chiusura del Covid.</li>
+            {mancanti.length > 0 && <li>Manca il {mancanti.join(' e il ')}: non abbiamo trovato la tavola di ISTAT.</li>}
+            <li>ISTAT pubblica un anno verso la fine dell'anno dopo: il {anni.at(-1) + 1} non c'è ancora. Quando arriva,
+                si potrà confrontare con gli incidenti dei giornali dello stesso anno.</li>
+            <li>Fonte: ISTAT, Incidenti stradali in Lombardia, tavola 17, licenza
+                <a href={istat.licenza} target="_blank" rel="noopener">CC BY 4.0</a>. I numeri sono anche in
+                <a href="dati-aperti.html#istat-incidenti">Dati aperti</a>.</li>
         </ul>
     </main>
     <script slot="fine" is:inline src="vendor/leaflet/leaflet.js"></script>
