@@ -1,5 +1,5 @@
 {
- "generato": "2026-12-09T15:52:18Z",
+ "generato": "2026-12-09T20:43:55Z",
  "nota": "Proposte per quartiere scritte con Haiku dai dati pubblici del sito e accettate a mano: progetti di quartiere e piccoli interventi. I motivi (campo perche) rimandano agli id di data/notizie.json, manutenzione.json, incidenti.json e calendario.json; il campo idea a data/idee-altrove.json.",
  "zone": [
   "Sant’Anna",
@@ -294,6 +294,81 @@
     "ultimo_anno": 4,
     "totale": 5
    },
+   "accettata": "2026-12-09"
+  },
+  {
+   "id": "pr-bcf0b7b1",
+   "zona": "Centro",
+   "vie": [
+    "Piazza San Giovanni"
+   ],
+   "scala": "piccolo",
+   "tipo": "biblioteca",
+   "titolo": "Impianto audio portatile per esibizioni in piazza San Giovanni",
+   "testo": "Impianto audio portatile con casse e microfoni, prestato a chi organizza esibizioni, saggi e concerti in piazza San Giovanni. Potrebbe servire a gruppi piccoli che non hanno un impianto proprio, come la fanfara di settembre 2025 o la notte bianca di giugno 2026.",
+   "idea": "bologna-biblioteca-degli-oggetti",
+   "interventi": [
+    {
+     "genere": "prestito di oggetti",
+     "cosa": "Impianto audio portatile con casse e microfoni per esibizioni in piazza San Giovanni"
+    }
+   ],
+   "costo": null,
+   "costo_fonte": null,
+   "perche": [
+    {
+     "genere": "evento",
+     "id": "comune-6466",
+     "testo": "Esibizione della fanfara in piazza San Giovanni, settembre 2025"
+    },
+    {
+     "genere": "evento",
+     "id": "comune-6187",
+     "testo": "Esibizione di danza in piazza San Giovanni, giugno 2025"
+    },
+    {
+     "genere": "evento",
+     "id": "comune-8225",
+     "testo": "Notte bianca in piazza San Giovanni, giugno 2026"
+    }
+   ],
+   "effetti": [],
+   "misura": null,
+   "accettata": "2026-12-09"
+  },
+  {
+   "id": "pr-3d487ff3",
+   "zona": "Centro",
+   "vie": [
+    "Piazza Garibaldi"
+   ],
+   "scala": "piccolo",
+   "tipo": "biblioteca",
+   "titolo": "Proiettore e telo per incontri all'aperto in piazza Garibaldi",
+   "testo": "Proiettore con telo portatile prestato a chi presenta incontri o racconti all'aperto in piazza Garibaldi. Potrebbe servire per mostrare immagini e slide senza portare attrezzatura propria, come negli incontri sull'architettura e sulla città del 2025.",
+   "idea": "bologna-biblioteca-degli-oggetti",
+   "interventi": [
+    {
+     "genere": "prestito di oggetti",
+     "cosa": "Proiettore e telo portatile per incontri e presentazioni in piazza Garibaldi"
+    }
+   ],
+   "costo": null,
+   "costo_fonte": null,
+   "perche": [
+    {
+     "genere": "evento",
+     "id": "comune-6532",
+     "testo": "Incontro sull'architettura in piazza Garibaldi, settembre 2025"
+    },
+    {
+     "genere": "evento",
+     "id": "comune-6652",
+     "testo": "Incontro Dettagli in città in piazza Garibaldi, ottobre 2025"
+    }
+   ],
+   "effetti": [],
+   "misura": null,
    "accettata": "2026-12-09"
   },
   {
