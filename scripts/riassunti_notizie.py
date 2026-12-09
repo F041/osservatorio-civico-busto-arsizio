@@ -33,6 +33,7 @@ from datetime import date, timedelta
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
+import quota  # noqa: E402  (quote finite spiegate nei log delle Actions)
 from avviso_revisione import SITO  # noqa: E402
 from build_notizie import (DUBBIO, FINESTRA_GIORNI, NESSUNO, SEGNI, SOTTOTIPI, chiave_riassunto,  # noqa: E402
                            episodi_validi, noti, primo_episodio, revisione, separa_dubbio)
@@ -176,8 +177,10 @@ def chiedi(messaggio, serve, tipo, cartella):
     try:
         r = json.loads(uscita.stdout)
     except json.JSONDecodeError:
+        quota.controlla_claude(uscita.stderr or uscita.stdout)
         return None, (uscita.stderr or uscita.stdout)[-200:]
     if r.get('is_error') or 'structured_output' not in r:
+        quota.controlla_claude(r.get('result'))
         return None, str(r.get('result'))[-200:]
     risposta = r['structured_output']
     if set(risposta) - {'dubbio'} != serve:

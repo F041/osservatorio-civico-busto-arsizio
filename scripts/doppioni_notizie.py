@@ -36,6 +36,7 @@ from datetime import date
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
+import quota  # noqa: E402  (quote finite spiegate nei log delle Actions)
 from build_notizie import doppioni, revisione, unisci_doppioni  # noqa: E402
 
 GIORNI = 21
@@ -135,8 +136,10 @@ def chiedi(a, b, cartella):
     try:
         r = json.loads(uscita.stdout)
     except json.JSONDecodeError:
+        quota.controlla_claude(uscita.stderr or uscita.stdout)
         return None, (uscita.stderr or uscita.stdout)[-200:]
     if r.get('is_error') or 'structured_output' not in r:
+        quota.controlla_claude(r.get('result'))
         return None, str(r.get('result'))[-200:]
     return r['structured_output'], None
 

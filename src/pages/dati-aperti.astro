@@ -315,6 +315,36 @@ import Base from '../layouts/Base.astro';
             },
             {
                 "@type": "Dataset",
+                "@id": "https://f041.github.io/osservatorio-civico-busto-arsizio/dati-aperti.html#istat-incidenti",
+                "name": "Incidenti stradali a Busto Arsizio secondo ISTAT",
+                "description": "Incidenti stradali con feriti o morti, feriti e morti a Busto Arsizio per anno, dalle tavole ISTAT della Lombardia (tavola 17). Il 2022 manca.",
+                "url": "https://f041.github.io/osservatorio-civico-busto-arsizio/dati-aperti.html#istat-incidenti",
+                "license": "https://creativecommons.org/licenses/by/4.0/",
+                "creator": { "@type": "Organization", "name": "ISTAT" },
+                "inLanguage": "it",
+                "keywords": ["Busto Arsizio", "incidenti stradali", "sicurezza stradale", "ISTAT"],
+                "isAccessibleForFree": true,
+                "temporalCoverage": "2018/2024",
+                "spatialCoverage": { "@id": "#busto-arsizio" },
+                "isBasedOn": "https://www.istat.it/comunicato-territoriale/incidenti-stradali-a-livello-regionale-anno-2024/",
+                "includedInDataCatalog": { "@id": "#catalogo" },
+                "distribution": [
+                    {
+                        "@type": "DataDownload",
+                        "name": "File JSON",
+                        "contentUrl": "https://f041.github.io/osservatorio-civico-busto-arsizio/data/istat-incidenti.json",
+                        "encodingFormat": "application/json"
+                    }
+                ],
+                "subjectOf": {
+                    "@type": "CreativeWork",
+                    "name": "JSON Schema di istat-incidenti.json",
+                    "url": "https://f041.github.io/osservatorio-civico-busto-arsizio/data/schemi/istat-incidenti.schema.json",
+                    "encodingFormat": "application/schema+json"
+                }
+            },
+            {
+                "@type": "Dataset",
                 "@id": "https://f041.github.io/osservatorio-civico-busto-arsizio/dati-aperti.html#calendario",
                 "name": "Calendario degli eventi a Busto Arsizio",
                 "description": "Eventi in città dal portale del Comune (bustoeventi.it) e dai siti delle associazioni (Circolo Gagarin e Associazione Mandolinisti Bustesi): giorni, ora, tipo di evento, tema, ingresso gratuito o a pagamento, titolo, inizio della descrizione, luogo e link alla pagina dell'evento. Anche in formato iCalendar, da aggiungere al calendario del telefono.",
@@ -526,6 +556,7 @@ import Base from '../layouts/Base.astro';
                     <tr><th scope="row"><a href="#studi">Fatti dalle notizie per gli studi, conteggi</a></th><td><a href="data/studi.json" download="studi_busto_arsizio.json">studi.json</a></td><td><span data-aggiornamento="studi">…</span></td></tr>
                     <tr><th scope="row"><a href="#manutenzione">Temi di manutenzione dalle notizie</a></th><td><a href="data/manutenzione.json" download="manutenzione_busto_arsizio.json">manutenzione.json</a></td><td><span data-aggiornamento="manutenzione">…</span></td></tr>
                     <tr><th scope="row"><a href="#incidenti">Incidenti stradali dalle notizie</a></th><td><a href="data/incidenti.json" download="incidenti_busto_arsizio.json">incidenti.json</a></td><td><span data-aggiornamento="incidenti">…</span></td></tr>
+                    <tr><th scope="row"><a href="#istat-incidenti">Incidenti stradali secondo ISTAT</a></th><td><a href="data/istat-incidenti.json" download="istat_incidenti_busto_arsizio.json">istat-incidenti.json</a></td><td>a mano, ultimo anno 2024</td></tr>
                     <tr><th scope="row"><a href="#calendario">Calendario degli eventi</a></th><td><a href="data/calendario.json" download="calendario_busto_arsizio.json">calendario.json</a>, <a href="data/calendario.ics" download="calendario_busto_arsizio.ics">calendario.ics</a></td><td><span data-aggiornamento="calendario">…</span></td></tr>
                     <tr><th scope="row"><a href="#settimanali">Appuntamenti fissi della settimana</a></th><td><a href="data/settimanali.json" download="settimanali_busto_arsizio.json">settimanali.json</a></td><td><span data-aggiornamento="settimanali">…</span></td></tr>
                     <tr><th scope="row"><a href="#proposte">Proposte per quartiere</a></th><td><a href="data/proposte.json" download="proposte_busto_arsizio.json">proposte.json</a></td><td><span data-aggiornamento="proposte">…</span></td></tr>
@@ -724,6 +755,18 @@ import Base from '../layouts/Base.astro';
             <li>Schema per i programmi: <a href="data/schemi/incidenti.schema.json">incidenti.schema.json</a> (JSON Schema).</li>
         </ul>
         <div class="table-responsive-wrapper" data-schema="data/schemi/incidenti.schema.json" data-titolo="Campi di incidenti.json"></div>
+
+        <h3 id="istat-incidenti">Incidenti stradali secondo ISTAT</h3>
+        <ul class="facts">
+            <li>Incidenti con feriti o morti, feriti e morti a Busto Arsizio, anno per anno, contati da ISTAT dai verbali
+                delle forze dell'ordine. Sono i numeri in fondo alla pagina <a href="incidenti.html#istat">Incidenti stradali</a>.</li>
+            <li>File: <a href="data/istat-incidenti.json" download="istat_incidenti_busto_arsizio.json">istat-incidenti.json</a> (JSON).</li>
+            <li>Aggiornamento: a mano, quando ISTAT pubblica un anno nuovo. Il 2022 manca.</li>
+            <li>Fonte: ISTAT, Incidenti stradali in Lombardia, tavola 17 di ogni anno (il link è nel file), licenza
+                <a href="https://creativecommons.org/licenses/by/4.0/deed.it" target="_blank" rel="noopener">CC BY 4.0</a>.</li>
+            <li>Schema per i programmi: <a href="data/schemi/istat-incidenti.schema.json">istat-incidenti.schema.json</a> (JSON Schema).</li>
+        </ul>
+        <div class="table-responsive-wrapper" data-schema="data/schemi/istat-incidenti.schema.json" data-titolo="Campi di istat-incidenti.json"></div>
 
         <h3 id="calendario">Calendario degli eventi</h3>
         <ul class="facts">

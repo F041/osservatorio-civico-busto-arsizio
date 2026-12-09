@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://f041.github.io/osservatorio-civico-busto-arsizio/data/schemi/istat-incidenti.schema.json",
+  "title": "Incidenti stradali a Busto Arsizio secondo ISTAT, per anno",
+  "description": "Struttura di data/istat-incidenti.json, scritto a mano dalle tavole ISTAT della Lombardia. Si aggiorna quando ISTAT pubblica un anno nuovo.",
+  "type": "object",
+  "required": ["nota", "fonte", "licenza", "anni"],
+  "additionalProperties": false,
+  "properties": {
+    "nota": { "type": "string", "description": "Cosa contano i numeri, in una frase." },
+    "fonte": { "type": "string", "description": "Pubblicazione e tavola ISTAT da cui vengono i numeri." },
+    "licenza": { "type": "string", "format": "uri", "description": "Licenza dei dati ISTAT." },
+    "anni": {
+      "type": "array",
+      "description": "Un elemento per anno, dal più vecchio. Un anno manca se non abbiamo trovato la sua tavola (il 2022).",
+      "items": {
+        "type": "object",
+        "required": ["anno", "incidenti", "feriti", "morti", "fonte"],
+        "additionalProperties": false,
+        "properties": {
+          "anno": { "type": "integer", "description": "Anno degli incidenti." },
+          "incidenti": { "type": "integer", "minimum": 0, "description": "Incidenti stradali con almeno un ferito o un morto." },
+          "feriti": { "type": "integer", "minimum": 0, "description": "Persone ferite." },
+          "morti": { "type": "integer", "minimum": 0, "description": "Persone morte entro 30 giorni dall'incidente." },
+          "fonte": { "type": "string", "format": "uri", "description": "Pagina ISTAT con la tavola di quell'anno." }
+        }
+      }
+    }
+  }
+}

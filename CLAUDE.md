@@ -482,6 +482,10 @@ Decisioni prese con l'utente a novembre 2026:
   trovati e inventati. Sullo stesso campione si confrontano due strade, tutte e due sul PC dell'utente:
   Gemma 4 12B in locale (`C:\Users\GabrieleRig\.android\models\gemma-4-12b`) e Claude da Claude Code
   (`claude -p --json-schema`, con l'abbonamento). L'API a pagamento è esclusa.
+- Quote finite (`scripts/quota.py`, dal 09/12/2026): chi chiama `claude -p` passa il testo dell'errore a
+  `quota.controlla_claude()`, e gli script che usano Firestore importano `quota`. Una quota finita (piano Claude o
+  piano gratuito di Firestore) diventa una riga `::error::` con titolo chiaro nel riepilogo del workflow. Un nuovo
+  script che chiama Claude o Firestore deve fare lo stesso.
 - Storico per la prova: `scripts/storico_notizie.py` recupera a mano gli ultimi N giorni dagli archivi delle testate
   nella stessa collezione della raccolta (994 articoli per i 30 giorni fino al 13/11/2026). Copia locale per le
   prove: `python scripts/raccogli_notizie.py --esporta valutazione/dati/articoli.jsonl`.

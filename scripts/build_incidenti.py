@@ -8,7 +8,12 @@ Uso: python -I scripts/build_incidenti.py incidenti.jsonl data/incidenti.json [r
 Correzioni dopo il controllo a mano del campione (29/11/2026, 21 giusti su 25):
 - senza data si usa il giorno dell'articolo (3 su 25 non l'avevano);
 - un incidente di più di 31 giorni prima dell'articolo è un fatto ricordato (anniversari, processi): non si conta;
-- lo stesso giorno e la stessa via sono lo stesso incidente, anche se lo raccontano più testate.
+- lo stesso giorno e la stessa via sono lo stesso incidente, anche se lo raccontano più testate;
+- i racconti dei giorni dopo si uniscono al primo se sono nello stesso posto, con mezzi compatibili, entro
+  GIORNI_VICINI giorni; entro RICORDO_GIORNI se l'articolo dice `seguito` o se tutti e due hanno un morto. Verifica del
+  09/12/2026: il motociclista morto tra via Sella e via Isonzo a fine novembre 2025 contava 7 volte: gli articoli
+  dei giorni dopo, senza data o con la data spostata di un giorno, facevano ognuno un incidente nuovo. Sicurezza fa
+  qualcosa di simile in conciliazione.py.
 Restano gli errori di luogo (un incidente di Castellanza attribuito a Busto): li toglie la revisione.
 
 Revisione (revisione-incidenti.html, .github/workflows/revisione.yml, scripts/applica_revisione_incidenti.py):
@@ -31,6 +36,7 @@ from collections import defaultdict
 from datetime import date, datetime, timedelta, timezone
 
 RICORDO_GIORNI = 31
+GIORNI_VICINI = 2
 
 
 def leggi(percorso):
@@ -46,6 +52,55 @@ def leggi(percorso):
 def codice(giorno, via):
     """Id dell'incidente: lo stesso finché non cambiano giorno e via."""
     return hashlib.sha1(f'{giorno}|{via}'.encode()).hexdigest()[:12]
+
+
+def stesso_posto(voci, prima):
+    """Stesso posto: lo stesso incrocio (anche con via e incrocio scambiati) se tutti e due lo dicono, se no la stessa
+    via. Su una via lunga due incroci diversi sono due incidenti (via Palestro, novembre 2026)."""
+    incroci = lambda vv: {frozenset((e['via'], e['incrocio'])) for _, e in vv if e.get('incrocio')}
+    vie = lambda vv: {x for _, e in vv for x in (e['via'], e.get('incrocio')) if x}
+    if incroci(voci) and incroci(prima):
+        return bool(incroci(voci) & incroci(prima))
+    return bool({e['via'] for _, e in voci} & vie(prima) or {e['via'] for _, e in prima} & vie(voci))
+
+
+def stessi_mezzi(voci, prima):
+    """Mezzi compatibili: in comune, oppure non detti da una delle due parti."""
+    mezzi = lambda vv: {m for _, e in vv for m in e.get('mezzi') or []}
+    return not mezzi(voci) or not mezzi(prima) or bool(mezzi(voci) & mezzi(prima))
+
+
+def finestra(voci, prima):
+    """Quanti giorni dopo l'ultimo racconto di `prima`, nello stesso posto, le `voci` sono ancora lo stesso incidente."""
+    if not stesso_posto(voci, prima) or not stessi_mezzi(voci, prima):
+        return -1
+    morti = lambda vv: any(e.get('morti') for _, e in vv)
+    # Un articolo che torna su un fatto già raccontato, o un secondo racconto di un incidente mortale nello stesso
+    # posto (due entro un mese sono molto rari): lo stesso incidente fino a RICORDO_GIORNI
+    if any(e.get('seguito') for _, e in voci) or (morti(voci) and morti(prima)):
+        return RICORDO_GIORNI
+    # Altrimenti solo a un giorno o due: data sbagliata di notte, articolo del giorno dopo senza data. Oltre, anche
+    # nella stessa via, può essere un incidente nuovo («nuovo scontro in via Fagnano Olona», luglio 2025)
+    return GIORNI_VICINI
+
+
+def aggancia_seguiti(gruppi):
+    """Gruppi (giorno, via) in ordine di giorno, con i racconti dei giorni dopo uniti all'incidente da cui vengono.
+
+    Un gruppo si unisce all'incidente più vicino nello stesso posto (una via o un incrocio in comune), se il suo
+    ultimo racconto è abbastanza vicino (finestra()).
+    L'incidente tiene giorno, via e id del primo racconto."""
+    tenuti = []
+    for (giorno, via), voci in sorted(gruppi.items(), key=lambda kv: (kv[0][0], any(not e.get('data') for _, e in kv[1]))):
+        # La finestra parte dall'ultimo racconto: i seguiti di più giorni si agganciano uno all'altro
+        adatti = [t for t in tenuti if 0 <= (date.fromisoformat(giorno) - date.fromisoformat(t[2])).days <= finestra(voci, t[1])]
+        if adatti:
+            scelto = max(adatti, key=lambda t: t[2])
+            scelto[1].extend(voci)
+            scelto[2] = giorno
+            continue
+        tenuti.append([(giorno, via), list(voci), giorno])
+    return [(chiave, voci) for chiave, voci, _ in tenuti]
 
 
 def revisione(percorso):
@@ -76,7 +131,7 @@ def main(entrata, uscita, tsv=None):
 
     incidenti = []
     tolti = corretti = 0
-    for (giorno, via), voci in sorted(gruppi.items()):
+    for (giorno, via), voci in aggancia_seguiti(gruppi):
         eps = [e for _, e in voci]
         id_ = codice(giorno, via)
         esito = esiti.get(id_, {})

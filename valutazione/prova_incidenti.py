@@ -19,6 +19,7 @@ from pathlib import Path
 
 QUI = Path(__file__).parent
 sys.path.insert(0, str(QUI.parent / 'scripts'))
+import quota  # noqa: E402  (quote finite spiegate nei log delle Actions)
 from vie_busto import Stradario, togli_copie  # noqa: E402
 
 MAX_TESTO = 8000
@@ -98,8 +99,10 @@ def chiedi(sch, messaggio, cartella):
     try:
         r = json.loads(uscita.stdout)
     except json.JSONDecodeError:
+        quota.controlla_claude(uscita.stderr or uscita.stdout)
         return {'errore': (uscita.stderr or uscita.stdout)[-300:], 'secondi': secondi}
     if r.get('is_error') or 'structured_output' not in r:
+        quota.controlla_claude(r.get('result'))
         return {'errore': str(r.get('result'))[-300:], 'secondi': secondi}
     return {'risposta': r['structured_output'], 'secondi': secondi}
 
