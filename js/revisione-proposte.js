@@ -20,7 +20,7 @@ const MEMORIA = 'revisione-proposte-esiti';
 const TIPI = { strada: 'Interventi in strada', biblioteca: 'Biblioteca delle cose', servizi: 'Servizi e spazi', regole: 'Regole e vincoli' };
 // Fasce di scripts/proposte.py (FASCE), IVA esclusa
 const COSTI = { basso: 'Costo fino a 5.000 €', medio: 'Costo da 5.000 a 50.000 €', alto: 'Costo oltre 50.000 €' };
-const GENERI = { fatto: 'Fatto', tema: 'Problema segnalato', incidente: 'Incidente', evento: 'Evento', servizio: 'Servizio', residenti: 'Residenti' };
+const GENERI = { fatto: 'Fatto', tema: 'Problema segnalato', incidente: 'Incidente', evento: 'Evento', servizio: 'Servizio', residenti: 'Residenti', profilo: 'Profilo del quartiere' };
 const SCALE = { progetto: 'Progetto di quartiere', piccolo: 'Piccolo intervento' };
 const COLONNE = ['id', 'esito', 'deciso', 'tipo', 'titolo', 'testo', 'vie', 'costo', 'perche_tolti', 'scala', 'idea',
     'effetti_tolti'];

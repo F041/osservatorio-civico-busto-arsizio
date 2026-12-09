@@ -158,6 +158,11 @@ Lingua del sito e dei commit: italiano.
   della zona (ultimi 2 anni, con l'organizzatore se associazione, parrocchia o ente; almeno 2 eventi nel perché; un
   gruppo nominato deve organizzare un evento elencato); `--modello sonnet` con `--ignora-pubblicate` per confrontare
   Sonnet e Haiku sullo stesso contesto. proposte.yml resta con Haiku. Le proposte Biblioteca non hanno `misura`.
+  Biblioteca delle cose: solo oggetti che una persona porta a mano; gazebo, sedie, tavoli, panche, palchi, tende e
+  tensostrutture fanno scartare la proposta (`INGOMBRANTI`). `--profilo` chiede almeno una proposta dalla voce più
+  debole del profilo (`VOCI_PROFILO`, la più sotto la media in aree ogni 1000 residenti); nel perché una riga di genere
+  `profilo` (id = tipo di servizio B2), con il testo scritto dal codice e la fonte. Il filtro sui partiti
+  (manutenzione_notizie.VIE) non scatta su «via Fratelli d'Italia».
   Una
   zona con i dati uguali alla volta prima si salta (impronta in `proposte_zone`). Controlli fissi dopo Haiku: id del
   perché solo se esistono nel contesto con il loro genere (almeno uno vero, se no si scarta), vie solo della zona, niente

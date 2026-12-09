@@ -19,6 +19,11 @@ GIRI DI PROVA (09/12/2026, sempre con --prova):
 - --biblioteca: solo proposte di tipo biblioteca, a partire dagli eventi della zona degli ultimi 2 anni con cosa sono e
   chi li organizza (associazione, parrocchia o ente, mai una persona). Ogni proposta ha almeno 2 eventi nel perché; un
   gruppo nominato («associazione X», «circolo X»...) deve essere l'organizzatore di un evento elencato (GRUPPO).
+- --profilo: almeno una proposta deve partire dalla voce più debole del profilo (tra VOCI_PROFILO, la più sotto la
+  media della città in aree ogni 1000 residenti); il perché la cita con una riga di genere profilo, scritta dal codice
+  con la fonte (FONTE_PROFILO).
+- Biblioteca delle cose, sempre: solo oggetti che una persona porta a mano; una proposta che nomina gazebo, sedie,
+  tavoli, panche, palchi, tende o tensostrutture si scarta (INGOMBRANTI).
 - --modello sonnet: lo stesso contesto chiesto a Sonnet, per confrontarlo con Haiku; con --ignora-pubblicate il
   modello non vede le proposte già pubblicate. Il workflow proposte.yml resta con Haiku.
 
@@ -116,7 +121,7 @@ MIN_GENERI_PROGETTO = 2
 FONTI_EFFETTI = ['osm-bus', 'pgt', 'articoli']
 MAX_EFFETTI = 3
 MAX_EFFETTO = 200
-GENERI_PERCHE = ['fatto', 'tema', 'incidente', 'evento', 'servizio', 'residenti']
+GENERI_PERCHE = ['fatto', 'tema', 'incidente', 'evento', 'servizio', 'residenti', 'profilo']
 CON_ID = {'fatto', 'tema', 'incidente', 'evento'}
 TUTTA_LA_CITTA = 'Tutta la città'  # js/manutenzione-comune.js
 MAX_TITOLO, MAX_TESTO, MAX_RIGA = 80, 400, 160
@@ -124,12 +129,28 @@ MAX_PER_ELENCO = 120   # righe per elenco nel contesto, le più recenti
 MAX_PERCHE = 5
 ORGANIZZATORI_NOMINABILI = {'Associazione', 'Parrocchia', 'Comune', 'Ente pubblico'}
 MIN_EVENTI_BIBLIOTECA = 2
+# La Biblioteca delle cose presta oggetti che una persona porta a mano (decisione dell'utente del 09/12/2026)
+INGOMBRANTI = re.compile(r"\b(gazeb[oi]|sedi[ae]|tavol[oi]|tavolin[oi]|panc[ah]e?|panche|palc[oh]i?|"
+                         r"tend[ae](?!\s+a\b)|tensostruttur[ae])\b", re.I)
+# Voci del profilo da cui può partire una proposta di quartiere (le altre, come cimiteri o impianti tecnologici, no)
+VOCI_PROFILO = ['cultura ed esposizioni', 'sanità', 'servizi socio-assistenziali', 'sport', 'verde', 'sale e oratori']
+FONTE_PROFILO = 'PGT, tavola B2, censimento dei servizi 2012'
+PROFILO = """
+RICHIESTA DI QUESTO GIRO: PARTIRE DAL PROFILO
+Almeno una proposta deve partire dalla voce più debole del profilo del quartiere, quella dove la zona è più sotto la
+media della città: {riga}. Pensa a cosa potrebbe mancare a chi abita qui per questa voce e proponi qualcosa di
+concreto (uno spazio, un servizio, un orario, un'attività, anche in un luogo che c'è già). Nel perché di questa proposta
+metti una riga di genere "profilo" con id "{voce}" (il testo lo scrive il codice), più i fatti, temi o eventi che la
+sostengono. Non dire che il servizio manca del tutto: il dato conta le aree della tavola B2 del 2012, non quello che
+c'è oggi.
+"""
 MODELLI = ['haiku', 'sonnet']
 BIBLIOTECA = """
 RICHIESTA DI QUESTO GIRO: SOLO BIBLIOTECA DELLE COSE
 Proponi solo proposte di tipo "biblioteca" e scala "piccolo": oggetti che la Biblioteca delle cose di Busto potrebbe
-prestare e che servirebbero a più eventi o gruppi di questo quartiere (per esempio gazebo, sedie e tavoli pieghevoli,
-impianto audio, proiettore e telo, attrezzi). Parti dagli EVENTI DEL QUARTIERE CON L'ORGANIZZATORE qui sotto, non dai
+prestare e che servirebbero a più eventi o gruppi di questo quartiere. Solo oggetti che una persona porta a mano (per
+esempio un impianto audio portatile, un proiettore e un telo, un microfono, attrezzi): niente gazebo, sedie, tavoli,
+panche, palchi, tende o tensostrutture, troppo ingombranti per una biblioteca. Parti dagli EVENTI DEL QUARTIERE CON L'ORGANIZZATORE qui sotto, non dai
 fatti di cronaca. Ogni proposta ha almeno 2 righe del perché di genere "evento", con l'id dell'evento, e dice quali
 eventi potrebbero usare gli oggetti. Gli eventi quasi mai dicono di cosa hanno bisogno: non inventarlo, scrivi
 "potrebbe servire" e collega l'oggetto a cosa è l'evento (festa all'aperto, concerto, mercatino, laboratorio). Puoi
@@ -402,17 +423,21 @@ def profilo(out, stime, incidenti_zona, fatti_zona):
     tipi = sorted({s['tipo'] for z in zone for s in out[z]['servizi']})
     righe = {z: [] for z in out}
 
-    def confronto(nome, conta, unita='ogni 1000 residenti'):
+    def confronto(nome, conta, unita='ogni 1000 residenti', voce=None):
         valori = {z: conta(z) / stime[z] * 1000 for z in zone}
         media = sum(conta(z) for z in zone) / totale_res * 1000
         ordine = sorted(zone, key=lambda z: -valori[z])
         for z in zone:
             righe[z].append(f'{nome}: {numero(valori[z], 2)} {unita} (media della città {numero(media, 2)}; '
                             f'posto {ordine.index(z) + 1} su {len(zone)})')
+            if voce:
+                out[z]['profilo'][voce] = (valori[z], media, ordine.index(z) + 1, len(zone))
 
+    for z in out:
+        out[z]['profilo'] = {}
     for t in tipi:
         confronto(f'Servizi «{t}» nella tavola B2 del PGT (numero di aree, non superficie)',
-                  lambda z, t=t: sum(1 for s in out[z]['servizi'] if s['tipo'] == t))
+                  lambda z, t=t: sum(1 for s in out[z]['servizi'] if s['tipo'] == t), voce=t)
     confronto('Incidenti stradali raccontati dai giornali', lambda z: incidenti_zona.get(z, 0))
     confronto('Fatti di cronaca usati per le proposte', lambda z: fatti_zona.get(z, 0))
     for z, c in out.items():
@@ -423,6 +448,19 @@ def profilo(out, stime, incidenti_zona, fatti_zona):
         if prime:
             righe[z].append('Vie con più incidenti stradali nella zona: ' + '; '.join(f'{v} {n}' for v, n in prime))
     return righe
+
+
+def voce_debole(profilo_zona):
+    """La voce di VOCI_PROFILO più sotto la media della città (differenza in aree ogni 1000 residenti), o None."""
+    sotto = [(m - v, -p, voce) for voce, (v, m, p, _) in profilo_zona.items() if voce in VOCI_PROFILO and v < m]
+    return max(sotto)[2] if sotto else None
+
+
+def riga_profilo(voce, dato):
+    """La riga del perché per una voce del profilo, scritta dal codice con la fonte."""
+    v, m, p, n = dato
+    return (f'{voce[:1].upper()}{voce[1:]}: {numero(v, 2)} aree ogni 1000 residenti, media della città {numero(m, 2)}, '
+            f'posto {p} su {n} ({FONTE_PROFILO})')
 
 
 def linee_per_via(linee):
@@ -838,6 +876,10 @@ def controlla(risposta, contesto, gia, residenti_noti, servizi_noti, oggi, idee_
         if idea and idea not in idee_note:
             scarta('idea non nel catalogo')
             continue
+        if tipo == 'biblioteca' and any(INGOMBRANTI.search(x) for x in [titolo, testo, *(
+                (i.get('cosa') or '') for i in p.get('interventi', []))]):
+            scarta('Biblioteca: oggetti troppo ingombranti')
+            continue
         if biblioteca:
             if tipo != 'biblioteca':
                 scarta('giro Biblioteca: tipo diverso')
@@ -870,6 +912,15 @@ def controlla(risposta, contesto, gia, residenti_noti, servizi_noti, oggi, idee_
                 i, riga = None, None
             elif genere == 'servizio' and servizi_noti:
                 i, riga = None, None
+            elif genere == 'profilo':
+                # Solo una voce davvero sotto la media della città; il testo lo scrive il codice, con la fonte
+                dato = contesto.get('profilo', {}).get(i)
+                if not dato or dato[0] >= dato[1] or ('profilo', i) in visti:
+                    scarta('riga del profilo senza un dato sotto la media (tolta)')
+                    continue
+                visti.add(('profilo', i))
+                perche.append({'genere': 'profilo', 'id': i, 'testo': riga_profilo(i, dato)})
+                continue
             else:
                 continue
             frase = ' '.join((r.get('testo') or '').split())
@@ -884,7 +935,7 @@ def controlla(risposta, contesto, gia, residenti_noti, servizi_noti, oggi, idee_
                 continue
             perche.append({'genere': genere, 'id': i, 'testo': frase})
         perche = unisci_doppioni(perche, contesto.get('articoli', {}), scarta)
-        con_id = sum(1 for x in perche if x['id'])
+        con_id = sum(1 for x in perche if x['id'] and x['genere'] in CON_ID)
         if not con_id:
             scarta('perche senza id veri')
             continue
@@ -963,9 +1014,12 @@ def chiedi(messaggio, cartella, id_idee=(), modello='haiku'):
     return r['structured_output'], None
 
 
-def messaggio(contesto, gia, biblioteca=False):
+def messaggio(contesto, gia, biblioteca=False, profilo=False):
     elenco = '\n'.join(f'- {t}' for t in gia) or 'nessuna'
     testo = f'{contesto["testo"]}\n\nPROPOSTE GIÀ FATTE PER QUESTO QUARTIERE (non ripeterle):\n{elenco}\n'
+    voce = voce_debole(contesto.get('profilo', {})) if profilo else None
+    if voce:
+        testo += PROFILO.format(riga=riga_profilo(voce, contesto['profilo'][voce]), voce=voce)
     if biblioteca:
         testo += BIBLIOTECA + '\n'.join(contesto['righe_biblioteca'].values()) + '\n'
     return testo
@@ -1042,7 +1096,7 @@ def genera(arg):
                 print(f'{z}: raggiunto il massimo di {arg.max_chiamate} chiamate, rimandata')
                 continue
             gia = [p['titolo'] for p in [*precedenti, *pubblicate, *nuove] if chiave_nome(p['zona']) == chiave_nome(z)]
-            testo = messaggio(c, gia, arg.biblioteca)
+            testo = messaggio(c, gia, arg.biblioteca, arg.profilo)
             if arg.prova:
                 (uscita / f'contesto-{slug(z)}.txt').write_text(testo, encoding='utf-8')
             if arg.solo_contesto:
@@ -1068,6 +1122,10 @@ def genera(arg):
             tenute = [p for p in tenute if p['id'] not in gia_id]
             for k, v in scartate.items():
                 scarti[k] = scarti.get(k, 0) + v
+            if arg.profilo:
+                voce = voce_debole(c['profilo'])
+                usata = any(r['genere'] == 'profilo' and r['id'] == voce for x in tenute for r in x['perche'])
+                print(f'{z}: voce più debole del profilo «{voce}», ' + ('usata' if usata else 'NON usata'))
             nuove.extend(tenute)
             impronte[slug(z)] = c['impronta']
             print(f'{z}: {len(risposta.get("proposte", []))} proposte da Haiku, {len(tenute)} tenute')
@@ -1257,6 +1315,8 @@ def main():
                    help='sonnet solo per i confronti in prova; il workflow usa haiku')
     g.add_argument('--biblioteca', action='store_true',
                    help='giro Biblioteca delle cose: solo proposte di tipo biblioteca, dagli eventi della zona')
+    g.add_argument('--profilo', action='store_true',
+                   help='chiedi almeno una proposta che parta dalla voce più debole del profilo del quartiere')
     g.add_argument('--ignora-pubblicate', action='store_true',
                    help='solo con --prova: il modello non vede le proposte già pubblicate (confronti tra modelli)')
     e = sotto.add_parser('esporta')

@@ -205,16 +205,17 @@
                     "incidente",
                     "servizio",
                     "residenti",
-                    "evento"
+                    "evento",
+                    "profilo"
                   ],
-                  "description": "fatto: un fatto di data/notizie.json; tema: un problema di data/manutenzione.json; incidente: data/incidenti.json; evento: data/calendario.json; servizio: un servizio del Piano dei servizi del PGT; residenti: i residenti del quartiere."
+                  "description": "fatto: un fatto di data/notizie.json; tema: un problema di data/manutenzione.json; incidente: data/incidenti.json; evento: data/calendario.json; servizio: un servizio del Piano dei servizi del PGT; residenti: i residenti del quartiere; profilo: una voce del profilo del quartiere, cioè i servizi della tavola B2 del PGT (censimento dei servizi 2012) ogni 1000 residenti stimati, con la media della città e il posto tra le 12 zone."
                 },
                 "id": {
                   "type": [
                     "string",
                     "null"
                   ],
-                  "description": "Id del fatto, tema, incidente o evento nel suo file, dove ci sono i link agli articoli. null per servizio e residenti. Un fatto può sparire dal suo file quando esce dai 24 mesi: la riga resta."
+                  "description": "Id del fatto, tema, incidente o evento nel suo file, dove ci sono i link agli articoli; per profilo il tipo di servizio della tavola B2 (per esempio «sanità»). null per servizio e residenti. Un fatto può sparire dal suo file quando esce dai 24 mesi: la riga resta."
                 },
                 "testo": {
                   "type": "string",

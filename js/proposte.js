@@ -51,6 +51,7 @@ const GENERI = {
     evento: 'Evento',
     servizio: 'Piano dei servizi',
     residenti: 'Residenti',
+    profilo: 'Profilo del quartiere',
 };
 // Fasce di scripts/proposte.py (FASCE), IVA esclusa: lo dice «Da sapere»
 const MAX_LINK = 3;  // articoli mostrati per ogni riga del «Perché»

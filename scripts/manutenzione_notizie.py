@@ -67,9 +67,10 @@ SCHEMA = {
     'required': ['riassunti'],
 }
 
-# Controllo fisso dopo Haiku: ruoli, partiti ed età. Le vie con un titolo (viale Don Minzoni) si tolgono prima.
+# Controllo fisso dopo Haiku: ruoli, partiti ed età. Le vie con un titolo (viale Don Minzoni) o con il nome di un
+# partito (via Fratelli d'Italia) si tolgono prima.
 VIE = re.compile(r"\b(via|viale|piazza|piazzale|largo|corso|vicolo|parco|scuola|istituto|oratorio)\s+(don|monsignor|"
-                 r"mons\.|san|santa|sant'|beato|beata|papa|cardinale)\b", re.I)
+                 r"mons\.|san|santa|sant'|beato|beata|papa|cardinale|fratelli d.italia)\b", re.I)
 CONTROLLO = re.compile(
     r"\b(sindac[oa]|vicesindac|assessor|consiglier[ea]|giunta|presidente|segretari[oa]|deputat|senator|parlamentar|"
     r"onorevole|candidat|lega|fratelli d.italia|forza italia|pd|partito democratico|movimento 5 stelle|m5s|"
