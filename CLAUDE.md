@@ -154,6 +154,10 @@ Lingua del sito e dei commit: italiano.
   diventano una (`unisci_doppioni`); campo `misura` calcolato dal codice (fatti, problemi segnalati e incidenti nelle
   vie della proposta, ultimo anno e da `dal`, l'inizio dei dati per via), mai una stima dei fatti evitati; il costo
   sulla pagina si legge in euro (fino a 5.000 €, da 5.000 a 50.000 €, oltre 50.000 €, IVA esclusa in «Da sapere»).
+  Giri di prova del 09/12/2026 (solo `--prova`): `--biblioteca` chiede solo proposte Biblioteca delle cose dagli eventi
+  della zona (ultimi 2 anni, con l'organizzatore se associazione, parrocchia o ente; almeno 2 eventi nel perché; un
+  gruppo nominato deve organizzare un evento elencato); `--modello sonnet` con `--ignora-pubblicate` per confrontare
+  Sonnet e Haiku sullo stesso contesto. proposte.yml resta con Haiku. Le proposte Biblioteca non hanno `misura`.
   Una
   zona con i dati uguali alla volta prima si salta (impronta in `proposte_zone`). Controlli fissi dopo Haiku: id del
   perché solo se esistono nel contesto con il loro genere (almeno uno vero, se no si scarta), vie solo della zona, niente

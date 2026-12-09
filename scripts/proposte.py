@@ -7,13 +7,20 @@ link alla fonte): Haiku cita l'id, il codice controlla che esista. L'utente acce
 sul sito va solo quello che ha accettato. Le scartate restano in Firestore, mai cancellate.
 
 FATTI CHE NON PORTANO MAI A UNA PROPOSTA (decisione dell'utente del 05/12/2026): filtro fisso nel codice, prima di
-Haiku, una costante per motivo (ESCLUSI_*).
+Haiku, una costante per motivo (ESCLUSI_*). Questi fatti non entrano nel contesto di Haiku e quindi nemmeno nei
+perché. Quanti sono per motivo va in data/proposte.json (campo esclusi), e la pagina lo dice sotto «Da sapere».
 
 PROFILO DEL QUARTIERE (terzo giro): oltre ai fatti Haiku riceve i servizi della tavola B2 e gli incidenti ogni 1000
 residenti stimati (pagina Popolazione), con la media della città e il posto tra le 12 zone, le vie con più incidenti e
 le linee degli autobus di ogni via, e deve partire da cosa manca alla zona rispetto alle altre. I vincoli della tavola
-A13 del PGT non ci sono ancora. Questi fatti non entrano nel contesto di Haiku e quindi nemmeno nei perché.
-Quanti sono per motivo va in data/proposte.json (campo esclusi), e la pagina lo dice sotto «Da sapere».
+A13 del PGT non ci sono ancora.
+
+GIRI DI PROVA (09/12/2026, sempre con --prova):
+- --biblioteca: solo proposte di tipo biblioteca, a partire dagli eventi della zona degli ultimi 2 anni con cosa sono e
+  chi li organizza (associazione, parrocchia o ente, mai una persona). Ogni proposta ha almeno 2 eventi nel perché; un
+  gruppo nominato («associazione X», «circolo X»...) deve essere l'organizzatore di un evento elencato (GRUPPO).
+- --modello sonnet: lo stesso contesto chiesto a Sonnet, per confrontarlo con Haiku; con --ignora-pubblicate il
+  modello non vede le proposte già pubblicate. Il workflow proposte.yml resta con Haiku.
 
 Tre comandi:
 
@@ -75,6 +82,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
 import unicodedata
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
@@ -114,6 +122,26 @@ TUTTA_LA_CITTA = 'Tutta la città'  # js/manutenzione-comune.js
 MAX_TITOLO, MAX_TESTO, MAX_RIGA = 80, 400, 160
 MAX_PER_ELENCO = 120   # righe per elenco nel contesto, le più recenti
 MAX_PERCHE = 5
+ORGANIZZATORI_NOMINABILI = {'Associazione', 'Parrocchia', 'Comune', 'Ente pubblico'}
+MIN_EVENTI_BIBLIOTECA = 2
+MODELLI = ['haiku', 'sonnet']
+BIBLIOTECA = """
+RICHIESTA DI QUESTO GIRO: SOLO BIBLIOTECA DELLE COSE
+Proponi solo proposte di tipo "biblioteca" e scala "piccolo": oggetti che la Biblioteca delle cose di Busto potrebbe
+prestare e che servirebbero a più eventi o gruppi di questo quartiere (per esempio gazebo, sedie e tavoli pieghevoli,
+impianto audio, proiettore e telo, attrezzi). Parti dagli EVENTI DEL QUARTIERE CON L'ORGANIZZATORE qui sotto, non dai
+fatti di cronaca. Ogni proposta ha almeno 2 righe del perché di genere "evento", con l'id dell'evento, e dice quali
+eventi potrebbero usare gli oggetti. Gli eventi quasi mai dicono di cosa hanno bisogno: non inventarlo, scrivi
+"potrebbe servire" e collega l'oggetto a cosa è l'evento (festa all'aperto, concerto, mercatino, laboratorio). Puoi
+nominare un'associazione o una parrocchia solo se è l'organizzatore di un evento elencato; mai nomi di persone. Al
+massimo 3 proposte; nessuna se gli eventi non bastano.
+
+EVENTI DEL QUARTIERE NEGLI ULTIMI 2 ANNI CON L'ORGANIZZATORE, genere evento (id | giorno | luogo | cosa | organizzatore | titolo)
+"""
+# Un gruppo nominato nel testo («associazione X», «circolo X»...): nel giro Biblioteca deve essere un organizzatore
+GRUPPO = re.compile(r"\b(?:[Aa]ssociazion[ei]|[Gg]rupp[oi]|[Cc]ircol[oi]|[Cc]omitat[oi]|[Pp]ro [Ll]oco|[Cc]lub|[Bb]anda|"
+                    r"[Cc]orale|[Cc]oro|[Cc]ompagnia|[Ss]ociet[àa]|[Pp]arrocchia|[Oo]ratorio)\s+(?:[a-z'’]+\s+){0,2}?"
+                    r"([A-ZÀ-Ý][\w'’]+)")
 # Progetti di quartiere: più vie e più fatti insieme, un testo un po' più lungo
 MAX_TESTO_PROGETTO = 600
 MAX_PERCHE_PROGETTO = 8
@@ -595,11 +623,16 @@ def contesti(dati, zone_vie, oggi=None):
         if z:
             out[z]['servizi'].append(s)
     da = (oggi - timedelta(days=365)).isoformat()
+    da_biblioteca = (oggi - timedelta(days=2 * 365)).isoformat()
     per_evento = zona_eventi(dati['calendario'], vie_zona)
+    for z in out:
+        out[z]['eventi_biblioteca'] = []
     for e in dati['calendario'].get('eventi', []):
         z = per_evento.get(e['id'])
         if z in out and (e.get('al') or e['dal']) >= da:
             out[z]['eventi'].append(e)
+        if z in out and (e.get('al') or e['dal']) >= da_biblioteca:
+            out[z]['eventi_biblioteca'].append(e)
     residenti = residenti_zone(zone)
     stime = stime_zone(zone)
     profili = profilo(out, stime, {z: len(c['incidenti']) for z, c in out.items()},
@@ -662,6 +695,16 @@ def contesti(dati, zone_vie, oggi=None):
                  '\nVOCI DEL PREZZARIO (voce: cosa è, unità)',
                  *[f'{k}: {v[1]}, in {v[2]}' for k, v in VOCI.items()]]
         c['righe'] = righe
+        # Giro Biblioteca delle cose (--biblioteca): gli eventi degli ultimi 2 anni con cosa sono e chi li organizza,
+        # solo se è un'associazione, una parrocchia o un ente (mai una persona)
+        c['eventi_biblioteca'].sort(key=lambda x: x['dal'], reverse=True)
+        c['righe_biblioteca'], c['organizzatori'] = {}, set()
+        for e in c['eventi_biblioteca'][:MAX_PER_ELENCO]:
+            chi = e.get('organizzatore') if e.get('tipo_organizzatore') in ORGANIZZATORI_NOMINABILI else None
+            if chi:
+                c['organizzatori'].add(chi)
+            c['righe_biblioteca'][e['id']] = (f'{e["id"]} | {e["dal"]} | {e.get("luogo")} | {e.get("cosa") or ""} | '
+                                             f'{chi or ""} | {pulito(e.get("titolo"), 100)}')
         # Dove sta ogni dato, per controllare che le righe del perché parlino delle vie della proposta
         c['dove'] = {'fatto': {f['id']: {f['via']} for f in c['fatti']},
                      'tema': {t['id']: {t['via']} for t in c['problemi']},
@@ -762,9 +805,16 @@ def luoghi_fuori(testo, ammessi, fonte=''):
     return fuori
 
 
-def controlla(risposta, contesto, gia, residenti_noti, servizi_noti, oggi, idee_note=frozenset()):
-    """Proposte valide e conteggio degli scarti per motivo. idee_note: gli id di data/idee-altrove.json."""
+def controlla(risposta, contesto, gia, residenti_noti, servizi_noti, oggi, idee_note=frozenset(), biblioteca=False):
+    """Proposte valide e conteggio degli scarti per motivo. idee_note: gli id di data/idee-altrove.json.
+    biblioteca: giro Biblioteca delle cose (solo tipo biblioteca, almeno 2 eventi nel perché, gruppi solo se
+    organizzatori di un evento)."""
     tenute, scarti = [], {}
+    if biblioteca:
+        contesto = {**contesto, 'righe': {**contesto['righe'],
+                                          'evento': {**contesto['righe']['evento'], **contesto['righe_biblioteca']}}}
+        organizzatori = set().union(*(parole(o) for o in contesto['organizzatori'])) if contesto['organizzatori'] \
+            else set()
 
     def scarta(motivo):
         scarti[motivo] = scarti.get(motivo, 0) + 1
@@ -788,6 +838,14 @@ def controlla(risposta, contesto, gia, residenti_noti, servizi_noti, oggi, idee_
         if idea and idea not in idee_note:
             scarta('idea non nel catalogo')
             continue
+        if biblioteca:
+            if tipo != 'biblioteca':
+                scarta('giro Biblioteca: tipo diverso')
+                continue
+            tutto = ' '.join([titolo, testo, *(r.get('testo') or '' for r in p.get('perche', []))])
+            if any(not parole(m.group(1)) <= organizzatori for m in GRUPPO.finditer(tutto)):
+                scarta('giro Biblioteca: gruppo che non organizza eventi elencati')
+                continue
         vie = [v for v in dict.fromkeys(p.get('vie', [])) if v in vie_zona]
         interventi = []
         for x in p.get('interventi', []):
@@ -830,6 +888,9 @@ def controlla(risposta, contesto, gia, residenti_noti, servizi_noti, oggi, idee_
         if not con_id:
             scarta('perche senza id veri')
             continue
+        if biblioteca and sum(1 for x in perche if x['genere'] == 'evento') < MIN_EVENTI_BIBLIOTECA:
+            scarta('giro Biblioteca: meno di 2 eventi nel perché')
+            continue
         progetto = scala == 'progetto'
         if progetto and len({x['genere'] for x in interventi}) < MIN_GENERI_PROGETTO:
             # Lo stesso intervento in più vie è un piccolo, anche se tocca molte vie
@@ -871,7 +932,9 @@ def controlla(risposta, contesto, gia, residenti_noti, servizi_noti, oggi, idee_
                  'scala': scala, 'tipo': tipo, 'titolo': titolo, 'testo': testo, 'idea': idea,
                  'interventi': interventi, 'costo': fascia, 'costo_fonte': fonte,
                  'perche': perche[:MAX_PERCHE_PROGETTO if progetto else MAX_PERCHE],
-                 'effetti': effetti[:MAX_EFFETTI], 'misura': misura(vie, contesto, oggi), 'creata': oggi}
+                 'effetti': effetti[:MAX_EFFETTI],
+                 # Prestare oggetti non cambia i fatti di Sicurezza o gli incidenti: niente misura per la Biblioteca
+                 'misura': misura(vie, contesto, oggi) if tipo != 'biblioteca' else None, 'creata': oggi}
         gia.append(titolo)
         tenute.append(nuova)
     return tenute, scarti
@@ -880,9 +943,10 @@ def controlla(risposta, contesto, gia, residenti_noti, servizi_noti, oggi, idee_
 # ---------------------------------------------------------------------------------------------------------------
 # Haiku
 
-def chiedi(messaggio, cartella, id_idee=()):
-    """Risposta strutturata di Haiku, o (None, motivo). Haiku gira senza strumenti, impostazioni o server MCP."""
-    comando = [shutil.which('claude') or 'claude', '-p', '--model', 'haiku', '--system-prompt', ISTRUZIONI,
+def chiedi(messaggio, cartella, id_idee=(), modello='haiku'):
+    """Risposta strutturata del modello (Haiku, o Sonnet per i confronti), o (None, motivo). Gira senza strumenti,
+    impostazioni o server MCP."""
+    comando = [shutil.which('claude') or 'claude', '-p', '--model', modello, '--system-prompt', ISTRUZIONI,
                '--json-schema', json.dumps(schema(id_idee)), '--output-format', 'json', '--tools', '',
                '--no-session-persistence', '--setting-sources', '', '--strict-mcp-config']
     try:
@@ -899,9 +963,12 @@ def chiedi(messaggio, cartella, id_idee=()):
     return r['structured_output'], None
 
 
-def messaggio(contesto, gia):
+def messaggio(contesto, gia, biblioteca=False):
     elenco = '\n'.join(f'- {t}' for t in gia) or 'nessuna'
-    return f'{contesto["testo"]}\n\nPROPOSTE GIÀ FATTE PER QUESTO QUARTIERE (non ripeterle):\n{elenco}\n'
+    testo = f'{contesto["testo"]}\n\nPROPOSTE GIÀ FATTE PER QUESTO QUARTIERE (non ripeterle):\n{elenco}\n'
+    if biblioteca:
+        testo += BIBLIOTECA + '\n'.join(contesto['righe_biblioteca'].values()) + '\n'
+    return testo
 
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -953,13 +1020,17 @@ def genera(arg):
         precedenti = candidate_firestore(client)
         impronte = {d.id: d.to_dict().get('impronta') for d in client.collection(ZONE_FIRESTORE).stream()
                     if d.id != ESCLUSI_DOC}
-    pubblicate = (carica(PUBBLICATE, {}) or {}).get('proposte', [])
+    # Per i confronti tra modelli (--ignora-pubblicate, solo in prova) il modello non vede le proposte già pubblicate
+    pubblicate = [] if arg.prova and arg.ignora_pubblicate else (carica(PUBBLICATE, {}) or {}).get('proposte', [])
     gia_id = {p['id'] for p in precedenti} | {p['id'] for p in pubblicate}
 
     nuove, chiamate, saltate, errori, scarti = [], 0, 0, 0, {}
     with tempfile.TemporaryDirectory() as vuota:
         for z in scelte:
             c = tutti[z]
+            if arg.biblioteca and not c['righe_biblioteca']:
+                print(f'{z}: nessun evento, saltata')
+                continue
             if not c['fatti'] and not c['incidenti'] and not c['problemi'] and not c['eventi']:
                 print(f'{z}: nessun dato, saltata')
                 continue
@@ -971,7 +1042,7 @@ def genera(arg):
                 print(f'{z}: raggiunto il massimo di {arg.max_chiamate} chiamate, rimandata')
                 continue
             gia = [p['titolo'] for p in [*precedenti, *pubblicate, *nuove] if chiave_nome(p['zona']) == chiave_nome(z)]
-            testo = messaggio(c, gia)
+            testo = messaggio(c, gia, arg.biblioteca)
             if arg.prova:
                 (uscita / f'contesto-{slug(z)}.txt').write_text(testo, encoding='utf-8')
             if arg.solo_contesto:
@@ -979,7 +1050,10 @@ def genera(arg):
                       f'{len(c["lavori"])} lavori, {len(c["eventi"])} eventi, {len(testo)} caratteri')
                 continue
             chiamate += 1
-            risposta, errore = chiedi(testo, vuota, id_idee)
+            inizio = time.monotonic()
+            risposta, errore = chiedi(testo, vuota, id_idee, arg.modello)
+            durata = round(time.monotonic() - inizio)
+            print(f'{z}: {arg.modello}, {durata} secondi')
             if risposta is None:
                 errori += 1
                 # Su Actions il log è pubblico: l'errore di Haiku può ripetere pezzi del contesto
@@ -987,9 +1061,10 @@ def genera(arg):
                 continue
             if arg.prova:
                 with open(uscita / 'risposte-grezze.jsonl', 'a', encoding='utf-8') as f:
-                    f.write(json.dumps({'zona': z, 'risposta': risposta}, ensure_ascii=False) + '\n')
+                    f.write(json.dumps({'zona': z, 'modello': arg.modello, 'biblioteca': arg.biblioteca,
+                                        'secondi': durata, 'risposta': risposta}, ensure_ascii=False) + '\n')
             tenute, scartate = controlla(risposta, c, gia, c['residenti'] is not None, bool(c['servizi']), oggi,
-                                         set(id_idee))
+                                         set(id_idee), arg.biblioteca)
             tenute = [p for p in tenute if p['id'] not in gia_id]
             for k, v in scartate.items():
                 scarti[k] = scarti.get(k, 0) + v
@@ -1178,6 +1253,12 @@ def main():
     g.add_argument('--forza', action='store_true', help='chiedi anche per le zone con i dati uguali all\'ultima volta')
     g.add_argument('--solo-contesto', action='store_true', help='scrivi i contesti e conta, senza chiamare Haiku')
     g.add_argument('--zone-vie', default=str(ZONE_VIE))
+    g.add_argument('--modello', choices=MODELLI, default='haiku',
+                   help='sonnet solo per i confronti in prova; il workflow usa haiku')
+    g.add_argument('--biblioteca', action='store_true',
+                   help='giro Biblioteca delle cose: solo proposte di tipo biblioteca, dagli eventi della zona')
+    g.add_argument('--ignora-pubblicate', action='store_true',
+                   help='solo con --prova: il modello non vede le proposte già pubblicate (confronti tra modelli)')
     e = sotto.add_parser('esporta')
     e.add_argument('file')
     e.add_argument('--tutte', action='store_true', help='anche quelle già decise')
