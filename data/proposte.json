@@ -1,5 +1,5 @@
 {
- "generato": "2026-12-09T15:50:04Z",
+ "generato": "2026-12-09T15:52:18Z",
  "nota": "Proposte per quartiere scritte con Haiku dai dati pubblici del sito e accettate a mano: progetti di quartiere e piccoli interventi. I motivi (campo perche) rimandano agli id di data/notizie.json, manutenzione.json, incidenti.json e calendario.json; il campo idea a data/idee-altrove.json.",
  "zone": [
   "Sant’Anna",
@@ -389,7 +389,7 @@
    "scala": "piccolo",
    "tipo": "strada",
    "titolo": "Rastrelliere per le bici davanti al supermercato di viale Duca d'Aosta",
-   "testo": "Davanti al supermercato Coop di viale Duca d'Aosta, dove sono state rubate bici lasciate senza un punto fisso, si potrebbero installare due rastrelliere ancorate al suolo, ognuna per 6 bici. Potrebbe dare un posto sicuro dove legare la bici mentre si fa la spesa.",
+   "testo": "Davanti al supermercato di viale Duca d'Aosta, dove sono state rubate bici lasciate senza un punto fisso, si potrebbero installare due rastrelliere ancorate al suolo, ognuna per 6 bici. Potrebbe dare un posto sicuro dove legare la bici mentre si fa la spesa.",
    "idea": null,
    "interventi": [
     {
