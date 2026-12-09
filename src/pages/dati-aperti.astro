@@ -407,7 +407,7 @@ import Base from '../layouts/Base.astro';
                 "@type": "Dataset",
                 "@id": "https://f041.github.io/osservatorio-civico-busto-arsizio/dati-aperti.html#proposte",
                 "name": "Proposte per i quartieri di Busto Arsizio",
-                "description": "Proposte di interventi per i 12 quartieri di Busto Arsizio, progetti di quartiere e piccoli interventi (strada, Biblioteca delle cose, servizi, regole), scritte da un modello di intelligenza artificiale dai dati pubblici del sito e accettate a mano. Ogni proposta ha i fatti che la sostengono e, quando c'è una voce adatta, una fascia di costo dal prezzario regionale delle opere pubbliche.",
+                "description": "Proposte di interventi per i 12 quartieri di Busto Arsizio, progetti di quartiere e piccoli interventi (strada, Biblioteca delle cose, servizi, regole), scritte da un modello di intelligenza artificiale dai dati pubblici del sito; le prime sono pubblicate senza un controllo a mano una per una. Ogni proposta ha i fatti che la sostengono e, quando c'è una voce adatta, una fascia di costo dal prezzario regionale delle opere pubbliche.",
                 "url": "https://f041.github.io/osservatorio-civico-busto-arsizio/dati-aperti.html#proposte",
                 "license": "https://creativecommons.org/licenses/by/4.0/",
                 "creator": { "@type": "Person", "name": "Gabriele" },
@@ -792,8 +792,8 @@ import Base from '../layouts/Base.astro';
             <li>File: <a href="data/proposte.json" download="proposte_busto_arsizio.json">proposte.json</a> (JSON).</li>
             <li>Ultimo aggiornamento: <span data-aggiornamento="proposte">…</span>.</li>
             <li>Come nascono: ogni settimana un modello di intelligenza artificiale legge i dati pubblici di questa pagina
-                (fatti, incidenti, temi di manutenzione, residenti, eventi) e propone. Una persona legge ogni proposta e la
-                accetta, la corregge o la scarta: qui ci sono solo quelle accettate.</li>
+                (fatti, incidenti, temi di manutenzione, residenti, eventi) e propone. Le prime proposte, del 9 dicembre
+                2026, sono pubblicate così come le ha scritte il modello, senza un controllo a mano una per una.</li>
             <li>Ogni proposta ha i suoi motivi (campo <code>perche</code>): gli id di fatti, temi, incidenti ed eventi negli
                 altri file, dove ci sono i link agli articoli. Il campo <code>idea</code> rimanda a un'idea già provata
                 altrove, nel catalogo <a href="#idee-altrove">idee-altrove.json</a>. Il campo <code>interventi</code> elenca i

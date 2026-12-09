@@ -1,6 +1,6 @@
 {
- "generato": "2026-12-05T10:37:28Z",
- "nota": "Proposte per quartiere scritte con Haiku dai dati pubblici del sito e accettate a mano. I motivi (campo perche) rimandano agli id di data/notizie.json, manutenzione.json, incidenti.json e calendario.json.",
+ "generato": "2026-12-09T15:50:04Z",
+ "nota": "Proposte per quartiere scritte con Haiku dai dati pubblici del sito e accettate a mano: progetti di quartiere e piccoli interventi. I motivi (campo perche) rimandano agli id di data/notizie.json, manutenzione.json, incidenti.json e calendario.json; il campo idea a data/idee-altrove.json.",
  "zone": [
   "Sant’Anna",
   "Beata Giuliana",
@@ -15,6 +15,783 @@
   "Sacconago",
   "Borsano"
  ],
- "esclusi": {},
- "proposte": []
+ "esclusi": {
+  "conoscenti": 3,
+  "politica": 7,
+  "indagine": 11,
+  "alcol_isolato": 4
+ },
+ "proposte": [
+  {
+   "id": "pr-514bf353",
+   "zona": "Beata Giuliana",
+   "vie": [
+    "Via Quintino Sella",
+    "Viale della Repubblica"
+   ],
+   "scala": "progetto",
+   "tipo": "regole",
+   "titolo": "Via Sella e viale della Repubblica: limite a 30 km/h e incrocio più visibile",
+   "testo": "Si potrebbe portare a 30 km/h il limite su via Quintino Sella e viale della Repubblica, con cartelli a ogni ingresso e uscita, come nell'idea Città 30. Su via Sella un misuratore di velocità nel rettilineo potrebbe ricordare il limite. All'incrocio con via Isonzo, dove i passaggi sono poco visibili, un attraversamento colorato e un divieto di sosta con zebrature di 10-15 metri prima dell'incrocio potrebbero rendere più chiari i pedoni e aiutare a vedere chi arriva.",
+   "idea": "bologna-citta-30",
+   "interventi": [
+    {
+     "genere": "limiti al traffico",
+     "cosa": "Limite di 30 km/h su via Quintino Sella e viale della Repubblica, con cartelli a ingresso e uscita."
+    },
+    {
+     "genere": "velocità",
+     "cosa": "Misuratore di velocità luminoso sul rettilineo di via Quintino Sella."
+    },
+    {
+     "genere": "attraversamenti",
+     "cosa": "Attraversamento colorato all'incrocio di via Quintino Sella con via Isonzo."
+    },
+    {
+     "genere": "sosta",
+     "cosa": "Divieto di sosta con zebrature di 10-15 metri prima dell'incrocio con via Isonzo."
+    }
+   ],
+   "costo": "medio",
+   "costo_fonte": "Prezzario regionale delle opere pubbliche, Regione Lombardia 2026: cartello stradale con sostegno (LOM261.OC.ITA.Pa02.D4202.Sa000.0005 + D4200.Za000.0010), 4 pezzi; cartello luminoso che mostra la velocità (LOM261.OC.ITA.Pa02.D4202.Za001.0000), 1 pezzi; asfalto rosso per rendere visibile un attraversamento (circa 40 m² ognuno) (LOM261.OC.ITA.Pa04.D1201.J0009.0510), 40 m²; segnaletica a terra (un attraversamento pedonale è circa 20 m²) (LOM261.OC.ITA.Pa42.D4202.Da040.0005), 15 m²",
+   "perche": [
+    {
+     "genere": "incidente",
+     "id": "f408f62bab1f",
+     "testo": "Scontro tra auto e moto in via Sella all'incrocio con via Isonzo, di notte, novembre 2025: incidente mortale."
+    },
+    {
+     "genere": "tema",
+     "id": "5c8fa78ac4",
+     "testo": "In via Sella velocità sostenuta e auto parcheggiate che limitano la visibilità a incroci e pedoni, luglio 2026."
+    },
+    {
+     "genere": "tema",
+     "id": "83496b4641",
+     "testo": "Proposto un divieto di sosta con zebrature di 10-15 metri vicino all'incrocio con via Isonzo, dicembre 2025."
+    },
+    {
+     "genere": "tema",
+     "id": "ed3ac4ae87",
+     "testo": "In via Sella le auto svoltano a destra a velocità elevata all'incrocio con viale Repubblica, settembre 2025."
+    },
+    {
+     "genere": "tema",
+     "id": "82e013749a",
+     "testo": "Viale della Repubblica percepito come troppo veloce e rumoroso dai residenti, giugno 2026."
+    }
+   ],
+   "effetti": [
+    {
+     "testo": "La linea 110 passa in via Quintino Sella: un limite a 30 km/h la farebbe rallentare sul tratto.",
+     "fonte": "osm-bus",
+     "rif": "110"
+    },
+    {
+     "testo": "La linea 2 passa in viale della Repubblica e in via Sella: il limite a 30 km/h potrebbe allungarne i tempi.",
+     "fonte": "osm-bus",
+     "rif": "2"
+    }
+   ],
+   "misura": {
+    "dal": "2024-12-09",
+    "al": "2026-12-05",
+    "ultimo_anno": 16,
+    "totale": 32
+   },
+   "accettata": "2026-12-09"
+  },
+  {
+   "id": "pr-c0e0d5ef",
+   "zona": "Beata Giuliana",
+   "vie": [
+    "Parco Pastore"
+   ],
+   "scala": "piccolo",
+   "tipo": "biblioteca",
+   "titolo": "Parco Pastore: attrezzi in prestito per raccogliere i rifiuti",
+   "testo": "Attrezzi come pinze, guanti, sacchi e rastrelli presi in prestito dalla Biblioteca delle cose di Busto potrebbero aiutare chi già raccoglie i rifiuti nel parco, dove i cestini spesso sono pieni. Come nell'idea Biblioteca degli oggetti, il prestito è con una tessera.",
+   "idea": "bologna-biblioteca-degli-oggetti",
+   "interventi": [
+    {
+     "genere": "prestito di oggetti",
+     "cosa": "Pinze, guanti, sacchi e rastrelli in prestito per chi frequenta il parco e raccoglie i rifiuti."
+    }
+   ],
+   "costo": null,
+   "costo_fonte": null,
+   "perche": [
+    {
+     "genere": "tema",
+     "id": "97ee0602c6",
+     "testo": "Cestini spesso strapieni e rifiuti abbandonati nel parco, a volte smaltiti dai frequentatori, settembre 2026."
+    }
+   ],
+   "effetti": [],
+   "misura": {
+    "dal": "2024-12-09",
+    "al": "2026-12-05",
+    "ultimo_anno": 1,
+    "totale": 1
+   },
+   "accettata": "2026-12-09"
+  },
+  {
+   "id": "pr-01fa0c5c",
+   "zona": "Beata Giuliana",
+   "vie": [
+    "Via Gioacchino Rossini"
+   ],
+   "scala": "piccolo",
+   "tipo": "regole",
+   "titolo": "Via Rossini: strada chiusa al traffico negli orari di scuola",
+   "testo": "Negli orari di entrata e uscita della scuola, la strada potrebbe chiudersi al traffico con transenne mobili, come nell'idea Strade scolastiche con transenne mobili. I residenti continuerebbero a passare. Il sostegno di genitori e insegnanti aiuterebbe a farla funzionare. Il traffico pesante vicino alle scuole e gli scontri all'incrocio con via Caduti nei Lager fanno pensare a questa prova.",
+   "idea": "bonn-strade-scolastiche-temporanee",
+   "interventi": [
+    {
+     "genere": "limiti al traffico",
+     "cosa": "Chiusura di via Rossini al traffico negli orari di entrata e uscita della scuola, con transenne mobili."
+    }
+   ],
+   "costo": "basso",
+   "costo_fonte": "Prezzario regionale delle opere pubbliche, Regione Lombardia 2026: cartello stradale con sostegno (LOM261.OC.ITA.Pa02.D4202.Sa000.0005 + D4200.Za000.0010), 4 pezzi",
+   "perche": [
+    {
+     "genere": "tema",
+     "id": "d235979428",
+     "testo": "Traffico pesante su via Rossini, anche vicino alle scuole, segnalato a giugno 2026."
+    },
+    {
+     "genere": "incidente",
+     "id": "36456699fb95",
+     "testo": "Scontro tra due auto in via Rossini all'incrocio con via Caduti nei Lager, di sera, novembre 2025."
+    },
+    {
+     "genere": "incidente",
+     "id": "34c8418a47e9",
+     "testo": "Scontro tra due auto in via Rossini all'incrocio con via Caduti nei Lager, ottobre 2026."
+    },
+    {
+     "genere": "servizio",
+     "id": null,
+     "testo": "Scuola dell'obbligo e impianto sportivo in via Rossini, dal PGT."
+    }
+   ],
+   "effetti": [
+    {
+     "testo": "Le linee 2, 3, 5 e 55 passano in via Rossini: la chiusura negli orari di scuola potrebbe cambiare il loro percorso.",
+     "fonte": "osm-bus",
+     "rif": "2"
+    }
+   ],
+   "misura": {
+    "dal": "2024-12-09",
+    "al": "2026-12-05",
+    "ultimo_anno": 5,
+    "totale": 8
+   },
+   "accettata": "2026-12-09"
+  },
+  {
+   "id": "pr-149a4699",
+   "zona": "Beata Giuliana",
+   "vie": [
+    "Via dei Sassi"
+   ],
+   "scala": "piccolo",
+   "tipo": "strada",
+   "titolo": "Via dei Sassi: strisce pedonali e stop agli incroci",
+   "testo": "Ridisegnare strisce pedonali e stop agli incroci di via dei Sassi potrebbe rendere più chiari i passaggi per chi va a piedi e per i mezzi di soccorso della Croce Rossa. Si potrebbe fare insieme al rifacimento del manto stradale già annunciato per la via, se ancora da eseguire.",
+   "idea": null,
+   "interventi": [
+    {
+     "genere": "segnaletica",
+     "cosa": "Strisce pedonali e stop agli incroci di via dei Sassi."
+    }
+   ],
+   "costo": "basso",
+   "costo_fonte": "Prezzario regionale delle opere pubbliche, Regione Lombardia 2026: segnaletica a terra (un attraversamento pedonale è circa 20 m²) (LOM261.OC.ITA.Pa42.D4202.Da040.0005), 40 m²",
+   "perche": [
+    {
+     "genere": "tema",
+     "id": "98bc78f4a1",
+     "testo": "Strisce e stop agli incroci di via dei Sassi mancanti da tre settimane, con rischi per pedoni e ambulanze, agosto 2025."
+    },
+    {
+     "genere": "servizio",
+     "id": null,
+     "testo": "Sala e oratorio in via dei Sassi, dal PGT."
+    }
+   ],
+   "effetti": [],
+   "misura": {
+    "dal": "2024-12-09",
+    "al": "2026-12-05",
+    "ultimo_anno": 1,
+    "totale": 3
+   },
+   "accettata": "2026-12-09"
+  },
+  {
+   "id": "pr-7e53da13",
+   "zona": "Centro",
+   "vie": [
+    "Piazza Trento e Trieste",
+    "Via Daniele Crespi"
+   ],
+   "scala": "progetto",
+   "tipo": "strada",
+   "titolo": "Piazza Trento e Trieste e via Crespi: attraversamenti, luce e dossi",
+   "testo": "Nella piazza si potrebbero rendere più visibili gli attraversamenti con asfalto colorato, illuminare con luci a led i pali vicini agli attraversamenti e al monumento ai Caduti, e mettere dossi in via Crespi per far rallentare le auto. Come nell'idea Proteggiamo le scuole, lo spazio davanti alla scuola della piazza potrebbe allargarsi per chi va a piedi. Aiuterebbe chi attraversa, soprattutto nei pomeriggi in cui sono avvenuti investimenti.",
+   "idea": "barcellona-proteggiamo-le-scuole",
+   "interventi": [
+    {
+     "genere": "attraversamenti",
+     "cosa": "Asfalto rosso sugli attraversamenti della piazza, dove ci sono stati investimenti sulle strisce."
+    },
+    {
+     "genere": "velocità",
+     "cosa": "Dossi in via Crespi per far rallentare il traffico."
+    },
+    {
+     "genere": "luce",
+     "cosa": "Luci a led sui pali vicini al monumento ai Caduti e agli attraversamenti."
+    }
+   ],
+   "costo": "medio",
+   "costo_fonte": "Prezzario regionale delle opere pubbliche, Regione Lombardia 2026: asfalto rosso per rendere visibile un attraversamento (circa 40 m² ognuno) (LOM261.OC.ITA.Pa04.D1201.J0009.0510), 80 m²; dosso in gomma (un dosso su una strada è circa 7 m) (LOM261.OC.ITA.Pa02.D9720.E0000.0005), 14 m; lampada a led su un palo della luce che c'è già (LOM261.OC.EEA.Pa01.G8210.Za001.0510), 4 pezzi",
+   "perche": [
+    {
+     "genere": "incidente",
+     "id": "e03443829add",
+     "testo": "Pedone investito fuori dalle strisce in piazza Trento e Trieste, dicembre 2025."
+    },
+    {
+     "genere": "incidente",
+     "id": "f31f63b4f1f8",
+     "testo": "Auto investe due pedoni sulle strisce in piazza Trento e Trieste, novembre 2025, poi fugge."
+    },
+    {
+     "genere": "tema",
+     "id": "9a46f01313",
+     "testo": "Monumento ai Caduti in piazza Trento e Trieste non illuminato di sera, dicembre 2026."
+    },
+    {
+     "genere": "incidente",
+     "id": "3ff5c52ad808",
+     "testo": "Incidente con un monopattino in via Crespi, luglio 2026."
+    },
+    {
+     "genere": "tema",
+     "id": "62086091b0",
+     "testo": "Fessure e avvallamenti sul marciapiede di via Crespi, rischio di inciampo, febbraio 2026."
+    }
+   ],
+   "effetti": [],
+   "misura": {
+    "dal": "2024-12-09",
+    "al": "2026-12-05",
+    "ultimo_anno": 4,
+    "totale": 5
+   },
+   "accettata": "2026-12-09"
+  },
+  {
+   "id": "pr-87a9cd80",
+   "zona": "Centro",
+   "vie": [
+    "Piazza Garibaldi",
+    "Via Antonio Pozzi",
+    "Via Giuseppe Tettamanti",
+    "Via Monsignor Paolo Borroni",
+    "Via Montebello"
+   ],
+   "scala": "piccolo",
+   "tipo": "strada",
+   "titolo": "Più luce la sera in piazza Garibaldi e nelle vie strette vicine",
+   "testo": "Su alcuni pali della luce già presenti, in piazza Garibaldi sotto i portici e nelle vie Pozzi, Tettamanti, Borroni e Montebello, si potrebbero aggiungere lampade a led, partendo dai tratti più bui. Le vie sono descritte come strette e buie, con poche vetrine accese; più luce aiuterebbe a camminare in sicurezza di sera.",
+   "idea": null,
+   "interventi": [
+    {
+     "genere": "luce",
+     "cosa": "Due lampade a led su pali già presenti in ogni via, a partire dai tratti più bui."
+    }
+   ],
+   "costo": "basso",
+   "costo_fonte": "Prezzario regionale delle opere pubbliche, Regione Lombardia 2026: lampada a led su un palo della luce che c'è già (LOM261.OC.EEA.Pa01.G8210.Za001.0510), 10 pezzi",
+   "perche": [
+    {
+     "genere": "tema",
+     "id": "2c82d57008",
+     "testo": "Piazza Garibaldi: illuminazione scarsa sotto i portici, di sera non si vede bene, gennaio 2025."
+    },
+    {
+     "genere": "tema",
+     "id": "ff6c4e9ed5",
+     "testo": "Via Antonio Pozzi e via Giuseppe Tettamanti stretta e buia, con poche vetrine accese, novembre 2026."
+    }
+   ],
+   "effetti": [],
+   "misura": {
+    "dal": "2024-12-09",
+    "al": "2026-12-05",
+    "ultimo_anno": 15,
+    "totale": 28
+   },
+   "accettata": "2026-12-09"
+  },
+  {
+   "id": "pr-4b2c808e",
+   "zona": "Centro",
+   "vie": [
+    "Via Milano"
+   ],
+   "scala": "piccolo",
+   "tipo": "strada",
+   "titolo": "Più luce sui pali esistenti in via Milano",
+   "testo": "In via Milano, dove l'illuminazione è giudicata inadeguata e la strada resta buia, si potrebbero aggiungere lampade a led sui pali già presenti, partendo dai tratti più scuri. Aiuterebbe chi cammina di sera in una via dove sono avvenuti episodi di insulti notturni.",
+   "idea": null,
+   "interventi": [
+    {
+     "genere": "luce",
+     "cosa": "Lampade a led su alcuni pali già presenti, nei tratti più bui."
+    }
+   ],
+   "costo": "basso",
+   "costo_fonte": "Prezzario regionale delle opere pubbliche, Regione Lombardia 2026: lampada a led su un palo della luce che c'è già (LOM261.OC.EEA.Pa01.G8210.Za001.0510), 4 pezzi",
+   "perche": [
+    {
+     "genere": "tema",
+     "id": "6f19827999",
+     "testo": "Illuminazione in via Milano giudicata inadeguata, lampioni pochi e potenziamento promesso non arrivato, settembre 2026."
+    },
+    {
+     "genere": "fatto",
+     "id": "1b097fbbebe8",
+     "testo": "Insulti e un bicchiere lanciato verso quattro ragazzi vicino a via Milano, di notte, agosto 2025."
+    }
+   ],
+   "effetti": [],
+   "misura": {
+    "dal": "2024-12-09",
+    "al": "2026-12-05",
+    "ultimo_anno": 3,
+    "totale": 7
+   },
+   "accettata": "2026-12-09"
+  },
+  {
+   "id": "pr-730f1300",
+   "zona": "Centro",
+   "vie": [
+    "Viale Duca d'Aosta"
+   ],
+   "scala": "piccolo",
+   "tipo": "strada",
+   "titolo": "Rastrelliere per le bici davanti al supermercato di viale Duca d'Aosta",
+   "testo": "Davanti al supermercato Coop di viale Duca d'Aosta, dove sono state rubate bici lasciate senza un punto fisso, si potrebbero installare due rastrelliere ancorate al suolo, ognuna per 6 bici. Potrebbe dare un posto sicuro dove legare la bici mentre si fa la spesa.",
+   "idea": null,
+   "interventi": [
+    {
+     "genere": "arredi",
+     "cosa": "Due rastrelliere per 6 bici, ancorate davanti all'ingresso del supermercato."
+    }
+   ],
+   "costo": "basso",
+   "costo_fonte": "Prezzario regionale delle opere pubbliche, Regione Lombardia 2026: rastrelliera per 6 biciclette (LOM261.OC.ITA.Pa02.D7020.Sb003.0000), 2 pezzi",
+   "perche": [
+    {
+     "genere": "fatto",
+     "id": "58a74be9e8c1",
+     "testo": "Bici lasciata davanti al supermercato di viale Duca d'Aosta rubata mentre il proprietario fa la spesa, luglio 2026."
+    },
+    {
+     "genere": "fatto",
+     "id": "931766be9936",
+     "testo": "Bici rubata nella zona del supermercato di viale Duca d'Aosta, gennaio 2025."
+    }
+   ],
+   "effetti": [],
+   "misura": {
+    "dal": "2024-12-09",
+    "al": "2026-12-05",
+    "ultimo_anno": 8,
+    "totale": 16
+   },
+   "accettata": "2026-12-09"
+  },
+  {
+   "id": "pr-ec8717dc",
+   "zona": "Centro",
+   "vie": [
+    "Via Roberto Culin",
+    "Via Gavinana"
+   ],
+   "scala": "piccolo",
+   "tipo": "strada",
+   "titolo": "Specchi all'incrocio tra via Culin e via Gavinana",
+   "testo": "All'incrocio tra via Gavinana e via Culin, dove sono stati registrati ripetuti incidenti, si potrebbero mettere due specchi stradali per vedere chi sbuca dalle strade laterali. Potrebbe aiutare chi esce dalle strade a senso unico con poca visibilità su quelle meno trafficate.",
+   "idea": null,
+   "interventi": [
+    {
+     "genere": "segnaletica",
+     "cosa": "Due specchi stradali da 90 cm agli sbocchi dell'incrocio."
+    }
+   ],
+   "costo": "basso",
+   "costo_fonte": "Prezzario regionale delle opere pubbliche, Regione Lombardia 2026: specchio stradale da 90 cm (LOM261.OC.EEA.Pa02.D4203.Za000.0005), 2 pezzi",
+   "perche": [
+    {
+     "genere": "incidente",
+     "id": "d3e6613de502",
+     "testo": "Scontro tra due auto in via Culin alle 8 del mattino, novembre 2026."
+    },
+    {
+     "genere": "tema",
+     "id": "1631bbfece",
+     "testo": "Incrocio Gavinana-Culin sotto osservazione per ripetuti incidenti, febbraio 2025."
+    }
+   ],
+   "effetti": [],
+   "misura": {
+    "dal": "2024-12-09",
+    "al": "2026-12-05",
+    "ultimo_anno": 1,
+    "totale": 2
+   },
+   "accettata": "2026-12-09"
+  },
+  {
+   "id": "pr-892013d9",
+   "zona": "Sant’Edoardo",
+   "vie": [
+    "Parco Monza",
+    "Via Monza"
+   ],
+   "scala": "progetto",
+   "tipo": "servizi",
+   "titolo": "Parco di via Monza: area per bici e skate lontana da giochi e vialetti",
+   "testo": "Nel parco di via Monza si potrebbe ricavare un'area delimitata per bici e skate, lontana dai giochi e dai vialetti del giardino, senza toccare i giochi appena sistemati. Potrebbe aiutare a togliere le piste improvvisate fatte con pezzi di giochi e panchine. Panchine in acciaio con schienale e cestini vicino all'area darebbero un posto dove sedersi e gettare i rifiuti, che oggi restano a terra.",
+   "idea": null,
+   "interventi": [
+    {
+     "genere": "spazio pubblico",
+     "cosa": "Area delimitata per bici e skate, lontana dai giochi e dai vialetti."
+    },
+    {
+     "genere": "arredi",
+     "cosa": "Panchine in acciaio con schienale e cestini vicino all'area."
+    }
+   ],
+   "costo": "basso",
+   "costo_fonte": "Prezzario regionale delle opere pubbliche, Regione Lombardia 2026: panchina in acciaio con schienale (LOM261.OC.EEA.Pa02.B7020.Sb001.0000), 4 pezzi; cestino portarifiuti in acciaio (LOM261.OC.ITA.Pa02.D7010.Sb007.0000), 3 pezzi",
+   "perche": [
+    {
+     "genere": "fatto",
+     "id": "ecc413937b3b",
+     "testo": "Transenne rovesciate e nastri spezzati nel parco di via Monza, settembre 2026."
+    },
+    {
+     "genere": "fatto",
+     "id": "b7a15c846255",
+     "testo": "Pezzi di giochi e base di panchina usati per piste da bici e skate nel giardino, luglio 2026."
+    },
+    {
+     "genere": "tema",
+     "id": "0f9ebf1e17",
+     "testo": "Altalena fuori uso e scivolo senza ponte nel parco Monza, ottobre 2025."
+    }
+   ],
+   "effetti": [],
+   "misura": {
+    "dal": "2024-12-09",
+    "al": "2026-12-05",
+    "ultimo_anno": 2,
+    "totale": 4
+   },
+   "accettata": "2026-12-09"
+  },
+  {
+   "id": "pr-580459e0",
+   "zona": "Sant’Edoardo",
+   "vie": [
+    "Viale Vittorio Alfieri",
+    "Piazza Tripoli"
+   ],
+   "scala": "progetto",
+   "tipo": "strada",
+   "titolo": "Viale Alfieri e piazza Tripoli: passaggi pedonali più visibili e più lenti",
+   "testo": "Adattando l'idea Proteggiamo le scuole, davanti alla scuola di viale Alfieri e agli incroci con piazza Tripoli si potrebbero colorare i passaggi pedonali, mettere bande sonore prima degli attraversamenti e un misuratore di velocità per chi arriva. Potrebbe aiutare chi va a scuola a piedi e chi attraversa, in un tratto dove ci sono stati più investimenti di pedoni e incidenti.",
+   "idea": "barcellona-proteggiamo-le-scuole",
+   "interventi": [
+    {
+     "genere": "attraversamenti",
+     "cosa": "Attraversamenti pedonali in asfalto rosso davanti alla scuola e all'incrocio con piazza Tripoli."
+    },
+    {
+     "genere": "velocità",
+     "cosa": "Bande sonore prima degli attraversamenti e un misuratore di velocità su viale Alfieri."
+    }
+   ],
+   "costo": "medio",
+   "costo_fonte": "Prezzario regionale delle opere pubbliche, Regione Lombardia 2026: asfalto rosso per rendere visibile un attraversamento (circa 40 m² ognuno) (LOM261.OC.ITA.Pa04.D1201.J0009.0510), 80 m²; bande rumorose a terra che fanno rallentare (LOM261.OC.ITA.Pa42.D4202.Da040.0010), 30 m²; cartello luminoso che mostra la velocità (LOM261.OC.ITA.Pa02.D4202.Za001.0000), 2 pezzi",
+   "perche": [
+    {
+     "genere": "incidente",
+     "id": "ca239c82abf0",
+     "testo": "Pedone investito su viale Alfieri, giugno 2026."
+    },
+    {
+     "genere": "incidente",
+     "id": "636306857b11",
+     "testo": "Pedone urtato da un veicolo su viale Alfieri, giugno 2026."
+    },
+    {
+     "genere": "incidente",
+     "id": "3d0b79a2093a",
+     "testo": "Pedone urtato all'incrocio tra viale Alfieri e piazza Tripoli, ottobre 2025."
+    },
+    {
+     "genere": "incidente",
+     "id": "c8edbfb84c95",
+     "testo": "Pedone investito su passaggio pedonale in piazza Tripoli, marzo 2025."
+    },
+    {
+     "genere": "incidente",
+     "id": "233d22813650",
+     "testo": "Tamponamento a catena tra tre veicoli su viale Alfieri, settembre 2025."
+    }
+   ],
+   "effetti": [
+    {
+     "testo": "Le linee 2 e 3 passano in piazza Tripoli: gli attraversamenti più visibili e la velocità più bassa riguardano anche i bus.",
+     "fonte": "osm-bus",
+     "rif": "2"
+    }
+   ],
+   "misura": {
+    "dal": "2024-12-09",
+    "al": "2026-12-05",
+    "ultimo_anno": 5,
+    "totale": 14
+   },
+   "accettata": "2026-12-09"
+  },
+  {
+   "id": "pr-e30f1da0",
+   "zona": "Sant’Edoardo",
+   "vie": [
+    "Via Lodovico Antonio Muratori"
+   ],
+   "scala": "piccolo",
+   "tipo": "servizi",
+   "titolo": "Via Muratori: servizi igienici vicino al mercato nei giorni di mercato",
+   "testo": "Nei giorni di mercato si potrebbe mettere un bagno, anche chimico, vicino al mercato di via Muratori. Potrebbe evitare di percorrere quasi 800 metri per trovarne uno e aiutare a tenere pulita la zona, dove il cestino spesso è pieno dopo il weekend e il secondo tratto è al buio.",
+   "idea": null,
+   "interventi": [
+    {
+     "genere": "servizio",
+     "cosa": "Un bagno, anche chimico, vicino al mercato nei giorni di mercato."
+    }
+   ],
+   "costo": null,
+   "costo_fonte": null,
+   "perche": [
+    {
+     "genere": "tema",
+     "id": "2eeb81a018",
+     "testo": "Mancano servizi igienici vicino al mercato in via Muratori, con un bagno chimico chiesto, ottobre 2025."
+    },
+    {
+     "genere": "tema",
+     "id": "4b54c1853d",
+     "testo": "Cestino di via Muratori pieno di sacchi di rifiuti dopo il weekend, marzo 2026."
+    },
+    {
+     "genere": "tema",
+     "id": "58b15dead7",
+     "testo": "Nel secondo tratto di via Muratori, dove c'è il mercato, manca l'illuminazione pubblica, dicembre 2025."
+    }
+   ],
+   "effetti": [],
+   "misura": {
+    "dal": "2024-12-09",
+    "al": "2026-12-05",
+    "ultimo_anno": 4,
+    "totale": 6
+   },
+   "accettata": "2026-12-09"
+  },
+  {
+   "id": "pr-4733d46d",
+   "zona": "Sant’Edoardo",
+   "vie": [
+    "Viale Luigi Pirandello"
+   ],
+   "scala": "piccolo",
+   "tipo": "strada",
+   "titolo": "Rotonda di viale Pirandello con via Magenta: attraversamenti rossi e visibili",
+   "testo": "Nella rotonda di viale Pirandello con via Magenta si potrebbero tracciare attraversamenti in asfalto rosso, più visibili per pedoni e ciclisti. Potrebbe aiutare chi attraversa dove ci sono stati investimenti e dove passano molti mezzi pesanti, anche fuori dall'ora di punta.",
+   "idea": null,
+   "interventi": [
+    {
+     "genere": "attraversamenti",
+     "cosa": "Attraversamenti in asfalto rosso nella rotonda con via Magenta."
+    }
+   ],
+   "costo": "basso",
+   "costo_fonte": "Prezzario regionale delle opere pubbliche, Regione Lombardia 2026: asfalto rosso per rendere visibile un attraversamento (circa 40 m² ognuno) (LOM261.OC.ITA.Pa04.D1201.J0009.0510), 80 m²",
+   "perche": [
+    {
+     "genere": "incidente",
+     "id": "79adece55c0a",
+     "testo": "Donna in bicicletta investita alla rotatoria con via Magenta, aprile 2025."
+    },
+    {
+     "genere": "incidente",
+     "id": "6e1c7bd4f928",
+     "testo": "Pedone investito su viale Pirandello, agosto 2025."
+    },
+    {
+     "genere": "tema",
+     "id": "d2c66824b5",
+     "testo": "Alla rotonda con via Magenta contati 15 mezzi pesanti in 10 minuti, aprile 2026."
+    }
+   ],
+   "effetti": [],
+   "misura": {
+    "dal": "2024-12-09",
+    "al": "2026-12-05",
+    "ultimo_anno": 6,
+    "totale": 17
+   },
+   "accettata": "2026-12-09"
+  },
+  {
+   "id": "pr-8d66419a",
+   "zona": "Sant’Edoardo",
+   "vie": [
+    "Via Orazio",
+    "Via Ippolito Pindemonte"
+   ],
+   "scala": "piccolo",
+   "tipo": "strada",
+   "titolo": "Via Orazio e via Pindemonte: cartelli di senso unico più grandi e visibili",
+   "testo": "Sui due lati dell'incrocio tra via Orazio e via Pindemonte si potrebbero mettere cartelli di senso unico più grandi e in posizione visibile prima dell'incrocio. Potrebbe aiutare chi entra per errore in senso vietato, dove ci sono stati diversi scontri in pochi anni e dove la segnaletica attuale è poco visibile.",
+   "idea": null,
+   "interventi": [
+    {
+     "genere": "segnaletica",
+     "cosa": "Cartelli di senso unico più grandi e visibili prima dell'incrocio."
+    }
+   ],
+   "costo": "basso",
+   "costo_fonte": "Prezzario regionale delle opere pubbliche, Regione Lombardia 2026: cartello stradale con sostegno (LOM261.OC.ITA.Pa02.D4202.Sa000.0005 + D4200.Za000.0010), 4 pezzi",
+   "perche": [
+    {
+     "genere": "incidente",
+     "id": "4e1ebe7c3af1",
+     "testo": "Veicolo in contromano all'incrocio di via Orazio con via Pindemonte, settembre 2026."
+    },
+    {
+     "genere": "incidente",
+     "id": "50118c0c07ef",
+     "testo": "Scontro tra due auto all'incrocio tra via Orazio e via Pindemonte; veicoli entrano in senso vietato all'incrocio con via Pindemonte, marzo 2026."
+    },
+    {
+     "genere": "tema",
+     "id": "63434734c5",
+     "testo": "Auto in contromano su via Pindemonte con sensi unici poco visibili, aprile 2026."
+    },
+    {
+     "genere": "tema",
+     "id": "ef8d6fbf7f",
+     "testo": "Auto in contromano su via Orazio nonostante il senso unico, marzo 2026."
+    }
+   ],
+   "effetti": [],
+   "misura": {
+    "dal": "2024-12-09",
+    "al": "2026-12-05",
+    "ultimo_anno": 9,
+    "totale": 12
+   },
+   "accettata": "2026-12-09"
+  },
+  {
+   "id": "pr-f34dd497",
+   "zona": "Sant’Edoardo",
+   "vie": [
+    "Via Vercelli"
+   ],
+   "scala": "piccolo",
+   "tipo": "strada",
+   "titolo": "Via Vercelli: luce sui pali esistenti nella parte centrale della strada",
+   "testo": "Nella parte centrale di via Vercelli si potrebbe aggiungere luce sui pali esistenti, dove la strada è poco illuminata e ci sono pochi ingressi. Potrebbe rendere la strada più visibile di sera, dove oggi si trovano bottiglie lasciate da chi si ferma nel buio e dove ci sono stati episodi di aggressione e furto.",
+   "idea": null,
+   "interventi": [
+    {
+     "genere": "luce",
+     "cosa": "Lampade a led sui pali della luce già presenti nella parte centrale di via Vercelli."
+    }
+   ],
+   "costo": "basso",
+   "costo_fonte": "Prezzario regionale delle opere pubbliche, Regione Lombardia 2026: lampada a led su un palo della luce che c'è già (LOM261.OC.EEA.Pa01.G8210.Za001.0510), 6 pezzi",
+   "perche": [
+    {
+     "genere": "fatto",
+     "id": "82211f7d57ec",
+     "testo": "Aggressione in via Vercelli; illuminazione scarsa nella parte centrale di via Vercelli; bottiglie vuote lasciate di sera da chi si ferma nel buio, aprile 2025."
+    },
+    {
+     "genere": "fatto",
+     "id": "54c5f4e97946",
+     "testo": "Furto con strappo di una borsa in via Vercelli, giugno 2026."
+    }
+   ],
+   "effetti": [],
+   "misura": {
+    "dal": "2024-12-09",
+    "al": "2026-12-05",
+    "ultimo_anno": 1,
+    "totale": 4
+   },
+   "accettata": "2026-12-09"
+  },
+  {
+   "id": "pr-aa881721",
+   "zona": "Sant’Edoardo",
+   "vie": [
+    "Viale Ippolito Nievo"
+   ],
+   "scala": "piccolo",
+   "tipo": "strada",
+   "titolo": "Viale Nievo davanti all'asilo: scivolo per passeggini e strisce più visibili",
+   "testo": "Davanti all'asilo nido di viale Nievo si potrebbero rifare le strisce allo stesso livello del marciapiede, con uno scivolo per passeggini e carrozzine. Potrebbe rendere l'attraversamento più sicuro e più facile per le famiglie, anche con le auto in sosta.",
+   "idea": null,
+   "interventi": [
+    {
+     "genere": "attraversamenti",
+     "cosa": "Scivolo per passeggini e strisce rifatte allo stesso livello del marciapiede, più visibili davanti all'asilo."
+    }
+   ],
+   "costo": "basso",
+   "costo_fonte": "Prezzario regionale delle opere pubbliche, Regione Lombardia 2026: scivolo sul marciapiede per carrozzine e passeggini (LOM261.OC.ITA.Pa02.D9735.J0001.0005), 2 pezzi; segnaletica a terra (un attraversamento pedonale è circa 20 m²) (LOM261.OC.ITA.Pa42.D4202.Da040.0005), 20 m²",
+   "perche": [
+    {
+     "genere": "tema",
+     "id": "8ee0ccdbc1",
+     "testo": "Strisce davanti all'asilo nido sullo scalino del marciapiede, senza abbassamento per passeggini, febbraio 2025."
+    }
+   ],
+   "effetti": [],
+   "misura": {
+    "dal": "2024-12-09",
+    "al": "2026-12-05",
+    "ultimo_anno": 2,
+    "totale": 4
+   },
+   "accettata": "2026-12-09"
+  }
+ ]
 }

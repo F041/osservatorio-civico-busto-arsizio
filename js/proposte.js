@@ -218,7 +218,7 @@ async function scheda(p, conZona, idee) {
         p.perche.forEach((v, n) => lista.append(rigaPerche(v, trovate[n])));
         art.append(lista);
     }
-    const piede = crea('p', 'safety-muted prp-piede', `Controllata e accettata il ${nomeGiorno(p.accettata)}. `);
+    const piede = crea('p', 'safety-muted prp-piede', `Pubblicata il ${nomeGiorno(p.accettata)}. `);
     piede.append(linkSegnala('Segnala un errore', `Proposta ${p.id}: ${p.titolo}`,
         `Proposta «${p.titolo}» (${p.zona}), ${location.origin}${location.pathname}#${p.id}
 

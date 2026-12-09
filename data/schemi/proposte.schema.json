@@ -296,7 +296,7 @@
           "accettata": {
             "type": "string",
             "format": "date",
-            "description": "Giorno in cui la proposta è stata accettata."
+            "description": "Giorno in cui la proposta è stata pubblicata."
           }
         }
       }
