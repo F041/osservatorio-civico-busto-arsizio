@@ -35,6 +35,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
+import quota  # noqa: E402  (quote finite spiegate nei log delle Actions)
 from raccogli_notizie import CONSERVAZIONE_GIORNI, a_blocchi  # noqa: E402
 
 COLLEZIONE = 'manutenzione_mesi'
@@ -125,8 +126,10 @@ def chiedi_haiku(testi):
     try:
         r = json.loads(uscita.stdout)
     except json.JSONDecodeError:
+        quota.controlla_claude(uscita.stderr or uscita.stdout)
         return None, (uscita.stderr or uscita.stdout)[-200:]
     if r.get('is_error') or 'structured_output' not in r:
+        quota.controlla_claude(r.get('result'))
         return None, str(r.get('result'))[-200:]
     nuovi = {x['n']: x['testo'].strip() for x in r['structured_output']['riassunti']}
     if set(nuovi) != set(range(1, len(testi) + 1)) or not all(nuovi.values()):

@@ -25,6 +25,7 @@ cancellati: il link contiene il titolo, spesso con nomi di persone.
 import hashlib
 import html
 import json
+import os
 import re
 import subprocess
 import sys
@@ -34,6 +35,9 @@ import urllib.request
 import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import quota  # noqa: E402,F401  (un errore di quota di Firestore diventa una riga chiara nei log)
 
 USER_AGENT = 'OsservatorioCivicoBusto/0.1 (+https://f041.github.io/osservatorio-civico-busto-arsizio/)'
 # Decisione dell'utente del 26/11/2026: 24 mesi dall'uscita dell'articolo, scritto in privacy.html. Ne dipendono il periodo

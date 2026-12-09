@@ -9,12 +9,16 @@ Nasconde i conteggi sotto SOGLIA (i quadrati sotto soglia non compaiono proprio)
 Gli elenchi devono coincidere con firestore.rules e js/sicurezza-config.js.
 """
 import json
+import os
 import sys
 from collections import Counter, defaultdict
 from datetime import datetime, timedelta, timezone
 
 from google.cloud import firestore
 from google.cloud.firestore_v1.base_query import FieldFilter
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import quota  # noqa: E402,F401  (un errore di quota di Firestore diventa una riga chiara nei log)
 
 PROJECT_ID = "osservatorio-civico-busto"
 COLLECTION = "segnalazioni"
