@@ -679,12 +679,13 @@ def main():
     if percorso_json.exists():
         vecchi = {e['id']: e for e in json.loads(percorso_json.read_text(encoding='utf-8'))['eventi']}
     eventi = dict(vecchi)
-    eventi.update(portale(vecchi, oggi, storico))
-    # Le associazioni sono siti piccoli: se uno non risponde, o risponde con la pagina di controllo anti-bot del suo
-    # hosting (al Gagarin è successo il 04/12/2026), restano i suoi eventi già letti e le altre fonti vanno avanti.
+    # Se una fonte non risponde, o risponde con la pagina di controllo anti-bot del suo hosting (al Gagarin è successo
+    # il 04/12/2026), restano i suoi eventi già letti e le altre fonti vanno avanti. Vale anche per il portale del
+    # Comune, che il 06/12 e l'08/12/2026 ha risposto con una pagina vuota e fermava tutto il calendario (decisione
+    # dell'utente del 10/12/2026). Il giro dopo riparte dall'ultimo evento letto, quindi non si perde niente.
     # L'avviso compare nel riepilogo di GitHub Actions.
     # Il Gagarin si rilegge ogni giorno per gli ultimi GAGARIN_GIORNI (una richiesta sola): gli eventi più vecchi restano
-    letture = [('gagarin', lambda: gagarin(oggi, storico))] + [
+    letture = [('portale', lambda: portale(vecchi, oggi, storico)), ('gagarin', lambda: gagarin(oggi, storico))] + [
         (a['chiave'], lambda a=a: associazione_eventon(a, vecchi, oggi, storico)) for a in ASSOCIAZIONI_EVENTON]
     for nome, leggi in letture:
         try:
