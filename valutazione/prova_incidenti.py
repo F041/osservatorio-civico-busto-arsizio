@@ -46,7 +46,7 @@ Per ogni incidente:
 - via: la via dell'incidente, scelta solo dall'elenco. incrocio: l'altra via se è avvenuto a un incrocio o rotonda, null
   altrimenti.
 - mezzi: i mezzi e le persone coinvolte (auto, moto, bici, monopattino, pedone, camion, autobus). Scooter e motorini sono
-  moto.
+  moto. «Veicoli», «vetture» o «macchine» senza altri dettagli, come in un tamponamento a catena, sono auto.
 - feriti e morti: quanti, solo se l'articolo lo dice o si conta dal testo; null se non si sa. Un ferito «grave» o in
   «codice rosso» conta fra i feriti.
 - gravi: true se almeno un ferito è grave (codice rosso, prognosi riservata, elisoccorso), false se l'articolo dice che
@@ -54,6 +54,12 @@ Per ogni incidente:
 - fuga: true se qualcuno coinvolto è scappato senza soccorrere.
 - seguito: true se l'articolo racconta un incidente già successo nei giorni prima (indagini, un ferito morto dopo,
   processo) e non è la prima notizia.
+- ricordato: true se l'incidente è avvenuto più di un mese prima della pubblicazione e l'articolo lo ricorda
+  (anniversari, processi, «l'anno scorso», un precedente citato per confronto). In quel caso data è il giorno
+  dell'incidente se si capisce, altrimenti null. Un incidente di pochi giorni prima raccontato di nuovo è seguito, non
+  ricordato.
+- alcol: true se l'articolo dice che un conducente coinvolto era ubriaco, positivo all'alcoltest o sotto l'effetto di
+  droghe; false se non lo dice.
 - riassunto: una frase neutra di massimo 160 caratteri su cosa è successo. Mai nomi, età, nazionalità, targhe o
   professioni delle persone.
 
@@ -69,7 +75,7 @@ def schema(vie):
             'episodi': {'type': 'array', 'items': {
                 'type': 'object', 'additionalProperties': False,
                 'required': ['data', 'fascia', 'via', 'incrocio', 'mezzi', 'feriti', 'morti', 'gravi', 'fuga', 'seguito',
-                             'riassunto'],
+                             'ricordato', 'alcol', 'riassunto'],
                 'properties': {
                     'data': {'type': ['string', 'null'], 'pattern': r'^\d{4}-\d{2}-\d{2}$'},
                     'fascia': {'enum': FASCE + [None]},
@@ -81,6 +87,8 @@ def schema(vie):
                     'gravi': {'type': ['boolean', 'null']},
                     'fuga': {'type': 'boolean'},
                     'seguito': {'type': 'boolean'},
+                    'ricordato': {'type': 'boolean'},
+                    'alcol': {'type': 'boolean'},
                     'riassunto': {'type': 'string', 'maxLength': 160},
                 }}},
             'scarto': {'type': ['string', 'null'], 'maxLength': 160},
@@ -105,6 +113,13 @@ def chiedi(sch, messaggio, cartella):
         quota.controlla_claude(r.get('result'))
         return {'errore': str(r.get('result'))[-300:], 'secondi': secondi}
     return {'risposta': r['structured_output'], 'secondi': secondi}
+
+
+def vecchio_schema(r):
+    """Un articolo con incidenti letto prima del 10/12/2026, senza i campi `ricordato` e `alcol` (richiesta dell'utente:
+    nessun incidente diceva dell'alcol, e gli incidenti vecchi ricordati finivano sulla mappa con il giorno
+    dell'articolo). Si rilegge; quelli senza incidenti no, perché i campi nuovi non cambiano niente."""
+    return any('alcol' not in e for e in (r['estrazione'].get('risposta') or {}).get('episodi') or [])
 
 
 def analizza(a, vie, pulito, cartella):
@@ -141,7 +156,8 @@ def main():
     for giro in range(int(os.environ.get('GIRI', 48))):
         fatti = set()
         if uscita.exists():
-            fatti = {r['id'] for r in map(json.loads, open(uscita, encoding='utf-8')) if 'errore' not in r['estrazione']}
+            fatti = {r['id'] for r in map(json.loads, open(uscita, encoding='utf-8')) if 'errore' not in r['estrazione']
+                     and not vecchio_schema(r)}
         da_fare = [s for s in scelti if s[0]['id'] not in fatti]
         print(f'{time.strftime("%d/%m %H:%M")} {len(articoli)} articoli, {len(scelti)} con una via di Busto e una parola '
               f'da incidente, {len(da_fare)} da analizzare', flush=True)

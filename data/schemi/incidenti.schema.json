@@ -55,6 +55,7 @@
           "morti",
           "gravi",
           "fuga",
+          "alcol",
           "riassunto",
           "testate",
           "articoli",
@@ -142,6 +143,10 @@
           "fuga": {
             "type": "boolean",
             "description": "Vero se un veicolo è fuggito."
+          },
+          "alcol": {
+            "type": "boolean",
+            "description": "Vero se un articolo dice che un conducente coinvolto era ubriaco, positivo all'alcoltest o sotto l'effetto di droghe. Chiesto dal 10/12/2026."
           },
           "riassunto": {
             "type": "string",

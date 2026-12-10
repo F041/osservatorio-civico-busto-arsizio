@@ -160,7 +160,9 @@ def main(entrata, uscita, tsv=None):
             giorno = date.fromisoformat(e['data']) if e.get('data') else pubblicato
             if giorno > pubblicato:
                 giorno = pubblicato
-            if (pubblicato - giorno).days > RICORDO_GIORNI:
+            # `ricordato` (dal 10/12/2026): Haiku dice che l'incidente è di più di un mese prima, anche quando non sa il
+            # giorno e la data resterebbe quella dell'articolo
+            if (pubblicato - giorno).days > RICORDO_GIORNI or e.get('ricordato'):
                 scartati += 1
                 continue
             gruppi[(giorno.isoformat(), e['via'])].append((a, e))
@@ -186,6 +188,9 @@ def main(entrata, uscita, tsv=None):
             'morti': max((e['morti'] for e in eps if e.get('morti') is not None), default=None),
             'gravi': any(e.get('gravi') for e in eps),
             'fuga': any(e.get('fuga') for e in eps),
+            # Dal 10/12/2026: un articolo dice che un conducente era ubriaco o drogato. Gli articoli letti prima non lo
+            # chiedevano: per loro vale falso
+            'alcol': any(e.get('alcol') for e in eps),
             'riassunto': '',
             'testate': sorted({a['fonte'] for a, _ in voci}),
             'articoli': len({a['id'] for a, _ in voci}),

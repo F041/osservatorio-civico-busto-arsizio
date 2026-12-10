@@ -34,7 +34,17 @@ Promise.all([caricaMappa(), caricaJson('data/incidenti.json')]).then(([mappa, da
         if (daTabella) mappa_.mostra(nome);
         dettaglio.scrollIntoView({ block: 'nearest' });
     };
-    contenitore.append(fMezzo.gruppo);
+    // Solo gli incidenti con alcol o droghe (dal 10/12/2026, come il segno «alcol» in Sicurezza): compare solo se
+    // qualche incidente ce l'ha
+    const fAlcol = crea('fieldset', 'news-signs-filter');
+    fAlcol.hidden = !tutti.some(i => i.alcol);
+    fAlcol.append(crea('legend', 'map-source-label', 'Solo gli incidenti con'));
+    const conAlcol = crea('input');
+    conAlcol.type = 'checkbox';
+    const etichettaAlcol = crea('label');
+    etichettaAlcol.append(conAlcol, crea('span', '', 'alcol o droghe'));
+    fAlcol.append(etichettaAlcol);
+    contenitore.append(fMezzo.gruppo, fAlcol);
     const mappa_ = mappaVie(contenitore, mappa, {
         etichetta: 'Mappa delle vie con incidenti', unita: 'incidenti', alClick: mostraVia, insieme: ICONE_MEZZI, nomi: MEZZI,
     });
@@ -63,11 +73,12 @@ Promise.all([caricaMappa(), caricaJson('data/incidenti.json')]).then(([mappa, da
     }
     function filtra() {
         const [mezzo] = fMezzo.valori();
-        scelti = tutti.filter(i => !mezzo || i.mezzi.includes(mezzo));
+        scelti = tutti.filter(i => (!mezzo || i.mezzi.includes(mezzo)) && (!conAlcol.checked || i.alcol));
         nav.serie(scelti);
         disegna(...nav.periodo());
     }
     fMezzo.gruppo.addEventListener('change', filtra);
+    conAlcol.addEventListener('change', filtra);
     filtra();
     stato.remove();
 }).catch(err => {
@@ -81,7 +92,7 @@ function voceIncidente(i) {
     voce.append(crea('h4', '', i.incrocio ? `${quando}, incrocio con ${i.incrocio}` : quando));
     const chi = i.mezzi.map(m => MEZZI[m]?.toLowerCase() ?? m).join(', ');
     const esito = [i.morti ? `${i.morti} ${i.morti === 1 ? 'morto' : 'morti'}` : '', i.feriti ? `${i.feriti} ${i.feriti === 1 ? 'ferito' : 'feriti'}` : '',
-        i.gravi ? 'feriti gravi' : '', i.fuga ? 'un veicolo è fuggito' : ''].filter(Boolean).join(', ');
+        i.gravi ? 'feriti gravi' : '', i.fuga ? 'un veicolo è fuggito' : '', i.alcol ? 'alcol o droghe' : ''].filter(Boolean).join(', ');
     voce.append(crea('p', 'safety-muted', [chi && `Coinvolti: ${chi}`, esito].filter(Boolean).join('. ')));
     if (i.riassunto) voce.append(crea('p', '', i.riassunto));
     voce.append(fonti(i));
