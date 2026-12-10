@@ -16,6 +16,12 @@ interface Props {
     fogli?: string[];
 }
 const { titolo, descrizione, sottotitolo, sezione, pagina, fogli = [] } = Astro.props;
+// Indirizzo completo della pagina e dell'immagine di anteprima, da site e base di astro.config.mjs: con il dominio
+// nuovo si aggiornano da soli. L'anteprima (img/anteprima.png, 1200×630) è quella che mostrano WhatsApp, Telegram, i
+// social e le chat quando qualcuno incolla un link del sito
+const radice = new URL(import.meta.env.BASE_URL.replace(/\/?$/, '/'), Astro.site);
+const indirizzo = new URL(pagina === 'index.html' ? '' : pagina, radice).href;
+const anteprima = new URL('img/anteprima.png', radice).href;
 ---
 <!DOCTYPE html>
 <html lang="it">
@@ -27,6 +33,18 @@ const { titolo, descrizione, sottotitolo, sezione, pagina, fogli = [] } = Astro.
     <link rel="stylesheet" href="fonts/titillium-web.css">
     <title>{titolo} - Osservatorio civico Busto Arsizio</title>
     {descrizione && <meta name="description" content={descrizione}>}
+    <link rel="canonical" href={indirizzo}>
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Osservatorio civico Busto Arsizio">
+    <meta property="og:locale" content="it_IT">
+    <meta property="og:title" content={`${titolo} - Osservatorio civico Busto Arsizio`}>
+    {descrizione && <meta property="og:description" content={descrizione}>}
+    <meta property="og:url" content={indirizzo}>
+    <meta property="og:image" content={anteprima}>
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Osservatorio civico Busto Arsizio: sicurezza, manutenzione delle strade, pagamenti del Comune, popolazione ed eventi">
+    <meta name="twitter:card" content="summary_large_image">
     {fogli.map(f => <link rel="stylesheet" href={f}>)}
     <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
     <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
