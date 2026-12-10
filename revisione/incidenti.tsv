@@ -1,1 +1,200 @@
 id	esito	giorno	via	feriti_giusti	morti_giusti
+2b2226b09040	ok	2024-12-09	Largo Gaetano Giardino		
+aa818dbba0c8	ok	2024-12-11	Via Quintino Sella		
+769a22328416	ok	2024-12-16	Viale Duca d'Aosta		
+827c2913fbab	ok	2024-12-16	Via Francesco Ferrer		
+4a7d2cf9df3b	no	2025-01-15	Viale Toscana		
+8e0fb85f3fe0	ok	2025-01-17	Viale Luigi Pirandello		
+cc34867178b8	ok	2025-01-22	Viale Toscana		
+e6a3eb15d399	ok	2025-02-07	Via Gioacchino Rossini		
+9418a948d93c	ok	2025-02-14	Viale Giovanni Boccaccio		
+c8c391ba1d9e	ok	2025-02-15	Via Luigi Maino	3	-
+1ae0187306c4	ok	2025-03-04	Via dei Mille		
+373b90120763	ok	2025-03-07	Via Grazia Deledda		
+18c3e88e174c	ok	2025-03-14	Via Quintino Sella		
+2d1900f6350f	ok	2025-03-15	Viale Stelvio		
+c8edbfb84c95	ok	2025-03-15	Piazza Tripoli		
+828e83c61a45	ok	2025-03-28	Via Novara		
+e5ad68edc76e	ok	2025-04-08	Via Magenta		
+79adece55c0a	ok	2025-04-13	Viale Luigi Pirandello		
+5965ebcacdc1	ok	2025-04-24	Via Mauro Venegoni		
+5a2825d547c0	ok	2025-04-24	Viale Stelvio		
+98a23ad16fbe	ok	2025-04-24	Via Favana		
+eb0741ccdf31	ok	2025-05-09	Via Mentana		
+a07d579d56f1	ok	2025-05-14	Corso Sempione		
+07849a1df510	ok	2025-05-22	Via Benvenuto Cellini		
+b2cd4f87c455	ok	2025-06-03	Viale Vittorio Alfieri		
+e620f2cbaf12	ok	2025-06-07	Via Lonate Pozzolo		
+290a328ef8cc	ok	2025-06-11	Viale della Repubblica		
+77b85013ffe3	ok	2025-06-11	Viale Vittorio Alfieri		
+b9867f7001e5	ok	2025-06-17	Viale Duca d'Aosta	1	1
+a248a88db3ab	ok	2025-06-19	Via Domodossola		
+ec3f321201af	ok	2025-06-22	Viale Giovanni Boccaccio		
+eedcfd403178	ok	2025-07-04	Viale Vittorio Alfieri		
+2b1f744b0fce	ok	2025-07-09	Viale Lombardia		
+cf6423ad4af5	ok	2025-07-09	Viale Luigi Cadorna	1	0
+bb0fc13032ff	ok	2025-07-14	Viale Luigi Pirandello	1	-
+c8295dfdf4c9	ok	2025-07-15	Via Fagnano Olona		
+11cec9337fe9	ok	2025-07-17	Viale Toscana		
+e963f457db9f	ok	2025-07-18	Via Torino		
+0238e083f9a8	ok	2025-08-01	Via Magenta		
+271399c97fd0	ok	2025-08-09	Viale della Repubblica		
+c74e616f8569	ok	2025-08-09	Via Quintino Sella		
+b9ba083f2bec	ok	2025-08-25	Via Ponzella		
+16fc4550b914	ok	2025-08-27	Via Tommaso Rodari		
+4c0c6315273a	ok	2025-08-27	Via Biagio Bellotti		
+6e1c7bd4f928	ok	2025-08-27	Viale Luigi Pirandello		
+70893ef09dc6	ok	2025-08-29	Via Ca' Bianca		
+36587beb67f5	ok	2025-09-16	Via Lonate Pozzolo		
+abc06d8f905e	ok	2025-09-16	Viale Toscana		
+37dc90a8f47e	ok	2025-09-18	Via Bernardino De Bustis / Via Ubertino de Bustis		
+6dac8c864514	ok	2025-09-18	Via Bernardino De Bustis		
+31e091b705a7	ok	2025-09-26	Piazza Alessandro Manzoni		
+61de2f1ad5cd	ok	2025-10-03	Via Montello		
+9a92f40bfc9e	ok	2025-10-03	Busto Arsizio FS		
+338a116f9a69	ok	2025-10-06	Via Bonsignora		
+be75c7a357ee	ok	2025-10-06	Via Milazzo		
+cbb3a4189106	ok	2025-10-06	Viale Duca d'Aosta		
+d0d224e2d74f	ok	2025-10-06	Via Peschiera		
+efcf6a06f333	ok	2025-10-06	Via Vincenzo Bellini		
+f00e34ea718e	ok	2025-10-06	Viale Trentino		
+5e99cba713b3	ok	2025-10-07	Via Monte Grappa		
+94736b5aac62	ok	2025-10-08	Viale Armando Diaz		
+e53f586f256e	ok	2025-10-08	Via Grosseto		
+33e51f31ca4e	ok	2025-10-14	Via Tommaso Rodari		
+35a473a494c8	ok	2025-10-14	Via Marco Polo		
+8f24769d4168	ok	2025-10-14	Corso Sempione		
+6f7c67599526	ok	2025-10-15	Via Milazzo		
+95cd7c70f82c	ok	2025-10-15	Via Salvo D'Acquisto		
+3d0b79a2093a	ok	2025-10-20	Viale Vittorio Alfieri		
+68d2101ee291	ok	2025-10-20	Viale Lombardia		
+725f81fdb1bb	ok	2025-10-20	Via Vesuvio		
+d6ec3e07ef62	ok	2025-10-23	Via Monfalcone		
+f0740d2e1905	ok	2025-10-23	Via Cardinal Simone		
+549fe74ce2c0	no	2025-10-25	Via Palmiro Togliatti		
+d8130b8ddd34	no	2025-10-25	Via Milazzo		
+fce9590989a3	ok	2025-10-25	Viale Stelvio		
+ab013733c1c3	ok	2025-10-27	Corso Venti Settembre		
+ae73fcc62301	ok	2025-10-28	Viale della Repubblica		
+a0c7d5161bb3	ok	2025-10-29	Piazzale Rodolfo Crespi		
+45ec1134758d	ok	2025-10-30	Via Lonate Pozzolo		
+62ffb5f63394	ok	2025-10-30	Via Alfonso Lamarmora		
+97fc06dcf958	ok	2025-10-30	Via Pietro Micca		
+d2060da8d6e4	ok	2025-11-02	Viale Armando Diaz		
+270e0edb182a	ok	2025-11-07	Viale Giovanni Boccaccio		
+073c21353c7a	ok	2025-11-08	Viale Ippolito Nievo		
+08b42330e60c	ok	2025-11-10	Viale Luigi Cadorna		
+39d2ecd0c505	ok	2025-11-10	Viale Virgilio Publio Marone		
+e67882e4bcb7	ok	2025-11-19	Via Generale Cantore		
+f65c2fce21cc	ok	2025-11-20	Via Pavia		
+36456699fb95	ok	2025-11-21	Via Gioacchino Rossini		
+f31f63b4f1f8	ok	2025-11-21	Piazza Trento e Trieste		
+7ab63a5221c9	ok	2025-11-27	Via Donatori del Sangue	2	-
+84c9ac2bde78	ok	2025-11-27	Via Isonzo		
+eda7ca268843	no	2025-11-29	Via Vincenzo Bellini		
+dcbf7fc2219f	ok	2025-12-02	Viale Duca d'Aosta		
+0bade9ce1bfc	ok	2025-12-03	Via Lonate Pozzolo		
+e315a0e89d39	ok	2025-12-06	Corso Venti Settembre		
+2bd1e56b591d	ok	2025-12-12	Corso Sempione		
+99a8b2c1faf6	ok	2025-12-17	Via Busto Fagnano		
+e03443829add	ok	2025-12-17	Piazza Trento e Trieste		
+7eb637d13fd2	ok	2025-12-24	Viale Sicilia		
+bdd0b4059472	ok	2025-12-27	Via Tito Speri		
+cb67169a5ea5	ok	2026-01-01	Corso Sempione		
+484304371e39	ok	2026-01-07	Via Vincenzo Bellini		
+759c59cda296	ok	2026-01-07	Viale Giovanni Boccaccio		
+c0fe998dbd75	ok	2026-01-08	Viale Stelvio		
+6c33de3dcc67	ok	2026-01-09	Piazza Cristoforo Colombo		
+3903a4bf303b	ok	2026-01-11	Via Firenze		
+a1ed8a7bae2f	ok	2026-01-11	Via Magenta		
+2f64f1daf3b3	ok	2026-01-14	Corso Venti Settembre		
+f84f23e8c725	ok	2026-01-16	Via Bernardino De Bustis		
+83aca8f8dc88	ok	2026-01-17	Via Bernardino De Bustis / Via Ubertino de Bustis		
+a41a2636ee3d	ok	2026-01-18	Corso Sempione		
+5da6442f3575	ok	2026-01-20	Viale Castelfidardo		
+9d8ac6c96537	ok	2026-01-20	Via Arnaldo da Brescia		
+4c5c163e11bb	ok	2026-02-04	Via Cassano Magnago		
+e1117947f486	ok	2026-02-04	Via Lonate Pozzolo		
+bc24b842e3da	ok	2026-02-16	Viale Stelvio		
+20d345501a17	ok	2026-02-17	Viale Rimembranze		
+44319057f409	ok	2026-02-18	Via Luigi Maino		
+2c5e006e6f35	ok	2026-02-20	Corso Italia		
+a74fa0e0cde8	ok	2026-02-25	Via Contardo Ferrini	1	-
+e3cf0d9ce3e7	ok	2026-02-25	Via Undici Febbraio		
+fafce3849917	ok	2026-02-26	Via Antonio Pozzi / Via Pasquale Pozzi		
+d505af2ac7ae	ok	2026-02-28	Via Gemona		
+5f8bbe309fe4	ok	2026-03-04	Via Palmiro Togliatti		
+b2619eedacbc	ok	2026-03-06	Via Orazio		
+5e1323b2fb44	ok	2026-03-16	Viale Giuseppe Borri	4	-
+c0f3fcbe3eb3	ok	2026-03-19	Viale Stelvio		
+50118c0c07ef	ok	2026-03-21	Via Orazio		
+3f0a61b0eb5f	ok	2026-03-25	Via Bellingera		
+2667cf3318cf	ok	2026-03-30	Piazza Venticinque Aprile		
+823addef4227	ok	2026-04-03	Via Ponzella		
+66e8205d3ad1	ok	2026-04-13	Via Carlo Turati		
+5e7dd2b7de10	ok	2026-04-16	Corso Sempione	1	0
+f37209cff929	ok	2026-04-16	Via Salvatore Rosa	3	0
+8940e95500d7	ok	2026-04-22	Via Luigi Morelli		
+7fabd33fbc7d	ok	2026-04-26	Via Marco Tullio Cicerone		
+7582ae0c3dc3	ok	2026-04-27	Viale Giuseppe Borri		
+c142eb2307cd	ok	2026-04-27	Viale Ippolito Nievo		
+decf84a0f0ba	ok	2026-04-27	Via Olgiate Olona		
+fa3628647e15	ok	2026-04-29	Via Francesco Ferrer		
+f1cde84ea722	ok	2026-04-30	Via Generale Espinasse	2	0
+133db00030aa	ok	2026-05-20	Via Magenta		
+2d5f5d75ac30	ok	2026-05-20	Viale Giovanni Boccaccio		
+ad4aa10d6be9	ok	2026-05-20	Via Quintino Sella		
+c9540bd12da9	ok	2026-05-20	Via Torino		
+d7ff49f47067	ok	2026-05-20	Corso Sempione		
+2d8b4273ed24	ok	2026-05-24	Via Lonate Pozzolo		
+31979f727508	ok	2026-05-27	Via Redipuglia		
+11ad1a774eef	ok	2026-06-07	Corso Europa		
+636306857b11	ok	2026-06-16	Viale Vittorio Alfieri		
+effc8be35bd6	ok	2026-06-23	Via Vincenzo Bellini	0	1
+d583904a1d10	ok	2026-06-26	Via Giuseppe Mazzini		
+95a08f0d484e	ok	2026-06-28	Via Fagnano Olona	1	-
+ceec2f6eacee	ok	2026-06-28	Via Firenze		
+e222864340de	ok	2026-07-01	Via Lodovico Antonio Muratori		
+9a172250ef84	ok	2026-07-07	Viale Sicilia		
+1dd003d70e2b	ok	2026-07-08	Viale Luigi Pirandello		
+a6d5e00587fd	no	2026-07-08	Busto Arsizio Nord		
+77642a6aa669	no	2026-07-12	Via Isonzo		
+49b5b83a3ec0	ok	2026-07-15	Via Goffredo Mameli		
+3ff5c52ad808	ok	2026-07-19	Via Daniele Crespi		
+39259b2b5212	ok	2026-07-26	Viale Stelvio		
+c3c5dfb71572	no	2026-08-17	Piazzale Alcide De Gasperi		
+0bca73b9f8f9	ok	2026-09-02	Viale Toscana		
+283cf25b6b00	ok	2026-09-04	Viale Rimembranze		
+3a931242032a	ok	2026-09-09	Corso Italia		
+d49ff0936d98	ok	2026-09-12	Via Contardo Ferrini		
+4e1ebe7c3af1	ok	2026-09-14	Via Orazio		
+470cd5b8d3c2	ok	2026-09-18	Viale Armando Diaz		
+cedb4e9b6eca	ok	2026-09-18	Via Pietro Verri		
+223da81aea93	no	2026-09-20	Via Baraggioli		
+47056a5340de	ok	2026-09-23	Via Quintino Sella		
+b94a7979afed	no	2026-09-23	Via Guglielmo Marconi		
+d55112ec70bf	ok	2026-09-28	Via Quintino Sella		
+45ac02a2d561	ok	2026-10-03	Via Vincenzo Monti		
+fdf1471376d6	ok	2026-10-04	Viale Toscana		
+8167d252dd35	ok	2026-10-05	Via Guido Gozzano		
+d9b3ecde0abf	ok	2026-10-05	Via Leonardo da Vinci		
+217bdd9c89eb	ok	2026-10-13	Via Vincenzo Bellini		
+c7ac6c1c1a84	ok	2026-10-18	Via Quintino Sella		
+485ca009225e	ok	2026-10-23	Via Giuseppe Mazzini		
+b276e990e572	ok	2026-10-24	Via Cassano Magnago	1	-
+7380d2cc37cb	ok	2026-10-27	Via Don Giovanni Minzoni		
+34c8418a47e9	ok	2026-10-30	Via Gioacchino Rossini		
+07fa5ee7ba12	ok	2026-10-31	Viale Rimembranze		
+d370a44b2b43	ok	2026-11-01	Via Ventiquattro Maggio		
+d3e6613de502	ok	2026-11-01	Via Roberto Culin		
+5ceada9cff1d	ok	2026-11-02	Via Contardo Ferrini		
+6eb7bf12dc32	ok	2026-11-02	Via Roccolo		
+1d1e43c56c2c	ok	2026-11-06	Via Palestro		
+f030c217acea	ok	2026-11-14	Via Mauro Venegoni	2	0
+605d1869fa6b	ok	2026-11-16	Via Milazzo		
+b073843c6047	ok	2026-11-16	Corso Sempione		
+cf8f661d0223	ok	2026-11-19	Via Palestro		
+21d6ac663b06	ok	2026-11-24	Via Palestro		
+fe0286eca526	ok	2026-11-28	Via Palestro		
+781f533f0705	ok	2026-11-29	Via Torquato Tasso		
+e48ccb6da674	ok	2026-12-04	Via Ercole Comerio		
