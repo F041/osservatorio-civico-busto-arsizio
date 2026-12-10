@@ -54,14 +54,39 @@ def codice(giorno, via):
     return hashlib.sha1(f'{giorno}|{via}'.encode()).hexdigest()[:12]
 
 
+def nome(via):
+    """Un nome solo per via. Lo stradario ha voci doppie come «Via Bernardino De Bustis / Via Ubertino de Bustis»: un
+    articolo sceglieva quella, un altro «Via Bernardino De Bustis», e lo stesso incidente diventava due (settembre 2025
+    e gennaio 2026, segnalato dall'utente il 10/12/2026)."""
+    return via.split(' / ')[0] if via else via
+
+
+def incrocio(e):
+    """L'altra via dell'incrocio; Haiku a volte ripete la via stessa (via Verri, settembre 2026), che non è un incrocio."""
+    altra = nome(e.get('incrocio'))
+    return altra if altra and altra != nome(e['via']) else None
+
+
 def stesso_posto(voci, prima):
     """Stesso posto: lo stesso incrocio (anche con via e incrocio scambiati) se tutti e due lo dicono, se no la stessa
     via. Su una via lunga due incroci diversi sono due incidenti (via Palestro, novembre 2026)."""
-    incroci = lambda vv: {frozenset((e['via'], e['incrocio'])) for _, e in vv if e.get('incrocio')}
-    vie = lambda vv: {x for _, e in vv for x in (e['via'], e.get('incrocio')) if x}
+    incroci = lambda vv: {frozenset((nome(e['via']), incrocio(e))) for _, e in vv if incrocio(e)}
+    vie = lambda vv: {x for _, e in vv for x in (nome(e['via']), incrocio(e)) if x}
     if incroci(voci) and incroci(prima):
         return bool(incroci(voci) & incroci(prima))
-    return bool({e['via'] for _, e in voci} & vie(prima) or {e['via'] for _, e in prima} & vie(voci))
+    return bool({nome(e['via']) for _, e in voci} & vie(prima) or {nome(e['via']) for _, e in prima} & vie(voci))
+
+
+def riassunto(eps, feriti, morti):
+    """Il riassunto dell'articolo che dice di più: con i feriti e i morti dell'incidente, poi il più lungo. Prima si
+    prendeva quello del primo articolo letto: per via Mazzini (25/10/2025) era «un pedone investito», mentre gli altri
+    due articoli raccontavano cinque pedoni (segnalato dall'utente il 10/12/2026). Un riassunto scartato dal controllo
+    dei nomi (manutenzione_notizie.py) arriva vuoto e non si sceglie."""
+    con = [e for e in eps if e.get('riassunto')]
+    if not con:
+        return ''
+    return max(con, key=lambda e: (e.get('morti') == morti, e.get('feriti') == feriti, e.get('feriti') is not None,
+                                  len(e['riassunto'])))['riassunto']
 
 
 def stessi_mezzi(voci, prima):
@@ -91,6 +116,7 @@ def aggancia_seguiti(gruppi):
     ultimo racconto è abbastanza vicino (finestra()).
     L'incidente tiene giorno, via e id del primo racconto."""
     tenuti = []
+    senza_primo.clear()
     for (giorno, via), voci in sorted(gruppi.items(), key=lambda kv: (kv[0][0], any(not e.get('data') for _, e in kv[1]))):
         # La finestra parte dall'ultimo racconto: i seguiti di più giorni si agganciano uno all'altro
         adatti = [t for t in tenuti if 0 <= (date.fromisoformat(giorno) - date.fromisoformat(t[2])).days <= finestra(voci, t[1])]
@@ -99,8 +125,18 @@ def aggancia_seguiti(gruppi):
             scelto[1].extend(voci)
             scelto[2] = giorno
             continue
+        # Un seguito senza data che non trova il primo racconto parla di un incidente di cui non si sa il giorno, spesso
+        # vecchio: «un pedone travolto circa un anno fa, ancora in gravi condizioni» (via Don Minzoni, ottobre 2026)
+        # finiva sulla mappa con il giorno dell'articolo. Non si conta
+        if all(e.get('seguito') and not e.get('data') for _, e in voci):
+            senza_primo.append(((giorno, via), voci))
+            continue
         tenuti.append([(giorno, via), list(voci), giorno])
     return [(chiave, voci) for chiave, voci, _ in tenuti]
+
+
+# I seguiti senza data e senza il primo racconto, scartati dall'ultimo aggancia_seguiti(), per il riepilogo
+senza_primo = []
 
 
 def revisione(percorso):
@@ -143,19 +179,19 @@ def main(entrata, uscita, tsv=None):
             'controllato': esito.get('esito') == 'ok',
             'giorno': giorno,
             'via': via,
-            'incrocio': next((e['incrocio'] for e in eps if e.get('incrocio')), None),
+            'incrocio': next((incrocio(e) for e in eps if incrocio(e)), None),
             'fascia': next((e['fascia'] for e in eps if e.get('fascia')), None),
             'mezzi': sorted({m for e in eps for m in e.get('mezzi') or []}),
             'feriti': max((e['feriti'] for e in eps if e.get('feriti') is not None), default=None),
             'morti': max((e['morti'] for e in eps if e.get('morti') is not None), default=None),
             'gravi': any(e.get('gravi') for e in eps),
             'fuga': any(e.get('fuga') for e in eps),
-            # Un riassunto scartato dal controllo dei nomi (manutenzione_notizie.py) arriva vuoto: si prende il prossimo
-            'riassunto': next((e['riassunto'] for e in eps if e.get('riassunto')), ''),
+            'riassunto': '',
             'testate': sorted({a['fonte'] for a, _ in voci}),
             'articoli': len({a['id'] for a, _ in voci}),
             'link': link(a for a, _ in voci),
         })
+        incidenti[-1]['riassunto'] = riassunto(eps, incidenti[-1]['feriti'], incidenti[-1]['morti'])
         for campo in ('feriti', 'morti'):
             valore = (esito.get(f'{campo}_giusti') or '').strip()
             if not valore or not (valore == '-' or valore.isdigit()):
@@ -177,7 +213,7 @@ def main(entrata, uscita, tsv=None):
         f.write(testa + ',\n "incidenti": [\n' + ',\n'.join('  ' + json.dumps(i, ensure_ascii=False) for i in incidenti)
                 + '\n ]\n}\n')
     episodi = sum(len(v) for v in gruppi.values())
-    print(f'Scritto {uscita}: {len(incidenti)} incidenti da {episodi} episodi; {scartati} ricordati e scartati; '
+    print(f'Scritto {uscita}: {len(incidenti)} incidenti da {episodi} episodi; {scartati} ricordati e scartati, {len(senza_primo)} seguiti senza data e senza il primo racconto; '
           f'revisione: {sum(i["controllato"] for i in incidenti)} controllati, {tolti} tolti, {corretti} numeri corretti')
 
 
