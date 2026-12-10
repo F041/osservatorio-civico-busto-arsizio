@@ -67,6 +67,15 @@ Promise.all([caricaMappa(), caricaJson('data/incidenti.json')]).then(([mappa, da
             (morti ? `, ${integer.format(morti)} ${morti === 1 ? 'morto' : 'morti'}` : '') + '. Sulla mappa e nella tabella ' +
             `${conta.length === 1 ? 'la via' : `le ${integer.format(conta.length)} vie`} con almeno ${SOGLIA} incidenti.`;
         tabellaVie(elenco, conta, { didascalia: 'Vie e luoghi con più incidenti nel periodo', alClick: mostraVia, sullaMappa: mappa_.sullaMappa });
+        // Con «alcol o droghe» gli incidenti sono pochi e quasi mai due nella stessa via: la mappa resterebbe vuota,
+        // quindi si elencano tutti quelli del periodo, dal più recente
+        if (conAlcol.checked) {
+            const suoi = [...nelPeriodo].sort((x, y) => y.giorno.localeCompare(x.giorno));
+            dettaglio.replaceChildren(crea('h3', '', 'Incidenti con alcol o droghe nel periodo'), ...(suoi.length
+                ? suoi.map(i => { const v = voceIncidente(i); v.prepend(crea('p', 'safety-muted', i.via)); return v; })
+                : [crea('p', 'safety-muted', 'Nessuno in questo periodo: allarga il periodo sotto la mappa.')]));
+            return;
+        }
         dettaglio.replaceChildren(crea('p', 'safety-muted', conta.length
             ? 'Tocca una via sulla mappa o nella tabella per vedere i suoi incidenti.'
             : `Nessuna via ha almeno ${SOGLIA} incidenti in questo periodo: allarga il periodo sotto la mappa.`));
