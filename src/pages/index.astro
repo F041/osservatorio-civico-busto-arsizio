@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 ---
-<Base titolo="Sicurezza" descrizione="Furti, aggressioni, vandalismi e altri fatti di cronaca a Busto Arsizio raccontati dalle testate locali, con la mappa delle vie dove succedono più spesso." sottotitolo="Sicurezza · Panoramica" sezione="sicurezza" pagina="index.html" fogli={["vendor/leaflet/leaflet.css"]}>
+<Base titolo="Sicurezza" descrizione="Furti, aggressioni, vandalismi e altri fatti di cronaca a Busto Arsizio raccontati dalle testate locali, con la mappa delle vie dove succedono più spesso." sottotitolo="Sicurezza · Mappa dei fatti" sezione="sicurezza" pagina="index.html" fogli={["vendor/leaflet/leaflet.css"]}>
     <script slot="head" is:inline>
         // I vecchi link alla ricerca pagamenti (index.html?q=...) ora vanno su pagamenti.html
         if (new URLSearchParams(location.search).has('q')) location.replace('pagamenti.html' + location.search);

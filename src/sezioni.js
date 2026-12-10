@@ -18,7 +18,8 @@ export const SCHEDE = {
     sicurezza: {
         etichetta: 'Sicurezza',
         voci: [
-            { href: 'index.html', nome: 'Panoramica' },
+            // Dal 10/12/2026 (richiesta dell'utente): «Panoramica» non diceva che qui ci sono la mappa e i numeri dei fatti
+            { href: 'index.html', nome: 'Mappa dei fatti' },
             { href: 'ultimi-fatti.html', nome: 'Ultimi fatti' },
             // Dal 01/12/2026 (decisione dell'utente): un incidente è un pericolo per le persone, quindi sta in Sicurezza
             { href: 'incidenti.html', nome: 'Incidenti stradali' },
