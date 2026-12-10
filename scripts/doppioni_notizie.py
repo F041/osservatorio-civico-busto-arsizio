@@ -176,7 +176,7 @@ def main():
             if errore:
                 errori += 1
                 # Log delle Actions pubblico: il messaggio di Haiku può contenere pezzi dei riassunti
-                print(f"ERRORE {a['id']} {b['id']}: " + ('' if os.environ.get('GITHUB_ACTIONS') else errore[:100]),
+                print(f"ERRORE {a['id']} {b['id']}: " + (quota.tipo_errore(errore) if os.environ.get('GITHUB_ACTIONS') else errore[:100]),
                       flush=True)
                 continue
             # Resta il fatto già controllato a mano, poi il più vecchio: la revisione vale per id

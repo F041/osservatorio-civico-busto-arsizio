@@ -118,6 +118,7 @@ def main():
     # svuotato il file delle risposte, che veniva riscritto da capo. Con un errore di scrittura il file vecchio resta
     # com'era; con un'interruzione (Ctrl+C) si tiene quello che è già stato analizzato
     nuovo = Path(arg.uscita + '.nuovo')
+    errori = risposte = 0
     try:
         with open(nuovo, 'w', encoding='utf-8', newline='\n') as f, ThreadPoolExecutor(arg.paralleli) as pool:
             for r in fatte:
@@ -126,7 +127,9 @@ def main():
                 f.write(json.dumps(r, ensure_ascii=False) + '\n')
                 f.flush()
                 est = r['estrazione']
-                stato = ('filtrato' if est is None else 'ERRORE ' + ('' if PUBBLICO else est['errore'][:80]) if 'errore' in est
+                errori += bool(est and 'errore' in est)
+                risposte += bool(est and 'errore' not in est)
+                stato = ('filtrato' if est is None else 'ERRORE ' + (quota.tipo_errore(est['errore']) if PUBBLICO else est['errore'][:80]) if 'errore' in est
                          else f"episodi={len(est['risposta']['episodi'])} in {est['secondi']}s")
                 print(f"{r['id']} {stato}", flush=True)
     except OSError:
@@ -135,6 +138,13 @@ def main():
     finally:
         if nuovo.exists():
             os.replace(nuovo, arg.uscita)
+    # Dal 06/12 al 10/12/2026 Haiku non ha risposto a nessun articolo (molto probabilmente il token) e il workflow è rimasto verde:
+    # nessuno se n'è accorto. Ora, se non risponde mai, il passo fallisce e GitHub manda la mail del workflow fallito.
+    # Gli articoli con un errore si riprendono al giro dopo (analisi_giornaliera.py guarda gli ultimi 7 giorni)
+    if errori and not risposte:
+        quota.annota('Haiku non ha risposto', f'Nessuna risposta di Haiku su {errori} articoli: niente fatti nuovi '
+                     'oggi. Il tipo di errore è scritto accanto a ogni articolo nel log.')
+        return 1
 
 
 if __name__ == '__main__':

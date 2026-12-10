@@ -22,6 +22,7 @@ sys.path.insert(0, str(QUI.parent / 'scripts'))
 sys.path.insert(0, str(QUI))
 from vie_busto import Stradario, togli_copie  # noqa: E402
 import prova_incidenti  # noqa: E402
+import quota  # noqa: E402  (tipo degli errori di Claude nei log delle Actions)
 
 MAX_TESTO = 8000
 PAROLE = re.compile(r'\bbuch[ea]\b|asfalt|marciapied|dissest|lampion|illuminazione|al buio|potatur|alber[oi]|'
@@ -150,7 +151,7 @@ def main():
                 f.flush()
                 est = r['estrazione']
                 errori += 'errore' in est
-                print(r['id'], 'ERRORE ' + ('' if os.environ.get('GITHUB_ACTIONS') else est['errore'][:80]) if 'errore' in est
+                print(r['id'], 'ERRORE ' + (quota.tipo_errore(est['errore']) if os.environ.get('GITHUB_ACTIONS') else est['errore'][:80]) if 'errore' in est
                       else f"episodi={len(est['risposta']['episodi'])}", flush=True)
         if not errori:
             break

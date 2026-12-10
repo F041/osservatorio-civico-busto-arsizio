@@ -243,7 +243,7 @@ def main():
             if errore:
                 errori += 1
                 # Log delle Actions pubblico: il messaggio di Haiku può contenere pezzi del riassunto
-                print(f'ERRORE {chiave}: ' + ('' if os.environ.get('GITHUB_ACTIONS') else errore[:100]), flush=True)
+                print(f'ERRORE {chiave}: ' + (quota.tipo_errore(errore) if os.environ.get('GITHUB_ACTIONS') else errore[:100]), flush=True)
                 continue
             memoria.setdefault((url, chiave), {}).update(risposta)
             f.write(json.dumps({'url': url, 'chiave': chiave, **risposta}, ensure_ascii=False) + '\n')

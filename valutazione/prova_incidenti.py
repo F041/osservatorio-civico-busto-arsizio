@@ -156,7 +156,7 @@ def main():
                 f.flush()
                 est = r['estrazione']
                 errori += 'errore' in est
-                print(r['id'], 'ERRORE ' + ('' if os.environ.get('GITHUB_ACTIONS') else est['errore'][:80]) if 'errore' in est
+                print(r['id'], 'ERRORE ' + (quota.tipo_errore(est['errore']) if os.environ.get('GITHUB_ACTIONS') else est['errore'][:80]) if 'errore' in est
                       else f"incidenti={len(est['risposta']['episodi'])}", flush=True)
         if not errori:
             break
