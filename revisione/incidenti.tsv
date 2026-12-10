@@ -137,7 +137,7 @@ f37209cff929	ok	2026-04-16	Via Salvatore Rosa	3	0
 8940e95500d7	ok	2026-04-22	Via Luigi Morelli		
 7fabd33fbc7d	ok	2026-04-26	Via Marco Tullio Cicerone		
 7582ae0c3dc3	ok	2026-04-27	Viale Giuseppe Borri		
-c142eb2307cd	ok	2026-04-27	Viale Ippolito Nievo		
+c142eb2307cd	no	2026-04-27	Viale Ippolito Nievo		
 decf84a0f0ba	ok	2026-04-27	Via Olgiate Olona		
 fa3628647e15	ok	2026-04-29	Via Francesco Ferrer		
 f1cde84ea722	ok	2026-04-30	Via Generale Espinasse	2	0
@@ -169,7 +169,7 @@ c3c5dfb71572	no	2026-08-17	Piazzale Alcide De Gasperi
 d49ff0936d98	ok	2026-09-12	Via Contardo Ferrini		
 4e1ebe7c3af1	ok	2026-09-14	Via Orazio		
 470cd5b8d3c2	ok	2026-09-18	Viale Armando Diaz		
-cedb4e9b6eca	ok	2026-09-18	Via Pietro Verri		
+cedb4e9b6eca	no	2026-09-18	Via Pietro Verri		
 223da81aea93	no	2026-09-20	Via Baraggioli		
 47056a5340de	ok	2026-09-23	Via Quintino Sella		
 b94a7979afed	no	2026-09-23	Via Guglielmo Marconi		
