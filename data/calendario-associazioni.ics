@@ -24,7 +24,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:gagarin-5436@osservatorio-civico-busto-arsizio
-DTSTAMP:20261209T203617Z
+DTSTAMP:20261210T222437Z
 DTSTART;TZID=Europe/Rome:20261212T213000
 SUMMARY:Guesan + LaClass + Killmibitch | Suburban Beats
 DESCRIPTION:🎟️ Ingresso 8€ alla porta\, 7€ + ddp su Dice 🔴 Rise
@@ -37,7 +37,7 @@ URL:https://www.circologagarin.it/concerti/guesan-laclass-killmibitch-subur
 END:VEVENT
 BEGIN:VEVENT
 UID:gagarin-5429@osservatorio-civico-busto-arsizio
-DTSTAMP:20261209T203617Z
+DTSTAMP:20261210T222437Z
 DTSTART;TZID=Europe/Rome:20261213T160000
 SUMMARY:SubUrban Fair di Natale!
 DESCRIPTION:Dalle 16:00 – Suburban Fair con artigianato\, creatività\, i
@@ -49,7 +49,7 @@ URL:https://www.circologagarin.it/eventi/suburban-fair-di-natale/
 END:VEVENT
 BEGIN:VEVENT
 UID:gagarin-5443@osservatorio-civico-busto-arsizio
-DTSTAMP:20261209T203617Z
+DTSTAMP:20261210T222437Z
 DTSTART;TZID=Europe/Rome:20261218T213000
 SUMMARY:Sogliæ | Blue 2147 meets Teona Lomsadze + Lo Spettro
 DESCRIPTION:🎟 Ingresso 7€ alla porta\, 7€ + ddp su Dice. 🔴 Riserv
@@ -62,7 +62,7 @@ URL:https://www.circologagarin.it/concerti/sogliae-blue-2147-meets-teona-lo
 END:VEVENT
 BEGIN:VEVENT
 UID:gagarin-5452@osservatorio-civico-busto-arsizio
-DTSTAMP:20261209T203617Z
+DTSTAMP:20261210T222437Z
 DTSTART;TZID=Europe/Rome:20261219T183000
 SUMMARY:Big Band Borsound 1919 | Jazz Legs + Pesca dei Regali Trash
 DESCRIPTION:Sabato 19 dicembre Dalle 18:30 | Ballo Libero Dalle 21:00 | Big
@@ -75,7 +75,7 @@ URL:https://www.circologagarin.it/concerti/big-band-borsound-1919-jazz-legs
 END:VEVENT
 BEGIN:VEVENT
 UID:gagarin-5455@osservatorio-civico-busto-arsizio
-DTSTAMP:20261209T203617Z
+DTSTAMP:20261210T222437Z
 DTSTART;TZID=Europe/Rome:20261220T190000
 SUMMARY:Downtown Boys | Gagarin Matinée
 DESCRIPTION:🎟 Ingresso 12€ in cassa\, 12€ + ddp su Dice 🔴 Riserva
@@ -87,7 +87,7 @@ URL:https://www.circologagarin.it/concerti/downtown-boys-gagarin-matinee/
 END:VEVENT
 BEGIN:VEVENT
 UID:gagarin-5466@osservatorio-civico-busto-arsizio
-DTSTAMP:20261209T203617Z
+DTSTAMP:20261210T222437Z
 DTSTART;TZID=Europe/Rome:20261222T213000
 SUMMARY:Hambone | Live al Circolo
 DESCRIPTION:Ingresso Up to You riservato soc* ARCI\, facci sapere se ci sei
@@ -98,8 +98,49 @@ DESCRIPTION:Ingresso Up to You riservato soc* ARCI\, facci sapere se ci sei
 URL:https://www.circologagarin.it/concerti/hambone-live-al-circolo/
 END:VEVENT
 BEGIN:VEVENT
+UID:gagarin-5488@osservatorio-civico-busto-arsizio
+DTSTAMP:20261210T222437Z
+DTSTART;TZID=Europe/Rome:20270108T200000
+SUMMARY:Ninja Night | CineUnderground x Circolo Gagarin
+DESCRIPTION:🔴 Ingresso gratuito riservato soc* ARCI 🍻 Porte aperte\, 
+ bar e cucina attivi dalle 19:30 Ninja Night\, una maratona ninja al Circol
+ o Gagarin con! Una serata omaggio ai cult movie anni ’80 di Godfrey Ho
+ …\n\nProgramma e orari sulla pagina dell'evento: https://www.circologaga
+ rin.it/eventi/ninja-night-cineunderground-x-circolo-gagarin/
+URL:https://www.circologagarin.it/eventi/ninja-night-cineunderground-x-circ
+ olo-gagarin/
+END:VEVENT
+BEGIN:VEVENT
+UID:gagarin-5491@osservatorio-civico-busto-arsizio
+DTSTAMP:20261210T222437Z
+DTSTART;TZID=Europe/Rome:20270109T213000
+SUMMARY:Materia Oscura | Königreichssaal (POL) + Amalekim (IT/POL) + GRÖT
+ HØZ | Live al Circolo
+DESCRIPTION:🎟 Ingresso 7€ alla porta\, 7€ + ddp su Dice 🔴 Riserva
+ to soc* ARCI 🍻 Porte aperte e bar attivo dalle 18:00\, cucina dalle 19:
+ 30 Königreichssaal – BLACK METAL FROM POLAND Dopo il fenomenale concert
+ o…\n\nProgramma e orari sulla pagina dell'evento: https://www.circologag
+ arin.it/concerti/materia-oscura-konigreichssaal-pol-amalekim-it-pol-grotho
+ z-live-al-circolo/
+URL:https://www.circologagarin.it/concerti/materia-oscura-konigreichssaal-p
+ ol-amalekim-it-pol-grothoz-live-al-circolo/
+END:VEVENT
+BEGIN:VEVENT
+UID:gagarin-5494@osservatorio-civico-busto-arsizio
+DTSTAMP:20261210T222437Z
+DTSTART;TZID=Europe/Rome:20270115T213000
+SUMMARY:Zambo Super Pizza + Bulcorea | Live al Circolo
+DESCRIPTION:Ingresso 6€ in cassa\, 6€ + ddp su Dice Riservato soc* ARCI
+  Porte aperte\, bar e cucina attivi dalle 19:30 zambo super pizza – ethn
+ o jazz from verona Zambo Super Pizza è un mantra sonoro che pone…\n\nPr
+ ogramma e orari sulla pagina dell'evento: https://www.circologagarin.it/un
+ categorized/zambo-super-pizza-bulcorea-live-al-circolo/
+URL:https://www.circologagarin.it/uncategorized/zambo-super-pizza-bulcorea-
+ live-al-circolo/
+END:VEVENT
+BEGIN:VEVENT
 UID:gagarin-5463@osservatorio-civico-busto-arsizio
-DTSTAMP:20261209T203617Z
+DTSTAMP:20261210T222437Z
 DTSTART;TZID=Europe/Rome:20270122T213000
 SUMMARY:Zu | Live al Circolo
 DESCRIPTION:Ingresso 18€ in cassa\, 15€ + ddp su Dice Riservato soc* AR
