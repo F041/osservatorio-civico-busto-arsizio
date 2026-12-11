@@ -162,7 +162,8 @@ Lingua del sito e dei commit: italiano.
   tensostrutture fanno scartare la proposta (`INGOMBRANTI`). `--profilo` chiede almeno una proposta dalla voce più
   debole del profilo (`VOCI_PROFILO`, la più sotto la media in aree ogni 1000 residenti); nel perché una riga di genere
   `profilo` (id = tipo di servizio B2), con il testo scritto dal codice e la fonte. Il filtro sui partiti
-  (manutenzione_notizie.VIE) non scatta su «via Fratelli d'Italia».
+  (manutenzione_notizie.VIE) non scatta su «via Fratelli d'Italia», «via Lega Lombarda» e «piazzetta don Pio Chieppi»
+  (provato su tutte le vie di data/zone-vie.json l'11/12/2026).
   Una
   zona con i dati uguali alla volta prima si salta (impronta in `proposte_zone`). Controlli fissi dopo Haiku: id del
   perché solo se esistono nel contesto con il loro genere (almeno uno vero, se no si scarta), vie solo della zona, niente

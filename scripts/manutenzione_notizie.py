@@ -69,9 +69,11 @@ SCHEMA = {
 }
 
 # Controllo fisso dopo Haiku: ruoli, partiti ed età. Le vie con un titolo (viale Don Minzoni) o con il nome di un
-# partito (via Fratelli d'Italia) si tolgono prima.
-VIE = re.compile(r"\b(via|viale|piazza|piazzale|largo|corso|vicolo|parco|scuola|istituto|oratorio)\s+(don|monsignor|"
-                 r"mons\.|san|santa|sant'|beato|beata|papa|cardinale|fratelli d.italia)\b", re.I)
+# partito (via Fratelli d'Italia, via Lega Lombarda) si tolgono prima. Provato l'11/12/2026 su tutte le vie di
+# data/zone-vie.json: nessuna fa più scattare il controllo.
+VIE = re.compile(r"\b(via|viale|piazza|piazzetta|piazzale|largo|corso|vicolo|parco|scuola|istituto|oratorio)\s+(don|"
+                 r"monsignor|mons\.|san|santa|sant'|beato|beata|papa|cardinale|fratelli d.italia|lega lombarda)\b",
+                 re.I)
 CONTROLLO = re.compile(
     r"\b(sindac[oa]|vicesindac|assessor|consiglier[ea]|giunta|presidente|segretari[oa]|deputat|senator|parlamentar|"
     r"onorevole|candidat|lega|fratelli d.italia|forza italia|pd|partito democratico|movimento 5 stelle|m5s|"
