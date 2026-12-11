@@ -79,60 +79,153 @@ import Base from '../layouts/Base.astro';
         <p class="studio-sintesi" id="prp-sintesi" aria-live="polite"></p>
         <div class="prp-elenco" id="prp-elenco"><p class="safety-muted" id="prp-stato">Caricamento…</p></div>
         <p class="prp-idea" id="prp-idea"></p>
-        <!-- Richiesta dell'utente dell'11/12/2026: idee per tutta la città, scritte a mano e non dai fatti, quindi senza
-             «Perché». Prezzi indicativi da negozi online (cercati l'11/12/2026), da ricontrollare quando si aggiornano -->
+        <!-- Richiesta dell'utente dell'11/12/2026, rifatta dopo la sua rilettura: idee per tutta la città, scritte a mano e
+             non dai fatti dei giornali. Stessa scheda dei progetti di quartiere (cosa comprende, idea già provata, costo,
+             perché), ma il «Perché» viene da fonti pubbliche che non sono giornali. Il costo di uno strumento è il costo per
+             prestito (TCO), con le ipotesi scritte sotto. Prezzi cercati l'11/12/2026: da ricontrollare quando si aggiornano -->
         <section id="idee-citta" aria-labelledby="idee-citta-titolo">
             <h2 id="idee-citta-titolo">Idee per tutta la città</h2>
-            <p>Queste idee non nascono dai fatti raccontati dai giornali e non riguardano un solo quartiere: le abbiamo
-                pensate per tutta Busto. Per questo non hanno il «Perché». I prezzi sono indicativi, visti in negozi online
-                l'11/12/2026: il Comune compra con le sue gare e può pagare di più o di meno.</p>
+            <p>Queste idee non nascono dai fatti raccontati dai giornali e non riguardano un solo quartiere. Il «Perché»
+                viene da fonti pubbliche (ARPA, ISS, Ministero dell'Istruzione, Altroconsumo), non da articoli. Per gli
+                strumenti da prestare ci siamo dati una regola: entrano solo se costano poco <em>per ogni prestito</em> e
+                si usano senza imparare niente.</p>
             <div class="prp-elenco">
-                <article class="prp-scheda">
-                    <p class="prp-tipo">Regole</p>
-                    <h3>Laboratori delle scuole aperti il pomeriggio</h3>
-                    <p>Alcune scuole di Busto dicono di avere un laboratorio con stampanti 3D: le medie
-                        <a href="https://unica.istruzione.gov.it/cercalatuascuola/istituti/VAMM858012/efermi-busto-arsizio/servizi/" target="_blank" rel="noopener">Fermi</a>,
-                        <a href="https://unica.istruzione.gov.it/cercalatuascuola/istituti/VAMM860012/galileiparini-busto-arsizio/servizi/" target="_blank" rel="noopener">Galilei-Parini</a> e
-                        <a href="https://unica.istruzione.gov.it/cercalatuascuola/istituti/VAMM85501E/prandina-busto-arsizio-/servizi/" target="_blank" rel="noopener">Prandina</a>
-                        e il <a href="https://unica.istruzione.gov.it/cercalatuascuola/istituti/VASL01000A/l-art-candiani-busto-arsizio/servizi/" target="_blank" rel="noopener">Liceo artistico Candiani</a>
-                        (lo scrivono le scuole stesse su Scuola in Chiaro, il sito del Ministero). Con un accordo tra
-                        Comune e scuole questi laboratori potrebbero aprire qualche pomeriggio a ragazzi e famiglie.</p>
-                    <p><strong>Costo:</strong> le macchine ci sono già. Servono una persona che apra e segua il
-                        laboratorio, l'assicurazione e il materiale da stampare.</p>
-                </article>
-                <article class="prp-scheda">
+                <article class="prp-scheda prp-progetto" id="idea-kit-casa">
                     <p class="prp-tipo">Biblioteca delle cose</p>
-                    <h3>Una stampante 3D da usare in biblioteca</h3>
-                    <p>Chi viene porta il suo disegno e lo stampa lì, con l'aiuto del personale. Da usare in
-                        biblioteca, non da portare a casa: una stampante 3D va regolata e a volte si blocca, non si
-                        impara a usarla in un giorno.</p>
-                    <p><strong>Costo:</strong> fino a 5.000 €. Una stampante 3D piccola costa circa 200 € (IVA
-                        inclusa), più il filo di plastica con cui stampa.</p>
-                </article>
-                <article class="prp-scheda">
-                    <p class="prp-tipo">Biblioteca delle cose</p>
-                    <h3>Strumenti per misurare la casa</h3>
-                    <p>Strumenti facili da usare, da prendere in prestito per capire cosa succede in casa:</p>
-                    <ul>
-                        <li>un misuratore da mettere nella presa, per sapere quanto consuma un elettrodomestico (circa
-                            20-30 €);</li>
-                        <li>un misuratore di anidride carbonica (CO2), per sapere quando aprire le finestre (circa
-                            200 €);</li>
-                        <li>un misuratore di umidità per muri e legno, contro muffa e infiltrazioni (circa 40 €);</li>
-                        <li>una termocamera, per vedere da dove la casa perde calore (circa 600 € più IVA);</li>
-                        <li>un rilevatore di radon, un gas che sale dal terreno: si lascia in casa qualche settimana
-                            (circa 150-170 €);</li>
-                        <li>un fonometro, per sapere quanto rumore c'è (circa 50 € uno semplice, circa 200 € uno di
-                            classe 2, più preciso).</li>
+                    <h3>Un kit per misurare la casa, da prendere in prestito</h3>
+                    <p>Tre strumenti che si usano senza istruzioni, da prestare insieme nella Biblioteca delle cose: si
+                        attaccano o si appoggiano e mostrano un numero. Servono a capire dove si sprecano soldi e dove
+                        l'aria della casa non è buona, prima di spendere per un tecnico o per un lavoro.</p>
+                    <p class="prp-perche-titolo">Cosa comprende</p>
+                    <ul class="prp-perche">
+                        <li>Un misuratore di consumi da mettere nella presa: dice quanto consuma un elettrodomestico,
+                            anche quando è spento (circa 25 €).</li>
+                        <li>Un misuratore di anidride carbonica (CO2): dice quando l'aria di una stanza è da cambiare
+                            (circa 90 € con sensore a infrarossi; i modelli più costosi arrivano a 200 €).</li>
+                        <li>Un misuratore di umidità per muri e legno: si appoggia alla parete e segna se è umida (circa
+                            40 €).</li>
                     </ul>
-                    <p>Sono misure per capire, senza valore legale: per un esposto sul rumore, per esempio, serve un
-                        tecnico. Il prestito sarebbe solo per uso personale, non per lavoro.</p>
-                    <p><strong>Costo:</strong> fino a 5.000 €; tutti insieme circa 1.200-1.400 €.</p>
+                    <p class="prp-altrove"><strong>Idea già provata altrove:</strong>
+                        <a href="https://carletonplacelibrary.ca/library-services/" target="_blank" rel="noopener noreferrer">biblioteca di Carleton Place (Ontario, Canada): misuratori di CO2 in prestito per sette giorni</a>;
+                        <a href="https://www.winpublib.org/library-of-things/" target="_blank" rel="noopener noreferrer">biblioteca di Winchester (Massachusetts, Stati Uniti): misuratore di consumi in prestito</a>
+                        <span class="safety-muted">(fonte: i siti delle biblioteche, letti l'11/12/2026)</span></p>
+                    <p class="prp-costo"><strong>Costo:</strong> fino a 5.000 €
+                        <span class="safety-muted">(fonte: prezzi dei negozi online cercati l'11/12/2026; un kit costa circa 155 €)</span></p>
+                    <p class="prp-perche-titolo">Costo per ogni prestito</p>
+                    <p>Circa <strong>11 € a prestito per tutto il kit</strong>, di cui circa 5 € gli strumenti e 6 € il
+                        tempo del personale. Se la famiglia scopre un solo apparecchio che consuma 65 € l'anno in più, il
+                        prestito si ripaga una volta sola. Come lo abbiamo calcolato è nel riquadro «Costo per prestito»
+                        qui sotto.</p>
+                    <p class="prp-perche-titolo">Perché</p>
+                    <ul class="prp-perche">
+                        <li><p><span class="prp-genere">Consumi:</span> Altroconsumo stima che i consumi degli
+                            apparecchi lasciati accesi in attesa pesino per l'8% della bolletta, oltre 200 kWh l'anno,
+                            circa 65 €.</p>
+                            <p class="safety-muted"><a href="https://www.altroconsumo.it/casa-energia/elettricita-e-gas/news/consumi-stand-by" target="_blank" rel="noopener noreferrer">Altroconsumo, consumi in stand-by</a></p></li>
+                        <li><p><span class="prp-genere">Aria:</span> secondo la nota tecnica dell'Istituto superiore di
+                            sanità, lo scopo principale di misurare la CO2 in casa e nelle aule è trovare gli ambienti
+                            dove l'aria si cambia poco.</p>
+                            <p class="safety-muted"><a href="https://www.iss.it/documents/20126/6703853/NT_co2_DEF.pdf" target="_blank" rel="noopener noreferrer">ISS, nota tecnica sulla CO2 negli ambienti chiusi (PDF)</a></p></li>
+                        <li><p><span class="prp-genere">Umidità:</span> l'Organizzazione mondiale della sanità ha
+                            dedicato nel 2009 linee guida all'umidità e alle muffe in casa, collegate ai disturbi
+                            respiratori e all'asma.</p>
+                            <p class="safety-muted"><a href="https://www.epicentro.iss.it/ambiente/indoorOms09" target="_blank" rel="noopener noreferrer">ISS EpiCentro, linee guida OMS 2009</a></p></li>
+                    </ul>
+                    <p class="safety-muted">Cosa non sappiamo: quante famiglie lo prenderebbero in prestito (abbiamo
+                        supposto 10 prestiti l'anno per strumento) e se qualcuno di questi oggetti è già nel catalogo
+                        della <a href="https://retebibliotecaria.provincia.va.it/le-biblioteche-della-rete-provinciale-di-varese/Busto-Arsizio/biblioteca-delle-cose/" target="_blank" rel="noopener">Biblioteca delle cose</a>.
+                        Sono misure per capire, senza valore legale.</p>
+                </article>
+                <article class="prp-scheda prp-progetto" id="idea-radon">
+                    <p class="prp-tipo">Servizi e spazi</p>
+                    <h3>Radon: far misurare gratis le case, con la campagna di Regione e ATS</h3>
+                    <p>Il radon è un gas <strong>cancerogeno</strong> che esce dal terreno ed entra nelle case, soprattutto
+                        ai piani bassi: non si vede e non si sente. Non lo proponiamo come strumento da prestare, perché
+                        ARPA Lombardia scrive che una misura valida dura un anno e un prestito di 15 giorni non basta.
+                        Una campagna di misure gratuite, invece, esiste già.</p>
+                    <p class="prp-perche-titolo">Cosa comprende</p>
+                    <ul class="prp-perche">
+                        <li>Chiedere a ATS Insubria e Regione Lombardia se la campagna 2024-2025, di cui Busto Arsizio
+                            faceva parte, riapre o continua, e con quali risultati per Busto.</li>
+                        <li>Far sapere ai cittadini che abitano a piano terra come aderire (un questionario online).</li>
+                        <li>Per chi supera il livello di riferimento, indicare a chi rivolgersi per il risanamento.</li>
+                    </ul>
+                    <p class="prp-altrove"><strong>Idea già provata altrove:</strong> la campagna c'è già
+                        <span class="safety-muted">(fonte: ATS Insubria, pubblicata il 23/08/2024)</span></p>
+                    <p class="prp-costo"><strong>Costo:</strong> nessun acquisto per il Comune
+                        <span class="safety-muted">(le misure erano gratuite per i cittadini, a carico di Regione, ARPA e
+                        ATS; resta solo il tempo per informare)</span></p>
+                    <p class="prp-perche-titolo">Perché</p>
+                    <ul class="prp-perche">
+                        <li><p><span class="prp-genere">Salute:</span> secondo ARPA Lombardia il radon è associato al
+                            tumore del polmone e non esiste un livello sotto il quale il rischio sia zero.</p>
+                            <p class="safety-muted"><a href="https://www.arpalombardia.it/temi-ambientali/radioattivita/il-radon/il-radon-perche-e-pericoloso/" target="_blank" rel="noopener noreferrer">ARPA Lombardia, perché il radon è pericoloso</a></p></li>
+                        <li><p><span class="prp-genere">Dati:</span> nelle misure fatte in Lombardia il 3,6% dei locali
+                            supera 300 Bq/m³, il livello di riferimento per le case esistenti. Per Busto non abbiamo trovato
+                            un dato.</p>
+                            <p class="safety-muted"><a href="https://www.arpalombardia.it/temi-ambientali/radioattivita/il-radon/il-radon-in-lombardia/" target="_blank" rel="noopener noreferrer">ARPA Lombardia, il radon in Lombardia</a></p></li>
+                        <li><p><span class="prp-genere">Campagna:</span> Busto Arsizio è tra i 12 comuni della campagna di
+                            mappatura; la misura era gratuita per chi ha un piano terra.</p>
+                            <p class="safety-muted"><a href="https://www.ats-insubria.it/news/8664-nuova-campagna-di-monitoraggio-radon-raccolta-adesioni" target="_blank" rel="noopener noreferrer">ATS Insubria, campagna radon in 12 comuni</a></p></li>
+                    </ul>
+                    <p class="safety-muted">Cosa non sappiamo: se la campagna è ancora aperta (la pagina è stata
+                        aggiornata l'ultima volta il 7 maggio 2025) e quali sono i risultati per Busto.</p>
+                </article>
+                <article class="prp-scheda prp-progetto" id="idea-laboratori-scuole">
+                    <p class="prp-tipo">Servizi e spazi</p>
+                    <h3>Laboratori di stampa 3D delle scuole aperti il pomeriggio</h3>
+                    <p>Alcune scuole di Busto dichiarano di avere un laboratorio con stampanti 3D. Con un accordo tra
+                        Comune e scuole potrebbero aprire qualche pomeriggio a ragazzi e famiglie, senza comprare
+                        macchine nuove. Per questo non proponiamo una stampante 3D per la biblioteca.</p>
+                    <p class="prp-perche-titolo">Cosa comprende</p>
+                    <ul class="prp-perche">
+                        <li>Un accordo tra Comune e scuole con giorni, orari e regole d'uso.</li>
+                        <li>Una persona che apra e segua il laboratorio, e l'assicurazione.</li>
+                        <li>Il materiale da stampare, a carico di chi stampa.</li>
+                    </ul>
+                    <p class="prp-costo"><strong>Costo:</strong> da stimare con le scuole
+                        <span class="safety-muted">(nessun acquisto di macchine: il costo è il personale e l'assicurazione)</span></p>
+                    <p class="prp-perche-titolo">Perché</p>
+                    <ul class="prp-perche">
+                        <li><p><span class="prp-genere">Scuole:</span> lo dicono le scuole stesse su Scuola in Chiaro, il
+                            sito del Ministero dell'Istruzione: le medie
+                            <a href="https://unica.istruzione.gov.it/cercalatuascuola/istituti/VAMM858012/efermi-busto-arsizio/servizi/" target="_blank" rel="noopener noreferrer">Fermi</a>
+                            (3 stampanti 3D e 4D),
+                            <a href="https://unica.istruzione.gov.it/cercalatuascuola/istituti/VAMM860012/galileiparini-busto-arsizio/servizi/" target="_blank" rel="noopener noreferrer">Galilei-Parini</a>
+                            e <a href="https://unica.istruzione.gov.it/cercalatuascuola/istituti/VAMM85501E/prandina-busto-arsizio-/servizi/" target="_blank" rel="noopener noreferrer">Prandina</a>
+                            e il <a href="https://unica.istruzione.gov.it/cercalatuascuola/istituti/VASL01000A/l-art-candiani-busto-arsizio/servizi/" target="_blank" rel="noopener noreferrer">Liceo artistico Candiani</a>
+                            indicano un ambiente di «making, modellazione e stampa 3D e 4D».</p></li>
+                    </ul>
+                    <p class="safety-muted">Cosa non sappiamo: quante macchine funzionano, quanto sono usate e se le
+                        scuole vogliono aprirle.</p>
                 </article>
             </div>
-            <p>Prima di proporli conviene guardare il
-                <a href="https://retebibliotecaria.provincia.va.it/le-biblioteche-della-rete-provinciale-di-varese/Busto-Arsizio/biblioteca-delle-cose/" target="_blank" rel="noopener">catalogo della Biblioteca delle cose</a>:
-                qualcuno di questi oggetti potrebbe esserci già.</p>
+            <details class="prp-scheda prp-piccola" id="idee-tco">
+                <summary><span class="prp-titolo">Costo per prestito: come lo abbiamo calcolato</span></summary>
+                <p>Sono ipotesi nostre, da sostituire con i dati della biblioteca: vita dello strumento 5 anni, 10
+                    prestiti l'anno per strumento, un decimo dello strumento perso o rotto ogni anno, 10 minuti di
+                    personale per ogni prestito a 25 € l'ora (15 per il kit, che ha tre strumenti). Per questo ogni prestito costa già circa 4 € di personale,
+                    anche con uno strumento da pochi euro: conta quanto poco serve spiegare.</p>
+                <table>
+                    <thead><tr><th>Strumento</th><th>Prezzo</th><th>Costo per prestito</th><th>Nel kit?</th></tr></thead>
+                    <tbody>
+                        <tr><td>Misuratore di consumi da presa</td><td>25 €</td><td>circa 5 €</td><td>sì</td></tr>
+                        <tr><td>Misuratore di umidità per muri</td><td>40 €</td><td>circa 5 €</td><td>sì</td></tr>
+                        <tr><td>Misuratore di CO2 con sensore a infrarossi</td><td>90 €</td><td>circa 7 €</td><td>sì</td></tr>
+                        <tr><td>Misuratore di CO2 di fascia alta</td><td>200 €</td><td>circa 10 €</td><td>no: lo stesso numero, il doppio del costo</td></tr>
+                        <tr><td>Fonometro</td><td>45-200 €</td><td>circa 5-10 €</td><td>no: senza valore legale e senza un «perché» da fonti pubbliche</td></tr>
+                        <tr><td>Stampante 3D piccola</td><td>200 €</td><td>circa 16 €</td><td>no: il filamento e i guasti la rendono la più cara, e non si usa senza imparare</td></tr>
+                        <tr><td>Termocamera compatta</td><td>700 €</td><td>circa 25 €</td><td>no: cinque volte il costo di un misuratore di consumi</td></tr>
+                    </tbody>
+                </table>
+                <p class="safety-muted">Prezzi: negozi online cercati l'11/12/2026
+                    (<a href="https://www.tormino.com/it/products/brennenstuhl-primera-line-wattage-e-current-meter-pm-231-e" target="_blank" rel="noopener noreferrer">misuratore di consumi</a>,
+                    <a href="https://www.galaxus.ch/en/s4/product/trotec-moisture-meter-bm22-hygrometers-25383963" target="_blank" rel="noopener noreferrer">umidità</a>,
+                    <a href="https://shop.aranet.com/product/aranet4-home" target="_blank" rel="noopener noreferrer">CO2 di fascia alta</a>,
+                    <a href="https://eu.store.bambulab.com/it-it/products/a1-mini" target="_blank" rel="noopener noreferrer">stampante 3D</a>,
+                    <a href="https://www.flir.com/en-eu/products/c5/" target="_blank" rel="noopener noreferrer">termocamera</a>).
+                    Il costo per prestito è: (prezzo + 10% l'anno per 5 anni) diviso 50 prestiti, più il personale.</p>
+            </details>
         </section>
         <h2>Da sapere</h2>
         <ul class="facts">
