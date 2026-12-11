@@ -46,10 +46,14 @@ Lingua del sito e dei commit: italiano.
   (05/12/2026): un progetto mostra «Cosa comprende» (campo `interventi`) e ogni proposta può avere «Cosa cambia per
   altri» (campo `effetti`, con il dato da cui viene); riga ODbL per le linee degli autobus sotto «Da sapere».
   Sotto l'elenco, prima di «Da sapere», il riquadro statico «Idee per tutta la città» (`#idee-citta`, richiesta
-  dell'utente dell'11/12/2026): idee scritte a mano, non dai fatti, quindi senza «Perché» (laboratori di stampa 3D
-  delle scuole aperti il pomeriggio, stampante 3D da usare in biblioteca, strumenti di misura in prestito). Fascia di
-  costo come le altre, ma da prezzi di negozi online (cercati l'11/12/2026, da ricontrollare) e non dal prezzario.
-  Il catalogo della Biblioteca delle cose non si legge dagli strumenti (verifica del browser): controllarlo a mano.
+  dell'utente dell'11/12/2026, issue #39): idee scritte a mano, non dai fatti dei giornali, con la stessa scheda dei
+  progetti (cosa comprende, idea già provata, costo, perché) e il «Perché» da fonti pubbliche non giornalistiche (ARPA,
+  ISS, Scuola in Chiaro, ATS Insubria, Altroconsumo). Oggi: kit di strumenti da prestare (consumi, CO2, umidità), radon
+  (cancerogeno: non si presta, la misura valida dura un anno; campagna gratuita ATS/Regione), laboratori 3D delle scuole.
+  Per gli strumenti vale il costo per prestito (TCO): ipotesi nel riquadro `#idee-tco` (5 anni, 10 prestiti l'anno, 10%
+  perso, 10 minuti di personale a 25 € l'ora), da sostituire con i prestiti veri. Stampante 3D, termocamera e fonometro
+  sono fuori per costo. Prezzi dei negozi online dell'11/12/2026, da ricontrollare. Il catalogo della Biblioteca delle
+  cose non si legge dagli strumenti (verifica del browser): controllarlo a mano.
 - Fotovoltaico (decisioni dell'utente del 01-03/12/2026): `fotovoltaico.html` (`js/fotovoltaico.js`), mappa e tabella
   dei tetti degli edifici pubblici (Comune, ASST, Provincia, Agesp; ALER per ora senza edifici, punto aperto nel
   backlog) con potenza ed energia stimate. Dati in `data/fotovoltaico.json`, scritto da `scripts/build_fotovoltaico.py`
