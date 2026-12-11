@@ -36,6 +36,11 @@ import Base from '../layouts/Base.astro';
         .prp-piccola[open] > summary { border-bottom: 1px solid #e6e5e0; }
         .prp-piccola > :not(summary) { margin-left: 18px; margin-right: 18px; }
         .prp-piccola > :last-child { margin-bottom: 12px; }
+        /* «Costo per prestito» sotto le idee: staccato dalle schede, della stessa larghezza, con la tabella leggibile */
+        .prp-tco { max-width: 760px; margin-top: 24px; overflow-x: auto; }
+        .prp-tco table { width: 100%; border-collapse: collapse; margin: 8px 0; font-size: 0.95em; }
+        .prp-tco th, .prp-tco td { text-align: left; padding: 6px 8px; border-bottom: 1px solid #e6e5e0; vertical-align: top; }
+        .prp-tco th { border-bottom-color: #8a8984; }
         .prp-solo-stampa { display: none; }
         /* Stampa (per le riunioni dei comitati): solo il quartiere scelto e le proposte, senza menu, filtri e piede */
         @media print {
@@ -200,7 +205,7 @@ import Base from '../layouts/Base.astro';
                         scuole vogliono aprirle.</p>
                 </article>
             </div>
-            <details class="prp-scheda prp-piccola" id="idee-tco">
+            <details class="prp-scheda prp-piccola prp-tco" id="idee-tco">
                 <summary><span class="prp-titolo">Costo per prestito: come lo abbiamo calcolato</span></summary>
                 <p>Sono ipotesi nostre, da sostituire con i dati della biblioteca: vita dello strumento 5 anni, 10
                     prestiti l'anno per strumento, un decimo dello strumento perso o rotto ogni anno, 10 minuti di
