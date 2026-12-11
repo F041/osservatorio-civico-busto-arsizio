@@ -79,6 +79,61 @@ import Base from '../layouts/Base.astro';
         <p class="studio-sintesi" id="prp-sintesi" aria-live="polite"></p>
         <div class="prp-elenco" id="prp-elenco"><p class="safety-muted" id="prp-stato">Caricamento…</p></div>
         <p class="prp-idea" id="prp-idea"></p>
+        <!-- Richiesta dell'utente dell'11/12/2026: idee per tutta la città, scritte a mano e non dai fatti, quindi senza
+             «Perché». Prezzi indicativi da negozi online (cercati l'11/12/2026), da ricontrollare quando si aggiornano -->
+        <section id="idee-citta" aria-labelledby="idee-citta-titolo">
+            <h2 id="idee-citta-titolo">Idee per tutta la città</h2>
+            <p>Queste idee non nascono dai fatti raccontati dai giornali e non riguardano un solo quartiere: le abbiamo
+                pensate per tutta Busto. Per questo non hanno il «Perché». I prezzi sono indicativi, visti in negozi online
+                l'11/12/2026: il Comune compra con le sue gare e può pagare di più o di meno.</p>
+            <div class="prp-elenco">
+                <article class="prp-scheda">
+                    <p class="prp-tipo">Regole</p>
+                    <h3>Laboratori delle scuole aperti il pomeriggio</h3>
+                    <p>Alcune scuole di Busto dicono di avere un laboratorio con stampanti 3D: le medie
+                        <a href="https://unica.istruzione.gov.it/cercalatuascuola/istituti/VAMM858012/efermi-busto-arsizio/servizi/" target="_blank" rel="noopener">Fermi</a>,
+                        <a href="https://unica.istruzione.gov.it/cercalatuascuola/istituti/VAMM860012/galileiparini-busto-arsizio/servizi/" target="_blank" rel="noopener">Galilei-Parini</a> e
+                        <a href="https://unica.istruzione.gov.it/cercalatuascuola/istituti/VAMM85501E/prandina-busto-arsizio-/servizi/" target="_blank" rel="noopener">Prandina</a>
+                        e il <a href="https://unica.istruzione.gov.it/cercalatuascuola/istituti/VASL01000A/l-art-candiani-busto-arsizio/servizi/" target="_blank" rel="noopener">Liceo artistico Candiani</a>
+                        (lo scrivono le scuole stesse su Scuola in Chiaro, il sito del Ministero). Con un accordo tra
+                        Comune e scuole questi laboratori potrebbero aprire qualche pomeriggio a ragazzi e famiglie.</p>
+                    <p><strong>Costo:</strong> le macchine ci sono già. Servono una persona che apra e segua il
+                        laboratorio, l'assicurazione e il materiale da stampare.</p>
+                </article>
+                <article class="prp-scheda">
+                    <p class="prp-tipo">Biblioteca delle cose</p>
+                    <h3>Una stampante 3D da usare in biblioteca</h3>
+                    <p>Chi viene porta il suo disegno e lo stampa lì, con l'aiuto del personale. Da usare in
+                        biblioteca, non da portare a casa: una stampante 3D va regolata e a volte si blocca, non si
+                        impara a usarla in un giorno.</p>
+                    <p><strong>Costo:</strong> fino a 5.000 €. Una stampante 3D piccola costa circa 200 € (IVA
+                        inclusa), più il filo di plastica con cui stampa.</p>
+                </article>
+                <article class="prp-scheda">
+                    <p class="prp-tipo">Biblioteca delle cose</p>
+                    <h3>Strumenti per misurare la casa</h3>
+                    <p>Strumenti facili da usare, da prendere in prestito per capire cosa succede in casa:</p>
+                    <ul>
+                        <li>un misuratore da mettere nella presa, per sapere quanto consuma un elettrodomestico (circa
+                            20-30 €);</li>
+                        <li>un misuratore di anidride carbonica (CO2), per sapere quando aprire le finestre (circa
+                            200 €);</li>
+                        <li>un misuratore di umidità per muri e legno, contro muffa e infiltrazioni (circa 40 €);</li>
+                        <li>una termocamera, per vedere da dove la casa perde calore (circa 600 € più IVA);</li>
+                        <li>un rilevatore di radon, un gas che sale dal terreno: si lascia in casa qualche settimana
+                            (circa 150-170 €);</li>
+                        <li>un fonometro, per sapere quanto rumore c'è (circa 50 € uno semplice, circa 200 € uno di
+                            classe 2, più preciso).</li>
+                    </ul>
+                    <p>Sono misure per capire, senza valore legale: per un esposto sul rumore, per esempio, serve un
+                        tecnico. Il prestito sarebbe solo per uso personale, non per lavoro.</p>
+                    <p><strong>Costo:</strong> fino a 5.000 €; tutti insieme circa 1.200-1.400 €.</p>
+                </article>
+            </div>
+            <p>Prima di proporli conviene guardare il
+                <a href="https://retebibliotecaria.provincia.va.it/le-biblioteche-della-rete-provinciale-di-varese/Busto-Arsizio/biblioteca-delle-cose/" target="_blank" rel="noopener">catalogo della Biblioteca delle cose</a>:
+                qualcuno di questi oggetti potrebbe esserci già.</p>
+        </section>
         <h2>Da sapere</h2>
         <ul class="facts">
             <li>Le proposte le scrive un modello di intelligenza artificiale, a partire dai fatti degli articoli di
@@ -93,6 +148,9 @@ import Base from '../layouts/Base.astro';
                 abbiamo i dati per via (fine 2024): dopo un intervento si potranno contare di nuovo. Con pochi fatti per
                 via, una differenza si vede solo se è grande. Non stimiamo quanti fatti un intervento eviterebbe.</li>
             <li>Sono idee da discutere, non progetti approvati.</li>
+            <li>Le «Idee per tutta la città» non vengono dal giro automatico sui fatti: le ha chieste chi cura
+                l'Osservatorio, sono scritte con l'aiuto di un'intelligenza artificiale e rilette prima di uscire. Il costo è la stessa fascia delle altre proposte, ma viene dai prezzi dei negozi e
+                non dal prezzario pubblico.</li>
             <li>Alcune proposte prendono spunto da idee già provate in altri comuni, italiani ed europei: il link porta
                 alla fonte (pagina del comune, di un ente pubblico o di un giornale). Il catalogo delle idee è scritto e
                 controllato a mano, nei <a href="dati-aperti.html#idee-altrove">dati aperti</a>.</li>
