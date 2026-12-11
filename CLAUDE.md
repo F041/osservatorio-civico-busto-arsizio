@@ -214,9 +214,13 @@ Lingua del sito e dei commit: italiano.
   ilBustese, finché il suo recupero non è finito: contarlo solo negli ultimi mesi farebbe salire la linea per finta.
   Togliere lo spegnimento di ilBustese (`TESTATE_SPENTE`) e le frasi «in recupero» delle pagine quando è completo.
   Il 03/12/2026 finito il recupero dei 24 mesi (8825 articoli, 195 con fatti caricati in `notizie_episodi`): sulla
-  mappa c'è da dicembre 2024, negli studi dal 2025 (dicembre 2024 è un mese tenuto dal file di prima). Mancano il suo
-  2024 (in corso, `riprendi_2024.sh`) e il suo 2023: aggiungendo il 2024 con --aggiungi, coprire anche i giorni fino al
-  2 dicembre 2024, che la finestra di Firestore non ha più.
+  mappa c'è da dicembre 2024, negli studi dal 2025 (dicembre 2024 è un mese tenuto dal file di prima). L'11/12/2026
+  aggiunto il suo 2024 (4472 articoli, 83 episodi, 18 fatti; da gennaio a ottobre mesi interi). Mancano il suo 2023 (in
+  corso, `valutazione/riprendi_ilbustese_anno.sh 2023`, poi il 2022) e novembre-dicembre 2024: i testi di ilBustese dal
+  27/11 al 03/12/2024 non ci sono in nessun file (storico2024 finisce il 26/11, storico2026 comincia il 04/12) e la
+  finestra di Firestore comincia l'11/12/2024. Per chiudere il buco: scaricare quei 7 giorni di ilBustese (mai insieme a
+  un altro download da ilBustese), poi un --aggiungi con gli articoli dei file storico2026 usciti prima dell'inizio della
+  finestra (dopo, sono già nell'export: contarli due volte no), così novembre e dicembre 2024 diventano interi.
 - `feed.xml` (feed RSS, richiesta dell'utente del 29/11/2026): lo scrive `scripts/build_feed.py` dentro `pubblica.yml`
   da data/notizie.json, mai nel repo. Ultimi 30 fatti già controllati in revisione (una voce arrivata in un lettore non
   si ritira), link alla vista Notizie e mai agli articoli. Link in index.html (testo e `<link rel="alternate">`) e privacy.
@@ -248,7 +252,9 @@ Lingua del sito e dei commit: italiano.
   data/studi.json --aggiungi <tmp>/e2024.jsonl:2024-01-01:2024-11-27`, solo quando l'analisi del 2024 è finita
   (con dati a metà un mese sembrerebbe intero e non lo è). Il file `<tmp>` ha i link: mai nel repo.
   Fatto il 28/11/2026 per Malpensa24, Prealpina e VareseNews (5246 articoli, 86 fatti da gennaio a novembre 2024);
-  ilBustese 2024 va aggiunto con un altro --aggiungi quando il suo recupero finisce (i mesi interi si ricalcolano).
+  ilBustese 2024 aggiunto l'11/12/2026 con `--aggiungi <tmp>/e2024.jsonl:2024-01-01:2024-11-26` (l'ultimo giorno
+  scaricato è il 26/11), insieme a e2022 ed e2023 delle sole tre testate (`storico2022-altre`, `storico2023-altre`
+  come terzo argomento di episodi_anteprima: il file di ilBustese 2023 si stava ancora scrivendo).
   Il 30/11/2026 aggiunto il 2023 delle stesse tre testate (`storico2023`, 5824 articoli, 103 fatti) con
   `--aggiungi <tmp>/e2023.jsonl:2023-01-02:2023-12-31`: Prealpina e VareseNews non arrivano al 1° gennaio, quindi
   gennaio 2023 non è intero. Ogni --aggiungi deve usare i giorni davvero coperti da tutte le testate.
