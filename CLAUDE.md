@@ -273,6 +273,12 @@ Lingua del sito e dei commit: italiano.
   al 31 dicembre) con `--aggiungi <tmp>/e2022.jsonl:2022-01-01:2022-12-31 --aggiungi <tmp>/e2023.jsonl:2023-01-02:2023-12-31`.
   Il 2023 va ripassato insieme: gennaio 2023 non è un mese intero, quindi build_studi non lo tiene dal file di prima
   e senza e2023 sparisce. Regola: a ogni --aggiungi ripassare anche gli anni che hanno un mese a metà.
+  Il 13/12/2026 aggiunto il 2021 delle stesse tre testate (`storico2021`, 5886 articoli, 110 fatti, dal 1° gennaio al
+  31 dicembre) con `--aggiungi` di e2021 (2021-01-01:2021-12-31), e2022, e2023 (2023-01-02) e e2024 (2024-01-01:2024-11-26)
+  ripassati; `episodi_anteprima.py` ha le coppie storico2021 (altre e ilbustese). Nota Covid nelle pagine delle tendenze e
+  delle testate (decisione dell'utente: conta solo prima della vaccinazione di massa dei non fragili, primavera 2021).
+  ilBustese 2021-2023 ancora in recupero (`valutazione/riprendi_ilbustese_anno.sh`, lanciabile da
+  `I:\Users\Gabriele\riprendi-ilbustese.ps1 [anno]`).
   I fatti aggiunti così non hanno segni, revisione e doppioni: `segni_da` in data/studi.json dice da quando
   ci sono i segni, e la tendenza con un segno scelto lascia fuori i mesi prima.
 - Eventi sui grafici del tempo: `data/eventi.json` (gruppo `storia` = giunte, `interventi` = bandi, centrale operativa
