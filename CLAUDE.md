@@ -227,9 +227,13 @@ Lingua del sito e dei commit: italiano.
   aggiunto il suo 2024 (4472 articoli, 83 episodi, 18 fatti; da gennaio a ottobre mesi interi). Mancano il suo 2023 (in
   corso, `valutazione/riprendi_ilbustese_anno.sh 2023`, poi il 2022) e novembre-dicembre 2024: i testi di ilBustese dal
   27/11 al 03/12/2024 non ci sono in nessun file (storico2024 finisce il 26/11, storico2026 comincia il 04/12) e la
-  finestra di Firestore comincia l'11/12/2024. Per chiudere il buco: scaricare quei 7 giorni di ilBustese (mai insieme a
-  un altro download da ilBustese), poi un --aggiungi con gli articoli dei file storico2026 usciti prima dell'inizio della
-  finestra (dopo, sono già nell'export: contarli due volte no), così novembre e dicembre 2024 diventano interi.
+  finestra di Firestore comincia 24 mesi prima di oggi (si sposta ogni giorno). Per chiudere il buco (16/12/2026):
+  `riprendi-ilbustese.ps1 2024 -Aspetta` (storico_anno.py 2024 legge solo i giorni mancanti, dal 27/11; quelli dal 04/12
+  sono già in articoli-2026-ilbustese.jsonl e si saltano), poi, a analisi finita: e2024 con `episodi_anteprima.py ...
+  storico2024`, più le righe di `episodi_anteprima.py ... storico2026` uscite prima del primo giorno dell'export di
+  Firestore (dopo, sono già nell'export: contarle due volte no), nello stesso file; sottotipi_storico su quel file;
+  build_studi con `--aggiungi e2024:2024-01-01:<giorno prima della finestra>` più e2021, e2022 ed e2023 (2023-01-02),
+  così novembre e dicembre 2024 diventano interi con tutte le testate.
 - `feed.xml` (feed RSS, richiesta dell'utente del 29/11/2026): lo scrive `scripts/build_feed.py` dentro `pubblica.yml`
   da data/notizie.json, mai nel repo. Ultimi 30 fatti già controllati in revisione (una voce arrivata in un lettore non
   si ritira), link alla vista Notizie e mai agli articoli. Link in index.html (testo e `<link rel="alternate">`) e privacy.
