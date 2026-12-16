@@ -8,6 +8,13 @@ Due passi, come nella pipeline:
 2. estrazione col modello, solo sugli articoli passati. Il campo `via` può essere solo una delle vie trovate.
 Le chiamate partono da una cartella vuota, senza strumenti, impostazioni o server MCP, e non lasciano sessioni
 salvate. Se il file di uscita esiste già, salta gli articoli fatti senza errori (si può riprendere).
+
+L'abbonamento è lo stesso dell'analisi quotidiana del sito (analisi.yml, che usa questo file). Dal 13 al 16/12/2026 i
+recuperi sul PC hanno finito la quota settimanale e il sito è rimasto quattro giorni senza fatti nuovi. Per questo,
+solo sul PC (non nelle Actions):
+- si parte solo se l'ultima analisi del sito è riuscita da meno di ORE_DOPO_IL_SITO ore (--subito per saltare il
+  controllo);
+- alla prima risposta «quota finita» il giro si ferma invece di provare tutti gli articoli.
 """
 import argparse
 import json
@@ -16,8 +23,10 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timezone
 from pathlib import Path
 
 QUI = Path(__file__).parent
@@ -33,6 +42,29 @@ FATTORI = ['illuminazione', 'isolata', 'persone-moleste', 'degrado', 'trasporti'
 # Il log delle Actions è pubblico: lì l'errore di Haiku non si stampa, perché può contenere pezzi della risposta
 # o dell'articolo
 PUBBLICO = bool(os.environ.get('GITHUB_ACTIONS'))
+REPO_SITO = 'F041/osservatorio-civico-busto-arsizio'
+ORE_DOPO_IL_SITO = 20
+ferma = threading.Event()
+
+
+def sito_servito():
+    """True se l'ultima analisi del sito è finita bene da meno di ORE_DOPO_IL_SITO ore; con gh che non risponde si
+    va avanti, dicendolo."""
+    try:
+        uscita = subprocess.run([shutil.which('gh') or 'gh', 'run', 'list', '-R', REPO_SITO, '--workflow', 'analisi.yml',
+                                 '--limit', '1', '--json', 'status,conclusion,updatedAt'],
+                                capture_output=True, text=True, encoding='utf-8', timeout=60, check=True)
+        ultima = json.loads(uscita.stdout)[0]
+    except (OSError, subprocess.SubprocessError, ValueError, IndexError) as e:
+        print(f'Non riesco a leggere lo stato dell\'analisi del sito ({type(e).__name__}): vado avanti', flush=True)
+        return True
+    ore = (datetime.now(timezone.utc) - datetime.fromisoformat(ultima['updatedAt'].replace('Z', '+00:00'))).total_seconds() / 3600
+    if ultima['status'] == 'completed' and ultima['conclusion'] == 'success' and ore < ORE_DOPO_IL_SITO:
+        return True
+    stato = ultima['conclusion'] or ultima['status']
+    print(f'Haiku sul PC in pausa: l\'ultima analisi del sito è «{stato}» di {ore:.0f} ore fa. Si riprende dopo la '
+          f'prossima riuscita (o con --subito)', flush=True)
+    return False
 
 
 def schema(vie):
@@ -78,6 +110,8 @@ def chiedi(modello, prompt, sch, messaggio, cartella):
 
 
 def analizza(a, modello, prompt, stradario, cartella):
+    if ferma.is_set():
+        return None
     pulito, vie = stradario.filtro(a)
     riga = {'id': a['id'], 'modello': modello, 'vie': [v['nome'] for v in vie]}
     if not a.get('testo'):
@@ -96,7 +130,10 @@ def main():
     p.add_argument('uscita')
     p.add_argument('--modello', default='haiku')
     p.add_argument('--paralleli', type=int, default=4)
+    p.add_argument('--subito', action='store_true', help="sul PC: non aspettare l'analisi del sito")
     arg = p.parse_args()
+    if not PUBBLICO and not arg.subito and not sito_servito():
+        return 0
 
     prompt = (QUI / 'prompt_estrazione.md').read_text(encoding='utf-8')
     stradario = Stradario()
@@ -124,9 +161,16 @@ def main():
             for r in fatte:
                 f.write(json.dumps(r, ensure_ascii=False) + '\n')
             for r in pool.map(lambda a: analizza(a, arg.modello, prompt, stradario, cartella), da_fare):
+                if r is None:
+                    continue  # saltato dopo la quota finita: si rifà al giro dopo
+                est = r['estrazione']
+                if not PUBBLICO and est and quota.tipo_errore(est.get('errore')) == 'quota finita':
+                    if not ferma.is_set():
+                        print(f"Quota finita ({est['errore'][:80]}): mi fermo, si riprende al giro dopo", flush=True)
+                    ferma.set()
+                    continue  # non si scrive: l'articolo resta da fare
                 f.write(json.dumps(r, ensure_ascii=False) + '\n')
                 f.flush()
-                est = r['estrazione']
                 errori += bool(est and 'errore' in est)
                 risposte += bool(est and 'errore' not in est)
                 stato = ('filtrato' if est is None else 'ERRORE ' + (quota.tipo_errore(est['errore']) if PUBBLICO else est['errore'][:80]) if 'errore' in est

@@ -515,9 +515,12 @@ Decisioni prese con l'utente a novembre 2026:
   `bash valutazione/recupero_veloci.sh` per Malpensa24, Prealpina e VareseNews;
   `bash valutazione/riprendi_ilbustese.sh` per ilBustese, che richiede più giorni: si ferma quando si vuole e riparte
   da dove era. Anteprima locale: `valutazione/episodi_anteprima.py`, poi `scripts/build_notizie.py`.
-  Il 2024 intero, per gli studi statistici (richiesta dell'utente del 28/11/2026): `bash valutazione/riprendi_2024.sh`
-  (`valutazione/storico_2024.py`), solo in locale in `valutazione/dati`, mai in Firestore, perché la raccolta cancella
-  gli articoli oltre i 24 mesi. Aspetta da solo che il recupero 2026 di ilBustese abbia finito di scaricare.
+  Gli anni interi fino al 2024, per gli studi statistici (richiesta dell'utente del 28/11/2026):
+  `bash valutazione/riprendi_anno.sh <anno>` per le tre testate veloci e `bash valutazione/riprendi_ilbustese_anno.sh
+  <anno>` per ilBustese (mai insieme a un altro download da ilBustese), entrambi con `valutazione/storico_anno.py`, solo
+  in locale in `valutazione/dati`, mai in Firestore, perché la raccolta cancella gli articoli oltre i 24 mesi.
+  storico_2024.py e riprendi_2024.sh non ci sono più (16/12/2026): la loro fine fissa al 26/11/2024 e l'inizio mobile
+  di storico_2026.py (ora fisso) avevano lasciato il buco di ilBustese dal 27/11 al 03/12/2024.
 - Firestore è sul piano gratuito: 50.000 letture e 20.000 scritture al giorno, azzerate alle 9 italiane, condivise con
   la raccolta delle 14:28. Il 26/11/2026 il recupero le ha finite e la raccolta è fallita (429 Quota exceeded).
   Un'esportazione completa legge tutta la collezione (oltre 10.000 documenti): farne poche, meglio di una testata sola

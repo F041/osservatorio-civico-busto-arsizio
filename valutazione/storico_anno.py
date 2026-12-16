@@ -1,5 +1,5 @@
-"""Elenco degli articoli di un anno intero prima del 2024, per le statistiche (pagina studi.html). Come storico_2024.py,
-ma per l'anno che si sceglie: solo in locale, niente Firestore.
+"""Elenco degli articoli di un anno intero, fino al 2024, per le statistiche (pagina studi.html): solo in locale,
+niente Firestore, perché la raccolta cancella gli articoli oltre CONSERVAZIONE_GIORNI.
 
 Uso, dalla cartella del repo:
   uv run --no-project --python 3.12 python -I valutazione/storico_anno.py 2023 veloci
@@ -8,10 +8,15 @@ Uso, dalla cartella del repo:
 veloci: Malpensa24, VareseNews e Prealpina, una testata alla volta; una testata già letta non si rilegge (file .fatto).
   Le pagine per testata partono da oggi e vanno indietro: più l'anno è lontano, più pagine servono.
 ilbustese: l'archivio un giorno alla volta, dal più recente, lento (circa 30 secondi a richiesta). Mai mentre un altro
-  script scarica da ilBustese.
+  script scarica da ilBustese. I giorni già letti stanno in ilbustese-archivio-<anno>.jsonl e non si rileggono.
 L'elenco finisce in valutazione/dati/articoli-<anno>.jsonl (esclusa da git), con gli stessi campi degli altri anni;
 poi `prepara_campione.py articoli-<anno>.jsonl storico<anno>` per i testi e prova_claude.py per l'analisi
-(valutazione/riprendi_anno.sh fa tutto).
+(valutazione/riprendi_anno.sh e riprendi_ilbustese_anno.sh fanno tutto).
+
+Un articolo già presente in un altro elenco (articoli-*.jsonl) non si aggiunge: per il 2024 i giorni dal 27/11 in poi
+sono quasi tutti nel recupero «2026» (storico_2026.py) e restano lì. Prima c'era storico_2024.py, con la fine fissata al
+26/11/2024 mentre il recupero «2026» di ilBustese cominciava il 04/12: i giorni in mezzo non li leggeva nessuno (il buco
+di novembre 2024 negli studi). Per questo un anno si legge sempre intero.
 """
 import json
 import sys
@@ -108,6 +113,6 @@ def ilbustese(anno):
 
 
 if __name__ == '__main__':
-    if len(sys.argv) != 3 or not sys.argv[1].isdigit() or int(sys.argv[1]) >= 2024 or sys.argv[2] not in ('veloci', 'ilbustese'):
+    if len(sys.argv) != 3 or not sys.argv[1].isdigit() or int(sys.argv[1]) > 2024 or sys.argv[2] not in ('veloci', 'ilbustese'):
         sys.exit(__doc__)
     (veloci if sys.argv[2] == 'veloci' else ilbustese)(int(sys.argv[1]))

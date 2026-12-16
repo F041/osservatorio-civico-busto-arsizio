@@ -37,10 +37,13 @@ sys.path.insert(0, str(QUI.parent / 'scripts'))
 import raccogli_notizie as r  # noqa: E402
 import storico_notizie as s  # noqa: E402
 
-INIZIO = date.today() - timedelta(days=r.CONSERVAZIONE_GIORNI)
+# Date fisse, quelle davvero usate. Prima l'inizio era «oggi meno CONSERVAZIONE_GIORNI» e si spostava col giorno del
+# lancio: le tre testate veloci sono partite dal 26/11/2024, ilBustese (lanciato giorni dopo) dal 04/12/2024, e i giorni
+# in mezzo di ilBustese sono rimasti senza recupero. Quelli, e tutto quello che viene prima, li fa storico_anno.py.
+INIZIO = date(2024, 11, 26)
 DAL = f'{INIZIO.isoformat()}T00:00:00+00:00'
 ILBUSTESE_DA = date(2026, 8, 25)
-ILBUSTESE_FINO = INIZIO
+ILBUSTESE_FINO = date(2024, 12, 4)
 CACHE = DATI / 'ilbustese-archivio.jsonl'
 SCRITTI = DATI / 'ilbustese-scritti.txt'
 SCRIVI_OGNI = 7

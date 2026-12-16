@@ -17,9 +17,8 @@ Storico150: lo storico dal 26/06; `... storico150 ilbustese` per ilBustese da so
 altre (id w...). ilBustese rallenta molto le richieste in blocco e si scarica a parte.
 Storico2026: il periodo tenuto dalla raccolta non ancora scaricato (prima solo il 2026, da qui il nome), dal più recente; `... storico2026 ilbustese` per ilBustese (id y + 10
 cifre del link), senza testata per le altre (id z...). Si può interrompere e rilanciare: riparte da dove era.
-Storico2024: lo stesso per il 2024 prima della finestra (elenco di valutazione/storico_2024.py), per gli studi
-statistici; i testi vanno in testi-storico2024-*.jsonl. Storico2023, storico2022...: lo stesso per un anno intero
-(elenco di valutazione/storico_anno.py), testi in testi-storico<anno>-*.jsonl.
+Storico2024, storico2023, storico2022...: lo stesso per un anno intero, per gli studi statistici (elenco di
+valutazione/storico_anno.py), testi in testi-storico<anno>-*.jsonl.
 I testi finiscono in valutazione/dati/, esclusa da git: servono solo alla prova e poi si cancellano.
 """
 import hashlib
