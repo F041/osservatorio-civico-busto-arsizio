@@ -52,10 +52,13 @@ jobs:
           git add "revisione/$NOME.tsv"
           git diff --cached --quiet && exit 0
           git commit -q -m "Revisione $NOME (issue #${{ github.event.issue.number }}): $RIEPILOGO"
+          # Se nessun tentativo riesce il passo deve fallire: prima finiva con lo stato di «sleep» e la issue si chiudeva
+          # con «Fatto» senza che il file fosse su main
           for tentativo in 1 2 3; do
-            git pull -q --rebase origin main && git push -q origin HEAD:main && break
+            git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0
             sleep 5
           done
+          exit 1
 
       # I commit fatti con GITHUB_TOKEN non fanno partire "push": la pubblicazione si avvia a mano
       - name: Ripubblica il sito e chiudi la issue

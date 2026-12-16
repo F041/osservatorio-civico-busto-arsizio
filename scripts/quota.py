@@ -17,8 +17,10 @@ import re
 import sys
 
 # Parole dei messaggi di Claude Code quando la quota è finita («usage limit reached», «You've hit your limit · resets
-# 3pm», «5-hour limit reached»). Larghe di proposito: meglio un avviso in più che un errore muto
-CLAUDE = re.compile(r'usage limit|limit reached|hit your (?:usage )?limit|out of (?:extra )?usage|rate.?limit', re.I)
+# 3pm», «5-hour limit reached»; dal 13/12/2026 anche «You've hit your weekly limit» e «You've hit your 5-hour limit»,
+# che finivano in «altro» e hanno nascosto per quattro giorni la causa dell'analisi fallita). Larghe di proposito:
+# meglio un avviso in più che un errore muto
+CLAUDE = re.compile(r'usage limit|limit reached|hit your (?:[\w-]+ )?limit|out of (?:extra )?usage|rate.?limit', re.I)
 # Parole dei messaggi quando Claude rifiuta il token («Invalid API key · Please run /login», «OAuth token has expired»,
 # «401», «authentication_error»)
 ACCESSO = re.compile(r'invalid api key|/login|oauth|\b40[13]\b|authenticat|unauthori|expired|revoked|credential', re.I)
