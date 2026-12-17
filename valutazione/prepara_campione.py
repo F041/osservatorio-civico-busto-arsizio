@@ -23,6 +23,7 @@ I testi finiscono in valutazione/dati/, esclusa da git: servono solo alla prova 
 """
 import hashlib
 import json
+import os
 import random
 import re
 import sys
@@ -86,11 +87,11 @@ def main(percorso, quale='80', fonti=''):
         # Il periodo tenuto dalla raccolta (CONSERVAZIONE_GIORNI), in più giri: l'id viene dal link e non dalla posizione nell'elenco, così resta lo stesso anche se
         # l'elenco cresce fra un giro e l'altro. Si scaricano prima i più recenti
         solo_ilbustese = fonti == 'ilbustese'
-        inizio = (date.today() - timedelta(days=CONSERVAZIONE_GIORNI)).isoformat()
-        fine = '9999'
-        if quale == 'storico2024':
-            inizio, fine = '2024-01-01', '2024-11-27'
-        elif quale != 'storico2026':
+        # Date fisse (16/12/2026): prima lo storico2026 partiva da «oggi meno CONSERVAZIONE_GIORNI», che si sposta col
+        # giorno del lancio, e lo storico2024 finiva al 27/11/2024. Così i testi di ilBustese dal 27/11 al 03/12/2024 non
+        # li prendeva nessuno. Ora ogni anno è intero; un articolo già in un altro file di testi si salta (gia)
+        inizio, fine = '2024-11-26', '9999'
+        if quale != 'storico2026':
             anno = int(quale[7:])
             inizio, fine = f'{anno}-01-01', f'{anno + 1}-01-01'
         uscita = DATI / f"testi-{quale}-{'ilbustese' if solo_ilbustese else 'altre'}.jsonl"
@@ -130,8 +131,12 @@ def main(percorso, quale='80', fonti=''):
         righe = [r for r in open(uscita, encoding='utf-8') if r.endswith('\n') and r.strip()]
         piene = [r for r in righe if json.loads(r)['testo']]
         if len(piene) < len(righe):
-            with open(uscita, 'w', encoding='utf-8', newline='\n') as f:
+            # Prima un file a parte, poi lo scambio: a disco pieno (05/12/2026) la riscrittura sul posto si era
+            # fermata a metà e aveva perso 718 testi
+            nuovo = uscita.with_name(uscita.name + '.nuovo')
+            with open(nuovo, 'w', encoding='utf-8', newline='\n') as f:
                 f.writelines(piene)
+            os.replace(nuovo, uscita)
             print(f'{len(righe) - len(piene)} articoli senza testo da riprovare', flush=True)
     fatti = gia_scelti(uscita.name)
     if prefisso is None:
