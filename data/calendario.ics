@@ -23,22 +23,8 @@ RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU
 END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
-UID:comune-7256@osservatorio-civico-busto-arsizio
-DTSTAMP:20261219T115114Z
-DTSTART;VALUE=DATE:20260108
-DTEND;VALUE=DATE:20261220
-SUMMARY:GAMING ZONE 2026
-LOCATION:Sala BIBA Teen Biblioteca comunale\, Busto Arsizio
-DESCRIPTION:La nostra Gaming Zone è ufficialmente aperta Ecco a voi il cal
- endario completo! La BiBA e gli Edugamers for kids 4.0 vi aspettano per gi
- ocare insieme Sala BiBA Teen (ingresso da via Marliani\, 7)\n\nProgramma e
-  orari sulla pagina dell'evento: https://www.bustoeventi.it/evento/gaming-
- zone-2026/
-URL:https://www.bustoeventi.it/evento/gaming-zone-2026/
-END:VEVENT
-BEGIN:VEVENT
 UID:comune-7379@osservatorio-civico-busto-arsizio
-DTSTAMP:20261219T115114Z
+DTSTAMP:20261220T115645Z
 DTSTART;VALUE=DATE:20260315
 DTEND;VALUE=DATE:20261221
 SUMMARY:Crescere coi libri
@@ -57,7 +43,7 @@ URL:https://www.bustoeventi.it/evento/%f0%9d%97%96%f0%9d%97%bf%f0%9d%97%b2%
 END:VEVENT
 BEGIN:VEVENT
 UID:comune-8689@osservatorio-civico-busto-arsizio
-DTSTAMP:20261219T115114Z
+DTSTAMP:20261220T115645Z
 DTSTART;VALUE=DATE:20261120
 DTEND;VALUE=DATE:20270402
 SUMMARY:Cinema&Teatro Manzoni APPUNTAMENTI STAGIONE TEATRALE 2026/2027
@@ -71,62 +57,8 @@ URL:https://www.bustoeventi.it/evento/cinemateatro-manzoni-appuntamenti-sta
  gione-teatrale-2026-2027/
 END:VEVENT
 BEGIN:VEVENT
-UID:comune-9005@osservatorio-civico-busto-arsizio
-DTSTAMP:20261219T115114Z
-DTSTART;TZID=Europe/Rome:20261219T150000
-SUMMARY:Progetto “sicurezza donna” corso di difesa personale e prevenzi
- one
-LOCATION:Centro Cittadino\, Busto Arsizio
-DESCRIPTION:Corso di Difesa Personale Femminile Vuoi imparare a proteggerti
-  e a muoverti in totale sicurezza? La nostra palestra (esclusivamente al f
- emminile) organizza un corso pratico tenuto dalla trainer…\n\nProgramma 
- e orari sulla pagina dell'evento: https://www.bustoeventi.it/evento/proget
- to-sicurezza-donna-corso-di-difesa-personale-e-prevenzione/
-URL:https://www.bustoeventi.it/evento/progetto-sicurezza-donna-corso-di-dif
- esa-personale-e-prevenzione/
-END:VEVENT
-BEGIN:VEVENT
-UID:comune-9009@osservatorio-civico-busto-arsizio
-DTSTAMP:20261219T115114Z
-DTSTART;TZID=Europe/Rome:20261219T203000
-SUMMARY:Spettacolo teatrale “Iliade”
-LOCATION:Teatro Sant'Anna\, Busto Arsizio
-DESCRIPTION:La compagnia Trust the Process torna con il loro secondo appunt
- amento\, dove racconteranno la loro versione del grande mito che ha accomp
- agnato migliaia di generazioni. Appuntamento fissato a sabato…\n\nProgra
- mma e orari sulla pagina dell'evento: https://www.bustoeventi.it/evento/sp
- ettacolo-teatrale-iliade/
-URL:https://www.bustoeventi.it/evento/spettacolo-teatrale-iliade/
-END:VEVENT
-BEGIN:VEVENT
-UID:comune-9013@osservatorio-civico-busto-arsizio
-DTSTAMP:20261219T115114Z
-DTSTART;TZID=Europe/Rome:20261219T200000
-SUMMARY:Galà “Natale sui pattini 2026”
-LOCATION:PalaCastiglioni\, Busto Arsizio
-DESCRIPTION:La magia delle feste scende in pista: lasciati incantare dall
- ’atmosfera natalizia. Viviamo insieme il Galà Natale sui pattini 2026! 
- Appuntamento previsto per sabato 19 dicembre dalle 20.00 alle 22.00…\n\n
- Programma e orari sulla pagina dell'evento: https://www.bustoeventi.it/eve
- nto/gala-natale-sui-pattini-2026/
-URL:https://www.bustoeventi.it/evento/gala-natale-sui-pattini-2026/
-END:VEVENT
-BEGIN:VEVENT
-UID:gagarin-5452@osservatorio-civico-busto-arsizio
-DTSTAMP:20261219T115114Z
-DTSTART;TZID=Europe/Rome:20261219T183000
-SUMMARY:Big Band Borsound 1919 | Jazz Legs + Pesca dei Regali Trash
-DESCRIPTION:Sabato 19 dicembre Dalle 18:30 | Ballo Libero Dalle 21:00 | Big
-  Band Borsound 1919 Dalle 00:00 | Tradizionale Pesca dei Regali Trash Ingr
- esso riservato soc* ARCI\, facci sapere se ci sei su Dice!…\n\nProgramma
-  e orari sulla pagina dell'evento: https://www.circologagarin.it/concerti/
- big-band-borsound-1919-jazz-legs-pesca-dei-regali-trash/
-URL:https://www.circologagarin.it/concerti/big-band-borsound-1919-jazz-legs
- -pesca-dei-regali-trash/
-END:VEVENT
-BEGIN:VEVENT
 UID:comune-8929@osservatorio-civico-busto-arsizio
-DTSTAMP:20261219T115114Z
+DTSTAMP:20261220T115645Z
 DTSTART;VALUE=DATE:20261219
 DTEND;VALUE=DATE:20261221
 SUMMARY:Fuori dal coro
@@ -140,7 +72,7 @@ URL:https://www.bustoeventi.it/evento/fuori-dal-coro/
 END:VEVENT
 BEGIN:VEVENT
 UID:comune-9019@osservatorio-civico-busto-arsizio
-DTSTAMP:20261219T115114Z
+DTSTAMP:20261220T115645Z
 DTSTART;VALUE=DATE:20261219
 DTEND;VALUE=DATE:20261221
 SUMMARY:Mercatino di Natale e fiera olistica
@@ -155,7 +87,7 @@ URL:https://www.bustoeventi.it/evento/mercatino-di-natale-e-fiera-olistica/
 END:VEVENT
 BEGIN:VEVENT
 UID:comune-8930@osservatorio-civico-busto-arsizio
-DTSTAMP:20261219T115114Z
+DTSTAMP:20261220T115645Z
 DTSTART;TZID=Europe/Rome:20261220T160000
 SUMMARY:Fermati! Cantiamo il Natale!
 LOCATION:Santuario di Santa Maria\, Busto Arsizio
@@ -168,7 +100,7 @@ URL:https://www.bustoeventi.it/evento/fermati-cantiamo-il-natale-2/
 END:VEVENT
 BEGIN:VEVENT
 UID:comune-9011@osservatorio-civico-busto-arsizio
-DTSTAMP:20261219T115114Z
+DTSTAMP:20261220T115645Z
 DTSTART;TZID=Europe/Rome:20261220T094500
 SUMMARY:Babbo Run 2026
 LOCATION:Parco Alto Milanese\, Busto Arsizio
@@ -181,7 +113,7 @@ URL:https://www.bustoeventi.it/evento/babbo-run-2026/
 END:VEVENT
 BEGIN:VEVENT
 UID:gagarin-5455@osservatorio-civico-busto-arsizio
-DTSTAMP:20261219T115114Z
+DTSTAMP:20261220T115645Z
 DTSTART;TZID=Europe/Rome:20261220T190000
 SUMMARY:Downtown Boys | Gagarin Matinée
 DESCRIPTION:🎟 Ingresso 12€ in cassa\, 12€ + ddp su Dice 🔴 Riserva
@@ -193,7 +125,7 @@ URL:https://www.circologagarin.it/concerti/downtown-boys-gagarin-matinee/
 END:VEVENT
 BEGIN:VEVENT
 UID:comune-8931@osservatorio-civico-busto-arsizio
-DTSTAMP:20261219T115114Z
+DTSTAMP:20261220T115645Z
 DTSTART;TZID=Europe/Rome:20261222T210000
 SUMMARY:Tradizionale concerto Gospel con i Soulgift
 LOCATION:Teatro Fratello Sole\, Busto Arsizio
@@ -207,7 +139,7 @@ URL:https://www.bustoeventi.it/evento/tradizionale-concerto-gospel-con-i-so
 END:VEVENT
 BEGIN:VEVENT
 UID:gagarin-5466@osservatorio-civico-busto-arsizio
-DTSTAMP:20261219T115114Z
+DTSTAMP:20261220T115645Z
 DTSTART;TZID=Europe/Rome:20261222T213000
 SUMMARY:Hambone | Live al Circolo
 DESCRIPTION:Ingresso Up to You riservato soc* ARCI\, facci sapere se ci sei
@@ -219,7 +151,7 @@ URL:https://www.circologagarin.it/concerti/hambone-live-al-circolo/
 END:VEVENT
 BEGIN:VEVENT
 UID:comune-8932@osservatorio-civico-busto-arsizio
-DTSTAMP:20261219T115114Z
+DTSTAMP:20261220T115645Z
 DTSTART;TZID=Europe/Rome:20261224T183000
 SUMMARY:Messa al campo
 LOCATION:Villa Ottolini - Tosi\, Busto Arsizio
@@ -231,7 +163,7 @@ URL:https://www.bustoeventi.it/evento/messa-al-campo/
 END:VEVENT
 BEGIN:VEVENT
 UID:gagarin-5488@osservatorio-civico-busto-arsizio
-DTSTAMP:20261219T115114Z
+DTSTAMP:20261220T115645Z
 DTSTART;TZID=Europe/Rome:20270108T200000
 SUMMARY:Ninja Night | CineUnderground x Circolo Gagarin
 DESCRIPTION:🔴 Ingresso gratuito riservato soc* ARCI 🍻 Porte aperte\, 
@@ -244,7 +176,7 @@ URL:https://www.circologagarin.it/eventi/ninja-night-cineunderground-x-circ
 END:VEVENT
 BEGIN:VEVENT
 UID:gagarin-5491@osservatorio-civico-busto-arsizio
-DTSTAMP:20261219T115114Z
+DTSTAMP:20261220T115645Z
 DTSTART;TZID=Europe/Rome:20270109T213000
 SUMMARY:Materia Oscura | Königreichssaal (POL) + Amalekim (IT/POL) + GRÖT
  HØZ | Live al Circolo
@@ -259,7 +191,7 @@ URL:https://www.circologagarin.it/concerti/materia-oscura-konigreichssaal-p
 END:VEVENT
 BEGIN:VEVENT
 UID:gagarin-5494@osservatorio-civico-busto-arsizio
-DTSTAMP:20261219T115114Z
+DTSTAMP:20261220T115645Z
 DTSTART;TZID=Europe/Rome:20270115T213000
 SUMMARY:Zambo Super Pizza + Bulcorea | Live al Circolo
 DESCRIPTION:Ingresso 6€ in cassa\, 6€ + ddp su Dice Riservato soc* ARCI
@@ -272,7 +204,7 @@ URL:https://www.circologagarin.it/uncategorized/zambo-super-pizza-bulcorea-
 END:VEVENT
 BEGIN:VEVENT
 UID:gagarin-5463@osservatorio-civico-busto-arsizio
-DTSTAMP:20261219T115114Z
+DTSTAMP:20261220T115645Z
 DTSTART;TZID=Europe/Rome:20270122T213000
 SUMMARY:Zu | Live al Circolo
 DESCRIPTION:Ingresso 18€ in cassa\, 15€ + ddp su Dice Riservato soc* AR
