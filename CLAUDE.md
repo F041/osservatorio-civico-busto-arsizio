@@ -231,7 +231,9 @@ Lingua del sito e dei commit: italiano.
   sottotipi_storico e build_studi con `--aggiungi e2024:2024-01-01:2024-12-16` più e2021, e2022 ed e2023 (2023-01-02).
   Novembre 2024 da 7 a 9 fatti, dicembre 2024 da 9 a 11. Quando la finestra va avanti, il giorno di fine del ponte
   va spostato al giorno prima dell'export. ilBustese 2023 (4730 articoli) aggiunto agli studi il 17/12/2026: e2023 ora è
-  `episodi_anteprima.py ... storico2023` (tutte le testate); 2023 da 91 a 100 fatti, 35 con ilBustese. Mancano il 2022 e il 2021.
+  `episodi_anteprima.py ... storico2023` (tutte le testate); 2023 da 91 a 100 fatti, 35 con ilBustese. Il 20/12/2026 aggiunto
+  ilBustese 2022 (4698 articoli, e2022 = `... storico2022`, tutte le testate; ponte del 2024 fino al 19/12): 2022 da 81 a
+  85 fatti, 17 con ilBustese. Manca il 2021.
 - `feed.xml` (feed RSS, richiesta dell'utente del 29/11/2026): lo scrive `scripts/build_feed.py` dentro `pubblica.yml`
   da data/notizie.json, mai nel repo. Ultimi 30 fatti già controllati in revisione (una voce arrivata in un lettore non
   si ritira), link alla vista Notizie e mai agli articoli. Link in index.html (testo e `<link rel="alternate">`) e privacy.

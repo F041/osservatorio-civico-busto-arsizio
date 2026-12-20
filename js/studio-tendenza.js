@@ -7,8 +7,8 @@ import { formatDate, integer } from './formato.js';
 
 // Spenti all'inizio (decisione dell'utente del 28/11/2026): non sono reati o non hanno un giorno preciso
 const TIPI_SPENTI = new Set(['insicurezza', 'altro']);
-// ilBustese c'è dal 2023 (2024 aggiunto l'11/12/2026, novembre e dicembre 2024 e il 2023 il 17/12/2026), il 2021 e il
-// 2022 sono ancora in recupero: contarlo solo da lì farebbe salire la linea per finta. Si accende quando ci sono tutti
+// ilBustese c'è dal 2022 (2024 aggiunto l'11/12/2026, novembre e dicembre 2024 e il 2023 il 17/12/2026, il 2022 il 20/12/2026), il
+// 2021 è ancora in recupero: contarlo solo da lì farebbe salire la linea per finta. Si accende quando ci sono tutti
 const TESTATE_SPENTE = new Set(['ilbustese']);
 const SVG = 'http://www.w3.org/2000/svg';
 const GIORNO = 864e5;
