@@ -23,27 +23,8 @@ RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU
 END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
-UID:comune-7379@osservatorio-civico-busto-arsizio
-DTSTAMP:20261220T115645Z
-DTSTART;VALUE=DATE:20260315
-DTEND;VALUE=DATE:20261221
-SUMMARY:Crescere coi libri
-LOCATION:Sala BiBa Kids Biblioteca comunale\, Busto Arsizio
-DESCRIPTION:Biblioteca Comunale di Busto Arsizio “G. B. Roggia” In BiBA
- \, le storie crescono insieme ai bambini! Per tutto l’anno\, la Sala BiB
- A Kids si riempie di voci\, suoni\, immagini ed emozioni con un ricco…\n
- \nProgramma e orari sulla pagina dell'evento: https://www.bustoeventi.it/e
- vento/%f0%9d%97%96%f0%9d%97%bf%f0%9d%97%b2%f0%9d%98%80%f0%9d%97%b0%f0%9d%9
- 7%b2%f0%9d%97%bf%f0%9d%97%b2-%f0%9d%97%b0%f0%9d%97%bc%f0%9d%97%b6-%f0%9d%9
- 7%b9%f0%9d%97%b6%f0%9d%97%af%f0%9d%97%bf%f0%9d%97%b6/
-URL:https://www.bustoeventi.it/evento/%f0%9d%97%96%f0%9d%97%bf%f0%9d%97%b2%
- f0%9d%98%80%f0%9d%97%b0%f0%9d%97%b2%f0%9d%97%bf%f0%9d%97%b2-%f0%9d%97%b0%f
- 0%9d%97%bc%f0%9d%97%b6-%f0%9d%97%b9%f0%9d%97%b6%f0%9d%97%af%f0%9d%97%bf%f0
- %9d%97%b6/
-END:VEVENT
-BEGIN:VEVENT
 UID:comune-8689@osservatorio-civico-busto-arsizio
-DTSTAMP:20261220T115645Z
+DTSTAMP:20261221T145430Z
 DTSTART;VALUE=DATE:20261120
 DTEND;VALUE=DATE:20270402
 SUMMARY:Cinema&Teatro Manzoni APPUNTAMENTI STAGIONE TEATRALE 2026/2027
@@ -57,81 +38,14 @@ URL:https://www.bustoeventi.it/evento/cinemateatro-manzoni-appuntamenti-sta
  gione-teatrale-2026-2027/
 END:VEVENT
 BEGIN:VEVENT
-UID:comune-8929@osservatorio-civico-busto-arsizio
-DTSTAMP:20261220T115645Z
-DTSTART;VALUE=DATE:20261219
-DTEND;VALUE=DATE:20261221
-SUMMARY:Fuori dal coro
-LOCATION:Teatro Lux\, Busto Arsizio
-DESCRIPTION:Concerto con coro e recitazione. In collaborazione con El Grill
- o Performing Choir. Biglietti gratuiti disponibili presso: – Cartoleria 
- Ul Cartè\, via P.R.Giuliani 5 Busto Arsizio – Cartoleria…\n\nProgramm
- a e orari sulla pagina dell'evento: https://www.bustoeventi.it/evento/fuor
- i-dal-coro/
-URL:https://www.bustoeventi.it/evento/fuori-dal-coro/
-END:VEVENT
-BEGIN:VEVENT
-UID:comune-9019@osservatorio-civico-busto-arsizio
-DTSTAMP:20261220T115645Z
-DTSTART;VALUE=DATE:20261219
-DTEND;VALUE=DATE:20261221
-SUMMARY:Mercatino di Natale e fiera olistica
-LOCATION:Sale Gemelle - Museo del Tessile e della Tradizione industriale\, 
- Busto Arsizio
-DESCRIPTION:Sabato 19 e domenica 20 dicembre 2026 dalle ore 9.00 alle 18.00
-  le Sale Gemelle del Museo del Tessile ospiteranno il mercatino di Natale 
- e la fiera olistica\, organizzato da Treviglio Benessere Fiera…\n\nProgr
- amma e orari sulla pagina dell'evento: https://www.bustoeventi.it/evento/m
- ercatino-di-natale-e-fiera-olistica/
-URL:https://www.bustoeventi.it/evento/mercatino-di-natale-e-fiera-olistica/
-END:VEVENT
-BEGIN:VEVENT
-UID:comune-8930@osservatorio-civico-busto-arsizio
-DTSTAMP:20261220T115645Z
-DTSTART;TZID=Europe/Rome:20261220T160000
-SUMMARY:Fermati! Cantiamo il Natale!
-LOCATION:Santuario di Santa Maria\, Busto Arsizio
-DESCRIPTION:Domenica 20 dicembre 2026 dalle ore 16 Il Coro Polifonico Laus 
- Deo APS si esibirà al Santuario di Santa Maria di Piazza di Busto Arsizio
-  con “Fermati! Cantiamo il Natale”\, un concerto integrato nel…\n\nP
- rogramma e orari sulla pagina dell'evento: https://www.bustoeventi.it/even
- to/fermati-cantiamo-il-natale-2/
-URL:https://www.bustoeventi.it/evento/fermati-cantiamo-il-natale-2/
-END:VEVENT
-BEGIN:VEVENT
-UID:comune-9011@osservatorio-civico-busto-arsizio
-DTSTAMP:20261220T115645Z
-DTSTART;TZID=Europe/Rome:20261220T094500
-SUMMARY:Babbo Run 2026
-LOCATION:Parco Alto Milanese\, Busto Arsizio
-DESCRIPTION:BABBORUN 2026: LA CORSA DI NATALE PIÙ DIVERTENTE DELL’ANNO! 
- Ecco tutti i dettagli dell’evento da non perdere: Appuntamento a do meni
- ca 20 dicembre 2026 alle ore 9.45 in Via Guerrini 40 (presso la…\n\nProg
- ramma e orari sulla pagina dell'evento: https://www.bustoeventi.it/evento/
- babbo-run-2026/
-URL:https://www.bustoeventi.it/evento/babbo-run-2026/
-END:VEVENT
-BEGIN:VEVENT
-UID:gagarin-5455@osservatorio-civico-busto-arsizio
-DTSTAMP:20261220T115645Z
-DTSTART;TZID=Europe/Rome:20261220T190000
-SUMMARY:Downtown Boys | Gagarin Matinée
-DESCRIPTION:🎟 Ingresso 12€ in cassa\, 12€ + ddp su Dice 🔴 Riserva
- to soc* ARCI 🍻 Porte aperte e bar attivo dalle 18:00\, cucina dalle 19:
- 30 📀 È con grandissimo piacere che Circolo Gagarin riabbraccia i Downt
- own…\n\nProgramma e orari sulla pagina dell'evento: https://www.circolog
- agarin.it/concerti/downtown-boys-gagarin-matinee/
-URL:https://www.circologagarin.it/concerti/downtown-boys-gagarin-matinee/
-END:VEVENT
-BEGIN:VEVENT
 UID:comune-8931@osservatorio-civico-busto-arsizio
-DTSTAMP:20261220T115645Z
+DTSTAMP:20261221T145430Z
 DTSTART;TZID=Europe/Rome:20261222T210000
 SUMMARY:Tradizionale concerto Gospel con i Soulgift
 LOCATION:Teatro Fratello Sole\, Busto Arsizio
-DESCRIPTION:Quest’anno a Busto Arsizio torna il tradizionale concerto gos
- pel di Natale\, che sarà presentato martedì 22 dicembre 2026 dalle ore 2
- 1 al Teatro Fratello Sole. Sul palco saranno presenti i Soulgift…\n\nPro
+DESCRIPTION:Un’emozione che si rinnova ogni anno\; a Busto Arsizio torna 
+ il tradizionale concerto gospel di Natale\, che sarà presentato martedì 
+ 22 dicembre 2026 dalle ore 21 al Teatro Fratello Sole. Sul palco…\n\nPro
  gramma e orari sulla pagina dell'evento: https://www.bustoeventi.it/evento
  /tradizionale-concerto-gospel-con-i-soulgift/
 URL:https://www.bustoeventi.it/evento/tradizionale-concerto-gospel-con-i-so
@@ -139,7 +53,7 @@ URL:https://www.bustoeventi.it/evento/tradizionale-concerto-gospel-con-i-so
 END:VEVENT
 BEGIN:VEVENT
 UID:gagarin-5466@osservatorio-civico-busto-arsizio
-DTSTAMP:20261220T115645Z
+DTSTAMP:20261221T145430Z
 DTSTART;TZID=Europe/Rome:20261222T213000
 SUMMARY:Hambone | Live al Circolo
 DESCRIPTION:Ingresso Up to You riservato soc* ARCI\, facci sapere se ci sei
@@ -151,19 +65,60 @@ URL:https://www.circologagarin.it/concerti/hambone-live-al-circolo/
 END:VEVENT
 BEGIN:VEVENT
 UID:comune-8932@osservatorio-civico-busto-arsizio
-DTSTAMP:20261220T115645Z
+DTSTAMP:20261221T145430Z
 DTSTART;TZID=Europe/Rome:20261224T183000
 SUMMARY:Messa al campo
 LOCATION:Villa Ottolini - Tosi\, Busto Arsizio
-DESCRIPTION:Organizzata dal Gruppo Alpini di Busto Arsizio presso il Parco 
- della villa Ottolini-Tosi. A cura di corpo musicale Ana La Baldoria\n\nPro
- gramma e orari sulla pagina dell'evento: https://www.bustoeventi.it/evento
- /messa-al-campo/
+DESCRIPTION:organizzata dal Gruppo Alpini\, con l’accompagnamento del Cor
+ po Musicale ANA La Baldoria. L’appuntamento è fissato a giovedì 24 dic
+ embre 2026 alle ore 18.30\n\nProgramma e orari sulla pagina dell'evento: h
+ ttps://www.bustoeventi.it/evento/messa-al-campo/
 URL:https://www.bustoeventi.it/evento/messa-al-campo/
 END:VEVENT
 BEGIN:VEVENT
+UID:comune-9026@osservatorio-civico-busto-arsizio
+DTSTAMP:20261221T145430Z
+DTSTART;TZID=Europe/Rome:20261227T170000
+SUMMARY:BA Teatro: Spettacolo “La Gabbianella”
+LOCATION:Teatro San Giovanni Bosco\, Busto Arsizio
+DESCRIPTION:Al Teatro San Giovanni Bosco di Busto Arsizio arriverà un’oc
+ casione per salutare il 2026 in compagnia della famiglia\, senza dover att
+ endere la mezzanotte. D’altronde\, chi l’ha detto che per…\n\nProgra
+ mma e orari sulla pagina dell'evento: https://www.bustoeventi.it/evento/ba
+ -teatro-spettacolo-la-gabbianella/
+URL:https://www.bustoeventi.it/evento/ba-teatro-spettacolo-la-gabbianella/
+END:VEVENT
+BEGIN:VEVENT
+UID:comune-9028@osservatorio-civico-busto-arsizio
+DTSTAMP:20261221T145430Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270102
+SUMMARY:BA Teatro: Capodanno di risate
+LOCATION:Teatro Sociale Busto Arsizio\, Busto Arsizio
+DESCRIPTION:Dopo il grande successo del 2025\, Max Pieriboni ci accompagner
+ à nelle ultime ore del 2026! Non mancheranno le risate\, gli applausi scr
+ oscianti e il buonumore che contraddistingue i suoi eventi e…\n\nProgram
+ ma e orari sulla pagina dell'evento: https://www.bustoeventi.it/evento/ba-
+ teatro-capodanno-di-risate/
+URL:https://www.bustoeventi.it/evento/ba-teatro-capodanno-di-risate/
+END:VEVENT
+BEGIN:VEVENT
+UID:comune-9030@osservatorio-civico-busto-arsizio
+DTSTAMP:20261221T145430Z
+DTSTART;TZID=Europe/Rome:20270106T170000
+SUMMARY:BA Teatro: Spettacolo “I tre porcellini”
+LOCATION:Teatro San Giovanni Bosco\, Busto Arsizio
+DESCRIPTION:Al Teatro San Giovanni Bosco di Busto Arsizio arriva una fiaba 
+ per burattini adatta a tutti\; I tre porcellini!. Prodotta e allestita dal
+ la compagnia L’Aprisogni assieme a Ortoteatro. “Nei personaggi…\n\nP
+ rogramma e orari sulla pagina dell'evento: https://www.bustoeventi.it/even
+ to/ba-teatro-spettacolo-i-tre-porcellini/
+URL:https://www.bustoeventi.it/evento/ba-teatro-spettacolo-i-tre-porcellini
+ /
+END:VEVENT
+BEGIN:VEVENT
 UID:gagarin-5488@osservatorio-civico-busto-arsizio
-DTSTAMP:20261220T115645Z
+DTSTAMP:20261221T145430Z
 DTSTART;TZID=Europe/Rome:20270108T200000
 SUMMARY:Ninja Night | CineUnderground x Circolo Gagarin
 DESCRIPTION:🔴 Ingresso gratuito riservato soc* ARCI 🍻 Porte aperte\, 
@@ -176,7 +131,7 @@ URL:https://www.circologagarin.it/eventi/ninja-night-cineunderground-x-circ
 END:VEVENT
 BEGIN:VEVENT
 UID:gagarin-5491@osservatorio-civico-busto-arsizio
-DTSTAMP:20261220T115645Z
+DTSTAMP:20261221T145430Z
 DTSTART;TZID=Europe/Rome:20270109T213000
 SUMMARY:Materia Oscura | Königreichssaal (POL) + Amalekim (IT/POL) + GRÖT
  HØZ | Live al Circolo
@@ -191,7 +146,7 @@ URL:https://www.circologagarin.it/concerti/materia-oscura-konigreichssaal-p
 END:VEVENT
 BEGIN:VEVENT
 UID:gagarin-5494@osservatorio-civico-busto-arsizio
-DTSTAMP:20261220T115645Z
+DTSTAMP:20261221T145430Z
 DTSTART;TZID=Europe/Rome:20270115T213000
 SUMMARY:Zambo Super Pizza + Bulcorea | Live al Circolo
 DESCRIPTION:Ingresso 6€ in cassa\, 6€ + ddp su Dice Riservato soc* ARCI
@@ -204,7 +159,7 @@ URL:https://www.circologagarin.it/uncategorized/zambo-super-pizza-bulcorea-
 END:VEVENT
 BEGIN:VEVENT
 UID:gagarin-5463@osservatorio-civico-busto-arsizio
-DTSTAMP:20261220T115645Z
+DTSTAMP:20261221T145430Z
 DTSTART;TZID=Europe/Rome:20270122T213000
 SUMMARY:Zu | Live al Circolo
 DESCRIPTION:Ingresso 18€ in cassa\, 15€ + ddp su Dice Riservato soc* AR
