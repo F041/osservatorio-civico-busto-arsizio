@@ -24,7 +24,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:comune-8689@osservatorio-civico-busto-arsizio
-DTSTAMP:20261221T145430Z
+DTSTAMP:20261222T135101Z
 DTSTART;VALUE=DATE:20261120
 DTEND;VALUE=DATE:20270402
 SUMMARY:Cinema&Teatro Manzoni APPUNTAMENTI STAGIONE TEATRALE 2026/2027
@@ -39,7 +39,7 @@ URL:https://www.bustoeventi.it/evento/cinemateatro-manzoni-appuntamenti-sta
 END:VEVENT
 BEGIN:VEVENT
 UID:comune-8931@osservatorio-civico-busto-arsizio
-DTSTAMP:20261221T145430Z
+DTSTAMP:20261222T135101Z
 DTSTART;TZID=Europe/Rome:20261222T210000
 SUMMARY:Tradizionale concerto Gospel con i Soulgift
 LOCATION:Teatro Fratello Sole\, Busto Arsizio
@@ -53,7 +53,7 @@ URL:https://www.bustoeventi.it/evento/tradizionale-concerto-gospel-con-i-so
 END:VEVENT
 BEGIN:VEVENT
 UID:comune-8932@osservatorio-civico-busto-arsizio
-DTSTAMP:20261221T145430Z
+DTSTAMP:20261222T135101Z
 DTSTART;TZID=Europe/Rome:20261224T183000
 SUMMARY:Messa al campo
 LOCATION:Villa Ottolini - Tosi\, Busto Arsizio
@@ -65,7 +65,7 @@ URL:https://www.bustoeventi.it/evento/messa-al-campo/
 END:VEVENT
 BEGIN:VEVENT
 UID:comune-9026@osservatorio-civico-busto-arsizio
-DTSTAMP:20261221T145430Z
+DTSTAMP:20261222T135101Z
 DTSTART;TZID=Europe/Rome:20261227T170000
 SUMMARY:BA Teatro: Spettacolo “La Gabbianella”
 LOCATION:Teatro San Giovanni Bosco\, Busto Arsizio
@@ -78,7 +78,7 @@ URL:https://www.bustoeventi.it/evento/ba-teatro-spettacolo-la-gabbianella/
 END:VEVENT
 BEGIN:VEVENT
 UID:comune-9028@osservatorio-civico-busto-arsizio
-DTSTAMP:20261221T145430Z
+DTSTAMP:20261222T135101Z
 DTSTART;VALUE=DATE:20261231
 DTEND;VALUE=DATE:20270102
 SUMMARY:BA Teatro: Capodanno di risate
@@ -92,7 +92,7 @@ URL:https://www.bustoeventi.it/evento/ba-teatro-capodanno-di-risate/
 END:VEVENT
 BEGIN:VEVENT
 UID:comune-9030@osservatorio-civico-busto-arsizio
-DTSTAMP:20261221T145430Z
+DTSTAMP:20261222T135101Z
 DTSTART;TZID=Europe/Rome:20270106T170000
 SUMMARY:BA Teatro: Spettacolo “I tre porcellini”
 LOCATION:Teatro San Giovanni Bosco\, Busto Arsizio
