@@ -24,7 +24,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:gagarin-5488@osservatorio-civico-busto-arsizio
-DTSTAMP:20261223T133356Z
+DTSTAMP:20261224T134013Z
 DTSTART;TZID=Europe/Rome:20270108T200000
 SUMMARY:Ninja Night | CineUnderground x Circolo Gagarin
 DESCRIPTION:🔴 Ingresso gratuito riservato soc* ARCI 🍻 Porte aperte\, 
@@ -37,7 +37,7 @@ URL:https://www.circologagarin.it/eventi/ninja-night-cineunderground-x-circ
 END:VEVENT
 BEGIN:VEVENT
 UID:gagarin-5491@osservatorio-civico-busto-arsizio
-DTSTAMP:20261223T133356Z
+DTSTAMP:20261224T134013Z
 DTSTART;TZID=Europe/Rome:20270109T213000
 SUMMARY:Materia Oscura | Königreichssaal (POL) + Amalekim (IT/POL) + GRÖT
  HØZ | Live al Circolo
@@ -51,8 +51,20 @@ URL:https://www.circologagarin.it/concerti/materia-oscura-konigreichssaal-p
  ol-amalekim-it-pol-grothoz-live-al-circolo/
 END:VEVENT
 BEGIN:VEVENT
+UID:gagarin-5521@osservatorio-civico-busto-arsizio
+DTSTAMP:20261224T134013Z
+DTSTART;TZID=Europe/Rome:20270110T183000
+SUMMARY:Hot Gravel Quintet | Jazz Legs
+DESCRIPTION:📅 Domenica 10 gennaio ⏰ Dalle 18:30 | Ballo Libero 🔥 Da
+ lle 21:00 | Hot Gravel Quintet 🎟️ Ingresso 5€ alla porta\, 5€ + d
+ dp su Dice 🔴 Riservato soc* ARCI. 🍻Porte aperte dalle 18:00 Jazz Leg
+ s è un…\n\nProgramma e orari sulla pagina dell'evento: https://www.circ
+ ologagarin.it/concerti/hot-gravel-quintet-jazz-legs/
+URL:https://www.circologagarin.it/concerti/hot-gravel-quintet-jazz-legs/
+END:VEVENT
+BEGIN:VEVENT
 UID:gagarin-5494@osservatorio-civico-busto-arsizio
-DTSTAMP:20261223T133356Z
+DTSTAMP:20261224T134013Z
 DTSTART;TZID=Europe/Rome:20270115T213000
 SUMMARY:Zambo Super Pizza + Bulcorea | Live al Circolo
 DESCRIPTION:Ingresso 6€ in cassa\, 6€ + ddp su Dice Riservato soc* ARCI
@@ -64,8 +76,21 @@ URL:https://www.circologagarin.it/uncategorized/zambo-super-pizza-bulcorea-
  live-al-circolo/
 END:VEVENT
 BEGIN:VEVENT
+UID:gagarin-5513@osservatorio-civico-busto-arsizio
+DTSTAMP:20261224T134013Z
+DTSTART;VALUE=DATE:20270120
+DTEND;VALUE=DATE:20270121
+SUMMARY:Guida pratica alla bicicletta
+DESCRIPTION:un inverno a tutta bici con e! gli eventi 🧢 Innanzitutto abb
+ iamo pensato dei veri e propri eventi: •⁠ ⁠Mercoledì 20 gennaio –
+  Sicurezza stradale in bici •⁠ ⁠giovedì 2 marzo – Come non farsi 
+ rubare la…\n\nProgramma e orari sulla pagina dell'evento: https://www.ci
+ rcologagarin.it/eventi/guida-pratica-alla-bicicletta/
+URL:https://www.circologagarin.it/eventi/guida-pratica-alla-bicicletta/
+END:VEVENT
+BEGIN:VEVENT
 UID:gagarin-5463@osservatorio-civico-busto-arsizio
-DTSTAMP:20261223T133356Z
+DTSTAMP:20261224T134013Z
 DTSTART;TZID=Europe/Rome:20270122T213000
 SUMMARY:Zu | Live al Circolo
 DESCRIPTION:Ingresso 18€ in cassa\, 15€ + ddp su Dice Riservato soc* AR
