@@ -24,7 +24,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:comune-8689@osservatorio-civico-busto-arsizio
-DTSTAMP:20261224T134013Z
+DTSTAMP:20261225T133036Z
 DTSTART;VALUE=DATE:20261120
 DTEND;VALUE=DATE:20270402
 SUMMARY:Cinema&Teatro Manzoni APPUNTAMENTI STAGIONE TEATRALE 2026/2027
@@ -38,21 +38,8 @@ URL:https://www.bustoeventi.it/evento/cinemateatro-manzoni-appuntamenti-sta
  gione-teatrale-2026-2027/
 END:VEVENT
 BEGIN:VEVENT
-UID:comune-8932@osservatorio-civico-busto-arsizio
-DTSTAMP:20261224T134013Z
-DTSTART;TZID=Europe/Rome:20261224T183000
-SUMMARY:Messa al campo
-LOCATION:Villa Ottolini - Tosi\, Busto Arsizio
-DESCRIPTION:organizzata dal Gruppo Alpini\, con l’accompagnamento del Cor
- po Musicale ANA La Baldoria e dalle voci del Coro Monterosa. Si tratta di 
- un momento di incontro aperto a tutti quanti\, nel segno…\n\nProgramma e
-  orari sulla pagina dell'evento: https://www.bustoeventi.it/evento/messa-a
- l-campo/
-URL:https://www.bustoeventi.it/evento/messa-al-campo/
-END:VEVENT
-BEGIN:VEVENT
 UID:comune-9026@osservatorio-civico-busto-arsizio
-DTSTAMP:20261224T134013Z
+DTSTAMP:20261225T133036Z
 DTSTART;TZID=Europe/Rome:20261227T170000
 SUMMARY:BA Teatro: Spettacolo “La Gabbianella”
 LOCATION:Teatro San Giovanni Bosco\, Busto Arsizio
@@ -65,7 +52,7 @@ URL:https://www.bustoeventi.it/evento/ba-teatro-spettacolo-la-gabbianella/
 END:VEVENT
 BEGIN:VEVENT
 UID:comune-9028@osservatorio-civico-busto-arsizio
-DTSTAMP:20261224T134013Z
+DTSTAMP:20261225T133036Z
 DTSTART;VALUE=DATE:20261231
 DTEND;VALUE=DATE:20270102
 SUMMARY:BA Teatro: Capodanno di risate
@@ -79,7 +66,7 @@ URL:https://www.bustoeventi.it/evento/ba-teatro-capodanno-di-risate/
 END:VEVENT
 BEGIN:VEVENT
 UID:comune-9033@osservatorio-civico-busto-arsizio
-DTSTAMP:20261224T134013Z
+DTSTAMP:20261225T133036Z
 DTSTART;TZID=Europe/Rome:20270101T120000
 SUMMARY:Concerto di Capodanno
 LOCATION:Teatro Sociale Busto Arsizio\, Busto Arsizio
@@ -92,7 +79,7 @@ URL:https://www.bustoeventi.it/evento/concerto-di-capodanno/
 END:VEVENT
 BEGIN:VEVENT
 UID:comune-9030@osservatorio-civico-busto-arsizio
-DTSTAMP:20261224T134013Z
+DTSTAMP:20261225T133036Z
 DTSTART;TZID=Europe/Rome:20270106T170000
 SUMMARY:BA Teatro: Spettacolo “I tre porcellini”
 LOCATION:Teatro San Giovanni Bosco\, Busto Arsizio
@@ -106,7 +93,7 @@ URL:https://www.bustoeventi.it/evento/ba-teatro-spettacolo-i-tre-porcellini
 END:VEVENT
 BEGIN:VEVENT
 UID:gagarin-5488@osservatorio-civico-busto-arsizio
-DTSTAMP:20261224T134013Z
+DTSTAMP:20261225T133036Z
 DTSTART;TZID=Europe/Rome:20270108T200000
 SUMMARY:Ninja Night | CineUnderground x Circolo Gagarin
 DESCRIPTION:🔴 Ingresso gratuito riservato soc* ARCI 🍻 Porte aperte\, 
@@ -119,7 +106,7 @@ URL:https://www.circologagarin.it/eventi/ninja-night-cineunderground-x-circ
 END:VEVENT
 BEGIN:VEVENT
 UID:gagarin-5491@osservatorio-civico-busto-arsizio
-DTSTAMP:20261224T134013Z
+DTSTAMP:20261225T133036Z
 DTSTART;TZID=Europe/Rome:20270109T213000
 SUMMARY:Materia Oscura | Königreichssaal (POL) + Amalekim (IT/POL) + GRÖT
  HØZ | Live al Circolo
@@ -134,7 +121,7 @@ URL:https://www.circologagarin.it/concerti/materia-oscura-konigreichssaal-p
 END:VEVENT
 BEGIN:VEVENT
 UID:gagarin-5521@osservatorio-civico-busto-arsizio
-DTSTAMP:20261224T134013Z
+DTSTAMP:20261225T133036Z
 DTSTART;TZID=Europe/Rome:20270110T183000
 SUMMARY:Hot Gravel Quintet | Jazz Legs
 DESCRIPTION:📅 Domenica 10 gennaio ⏰ Dalle 18:30 | Ballo Libero 🔥 Da
@@ -146,7 +133,7 @@ URL:https://www.circologagarin.it/concerti/hot-gravel-quintet-jazz-legs/
 END:VEVENT
 BEGIN:VEVENT
 UID:gagarin-5494@osservatorio-civico-busto-arsizio
-DTSTAMP:20261224T134013Z
+DTSTAMP:20261225T133036Z
 DTSTART;TZID=Europe/Rome:20270115T213000
 SUMMARY:Zambo Super Pizza + Bulcorea | Live al Circolo
 DESCRIPTION:Ingresso 6€ in cassa\, 6€ + ddp su Dice Riservato soc* ARCI
@@ -159,7 +146,7 @@ URL:https://www.circologagarin.it/uncategorized/zambo-super-pizza-bulcorea-
 END:VEVENT
 BEGIN:VEVENT
 UID:gagarin-5513@osservatorio-civico-busto-arsizio
-DTSTAMP:20261224T134013Z
+DTSTAMP:20261225T133036Z
 DTSTART;VALUE=DATE:20270120
 DTEND;VALUE=DATE:20270121
 SUMMARY:Guida pratica alla bicicletta
@@ -172,7 +159,7 @@ URL:https://www.circologagarin.it/eventi/guida-pratica-alla-bicicletta/
 END:VEVENT
 BEGIN:VEVENT
 UID:gagarin-5463@osservatorio-civico-busto-arsizio
-DTSTAMP:20261224T134013Z
+DTSTAMP:20261225T133036Z
 DTSTART;TZID=Europe/Rome:20270122T213000
 SUMMARY:Zu | Live al Circolo
 DESCRIPTION:Ingresso 18€ in cassa\, 15€ + ddp su Dice Riservato soc* AR

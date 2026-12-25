@@ -24,7 +24,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:gagarin-5488@osservatorio-civico-busto-arsizio
-DTSTAMP:20261224T134013Z
+DTSTAMP:20261225T133036Z
 DTSTART;TZID=Europe/Rome:20270108T200000
 SUMMARY:Ninja Night | CineUnderground x Circolo Gagarin
 DESCRIPTION:🔴 Ingresso gratuito riservato soc* ARCI 🍻 Porte aperte\, 
@@ -37,7 +37,7 @@ URL:https://www.circologagarin.it/eventi/ninja-night-cineunderground-x-circ
 END:VEVENT
 BEGIN:VEVENT
 UID:gagarin-5491@osservatorio-civico-busto-arsizio
-DTSTAMP:20261224T134013Z
+DTSTAMP:20261225T133036Z
 DTSTART;TZID=Europe/Rome:20270109T213000
 SUMMARY:Materia Oscura | Königreichssaal (POL) + Amalekim (IT/POL) + GRÖT
  HØZ | Live al Circolo
@@ -52,7 +52,7 @@ URL:https://www.circologagarin.it/concerti/materia-oscura-konigreichssaal-p
 END:VEVENT
 BEGIN:VEVENT
 UID:gagarin-5521@osservatorio-civico-busto-arsizio
-DTSTAMP:20261224T134013Z
+DTSTAMP:20261225T133036Z
 DTSTART;TZID=Europe/Rome:20270110T183000
 SUMMARY:Hot Gravel Quintet | Jazz Legs
 DESCRIPTION:📅 Domenica 10 gennaio ⏰ Dalle 18:30 | Ballo Libero 🔥 Da
@@ -64,7 +64,7 @@ URL:https://www.circologagarin.it/concerti/hot-gravel-quintet-jazz-legs/
 END:VEVENT
 BEGIN:VEVENT
 UID:gagarin-5494@osservatorio-civico-busto-arsizio
-DTSTAMP:20261224T134013Z
+DTSTAMP:20261225T133036Z
 DTSTART;TZID=Europe/Rome:20270115T213000
 SUMMARY:Zambo Super Pizza + Bulcorea | Live al Circolo
 DESCRIPTION:Ingresso 6€ in cassa\, 6€ + ddp su Dice Riservato soc* ARCI
@@ -77,7 +77,7 @@ URL:https://www.circologagarin.it/uncategorized/zambo-super-pizza-bulcorea-
 END:VEVENT
 BEGIN:VEVENT
 UID:gagarin-5513@osservatorio-civico-busto-arsizio
-DTSTAMP:20261224T134013Z
+DTSTAMP:20261225T133036Z
 DTSTART;VALUE=DATE:20270120
 DTEND;VALUE=DATE:20270121
 SUMMARY:Guida pratica alla bicicletta
@@ -90,7 +90,7 @@ URL:https://www.circologagarin.it/eventi/guida-pratica-alla-bicicletta/
 END:VEVENT
 BEGIN:VEVENT
 UID:gagarin-5463@osservatorio-civico-busto-arsizio
-DTSTAMP:20261224T134013Z
+DTSTAMP:20261225T133036Z
 DTSTART;TZID=Europe/Rome:20270122T213000
 SUMMARY:Zu | Live al Circolo
 DESCRIPTION:Ingresso 18€ in cassa\, 15€ + ddp su Dice Riservato soc* AR

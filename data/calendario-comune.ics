@@ -24,7 +24,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:comune-8689@osservatorio-civico-busto-arsizio
-DTSTAMP:20261224T134013Z
+DTSTAMP:20261225T133036Z
 DTSTART;VALUE=DATE:20261120
 DTEND;VALUE=DATE:20270402
 SUMMARY:Cinema&Teatro Manzoni APPUNTAMENTI STAGIONE TEATRALE 2026/2027
@@ -38,21 +38,8 @@ URL:https://www.bustoeventi.it/evento/cinemateatro-manzoni-appuntamenti-sta
  gione-teatrale-2026-2027/
 END:VEVENT
 BEGIN:VEVENT
-UID:comune-8932@osservatorio-civico-busto-arsizio
-DTSTAMP:20261224T134013Z
-DTSTART;TZID=Europe/Rome:20261224T183000
-SUMMARY:Messa al campo
-LOCATION:Villa Ottolini - Tosi\, Busto Arsizio
-DESCRIPTION:organizzata dal Gruppo Alpini\, con l’accompagnamento del Cor
- po Musicale ANA La Baldoria e dalle voci del Coro Monterosa. Si tratta di 
- un momento di incontro aperto a tutti quanti\, nel segno…\n\nProgramma e
-  orari sulla pagina dell'evento: https://www.bustoeventi.it/evento/messa-a
- l-campo/
-URL:https://www.bustoeventi.it/evento/messa-al-campo/
-END:VEVENT
-BEGIN:VEVENT
 UID:comune-9026@osservatorio-civico-busto-arsizio
-DTSTAMP:20261224T134013Z
+DTSTAMP:20261225T133036Z
 DTSTART;TZID=Europe/Rome:20261227T170000
 SUMMARY:BA Teatro: Spettacolo “La Gabbianella”
 LOCATION:Teatro San Giovanni Bosco\, Busto Arsizio
@@ -65,7 +52,7 @@ URL:https://www.bustoeventi.it/evento/ba-teatro-spettacolo-la-gabbianella/
 END:VEVENT
 BEGIN:VEVENT
 UID:comune-9028@osservatorio-civico-busto-arsizio
-DTSTAMP:20261224T134013Z
+DTSTAMP:20261225T133036Z
 DTSTART;VALUE=DATE:20261231
 DTEND;VALUE=DATE:20270102
 SUMMARY:BA Teatro: Capodanno di risate
@@ -79,7 +66,7 @@ URL:https://www.bustoeventi.it/evento/ba-teatro-capodanno-di-risate/
 END:VEVENT
 BEGIN:VEVENT
 UID:comune-9033@osservatorio-civico-busto-arsizio
-DTSTAMP:20261224T134013Z
+DTSTAMP:20261225T133036Z
 DTSTART;TZID=Europe/Rome:20270101T120000
 SUMMARY:Concerto di Capodanno
 LOCATION:Teatro Sociale Busto Arsizio\, Busto Arsizio
@@ -92,7 +79,7 @@ URL:https://www.bustoeventi.it/evento/concerto-di-capodanno/
 END:VEVENT
 BEGIN:VEVENT
 UID:comune-9030@osservatorio-civico-busto-arsizio
-DTSTAMP:20261224T134013Z
+DTSTAMP:20261225T133036Z
 DTSTART;TZID=Europe/Rome:20270106T170000
 SUMMARY:BA Teatro: Spettacolo “I tre porcellini”
 LOCATION:Teatro San Giovanni Bosco\, Busto Arsizio
